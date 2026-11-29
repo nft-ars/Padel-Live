@@ -191,6 +191,8 @@ header.top .hrow{align-items:center}header.top .hrow .tback2+.kick{margin-inline
 .dk-main{padding-top:12px;padding-bottom:40px}.dk-main .desk{margin-top:0}
 .ts.tlv{display:flex;align-items:center;gap:3px;flex-shrink:0}.ts.tlv b{font:800 16px/1 var(--display);min-width:12px;text-align:center;font-variant-numeric:tabular-nums}.ts.tlv em{font:800 12px/1 var(--display);font-style:normal;background:#D9F03A;color:#111;border-radius:5px;padding:3px 4px;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}.ts.tlv i.s{font:700 11px/1 var(--display);font-style:normal;opacity:.6;min-width:8px;text-align:center}.ts.tlv.lead b{color:#D64545}
 .rf-wait{opacity:.6;cursor:default}.rf-note{font-size:12px;opacity:.7;margin:6px 0 0}
+
+html.inapp-load .tload{visibility:hidden}
 </style><style>.phf{display:flex;align-items:stretch;gap:0;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:12px;overflow:hidden;background:var(--card,transparent)}
 .phf .phcc{position:relative;display:flex;align-items:center;padding:0 10px 0 12px;border-inline-end:1px solid var(--line,rgba(127,127,127,.35));white-space:nowrap;font-weight:700;font-size:15px;cursor:pointer;margin:0}
 .phf .phcc:after{content:"▾";font-size:11px;opacity:.6;margin-inline-start:6px}
@@ -3104,7 +3106,7 @@ nav.tabs .tback{position:sticky;inset-inline-start:0;z-index:2;flex:0 0 auto;ali
 #tv-root.v2 [data-k]{will-change:transform}
 #tv-root.v2 .tv-court{contain:layout paint}
 #tv-root .tv-sw-g.n5,#tv-root .tv-sw-g.n6{grid-template-columns:repeat(3,1fr);gap:calc(12*var(--u))}#tv-root .tv-sw-g.n5 .tv-sw-t,#tv-root .tv-sw-g.n6 .tv-sw-t{height:calc(118*var(--u));padding:calc(8*var(--u))}#tv-root .tv-sw-g.n5 .tv-sw-t img,#tv-root .tv-sw-g.n6 .tv-sw-t img{max-height:calc(100*var(--u))}
-</style><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0"></head><body><div id="app"><p style="padding:40px 20px;font:600 16px system-ui;color:#555">Loading tournament…</p></div>
+</style><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0"></head><body><script>if (/[?&]app=1/.test(location.search)) document.documentElement.classList.add("inapp-load");</script><div id="app"><p class="tload" style="padding:40px 20px;font:600 16px system-ui;color:#555">Loading tournament…</p></div>
 <script>
 var SUPABASE_URL = "https://ebrlwfmkbwlbytslfvdn.supabase.co", SUPABASE_KEY = "sb_publishable_Pf2THTG2L1otqh1PYX4HLw_1360KwwF";
 function startT(CFG, S0, VER0, SLUG, TNAME, sb, EDITV0){
@@ -4961,6 +4963,7 @@ document.addEventListener("input", e => { const el = e.target;
 document.addEventListener("change", e => { if (e.target.id === "su-read"){ SU.read = e.target.checked; const b = document.querySelector("[data-suopen]"); if (b) b.disabled = !SU.read; } });
 loadSU().then(async () => { await loadPass(); render(); if (location.hash === "#signup"){ const e = document.querySelector(".su"), nv = document.querySelector("nav.tabs"); if (e) window.scrollTo({top: e.getBoundingClientRect().top + scrollY - (nv ? nv.getBoundingClientRect().height : 0) - 12}); } });
 render();
+try { if (window.self !== window.top) window.parent.postMessage({pp: "tf", act: "ready"}, location.origin); } catch (e) {}
 let pullK = 0; setInterval(() => { if (document.hidden) return; pullK++; let lv = false; try { lv = allMatches().some(m => isLive(m.id) && !isDoneM(m)); } catch (e) {} if (MODE || lv || pullK % 2 === 0) pull(); }, MODE === "tv" ? 2000 : MODE ? 3000 : 4000);
 /* instant updates: every score change is pushed to the TV and phones the moment it happens (the timer above stays as a backup) */
 let RT = null;
