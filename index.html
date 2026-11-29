@@ -2657,6 +2657,95 @@ html.scrolling .chatfab.cf-led{opacity:0;transform:translateY(12px);pointer-even
 #tfr.ready iframe{opacity:1}.tf-load{position:absolute;top:0;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;background:var(--bg)}#tfr.ready .tf-load{display:none}
 .tf-load span{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:#E3EE3A;animation:tfspin .7s linear infinite}@keyframes tfspin{to{transform:rotate(360deg)}}
 .gtlock{font-size:12px;margin:0}
+
+/* ---------- PlayPal points ---------- */
+.coin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6A8,#F2C21B 55%,#C98B07);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 2px #10201A;font:900 12px/1 var(--disp);font-style:italic;color:#5A3A00;flex:none}
+.coin.md{width:40px;height:40px;font-size:22px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 0 0 3px #10201A}
+.coin.big{width:84px;height:84px;font-size:46px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 0 4px #10201A,0 10px 30px rgba(242,194,27,.45)}
+.hm-top>.row>button.ptpill{width:auto!important;min-width:0!important;height:36px!important}
+.ptpill{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#10201A;color:#fff;border:0;border-radius:99px;padding:5px 11px 5px 6px;font:800 15px/1 var(--disp);font-style:italic;position:relative;box-shadow:0 0 0 2px #E3EE3A;min-height:36px}
+.ptpill i{position:absolute;top:-6px;inset-inline-end:-6px;background:#C4452F;color:#fff;font:700 10px/1 var(--body);font-style:normal;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;border:2px solid var(--bg)}
+.ptbar{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border-radius:20px;padding:13px;background:linear-gradient(120deg,#E3EE3A,#F7F9C8);border:2px solid #10201A;box-shadow:0 5px 0 #10201A;color:#10201A;margin:4px 0 8px}
+.ptbar .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ptbar b{font:900 20px/1.05 var(--disp);font-style:italic;text-transform:uppercase}.ptbar .t span{font-size:13px;color:#3c4a20;font-weight:600}
+.ptbar .btn{background:#10201A;color:#E3EE3A;font:900 17px/1 var(--disp);font-style:italic;padding:11px 14px;border-radius:13px;text-transform:uppercase}
+.pthero{background:radial-gradient(120% 90% at 50% 0%,#24392f,#0c1410 70%);border-radius:24px;color:#fff;padding:20px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pthero .n{font:900 52px/1 var(--disp);font-style:italic;margin-top:10px}.pthero .n small{font-size:22px;color:#F2C21B;margin-inline-start:4px}
+.pthero .v{font-size:14px;color:#b5c4bc;font-weight:600}.pthero .v b{color:#E3EE3A}
+.ptrw{background:var(--card);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center;border:1px solid var(--line)}
+.ptrw .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none;background:var(--chip)}
+.ptrw .tx{flex:1;min-width:0;display:flex;flex-direction:column}.ptrw .tx b{font-size:15px}.ptrw .tx small{font-size:12px;color:var(--ink-3);font-weight:600}
+.ptrw .pts{font:900 22px/1 var(--disp);font-style:italic;text-align:end;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ptrw .pts small{font:700 11px/1 var(--body);font-style:normal;padding:3px 7px;border-radius:99px}
+.ptrw.old{opacity:.55}.ptrw.old .pts{text-decoration:line-through}
+.pt-ok{background:#DDF2E4;color:#1A6B3C}.pt-warn{background:#FFF1C9;color:#8a5a00}.pt-hot{background:#FBE7E2;color:#C4452F}
+.ptcta{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;background:#E3EE3A;color:#10201A;border:2px solid #10201A;box-shadow:0 5px 0 #10201A;border-radius:18px;padding:15px;font:900 22px/1 var(--disp);font-style:italic;text-transform:uppercase}
+.ptcta:disabled{opacity:.6}
+.ptgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ptea{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 11px;display:flex;gap:9px;align-items:center}
+.ptea .e{font-size:20px}.ptea b{display:block;font-size:13px;line-height:1.15}.ptea span{font:900 17px var(--disp);font-style:italic;color:var(--blue)}.ptea small{font-size:11px;color:var(--ink-3)}
+.ptea.wide{grid-column:1/-1;background:linear-gradient(120deg,#10201A,#1d3a2c);color:#fff;border:0}.ptea.wide span{color:#E3EE3A}.ptea.wide.gold{background:linear-gradient(120deg,#3a3208,#1b1a08)}
+.ptdim{position:fixed;inset:0;background:rgba(6,12,9,.78);z-index:80;display:grid;place-items:center;padding:16px}
+.ptdone{background:var(--card);border-radius:28px;padding:26px 20px 18px;text-align:center;width:min(360px,100%);position:relative;margin-top:60px;display:flex;flex-direction:column;gap:12px}
+.ptdone .burst{position:absolute;left:50%;top:-62px;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:repeating-conic-gradient(#E3EE3A 0 10deg,transparent 10deg 30deg,#F2C21B 30deg 40deg,transparent 40deg 60deg)}
+.ptdone .plus{font:900 64px/1 var(--disp);font-style:italic;margin-top:84px}.ptdone .plus small{font-size:26px;color:#c98b07}
+.ptdone .nb{background:var(--chip);border-radius:16px;padding:12px;display:flex;justify-content:space-between;text-align:start}.ptdone .nb small{display:block;font-size:12px;color:var(--ink-3)}.ptdone .nb b{font:900 26px var(--disp);font-style:italic}
+.ptsplit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;width:100%}
+.ptbx{border-radius:16px;padding:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);text-align:start;color:#fff}
+.ptbx.p{background:linear-gradient(140deg,#3a3208,#1b1a08);border-color:#8f7614}
+.ptbx small{font-size:12px;color:#b5c4bc;display:flex;gap:6px;align-items:center}.ptbx b{display:block;font:900 24px var(--disp);font-style:italic;margin-top:4px}.ptbx span{font-size:12px;color:#9fb0a8}
+.ptcalc{background:#10201A;color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;font:900 21px var(--disp);font-style:italic;text-transform:uppercase}.ptcalc em{font-style:italic;color:#E3EE3A}
+.ptme{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:linear-gradient(120deg,#10201A,#1d3a2c);color:#fff;border:0;border-radius:20px;padding:14px}
+.ptme .tn-b{flex:1;display:flex;flex-direction:column;gap:2px}.ptme b{font:900 20px var(--disp);font-style:italic;text-transform:uppercase}.ptme .note{color:#b5c4bc}
+.ptme .gt{background:#E3EE3A;color:#10201A;border-radius:99px;padding:6px 11px;font:800 13px var(--body)}
+.adm-pt td,.adm-pt th{padding:8px 6px;text-align:end;font-size:13px}.adm-pt td:first-child,.adm-pt th:first-child{text-align:start}.adm-pt{width:100%;border-collapse:collapse}.adm-pt tr+tr td{border-top:1px solid var(--line)}
+
+.pttabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
+.pttabs button{padding:10px;border-radius:99px;font-weight:800;font-size:15px;color:var(--ink-2);background:none;border:0}.pttabs button[aria-pressed=true]{background:#E3EE3A;color:#10201A}
+.ptbox{border-radius:24px;padding:18px;background:radial-gradient(120% 100% at 50% 0%,#3b2d6b,#120d24 75%);color:#fff;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.ptbox .bx-top{display:flex;align-items:center;gap:14px}.ptbox .bx-ic{font-size:58px;line-height:1;filter:drop-shadow(0 8px 18px rgba(167,139,250,.6))}
+.ptbox b.nm{font:900 26px/1 var(--disp);font-style:italic;text-transform:uppercase}.ptbox .sub{font-size:13px;color:#cbbff5}
+.ptodds{display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.06);border-radius:16px;padding:10px}
+.ptodds div{display:flex;align-items:center;gap:8px;font-size:13px}.ptodds div b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.ptodds .tr{width:8px;height:8px;border-radius:50%;flex:none}
+.t-common{background:#9fb0a8}.t-rare{background:#4f9dff}.t-epic{background:#b26bff}.t-legend{background:#ffb020}.t-jackpot{background:linear-gradient(90deg,#ff4fd8,#ffe14f)}
+.ptshop{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ptitem{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ptitem .em{font-size:34px;line-height:1}.ptitem b{font-size:14px;line-height:1.2}.ptitem .pr{font:900 19px var(--disp);font-style:italic;display:flex;align-items:center;gap:5px}
+.ptitem button{margin-top:auto;width:100%;border-radius:12px;padding:9px;font-weight:800;border:2px solid #10201A;background:#E3EE3A;color:#10201A}
+.ptitem button:disabled{background:var(--chip);border-color:var(--line);color:var(--ink-3)}.ptitem button.sure{background:#10201A;color:#E3EE3A}
+.ptcode{background:#10201A;color:#fff;border-radius:20px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.ptcode .cd{font:900 46px/1 var(--disp);letter-spacing:8px;color:#E3EE3A}
+.ptfee{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.ptfee .tx{flex:1;display:flex;flex-direction:column}.ptfee small{color:var(--ink-3);font-size:12px}
+.ptfee button{border-radius:12px;padding:9px 12px;font-weight:800;border:2px solid #10201A;background:#E3EE3A;color:#10201A;white-space:nowrap}
+.ptopen{position:fixed;inset:0;z-index:85;background:rgba(8,5,20,.88);display:grid;place-items:center;padding:16px}
+.ptopen .card2{width:min(360px,100%);border-radius:28px;padding:24px 18px 16px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#3b2d6b,#120d24 75%);display:flex;flex-direction:column;gap:12px;align-items:center}
+.ptopen .bxa{font-size:96px;line-height:1;animation:bxShake .9s ease-in-out 2}
+@keyframes bxShake{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-12deg) scale(1.05)}40%{transform:rotate(10deg) scale(1.08)}60%{transform:rotate(-8deg) scale(1.1)}80%{transform:rotate(6deg) scale(1.05)}}
+.ptopen .won{font-size:84px;line-height:1;animation:bxPop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes bxPop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.ptopen .tier{font:900 14px/1 var(--body);letter-spacing:2px;padding:6px 12px;border-radius:99px;color:#10201A;text-transform:uppercase}
+.ptopen .lbl{font:900 26px/1.1 var(--disp);font-style:italic}
+.adm-watch .row2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.adm-watch .fl{font-size:11px;font-weight:700;padding:2px 6px;border-radius:99px;background:#FFF1C9;color:#8a5a00;margin-inline-start:4px}
+.adm-shop input{width:84px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+
+.ptreel{width:min(380px,100%);display:flex;flex-direction:column;gap:14px;align-items:center}
+.ptreel .win{position:relative;width:100%;height:150px;overflow:hidden;border-radius:18px;background:#0b0818;border:2px solid #3b2d6b;box-shadow:inset 0 0 40px rgba(0,0,0,.8)}
+.ptreel .mk{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#E3EE3A;z-index:3;box-shadow:0 0 12px #E3EE3A}
+.ptreel .mk::before,.ptreel .mk::after{content:"";position:absolute;left:50%;margin-left:-8px;border:8px solid transparent}.ptreel .mk::before{top:0;border-top-color:#E3EE3A}.ptreel .mk::after{bottom:0;border-bottom-color:#E3EE3A}
+.ptreel .fade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#0b0818 0,transparent 22%,transparent 78%,#0b0818 100%)}
+.ptreel .strip{position:absolute;top:13px;left:0;display:flex;gap:8px;will-change:transform}
+.ptreel .tile{flex:none;width:96px;height:120px;border-radius:12px;background:linear-gradient(180deg,#221a3d,#151026);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;border-bottom:5px solid #9fb0a8;padding:4px;text-align:center}
+.ptreel .tile .e{font-size:40px;line-height:1}.ptreel .tile small{font-size:10px;line-height:1.15;color:#d9d2f5;font-weight:700}
+.ptreel .tile.t-rare{border-bottom-color:#4f9dff}.ptreel .tile.t-epic{border-bottom-color:#b26bff}.ptreel .tile.t-legend{border-bottom-color:#ffb020}.ptreel .tile.t-jackpot{border-bottom-color:#ffe14f;background:linear-gradient(180deg,#4a3a10,#1d1606)}
+.ptreel .tile.t-common{border-bottom-color:#9fb0a8}
+.ptreel .hint{color:#cbbff5;font-weight:700;font:900 22px var(--disp);font-style:italic;text-transform:uppercase}
+
+.icn{display:inline-block;width:1em;height:1em;vertical-align:middle;line-height:0}.icn svg{display:block;width:100%;height:100%;overflow:visible}
+.ptrw .ic .icn{width:34px;height:34px}.ptea .e .icn{width:36px;height:36px}.ptea .e{display:grid;place-items:center}
+.ptbox .bx-ic .icn{width:76px;height:76px}.ptodds .icn{width:22px;height:22px;margin-inline-end:4px}
+.ptitem .em .icn{width:64px;height:64px}.ptitem .em{align-self:center}
+.ptreel .tile .e .icn{width:56px;height:56px}.ptopen .won .icn{width:110px;height:110px}.ptopen .bxa .icn{width:120px;height:120px}
+.ptfee .bigic .icn{width:40px;height:40px}
 </style>
 </head>
 <body>
@@ -2769,7 +2858,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v148";
+const VERSION = "v152";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4078,8 +4167,8 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_round: tf("nLgRound", {r: d.round, x, b: d.box, d: esc(d.until || "")}), league_result: tf("nLgResult", {n: nm}),
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
-    tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), wallet_topup: tf("nWTopup", {x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => n.kind === "invite_joined" ? `data-go="home"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+    tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
+const nLink = n => n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -4506,6 +4595,7 @@ function liteCalm(){ if (!LITE || !document.getAnimations) return;
     a.pause(); } } catch (e) {} }
 let lastHtml = "";
 function render(soft){
+  if (S.ptOpen && S.ptOpen.rolling && document.getElementById("ptstrip")) return;
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   app.classList.toggle("mgr", S.view === "manager"); document.documentElement.classList.toggle("wa-on", false);
   if (S.err && !S.clubs.length){ lastHtml = ""; app.innerHTML = `<main><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><div class="card">${esc(S.err)}</div><button class="cta" data-retry>${t("retry")}</button><button class="ghost" data-resetapp>Reset app (signs you out)</button><p class="note" style="font-size:11px;opacity:.7">${VERSION} · ${esc(S.step || "")}${S.lastErr ? " · " + esc(S.lastErr) : ""}</p></main>`; return; }
@@ -4519,14 +4609,15 @@ function render(soft){
     lastHtml = key; app.innerHTML = html; liteCalm(); if (LITE) setTimeout(liteCalm, 400); runIdle(); if (lang === "ar") rtlArrows(app); try { const tc = S.card && TIER[S.card.category]; document.documentElement.style.setProperty("--tierc", tc ? tc[1] : "#2C5FAE"); } catch (e) {} const ra = app.querySelector(".rk2[data-rkauto]"); if (ra) rk2Burst(ra, ra.dataset.rkauto); }
   catch (e) { console.error(e); lastHtml = ""; if (S.view !== "home"){ S.view = "home"; history.replaceState(null, "", "#home"); app.innerHTML = V.home(); } }
 }
-const QUICK = ["home", "matches", "me", "clubs", "events", "feed", "season", "inbox", "wallet", "manager"];
+const QUICK = ["home", "matches", "me", "clubs", "events", "feed", "season", "inbox", "wallet", "manager", "rewards"];
 async function goLoad(v){
   if (v === "club" && S.club){ if (!S.day) S.day = nextDays(1)[0]; const cs = S.courts.filter(x => x.club_id === S.club.id); if (!cs.some(x => x.id === S.court) && cs[0]) S.court = cs[0].id; await Promise.all([loadBusy(), loadClubExtras(), loadClubPosts()]); }
   if (v === "clubs"){ await loadFindBusy(); }
-  if (v === "admin"){ await adminLoad(); }
+  if (v === "admin"){ S.admW = null; S.admPt = null; await adminLoad(); }
   if (v === "profile"){ S.pfSoc = null; await Promise.all([loadProfile(S.pfId), snLoad(S.pfId), loadSoc(S.pfId)]); }
   if (v === "match"){ S.rtEdit = false; S.rt = null; }
-  const side = Promise.all([v === "wallet" || v === "checkout" || v === "me" || v === "club" || v === "matches" || v === "home" ? loadWallet() : null,
+  const side = Promise.all([v === "wallet" || v === "checkout" || v === "me" || v === "club" || v === "matches" || v === "home" || v === "rewards" ? loadWallet() : null,
+    S.user && (v === "home" || v === "me" || v === "rewards" || v === "wallet") ? loadPoints() : null, S.user && v === "rewards" && S.ptTab === "spend" ? loadShop() : null,
     v === "me" ? loadWeek() : null, S.user && v === "me" ? sb.rpc("level_info").then(r => { if (!r.error) S.lvInfo = r.data; }).catch(() => {}) : null,
     S.user && v === "profile" ? sb.rpc("level_info", {p_user: S.pfId && S.pfId !== "me" ? S.pfId : null}).then(r => { S.pfLv = r.error ? null : r.data; }).catch(() => { S.pfLv = null; }) : null, v === "me" || v === "matches" || v === "home" ? loadMeExtras() : null, v === "me" ? loadClaims() : null,
     S.user && v === "home" ? sb.rpc("my_leagues").then(r => { S.myLeagues = r.data || []; }).catch(() => {}) : null,
@@ -4676,7 +4767,7 @@ app.addEventListener("click", async e => {
       try { const m = await sb.rpc("open_matches"); if (!m.error) S.matches = noHid(m.data || []); const mine = await sb.rpc("my_bookings"); if (!mine.error) S.mine = noHid(mine.data || []); } catch (e) {}
       S.pm = null; S.sheet = "postok"; render(); return; }
   }
-  if ("pmshare" in d){ const P = S.pmOk || {}; const txt = (P.msg || "") + " · " + location.origin + location.pathname + "#matches";
+  if ("pmshare" in d){ const P = S.pmOk || {}; ptShare(P.id); const txt = (P.msg || "") + " · " + location.origin + location.pathname + "#matches";
     try { if (navigator.share){ await navigator.share({title: "PlayPal", text: txt}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
     window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); return; }
   if (d.pmview){ S.sheet = null; S.matchId = d.pmview; S.partner = null; go("match"); return; }
@@ -5414,7 +5505,7 @@ app.addEventListener("click", async e => {
     if (d.lbinv) ids = [d.lbinv]; else { const el = document.getElementById("lb-ph"), v = el ? el.value.trim() : ""; if (v.replace(/\D/g, "").length < 9){ toast(t("lgPartnerPh")); return; } phs = [v]; }
     const r = await sb.rpc("lobby_invite", {p_booking: mid, p_ids: ids, p_phones: phs}); if (r.error){ toast(errMsg(r.error)); return; }
     toast(tf("lobSent", {n: r.data || 0})); await loadMatch(mid); render(); return; }
-  if (d.lbshare){ const r = await sb.rpc("lobby_link", {p_booking: d.lbshare}); if (r.error){ toast(errMsg(r.error)); return; }
+  if (d.lbshare){ const r = await sb.rpc("lobby_link", {p_booking: d.lbshare}); if (r.error){ toast(errMsg(r.error)); return; } ptShare(d.lbshare);
     const m = S.match, dd = new Date(m.starts_at), url = location.origin + location.pathname + "#lobby=" + r.data;
     const txt = tf("lobShareTxt", {w: fmtDay(dd) + " " + fmtTime(dd), c: m.club}) + " " + url;
     try { if (navigator.share){ await navigator.share({title: "PlayPal", text: txt}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
@@ -5951,9 +6042,10 @@ function matchesRow(){
 V.home = () => { const name = S.profile && S.profile.full_name ? S.profile.full_name.split(" ")[0] : "";
  return `<main>
   <div class="top hm-top"><div class="hm-id"><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><div class="hello">${S.user ? `${t("hi")} ${esc(name)}` : t("guest")}</div></div>
-   <div class="row">${themeBtn()}${bell()}<button class="pill" data-lang>${lang === "en" ? "عربي" : "EN"}</button>${S.user ? "" : `<button class="pill" data-go="auth">${t("signin")}</button>`}</div></div>
+   <div class="row">${ptPill()}${themeBtn()}${bell()}<button class="pill" data-lang>${lang === "en" ? "عربي" : "EN"}</button>${S.user ? "" : `<button class="pill" data-go="auth">${t("signin")}</button>`}</div></div>
   ${homeInstall()}
   ${(HOME_TOP.html = smartCard())}
+  ${ptClaimBar()}
   ${tonightRow()}
   ${homeEvents()}
   ${soonRow()}
@@ -6071,12 +6163,12 @@ function admClubs(d){ return d.clubs.map(c => `<div class="card adm-c"><div clas
    <div class="adm-st">${[[c.courts, "courts"], [c.staff, "staff"], [c.bookings_7d, "bookings / wk"], [c.bookings_30d, "bookings / 30d"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
    <div class="adm-st">${[[c.members, "members"], [c.tours, "tournaments"], [c.owed, "unpaid no-shows"], [esc(c.city || "–"), "city"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div></div>`).join("") || `<div class="card note">No clubs yet.</div>`; }
 V.admin = () => { if (!S.profile || !S.profile.is_admin) return V.me();
-  const d = S.adm, tab = S.admTab || "over", tabs = [["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["clubs", "Clubs"]];
+  const d = S.adm, tab = S.admTab || "over", tabs = [["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["points", "Points"], ["clubs", "Clubs"]];
   const head = backBar("Admin", "me", `<button class="ib" data-admre aria-label="Refresh">${IC.refresh || "↻"}</button>`);
   const nav2 = `<div class="adm-tabs">${tabs.map(([k, l]) => `<button data-admtab="${k}" aria-pressed="${tab === k}">${l}</button>`).join("")}</div>`;
   let body;
   if (!d) body = S.admErr ? `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Couldn't load the dashboard</b><span class="note">${esc(S.admErr)}</span><span class="note">If it says a function is missing, run Step 70 on the SQL page.</span><button class="cta blue" data-admre>Try again</button></div>` : `<div class="card note">…</div>`;
-  else body = tab === "players" ? admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? admClubs(d) : admOver(d);
+  else body = tab === "players" ? admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? admClubs(d) : tab === "points" ? admPoints() : admOver(d);
   return `<main class="adm">${head}${nav2}${d ? `<p class="note adm-upd">Updated ${new Intl.DateTimeFormat("en-GB", {hour: "numeric", minute: "2-digit"}).format(new Date())} · only you see this</p>` : ""}${body}</main>${nav("me")}`; };
 V.me = () => { if (!S.user) return V.auth();
  const p = S.profile || {}, tab = S.meTab || "card", todo = pendingScores().length;
@@ -6084,7 +6176,7 @@ V.me = () => { if (!S.user) return V.auth();
    <div class="row">${S.staff.length ? `<button class="pill" data-go="manager">${t("meMgr")}</button>` : ""}${bell()}</div></div>
   <div class="seg">${[["card", "meCard"], ["games", "meGames"], ["set", "meSet"]].map(([k, l]) => `<button data-metab="${k}" aria-pressed="${tab === k}">${k === "set" ? "⚙️ " : ""}${t(l)}${k === "games" && todo ? `<i class="dot"></i>` : ""}</button>`).join("")}</div>`;
  let body = "";
-  if (tab === "card") body = `${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard</span><b>→</b></button>` : ""}${walletCard()}${playerCard(S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}<button class="cta wide pfbtn" data-profile="me">📊 ${t("pfMine")} →</button>`;
+  if (tab === "card") body = `${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard</span><b>→</b></button>` : ""}${ptMeCard()}${walletCard()}${playerCard(S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}<button class="cta wide pfbtn" data-profile="me">📊 ${t("pfMine")} →</button>`;
  else if (tab === "games"){ const up = upcoming(), past = S.mine.filter(b => !up.includes(b));
    body = `${todo ? `<h2>⚑ ${t("meToDo")}</h2><div class="glist">${pendingScores().map(gameRow).join("")}</div>` : ""}
     ${schedSec()}
@@ -6152,7 +6244,7 @@ function sheetHtml(){
   else if (S.sheet === "evdel"){ const [k, id, nm] = S.evDelArg; inner = `<span class="sh-ic">🗑</span><b>${esc(tf("evDelT", {n: nm}))}</b><p class="note">${t("evDelS")}</p><button class="cta wide" style="background:var(--red);color:#fff" data-evdelgo>${t("evDelGo")}</button><button class="ghost" data-shx>${t("cxKeep") === "Keep my booking" ? "Cancel" : "إلغاء"}</button>`; }
   else if (S.sheet === "postm") inner = pmSheet();
   else if (S.sheet === "postok") inner = pmOkSheet();
-  else if (S.sheet === "fab") inner = `<b style="align-self:flex-start">${t("fabT")}</b><button class="fab-it" data-ciopen><span>📷</span><div><b>${t("fabCi")}</b><small>${t("fabCiS")}</small></div></button><button class="fab-it" data-mwopen><span>💵</span><div><b>${t("fabW")}</b><small>${t("fabWS")}</small></div></button>${[["book", "📅", "fabBook", "fabBookS"], ...(S.profile && S.profile.is_admin ? [["post", "📣", "fabPost", "fabPostS"]] : []), ["deal", "🔥", "fabDeal", "fabDealS"]].map(([k, i, a, b]) => `<button class="fab-it" data-fabgo="${k}"><span>${i}</span><div><b>${t(a)}</b><small>${t(b)}</small></div></button>`).join("")}`;
+  else if (S.sheet === "fab") inner = `<b style="align-self:flex-start">${t("fabT")}</b><button class="fab-it" data-ciopen><span>📷</span><div><b>${t("fabCi")}</b><small>${t("fabCiS")}</small></div></button><button class="fab-it" data-mwopen><span>💵</span><div><b>${t("fabW")}</b><small>${t("fabWS")}</small></div></button><button class="fab-it" data-mpopen><span>🪙</span><div><b>${t("fabP")}</b><small>${t("fabPS")}</small></div></button>${[["book", "📅", "fabBook", "fabBookS"], ...(S.profile && S.profile.is_admin ? [["post", "📣", "fabPost", "fabPostS"]] : []), ["deal", "🔥", "fabDeal", "fabDealS"]].map(([k, i, a, b]) => `<button class="fab-it" data-fabgo="${k}"><span>${i}</span><div><b>${t(a)}</b><small>${t(b)}</small></div></button>`).join("")}`;
   return `<div class="sheet-bg" data-shx></div><div class="sheet" role="dialog">${inner}</div>`;
 }
 function maybeAsk(kind){
@@ -6511,8 +6603,8 @@ Object.assign(W.ar, {wPay:"المحفظة", wT:"محفظتي", wTotal:"الرص�
   nWRefund:"رجعلك {x} على محفظتك بـ{c}.", nWTopup:"انضاف {x} على محفظتك بـ{c}.", nWNo:"ما تأكد شحن {x} بـ{c}. شيك التحويل وجرب مرة تانية.", nWReq:"{n} بعت شحن محفظة {x}. شيك وأكّد."});
 
 async function loadWallet(){ if (!S.user) return; try { const r = await sb.rpc("my_wallet"); if (!r.error) S.wallet = r.data; } catch (e) {} }
-const wBal = clubId => { const c = S.wallet && S.wallet.clubs.find(x => x.club_id === clubId); return c ? +c.balance : 0; };
-const wTotal = () => S.wallet ? S.wallet.clubs.reduce((a, c) => a + +c.balance, 0) : 0;
+const wBal = clubId => { const c = S.wallet && S.wallet.clubs.find(x => x.club_id === clubId); return (c ? +c.balance : 0) + ptBal() / PT_USD; };
+const wTotal = () => (S.wallet ? S.wallet.clubs.reduce((a, c) => a + +c.balance, 0) : 0) + ptBal() / PT_USD;
 
 /* the wallet option shown wherever players pay */
 function walletOpt(club, amount, cur){
@@ -6525,28 +6617,333 @@ const wChip = (clubId, amount, cur, attr) => { const ok = wBal(clubId) >= amount
 function walletCard(){ if (!S.wallet || (!bookLive() && !(S.staff || []).length)) return "";
   return `<button class="card wcard" data-go="wallet"><span class="w-ic">💳</span><span class="tn-b"><b>${t("wT")} · ${money(wTotal())}</b><span class="note">${t("wCardS")}</span></span><span class="tn-go">→</span></button>`; }
 
+/* PlayPal reward icons: hand-drawn SVG with light and shade, 64x64 */
+const ICN = (() => {
+  let n = 0;
+  const G = (id, stops, x1 = 0, y1 = 0, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>`;
+  const R = (id, stops, cx = .35, cy = .3, r = .75) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</radialGradient>`;
+  const sh = `<ellipse cx="32" cy="58" rx="20" ry="3.2" fill="#000" opacity=".22"/>`;
+  const wrap = (body, defs) => `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><defs>${defs}</defs>${body}</svg>`;
+  const coin = (x, y, r, k) => `<g><ellipse cx="${x}" cy="${y + r * .18}" rx="${r}" ry="${r * .92}" fill="#B07A06"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#cg${k})"/><circle cx="${x}" cy="${y}" r="${r * .74}" fill="none" stroke="#C98B07" stroke-width="${r * .1}" opacity=".7"/><text x="${x}" y="${y + r * .36}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="900" font-size="${r * 1.05}" fill="#6A4500">P</text><ellipse cx="${x - r * .35}" cy="${y - r * .42}" rx="${r * .32}" ry="${r * .16}" fill="#fff" opacity=".55" transform="rotate(-30 ${x - r * .35} ${y - r * .42})"/></g>`;
+  const ball = (x, y, r, k) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="url(#bl${k})"/><path d="M${x - r * .95} ${y - r * .25}c${r * .6} ${r * .2} ${r * .6} ${r * .95} ${r * .25} ${r * 1.15}M${x + r * .95} ${y + r * .25}c${-r * .6} ${-r * .2} ${-r * .6} ${-r * .95} ${-r * .25} ${-r * 1.15}" fill="none" stroke="#fff" stroke-width="${r * .13}" stroke-linecap="round" opacity=".9"/><ellipse cx="${x - r * .35}" cy="${y - r * .45}" rx="${r * .3}" ry="${r * .17}" fill="#fff" opacity=".5" transform="rotate(-30 ${x - r * .35} ${y - r * .45})"/></g>`;
+  const ballDef = k => R("bl" + k, [[0, "#F4FF8A"], [.55, "#D9EC1C"], [1, "#9DAE00"]]);
+  const coinDef = k => R("cg" + k, [[0, "#FFF6B0"], [.5, "#F7CC2A"], [1, "#D09A0B"]]);
+  const I = {
+    coins1(){ const k = ++n; return wrap(`${sh}${coin(26, 38, 13, k)}${coin(38, 32, 13, k)}`, coinDef(k)); },
+    coins2(){ const k = ++n; return wrap(`${sh}<path d="M14 52c-4-12 2-24 10-28l-3-7h22l-3 7c8 4 14 16 10 28z" fill="url(#bag${k})"/><path d="M22 17h20l-2 5H24z" fill="#7A4E12"/><path d="M24 22c4 2 12 2 16 0" stroke="#5A3A0C" stroke-width="2.4" fill="none"/><ellipse cx="25" cy="34" rx="4" ry="7" fill="#fff" opacity=".18"/>${coin(42, 46, 9, k)}${coin(22, 50, 7, k)}<text x="32" y="44" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="15" fill="#FFE27A" font-style="italic">P</text>`,
+      coinDef(k) + G("bag" + k, [[0, "#C68A3A"], [.6, "#9C6524"], [1, "#6E4313"]], 0, 0, 1, 1)); },
+    grip(){ const k = ++n; const roll = (x, c1, c2, id) => `<g><rect x="${x}" y="14" width="13" height="38" rx="6.5" fill="url(#${id})"/>${[20, 26, 32, 38, 44].map(y => `<path d="M${x} ${y + 4}l13 -5" stroke="#000" stroke-opacity=".14" stroke-width="1.6"/>`).join("")}<ellipse cx="${x + 6.5}" cy="14.5" rx="6.5" ry="2.6" fill="${c1}"/><ellipse cx="${x + 6.5}" cy="14.5" rx="2.6" ry="1" fill="#000" opacity=".3"/><rect x="${x + 2}" y="17" width="2.6" height="30" rx="1.3" fill="#fff" opacity=".35"/></g>`;
+      return wrap(`${sh}${roll(11, "#F2F5F3", "#CBD3CF", "ga" + k)}${roll(25.5, "#E9F75A", "#B7C500", "gb" + k)}${roll(40, "#2C5FAE", "#1B3F7A", "gc" + k)}`,
+        G("ga" + k, [[0, "#FFFFFF"], [.6, "#E3E9E6"], [1, "#AEB8B3"]], 0, 0, 1, 0) + G("gb" + k, [[0, "#F2FF7A"], [.6, "#E3EE3A"], [1, "#A9B600"]], 0, 0, 1, 0) + G("gc" + k, [[0, "#5D8BD6"], [.6, "#2C5FAE"], [1, "#163566"]], 0, 0, 1, 0)); },
+    balls(){ const k = ++n; return wrap(`${sh}<rect x="19" y="6" width="26" height="50" rx="7" fill="url(#tb${k})" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>${ball(32, 17, 10.5, k)}${ball(32, 31, 10.5, k)}${ball(32, 45, 10.5, k)}<rect x="18" y="4" width="28" height="6" rx="3" fill="url(#tc${k})"/><rect x="22" y="12" width="3.4" height="38" rx="1.7" fill="#fff" opacity=".45"/>`,
+      ballDef(k) + G("tb" + k, [[0, "rgba(220,235,255,.55)"], [.5, "rgba(255,255,255,.15)"], [1, "rgba(160,190,220,.55)"]], 0, 0, 1, 0) + G("tc" + k, [[0, "#3B3B3B"], [1, "#111"]])); },
+    shirt(){ const k = ++n; return wrap(`${sh}<path d="M22 8l-14 7-5 13 9 4 3-6v28c0 2 1 3 3 3h28c2 0 3-1 3-3V26l3 6 9-4-5-13-14-7c-1 4-5 7-10 7s-9-3-10-7z" fill="url(#sh${k})"/><path d="M22 8c1 4 5 7 10 7s9-3 10-7" fill="none" stroke="#E3EE3A" stroke-width="2.6"/><path d="M15 26v28" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M49 26v28" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><rect x="24" y="27" width="16" height="7" rx="1.5" fill="#E3EE3A"/><text x="32" y="32.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="6.4" textLength="14" lengthAdjust="spacingAndGlyphs" fill="#10201A">PLAYPAL</text><path d="M18 18c3 8 3 20 2 34" stroke="#fff" stroke-opacity=".12" stroke-width="5"/>`,
+      G("sh" + k, [[0, "#2B4A3D"], [.55, "#173329"], [1, "#0C1C16"]], 0, 0, 1, 1)); },
+    hoodie(){ const k = ++n; return wrap(`${sh}<path d="M20 12c2-6 22-6 24 0l12 6 5 26-8 2-3-14v24c0 2-1 3-3 3H17c-2 0-3-1-3-3V32l-3 14-8-2 5-26z" fill="url(#hd${k})"/><path d="M23 11c0 10 18 10 18 0-2 8-16 8-18 0z" fill="#0A1712"/><path d="M28 19v9M36 19v9" stroke="#E3EE3A" stroke-width="1.6" stroke-linecap="round"/><circle cx="28" cy="29" r="1.4" fill="#E3EE3A"/><circle cx="36" cy="29" r="1.4" fill="#E3EE3A"/><rect x="22" y="44" width="20" height="9" rx="3" fill="#000" opacity=".18"/><rect x="24" y="33" width="16" height="7" rx="1.5" fill="#E3EE3A"/><text x="32" y="38.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="6.4" textLength="14" lengthAdjust="spacingAndGlyphs" fill="#10201A">PLAYPAL</text><path d="M17 22c2 10 2 22 1 34" stroke="#fff" stroke-opacity=".12" stroke-width="5"/>`,
+      G("hd" + k, [[0, "#3C5E50"], [.5, "#1E3D31"], [1, "#0C1C16"]], 0, 0, 1, 1)); },
+    court(){ const k = ++n; return wrap(`${sh}<path d="M10 50L18 18h28l8 32z" fill="url(#ct${k})"/><path d="M10 50L18 18h28l8 32z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M14 34h36M32 18v32" stroke="#fff" stroke-width="1.3" opacity=".9"/><path d="M12.4 42h39.2M16 26h32" stroke="#fff" stroke-width="1" opacity=".55"/><rect x="8" y="33" width="48" height="3" rx="1" fill="#0C1C16" opacity=".7"/><circle cx="47" cy="17" r="11" fill="#fff"/><circle cx="47" cy="17" r="9" fill="url(#ck${k})"/><path d="M47 11v6l4 3" stroke="#10201A" stroke-width="2.2" stroke-linecap="round" fill="none"/><text x="47" y="10.6" text-anchor="middle" font-size="0">.</text>`,
+      G("ct" + k, [[0, "#3E7BD4"], [1, "#1B3F7A"]]) + R("ck" + k, [[0, "#FFFFFF"], [1, "#E3EE3A"]], .4, .35, .8)); },
+    coach(){ const k = ++n; return wrap(`${sh}<rect x="12" y="14" width="30" height="40" rx="4" fill="url(#cb${k})"/><rect x="19" y="10" width="16" height="7" rx="2" fill="#8A9690"/><rect x="16" y="22" width="22" height="26" rx="1.5" fill="#fff"/><path d="M19 28h16M19 33h12M19 38h14M19 43h9" stroke="#2C5FAE" stroke-width="1.8" stroke-linecap="round"/><circle cx="31" cy="42" r="3" fill="none" stroke="#C4452F" stroke-width="1.6"/><path d="M40 30c6 0 10 4 10 9 0 6-5 10-11 10-4 0-7-2-8-5" fill="none" stroke="#2C5FAE" stroke-width="1.6"/><g transform="rotate(-18 50 46)"><rect x="40" y="40" width="18" height="11" rx="5.5" fill="url(#wh${k})"/><circle cx="46" cy="45.5" r="3" fill="#10201A" opacity=".35"/><rect x="55" y="42" width="7" height="4" rx="1" fill="url(#wh${k})"/></g>`,
+      G("cb" + k, [[0, "#B88A5A"], [1, "#7A5532"]], 0, 0, 1, 1) + G("wh" + k, [[0, "#F2F5F3"], [.5, "#B9C2BE"], [1, "#7F8A85"]])); },
+    racket(){ const k = ++n; const holes = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++){ const x = 22 + c * 6 + (r % 2 ? 3 : 0), y = 12 + r * 6; if ((x - 32) ** 2 / 196 + (y - 24) ** 2 / 300 < .75) holes.push(`<circle cx="${x}" cy="${y}" r="1.5" fill="#0B1712" opacity=".75"/>`); }
+      return wrap(`${sh}<g transform="rotate(-24 32 32)"><path d="M32 3c11 0 17 9 17 21s-7 21-12 24h-10c-5-3-12-12-12-24S21 3 32 3z" fill="url(#rk${k})"/><path d="M32 6c9 0 14 8 14 18s-5 18-10 21h-8c-5-3-10-11-10-21S23 6 32 6z" fill="url(#rf${k})"/>${holes.join("")}<path d="M22 14c3-5 6-6 9-6" stroke="#fff" stroke-width="2" opacity=".55" fill="none" stroke-linecap="round"/><path d="M27 48h10l-1 5h-8z" fill="#10201A"/><rect x="28" y="52" width="8" height="10" rx="2" fill="url(#rh${k})"/><path d="M28 55h8M28 58h8" stroke="#fff" stroke-opacity=".3"/><path d="M24 30h16" stroke="#E3EE3A" stroke-width="2.6"/></g>`,
+        G("rk" + k, [[0, "#E3EE3A"], [.5, "#2C5FAE"], [1, "#10201A"]], 0, 0, 1, 1) + G("rf" + k, [[0, "#3A4B44"], [.6, "#1D2A25"], [1, "#0E1714"]], 0, 0, 1, 1) + G("rh" + k, [[0, "#2B2B2B"], [1, "#0A0A0A"]], 0, 0, 1, 0)); },
+    box(){ const k = ++n; return wrap(`${sh}<path d="M8 22l24-10 24 10v24L32 58 8 46z" fill="url(#bx${k})"/><path d="M8 22l24 10 24-10" fill="none" stroke="#0A0716" stroke-width="1.4" opacity=".6"/><path d="M32 32v26" stroke="#0A0716" stroke-width="1.4" opacity=".6"/><path d="M8 22l24 10v26L8 46z" fill="#000" opacity=".18"/><path d="M20 17l24 10v6l-24-10z" fill="#E3EE3A"/><path d="M44 27l-2 1v31l2-1z" fill="#C6D100"/><path d="M20 17l24 10" stroke="#fff" stroke-opacity=".6"/><path d="M5 20l27-11 27 11-27 11z" fill="url(#bl2${k})"/><path d="M18 15l25 10" stroke="#E3EE3A" stroke-width="5"/><path d="M32 9c-4-7-13-6-11 0 2 4 11 0 11 0zm0 0c4-7 13-6 11 0-2 4-11 0-11 0z" fill="#E3EE3A" stroke="#A9B600" stroke-width="1"/><text x="36" y="46" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="11" fill="#E3EE3A" transform="skewY(-22 36 46)">PP</text>`,
+      G("bx" + k, [[0, "#6A4FC0"], [.6, "#3B2D6B"], [1, "#1A1233"]], 0, 0, 1, 1) + G("bl2" + k, [[0, "#8C72E0"], [1, "#4A3888"]])); },
+    /* earning */
+    book(){ const k = ++n; return wrap(`${sh}<rect x="8" y="12" width="40" height="40" rx="6" fill="#fff"/><rect x="8" y="12" width="40" height="11" rx="6" fill="url(#bk${k})"/><rect x="8" y="18" width="40" height="5" fill="url(#bk${k})"/><rect x="16" y="7" width="4" height="10" rx="2" fill="#10201A"/><rect x="36" y="7" width="4" height="10" rx="2" fill="#10201A"/>${[0, 1, 2, 3].map(c => [0, 1, 2].map(r => `<rect x="${13 + c * 8.5}" y="${27 + r * 8}" width="5.5" height="5" rx="1" fill="${c === 2 && r === 1 ? "#2C5FAE" : "#DCE3DF"}"/>`).join("")).join("")}<circle cx="47" cy="46" r="11" fill="#1A6B3C"/><path d="M42 46l3.5 3.5L52 43" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`, G("bk" + k, [[0, "#3E7BD4"], [1, "#1B3F7A"]])); },
+    match(){ const k = ++n; const rk = (rot, c) => `<g transform="rotate(${rot} 32 34)"><ellipse cx="32" cy="18" rx="10" ry="13" fill="${c}"/><ellipse cx="32" cy="18" rx="7.5" ry="10.5" fill="#1D2A25"/>${[0, 1, 2].map(r => [0, 1, 2].map(c2 => `<circle cx="${28 + c2 * 4}" cy="${13 + r * 5}" r="1" fill="#0B1712"/>`).join("")).join("")}<rect x="30" y="30" width="4" height="22" rx="2" fill="#10201A"/></g>`;
+      return wrap(`${sh}${rk(-28, "#2C5FAE")}${rk(28, "#E3EE3A")}${ball(32, 46, 6, k)}`, ballDef(k)); },
+    score(){ const k = ++n; return wrap(`${sh}<rect x="6" y="14" width="52" height="34" rx="6" fill="url(#sc${k})"/><rect x="11" y="20" width="18" height="22" rx="3" fill="#0B0F0D"/><rect x="35" y="20" width="18" height="22" rx="3" fill="#0B0F0D"/><text x="20" y="38" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="20" fill="#E3EE3A">6</text><text x="44" y="38" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="20" fill="#F7CC2A">4</text><circle cx="32" cy="27" r="1.6" fill="#E3EE3A"/><circle cx="32" cy="35" r="1.6" fill="#E3EE3A"/><rect x="22" y="48" width="4" height="8" fill="#3A4B44"/><rect x="38" y="48" width="4" height="8" fill="#3A4B44"/>`, G("sc" + k, [[0, "#34463E"], [1, "#121C18"]])); },
+    post(){ const k = ++n; return wrap(`${sh}<path d="M10 26h10l22-12v36L20 38H10z" fill="url(#mg${k})"/><rect x="8" y="25" width="12" height="14" rx="3" fill="#C4452F"/><path d="M42 14l4-2v40l-4-2z" fill="#8F2E1F"/><path d="M14 39l4 13h7l-3-13z" fill="#7A261A"/><path d="M50 22c4 2 6 6 6 10s-2 8-6 10" stroke="#E3EE3A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 28c1.5 1 2.4 2.4 2.4 4s-.9 3-2.4 4" stroke="#E3EE3A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M22 24l18-9" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`, G("mg" + k, [[0, "#FF7A5C"], [.5, "#E0533A"], [1, "#A8331F"]])); },
+    pjoin(){ const k = ++n; return wrap(`${sh}<circle cx="22" cy="20" r="8" fill="url(#pj${k})"/><path d="M8 50c0-10 6-17 14-17s14 7 14 17z" fill="url(#pj${k})"/><g transform="rotate(30 44 30)"><ellipse cx="44" cy="22" rx="8" ry="10.5" fill="#E3EE3A"/><ellipse cx="44" cy="22" rx="6" ry="8.5" fill="#1D2A25"/><rect x="42.4" y="32" width="3.2" height="16" rx="1.6" fill="#10201A"/></g>${ball(50, 47, 6, k)}`, ballDef(k) + G("pj" + k, [[0, "#5D8BD6"], [1, "#1B3F7A"]])); },
+    trophy(){ const k = ++n; return wrap(`${sh}<path d="M18 8h28v14c0 9-6 15-14 15s-14-6-14-15z" fill="url(#tp${k})"/><path d="M18 12H9c0 9 5 14 11 15M46 12h9c0 9-5 14-11 15" fill="none" stroke="url(#tp${k})" stroke-width="4"/><rect x="28" y="36" width="8" height="9" fill="#C98B07"/><path d="M20 45h24l3 9H17z" fill="url(#tb2${k})"/><rect x="24" y="48" width="16" height="3" rx="1" fill="#E3EE3A"/><path d="M23 12c0 8 2 14 6 18" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 15l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill="#fff" opacity=".85"/>`, G("tp" + k, [[0, "#FFF0A0"], [.45, "#F7CC2A"], [1, "#B07A06"]], 0, 0, 1, 1) + G("tb2" + k, [[0, "#34463E"], [1, "#10201A"]])); },
+    league(){ const k = ++n; return wrap(`${sh}<rect x="6" y="30" width="16" height="24" rx="2" fill="url(#lg2${k})"/><rect x="24" y="18" width="16" height="36" rx="2" fill="url(#lg1${k})"/><rect x="42" y="36" width="16" height="18" rx="2" fill="url(#lg3${k})"/><text x="14" y="46" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="12" fill="#fff">2</text><text x="32" y="38" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="14" fill="#10201A">1</text><text x="50" y="50" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="11" fill="#fff">3</text><path d="M26 8l6 4 6-4-1 7H27z" fill="#F7CC2A"/>`,
+      G("lg1" + k, [[0, "#F2FF7A"], [1, "#A9B600"]]) + G("lg2" + k, [[0, "#C8D1CD"], [1, "#7F8A85"]]) + G("lg3" + k, [[0, "#D9925A"], [1, "#8A4F22"]])); },
+    friend(){ const k = ++n; return wrap(`${sh}<circle cx="21" cy="20" r="8" fill="url(#fa${k})"/><path d="M7 50c0-10 6-17 14-17 5 0 9 2 11 6" fill="url(#fa${k})"/><circle cx="43" cy="20" r="8" fill="url(#fb${k})"/><path d="M57 50c0-10-6-17-14-17s-14 7-14 17z" fill="url(#fb${k})"/><circle cx="48" cy="45" r="9" fill="#1A6B3C" stroke="#fff" stroke-width="2"/><path d="M48 40v10M43 45h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`, G("fa" + k, [[0, "#5D8BD6"], [1, "#1B3F7A"]]) + G("fb" + k, [[0, "#F2FF7A"], [1, "#A9B600"]])); },
+    share(){ const k = ++n; return wrap(`${sh}<rect x="16" y="4" width="32" height="54" rx="6" fill="url(#ph${k})"/><rect x="19" y="10" width="26" height="40" rx="2" fill="#E9F0EC"/><circle cx="25" cy="30" r="4" fill="#25D366"/><circle cx="39" cy="22" r="4" fill="#2C5FAE"/><circle cx="39" cy="38" r="4" fill="#C4452F"/><path d="M25 30l14-8M25 30l14 8" stroke="#10201A" stroke-width="1.8"/><rect x="28" y="53" width="8" height="2" rx="1" fill="#8A9690"/>`, G("ph" + k, [[0, "#34463E"], [1, "#0C1410"]])); },
+    crown(){ const k = ++n; return wrap(`${sh}<path d="M8 22l12 10 12-18 12 18 12-10-5 26H13z" fill="url(#cr${k})"/><rect x="12" y="46" width="40" height="7" rx="2" fill="url(#cr2${k})"/><circle cx="8" cy="21" r="3.5" fill="#F7CC2A"/><circle cx="32" cy="12" r="4" fill="#F7CC2A"/><circle cx="56" cy="21" r="3.5" fill="#F7CC2A"/><circle cx="32" cy="36" r="4.5" fill="#C4452F"/><circle cx="20" cy="40" r="3" fill="#2C5FAE"/><circle cx="44" cy="40" r="3" fill="#1A6B3C"/><path d="M15 30l4 12" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>`, G("cr" + k, [[0, "#FFF0A0"], [.5, "#F7CC2A"], [1, "#B07A06"]], 0, 0, 1, 1) + G("cr2" + k, [[0, "#D09A0B"], [1, "#8A5C00"]])); },
+    flame(){ const k = ++n; return wrap(`${sh}<path d="M32 4c3 10 16 16 16 32 0 11-7 20-16 20S16 47 16 36c0-8 4-12 6-16 1 5 3 7 5 8-1-10 2-17 5-24z" fill="url(#fl${k})"/><path d="M32 30c2 5 8 8 8 15 0 6-4 9-8 9s-8-3-8-9c0-4 2-6 3-8 1 2 2 3 3 3 0-4 1-7 2-10z" fill="url(#fl2${k})"/>`, G("fl" + k, [[0, "#FFD34D"], [.5, "#FF7A1A"], [1, "#C4271A"]]) + G("fl2" + k, [[0, "#FFFBD0"], [1, "#FFC233"]])); },
+    desk(){ const k = ++n; return wrap(`${sh}<rect x="14" y="10" width="36" height="46" rx="6" fill="url(#dk${k})"/><rect x="18" y="14" width="28" height="16" rx="2" fill="#0B0F0D"/><text x="32" y="26" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="11" fill="#E3EE3A">978547</text>${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${19 + c * 9}" y="${34 + r * 6.5}" width="7" height="4.5" rx="1.2" fill="#3A4B44"/>`).join("")).join("")}${coin(50, 48, 8, k)}`, coinDef(k) + G("dk" + k, [[0, "#4A5A53"], [1, "#1D2A25"]])); },
+    ticket(){ const k = ++n; return wrap(`${sh}<path d="M8 18h48v8a6 6 0 0 0 0 12v8H8v-8a6 6 0 0 0 0-12z" fill="url(#tk${k})"/><path d="M40 18v28" stroke="#10201A" stroke-width="1.6" stroke-dasharray="3 3"/><text x="24" y="36" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="12" fill="#10201A">ENTRY</text>${coin(48, 32, 5.5, k)}`, coinDef(k) + G("tk" + k, [[0, "#F2FF7A"], [1, "#C6D100"]])); }
+  };
+  return (key, cls) => I[key] ? `<span class="icn${cls ? " " + cls : ""}">${I[key]()}</span>` : "";
+})();
+
+const ITEM_IC = {1: "grip", 2: "balls", 3: "shirt", 4: "hoodie", 5: "court", 6: "coach", 7: "racket", 10: "box"};
+const PRIZE_IC = {1: "coins1", 2: "coins2", 3: "grip", 4: "balls", 5: "shirt", 6: "hoodie", 7: "court", 8: "coach", 9: "racket"};
+const icI = x => ICN(ITEM_IC[x.id]) || x.emoji, icP = x => ICN(PRIZE_IC[x.id]) || x.emoji, icK = k => ICN(k) || k;
+/* ---------- PlayPal points: rewards to claim, wallet points, top-ups +10% ---------- */
+const PT_USD = 200, PT_TOP = 220;
+Object.assign(W.en, {ptEarnT:"Earn", ptSpendT:"Spend", ptHeld:"Unlocks in {x}", ptHeldN:"Posted matches unlock 48 hours after the score is confirmed.",
+  ptBoxT:"PlayPal Box", ptBoxS:"Win merch, a free court hour, a lesson with coach Ghaith Slim or a padel racket. The rarer the prize, the bigger it is.", ptBoxOpen:"Open for {p} pts", ptBoxDay:"1 box a day", ptBoxOdds:"What's inside",
+  ptBoxWait:"Opening…", ptBoxWon:"You got", ptBoxPick:"Pick it up at the next PlayPal event.", ptBoxPts:"{p} points added to your wallet.", ptShopT:"PlayPal shop", ptShopS:"Picked up at PlayPal events.",
+  ptBuy:"Buy", ptSure:"Tap again to buy", ptNeed:"Need {p} more", ptSold:"Sold out", ptBought:"Done! Pick it up at the next PlayPal event.",
+  ptDeskT:"Pay at a club desk", ptDeskS:"Use points for courts, drinks or anything at the club. Show this code to the staff.", ptDeskBtn:"Get a pay code", ptDeskExp:"Valid for 10 minutes · new code each time",
+  ptFeesT:"Entry fees", ptFeeHalf:"Your half: {x}", ptFeeTeam:"Team fee: {x}", ptFeePay:"Pay {p} pts", ptFeeDone:"Paid with points ✓",
+  ptOrdT:"My orders", ptOrdWait:"Pick up at the next event", ptOrdHand:"Handed over ✓", ptOrdCanc:"Cancelled", ptOrdDone:"Points added",
+  ptBookT:"Court bookings", ptBookS:"When you book in the app, your points pay first from the wallet.",
+  nPtsPaid:"You paid {x} with {p} points at {c}.", nPtsRemoved:"{p} points were removed: the activity couldn't be confirmed as real.", nPtsHeld:"You earned {p} points. They unlock in 48 hours.",
+  rkTourS2:"Tournament · checked in and played", rkLeagueS2:"League · finished",
+  mpT:"Take a points payment", mpS:"The player opens Rewards → Spend → Pay at a club desk and shows you a 6-digit code.", mpPhone:"Player's phone", mpCode:"Code from their phone", mpAmt:"Amount ($)", mpNote:"What for (optional)",
+  mpGo:"Charge {x} in points", mpDone:"Paid: {n} · {p} points. The club gets this money in PlayPal's monthly settle-up.", fabP:"Take a points payment", fabPS:"Player pays with PlayPal points",
+  rwT:"Rewards", ptPts:"pts", ptWorth:"Worth {x}", ptReady:"Ready to claim", ptClaimAll:"Claim all · {p} pts", ptClaim:"Claim",
+  ptToClaim:"{p} points to claim", ptN:"{n} rewards", ptN1:"1 reward", ptFirst:"first one expires in {x}", ptHs:"{n}h", ptDs:"{n} days", ptD1:"1 day",
+  ptLeft:"{x} left", ptExpNote:"Unclaimed rewards expire after 7 days", rwNone:"Nothing to claim right now. Play, post or share a match to earn points.",
+  ptWays:"Ways to earn", ptHow:"How it works", ptHow1:"Play and earn", ptHow1s:"Rewards land in \"Ready to claim\"", ptHow2:"Claim within 7 days", ptHow2s:"Or they expire",
+  ptHow3:"Spend in your wallet", ptHow3s:"200 pts = $1 · shop, PlayPal Box, fees or club desk", ptHow4:"Club matches count after the desk check-in. Posted matches count when a trusted player from the other team confirms the score, and unlock after 48 hours.",
+  ptEPost:"Post a match", ptEBook:"Book a court", ptEJoin:"Join a match", ptEScore:"Enter a score", ptETour:"Join a tournament", ptELeague:"Join a league",
+  ptEFriend:"Friend joins with your link", ptEFriendS:"after their first match", ptEShare:"Share a match", ptEShareS:"5 a week", ptELb:"Weekly leaderboard · top 3 · all clubs",
+  ptELbV:"#1 +500 · #2 +300 · #3 +200", ptEStreak:"Play every week · streak bonus", ptEStreakV:"+100 every 4 weeks", ptEDay:"1 match a day earns", ptEClubB:"Book a court · checked in", ptEClubJ:"Club match · checked in", ptEClubS:"Enter a club score", ptEPostD:"Post a match", ptEPostJ:"Play a posted match", ptEDaily:"every day", ptEFriendS2:"after their first club match",
+  rkPost:"You posted a match", rkBook:"You booked a court", rkJoin:"You played a match", rkScore:"You entered a score", rkFriend:"{n} joined with your link", rkFriendS:"Friend invite",
+  rkTour:"You joined {n}", rkTourS:"Tournament", rkLeague:"You joined {n}", rkLeagueS:"League", rkShare:"You shared a match", rkLb:"#{r} on the weekly leaderboard", rkLbS:"{w} wins · all clubs",
+  rkStreak:"4 weeks in a row", rkStreakS:"Streak bonus", ptExpired:"Expired", ptAdded:"Added to your wallet", ptBalance:"Points balance", ptWorthS:"Worth", ptOpenW:"Open wallet →", ptDoneB:"Done",
+  ptShared:"+10 points for sharing. Claim them in Rewards.", ptMeS:"{p} pts · {x}", ptMeGo:"{n} to claim",
+  wPts:"Points", wClub:"Club money", wAny:"any club", wGet:"You get {p} points", wGetS:"Pay {x} → get {y}", wGetBtn:"Get {p} points", wBonus:"+10% bonus",
+  wDesk:"Pay at the desk of", kPClaim:"Rewards claimed", kPTop:"Top-up · +10% bonus", kPSpend:"Paid with points", kPRef:"Points refunded", kPAdj:"Correction",
+  nPtsNew:"You earned {p} points. Claim them in Rewards within 7 days.", nPtsRefund:"{p} points refunded to your wallet ({c}).",
+  nWTopupP:"Your {x} top-up at {c} is in: {p} points with the 10% bonus.", lbTopPrize:"🎁 Top 3 this week win 500 · 300 · 200 points", lbAll:"All clubs", lbOpenS2:"This week · all clubs · resets Monday",
+  mwS2:"Cash at the desk becomes PlayPal points for the player, with a 10% bonus ($1 = 220 points). The club keeps the cash for PlayPal."});
+Object.assign(W.ar, {ptEarnT:"اجمع", ptSpendT:"اصرف", ptHeld:"بتنفتح بعد {x}", ptHeldN:"المباريات المنشورة بتنفتح نقاطها بعد ٤٨ ساعة من تأكيد النتيجة.",
+  ptBoxT:"صندوق PlayPal", ptBoxS:"اربح أغراض، ساعة ملعب مجانية، درس مع الكوتش غيث سليم أو مضرب بادل. كل ما كانت الجائزة أندر، كانت أكبر.", ptBoxOpen:"افتحه بـ{p} نقطة", ptBoxDay:"صندوق واحد باليوم", ptBoxOdds:"شو في جوا",
+  ptBoxWait:"عم ينفتح…", ptBoxWon:"طلعلك", ptBoxPick:"استلمها بأول فعالية لـPlayPal.", ptBoxPts:"انضافت {p} نقطة لمحفظتك.", ptShopT:"متجر PlayPal", ptShopS:"بتستلمها بفعاليات PlayPal.",
+  ptBuy:"اشتري", ptSure:"اكبس كمان مرة لتشتري", ptNeed:"بدك {p} كمان", ptSold:"خلصت", ptBought:"تم! استلمها بأول فعالية لـPlayPal.",
+  ptDeskT:"ادفع عند استقبال النادي", ptDeskS:"استعمل النقاط للملاعب أو المشروبات أو أي شي بالنادي. فرجي هالكود للموظف.", ptDeskBtn:"جيب كود دفع", ptDeskExp:"صالح ١٠ دقايق · كود جديد كل مرة",
+  ptFeesT:"رسوم المشاركة", ptFeeHalf:"حصتك: {x}", ptFeeTeam:"رسوم الفريق: {x}", ptFeePay:"ادفع {p} نقطة", ptFeeDone:"مدفوع بالنقاط ✓",
+  ptOrdT:"طلباتي", ptOrdWait:"استلمها بأول فعالية", ptOrdHand:"استلمتها ✓", ptOrdCanc:"ملغية", ptOrdDone:"انضافت النقاط",
+  ptBookT:"حجز الملاعب", ptBookS:"لما تحجز بالتطبيق، نقاطك بتدفع أول شي من المحفظة.",
+  nPtsPaid:"دفعت {x} بـ{p} نقطة بـ{c}.", nPtsRemoved:"انشالت {p} نقطة: ما قدرنا نتأكد إنو النشاط حقيقي.", nPtsHeld:"ربحت {p} نقطة. بتنفتح بعد ٤٨ ساعة.",
+  rkTourS2:"بطولة · حضرت ولعبت", rkLeagueS2:"دوري · خلص",
+  mpT:"قبض بالنقاط", mpS:"اللاعب بيفتح المكافآت ← اصرف ← ادفع عند الاستقبال وبيفرجيك كود من ٦ أرقام.", mpPhone:"رقم اللاعب", mpCode:"الكود من موبايله", mpAmt:"المبلغ ($)", mpNote:"لشو (اختياري)",
+  mpGo:"اقبض {x} بالنقاط", mpDone:"انقبض: {n} · {p} نقطة. النادي بياخد المبلغ بتسوية PlayPal الشهرية.", fabP:"قبض بالنقاط", fabPS:"اللاعب بيدفع بنقاط PlayPal",
+  rwT:"المكافآت", ptPts:"نقطة", ptWorth:"قيمتها {x}", ptReady:"جاهزة للاستلام", ptClaimAll:"استلم الكل · {p} نقطة", ptClaim:"استلم",
+  ptToClaim:"{p} نقطة للاستلام", ptN:"{n} مكافآت", ptN1:"مكافأة وحدة", ptFirst:"أول وحدة بتنتهي بعد {x}", ptHs:"{n} ساعة", ptDs:"{n} أيام", ptD1:"يوم",
+  ptLeft:"باقي {x}", ptExpNote:"المكافآت يلي ما بتنستلم بتنتهي بعد ٧ أيام", rwNone:"ما في شي تستلمه هلق. العب أو انشر أو شارك مباراة لتجمع نقاط.",
+  ptWays:"كيف تجمع نقاط", ptHow:"كيف بتشتغل", ptHow1:"العب واجمع", ptHow1s:"المكافآت بتوصل على \"جاهزة للاستلام\"", ptHow2:"استلم خلال ٧ أيام", ptHow2s:"أو بتنتهي",
+  ptHow3:"اصرف من محفظتك", ptHow3s:"٢٠٠ نقطة = ١$ · المتجر، الصندوق، الرسوم أو استقبال النادي", ptHow4:"مباريات النادي بتنحسب بعد التسجيل عالاستقبال. المباريات المنشورة بتنحسب لما لاعب موثوق من الفريق التاني يأكد النتيجة، وبتنفتح بعد ٤٨ ساعة.",
+  ptEPost:"انشر مباراة", ptEBook:"احجز ملعب", ptEJoin:"انضم لمباراة", ptEScore:"سجّل نتيجة", ptETour:"شارك ببطولة", ptELeague:"شارك بدوري",
+  ptEFriend:"صاحبك ينضم برابطك", ptEFriendS:"بعد أول مباراة إله", ptEShare:"شارك مباراة", ptEShareS:"٥ بالأسبوع", ptELb:"ترتيب الأسبوع · أول ٣ · كل النوادي",
+  ptELbV:"#1 +500 · #2 +300 · #3 +200", ptEStreak:"العب كل أسبوع · مكافأة الاستمرار", ptEStreakV:"+100 كل ٤ أسابيع", ptEDay:"مباراة وحدة باليوم بتنحسب", ptEClubB:"احجز ملعب · مع تسجيل حضور", ptEClubJ:"مباراة بالنادي · مع تسجيل حضور", ptEClubS:"سجّل نتيجة مباراة نادي", ptEPostD:"انشر مباراة", ptEPostJ:"العب مباراة منشورة", ptEDaily:"كل يوم", ptEFriendS2:"بعد أول مباراة إله بالنادي",
+  rkPost:"نشرت مباراة", rkBook:"حجزت ملعب", rkJoin:"لعبت مباراة", rkScore:"سجّلت نتيجة", rkFriend:"{n} انضم برابطك", rkFriendS:"دعوة صديق",
+  rkTour:"شاركت بـ{n}", rkTourS:"بطولة", rkLeague:"شاركت بـ{n}", rkLeagueS:"دوري", rkShare:"شاركت مباراة", rkLb:"#{r} بترتيب الأسبوع", rkLbS:"{w} فوز · كل النوادي",
+  rkStreak:"٤ أسابيع ورا بعض", rkStreakS:"مكافأة الاستمرار", ptExpired:"منتهية", ptAdded:"انضافت على محفظتك", ptBalance:"رصيد النقاط", ptWorthS:"قيمتها", ptOpenW:"افتح المحفظة ←", ptDoneB:"تم",
+  ptShared:"+10 نقاط عالمشاركة. استلمها من المكافآت.", ptMeS:"{p} نقطة · {x}", ptMeGo:"{n} للاستلام",
+  wPts:"النقاط", wClub:"رصيد النادي", wAny:"أي نادي", wGet:"بتاخد {p} نقطة", wGetS:"ادفع {x} ← خود {y}", wGetBtn:"خود {p} نقطة", wBonus:"+10% بونص",
+  wDesk:"ادفع عند استقبال", kPClaim:"استلام مكافآت", kPTop:"شحن · +10% بونص", kPSpend:"دفع بالنقاط", kPRef:"رجعت النقاط", kPAdj:"تصحيح",
+  nPtsNew:"ربحت {p} نقطة. استلمها من المكافآت خلال ٧ أيام.", nPtsRefund:"رجعلك {p} نقطة على محفظتك ({c}).",
+  nWTopupP:"وصل شحن {x} بـ{c}: {p} نقطة مع بونص ١٠٪.", lbTopPrize:"🎁 أول ٣ هالأسبوع بيربحوا 500 · 300 · 200 نقطة", lbAll:"كل النوادي", lbOpenS2:"هالأسبوع · كل النوادي · بيتصفّر يوم الاثنين",
+  mwS2:"الكاش بالاستقبال بيصير نقاط PlayPal للاعب مع بونص ١٠٪ (١$ = ٢٢٠ نقطة). النادي بيحتفظ بالكاش لـPlayPal."});
+
+async function loadPoints(){ if (!S.user) return; try { const r = await sb.rpc("my_points"); if (!r.error && r.data) S.pts = r.data; } catch (e) {} }
+const ptBal = () => S.pts ? +S.pts.bal : (S.wallet && S.wallet.points != null ? +S.wallet.points : 0);
+const ptReady = () => ((S.pts && S.pts.ready) || []).filter(r => new Date(r.expires_at) > new Date());
+const ptHeld = r => r.available_at && new Date(r.available_at) > new Date();
+const ptNow = () => ptReady().filter(r => !ptHeld(r));
+const ptFmt = n => Math.round(+n || 0).toLocaleString("en-US");
+const coin = c => `<span class="coin${c ? " " + c : ""}" aria-hidden="true">P</span>`;
+function ptLeft(ts){ const hrs = (new Date(ts) - Date.now()) / 36e5, d = Math.ceil(hrs / 24);
+  const x = hrs < 24 ? tf("ptHs", {n: Math.max(1, Math.ceil(hrs))}) : d === 1 ? t("ptD1") : tf("ptDs", {n: d});
+  return {x, cls: hrs < 24 ? "pt-hot" : hrs < 72 ? "pt-warn" : "pt-ok"}; }
+function ptPill(){ if (!S.user || !S.pts) return ""; const n = ptNow().length;
+  return `<button class="ptpill" data-go="rewards" aria-label="${t("rwT")}">${coin()}${ptFmt(ptBal())}${n ? `<i>${n}</i>` : ""}</button>`; }
+function ptClaimBar(){ if (!S.user) return ""; const r = ptNow(); if (!r.length) return ""; const sum = r.reduce((a, x) => a + +x.pts, 0);
+  return `<button class="ptbar" data-go="rewards">${coin("md")}<span class="t"><b>${esc(tf("ptToClaim", {p: ptFmt(sum)}))}</b><span>${r.length === 1 ? t("ptN1") : tf("ptN", {n: r.length})} · ${esc(tf("ptFirst", {x: ptLeft(r[0].expires_at).x}))}</span></span><span class="btn">${t("ptClaim")}</span></button>`; }
+function ptMeCard(){ if (!S.user || !S.pts) return ""; const n = ptNow().length;
+  return `<button class="ptme" data-go="rewards">${coin("md")}<span class="tn-b"><b>${t("rwT")}</b><span class="note">${esc(tf("ptMeS", {p: ptFmt(ptBal()), x: money(ptBal() / PT_USD)}))}</span></span>${n ? `<span class="gt">${esc(tf("ptMeGo", {n}))}</span>` : `<span class="tn-go">→</span>`}</button>`; }
+function ptRowText(r){ const d = r.data || {}, at = d.at ? new Date(d.at) : null, when = at ? `${fmtDay(at)} ${fmtTime(at)}` : "";
+  switch (r.kind){
+    case "play": return d.posted && d.host ? ["post", t("rkPost"), [d.club, when].filter(Boolean).join(" · ")] : d.host ? ["book", t("rkBook"), [d.club, when].filter(Boolean).join(" · ")] : ["match", t("rkJoin"), [d.club, when].filter(Boolean).join(" · ")];
+    case "score": case "pscore": return ["score", t("rkScore"), [d.club, when].filter(Boolean).join(" · ")];
+    case "ppost": return d.host ? ["post", t("rkPost"), [d.club, when].filter(Boolean).join(" · ")] : ["pjoin", t("rkJoin"), [d.club, when].filter(Boolean).join(" · ")];
+    case "friend": return ["friend", tf("rkFriend", {n: d.name || t("someone")}), t("rkFriendS")];
+    case "tour": return ["trophy", tf("rkTour", {n: d.name || ""}), t("rkTourS2")];
+    case "league": return ["league", tf("rkLeague", {n: d.name || ""}), t("rkLeagueS2")];
+    case "share": return ["share", t("rkShare"), ""];
+    case "lb": return ["crown", tf("rkLb", {r: d.rank || ""}), tf("rkLbS", {w: d.wins || 0})];
+    case "streak": return ["flame", t("rkStreak"), t("rkStreakS")];
+    default: return ["coins1", r.kind, ""]; } }
+function ptRow(r, old){ const [ic, a, b] = ptRowText(r), hd = !old && ptHeld(r), L = old ? null : ptLeft(hd ? r.available_at : r.expires_at);
+  return `<div class="ptrw${old ? " old" : ""}"><span class="ic">${icK(ic)}</span><span class="tx"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span><span class="pts">+${ptFmt(r.pts)}<small class="${old ? "" : hd ? "pt-warn" : L.cls}">${old ? t("ptExpired") : hd ? "⏳ " + esc(tf("ptHeld", {x: L.x})) : esc(tf("ptLeft", {x: L.x}))}</small></span></div>`; }
+
+V.rewards = () => { if (!S.user) return V.auth(); const P = S.pts, R = ptReady(), sum = ptNow().reduce((a, x) => a + +x.pts, 0), bal = ptBal(), tab = S.ptTab || "earn";
+  const ea = (e, a, v, s, cls) => `<div class="ptea${cls ? " " + cls : ""}"><span class="e">${icK(e)}</span><div><b>${a}</b><span>${v}</span>${s ? ` <small>${s}</small>` : ""}</div></div>`;
+  const done = S.ptDone ? `<div class="ptdim" data-ptdim><div class="ptdone" role="dialog" aria-modal="true"><div class="burst">${coin("big")}</div>
+      <div class="plus">+${ptFmt(S.ptDone.added)}<small> ${t("ptPts").toUpperCase()}</small></div><span class="note">${t("ptAdded")}</span>
+      <div class="nb"><div><small>${t("ptBalance")}</small><b>${ptFmt(S.ptDone.bal)}</b></div><div style="text-align:end"><small>${t("ptWorthS")}</small><b style="color:#1A6B3C">${money(S.ptDone.bal / PT_USD)}</b></div></div>
+      <button class="ptcta" data-ptwallet>${t("ptOpenW")}</button><button class="ghost" data-ptdone>${t("ptDoneB")}</button></div></div>` : "";
+  if (tab === "spend") return `<main>${backBar(t("rwT"), "me")}
+   <div class="pthero">${coin("big")}<div class="n">${ptFmt(bal)}<small>${t("ptPts").toUpperCase()}</small></div><div class="v">${tf("ptWorth", {x: `<b>${money(bal / PT_USD)}</b>`})}</div></div>
+   <div class="pttabs">${[["earn", "ptEarnT"], ["spend", "ptSpendT"]].map(([k, l]) => `<button data-pttab="${k}" aria-pressed="${tab === k}">${t(l)}</button>`).join("")}</div>
+   ${ptSpend()}</main>${nav("me")}${ptOpenHtml()}`;
+  return `<main>${backBar(t("rwT"), "me")}
+   <div class="pthero">${coin("big")}<div class="n">${ptFmt(bal)}<small>${t("ptPts").toUpperCase()}</small></div><div class="v">${tf("ptWorth", {x: `<b>${money(bal / PT_USD)}</b>`})}</div></div>
+   <div class="pttabs">${[["earn", "ptEarnT"], ["spend", "ptSpendT"]].map(([k, l]) => `<button data-pttab="${k}" aria-pressed="${tab === k}">${t(l)}</button>`).join("")}</div>
+   <h2>${t("ptReady")}</h2>
+   ${P ? (R.length ? `<div style="display:flex;flex-direction:column;gap:9px">${R.map(r => ptRow(r)).join("")}</div>
+     ${sum ? `<button class="ptcta" data-ptclaim>${coin()}${esc(tf("ptClaimAll", {p: ptFmt(sum)}))}</button>` : ""}${R.some(ptHeld) ? `<span class="note">⏳ ${t("ptHeldN")}</span>` : ""}` : `<div class="card note">${t("rwNone")}</div>`) : `<div class="card note">…</div>`}
+   <span class="note" style="text-align:center">${t("ptExpNote")}</span>
+   <h2>${t("ptWays")}</h2>
+   <div class="ptgrid">${ea("book", t("ptEClubB"), "+50")}${ea("match", t("ptEClubJ"), "+30")}${ea("score", t("ptEClubS"), "+20")}${ea("post", t("ptEPostD"), "+8", t("ptEDaily"))}
+    ${ea("pjoin", t("ptEPostJ"), "+5", t("ptEDaily"))}${ea("trophy", t("ptETour"), "+200")}${ea("league", t("ptELeague"), "+300")}${ea("friend", t("ptEFriend"), "+100", t("ptEFriendS2"))}${ea("share", t("ptEShare"), "+10", t("ptEShareS"))}
+    ${ea("crown", t("ptELb"), t("ptELbV"), "", "wide")}${ea("flame", t("ptEStreak"), t("ptEStreakV"), "", "wide gold")}</div>
+   <span class="note" style="text-align:center">${t("ptEDay")} · ${t("ptHow4")}</span>
+   <h2>${t("ptHow")}</h2>
+   <div style="display:flex;flex-direction:column;gap:9px">${[["1", "ptHow1", "ptHow1s"], ["2", "ptHow2", "ptHow2s"], ["3", "ptHow3", "ptHow3s"]].map(([n, a, b]) => `<div class="ptrw"><span class="ic">${n}</span><span class="tx"><b>${t(a)}</b><small>${t(b)}</small></span></div>`).join("")}</div>
+   ${P && P.expired && P.expired.length ? `<h2>${t("ptExpired")}</h2><div style="display:flex;flex-direction:column;gap:9px">${P.expired.map(r => ptRow(r, true)).join("")}</div>` : ""}
+  </main>${nav("me")}${done}`; };
+
+/* top-ups are always PlayPal points (+10%); history mixes club money and points */
 V.wallet = () => { if (!S.user) return V.auth(); const w = S.wallet || {clubs: [], tx: []}, f = S.wf || (S.wf = {club: (S.clubs[0] || {}).id, amt: 20, pay: "cash", ref: ""});
-  const club = S.clubs.find(c => c.id === f.club) || {}, rate = +club.usd_syp_rate || 0;
+  const club = S.clubs.find(c => c.id === f.club) || {}, rate = +club.usd_syp_rate || 0, pb = ptBal(), cm = wTotal() - pb / PT_USD, amt = +f.amt || 0, get = Math.round(amt * PT_TOP);
   const kind = x => x.kind === "topup" ? t("kTopup") : x.kind === "charge" ? t("kCharge") : x.kind === "refund" ? t("kRefund") : t("kAdjust");
+  const pkind = x => x.kind === "claim" ? t("kPClaim") : x.kind === "topup" ? t("kPTop") : x.kind === "spend" ? t("kPSpend") : x.kind === "refund" ? t("kPRef") : t("kPAdj");
+  const rows = [...(w.tx || []).map(x => ({at: x.created_at, html: `<div class="wtx-r${x.status !== "ok" ? " " + x.status : ""}"><div><b>${kind(x)}${x.booking_no ? ` · #${x.booking_no}` : ""}</b><small>${esc(x.club)} · ${esc(fmtDay(new Date(x.created_at)))}${x.status === "pending" ? " · " + t("sPend") : x.status === "rejected" ? " · " + t("sRej") : ""}</small></div><span class="${+x.amount >= 0 ? "up" : "down"}">${+x.amount >= 0 ? "+" : "−"}${money(Math.abs(+x.amount))}</span></div>`})),
+    ...(((S.pts && S.pts.tx) || [])).map(x => ({at: x.created_at, html: `<div class="wtx-r"><div><b>${pkind(x)}${x.booking_no ? ` · #${x.booking_no}` : ""}</b><small>${x.club ? esc(x.club) + " · " : ""}${esc(fmtDay(new Date(x.created_at)))}${x.kind === "topup" && x.usd ? " · " + money(+x.usd) : ""}</small></div><span class="${+x.pts >= 0 ? "up" : "down"}">${+x.pts >= 0 ? "+" : "−"}${ptFmt(Math.abs(+x.pts))} ${t("ptPts")}</span></div>`}))]
+    .sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 40);
   return `<main>${backBar(t("wT"), "me")}
    <div class="hero wsum"><span class="kick2">${t("wTotal")}</span><span class="big">${money(wTotal())}</span>
-    <div class="wclubs">${w.clubs.filter(c => +c.balance || +c.pending).map(c => `<span><b>${money(+c.balance)}</b> ${esc(c.club)}${+c.pending ? ` <small>+${money(+c.pending)} ⏳</small>` : ""}</span>`).join("")}</div></div>
-   <section class="card twsec" id="wtop"><b>${t("wTop")}</b>
-    <div class="chips" style="flex-wrap:wrap">${S.clubs.map(c => `<button class="chip" data-wfc="${c.id}" aria-pressed="${f.club === c.id}">${esc(c.name)}</button>`).join("")}</div>
+    <div class="ptsplit"><div class="ptbx"><small>💳 ${t("wClub")}</small><b>${money(cm)}</b><span>${esc(w.clubs.filter(c => +c.balance).map(c => `${c.club} ${money(+c.balance)}`).join(" · ") || "–")}</span></div>
+     <button class="ptbx p" data-go="rewards"><small>${coin()} ${t("wPts")}</small><b>${ptFmt(pb)}</b><span>= ${money(pb / PT_USD)} · ${t("wAny")}</span></button></div>
+    ${w.clubs.some(c => +c.pending) ? `<div class="wclubs">${w.clubs.filter(c => +c.pending).map(c => `<span>${esc(c.club)} <small>+${money(+c.pending)} ⏳</small></span>`).join("")}</div>` : ""}</div>
+   <section class="card twsec" id="wtop"><div class="between"><b>${t("wTop")}</b><span class="tag pend">${t("wBonus")}</span></div>
     <span class="note">${t("wAmt")}</span><div class="chips" style="flex-wrap:wrap">${[10, 20, 50, 100].map(a => `<button class="chip" data-wfa="${a}" aria-pressed="${+f.amt === a}">$${a}</button>`).join("")}<input class="wamt" id="w-amt" inputmode="decimal" placeholder="$" value="${[10, 20, 50, 100].includes(+f.amt) ? "" : esc(f.amt)}"></div>
+    <div class="ptcalc">${coin("md")}<span>${esc(tf("wGetS", {x: money(amt), y: money(get / PT_USD)}))}<br><em>${esc(tf("wGet", {p: ptFmt(get)}))}</em></span></div>
+    <span class="note">${t("wDesk")}</span>
+    <div class="chips" style="flex-wrap:wrap">${S.clubs.map(c => `<button class="chip" data-wfc="${c.id}" aria-pressed="${f.club === c.id}">${esc(c.name)}</button>`).join("")}</div>
     <span class="note">${t("wHow")}</span>
     <div style="display:flex;flex-direction:column;gap:8px">${[["cash", "wCash", "wCashS"], ["shamcash", "p2", "p2s"], ["syriatel", "p3", "p3s"]].map(([k, a, b]) => `<button class="opt" data-wfp="${k}" aria-pressed="${f.pay === k}"><i></i><span><b>${k === "cash" ? t(a) : payName(k)}</b><span>${t(b)}</span></span></button>`).join("")}</div>
     ${f.pay === "cash" ? `<div class="card wcash"><span class="note">${t("wPhone")}</span><b dir="ltr">${esc((S.profile && S.profile.phone) || "—")}</b></div>`
-      : `${rate ? `<span class="note">≈ ${Math.round(+f.amt * rate).toLocaleString("en-US")} SYP</span>` : ""}<label class="fld"><span>${t("ref")}</span><input id="w-ref" inputmode="numeric" autocomplete="off" value="${esc(f.ref)}"></label><button class="cta blue" data-wsend>${t("wSend")} · ${money(+f.amt || 0)}</button>`}
+      : `${rate ? `<span class="note">≈ ${Math.round(amt * rate).toLocaleString("en-US")} SYP</span>` : ""}<label class="fld"><span>${t("ref")}</span><input id="w-ref" inputmode="numeric" autocomplete="off" value="${esc(f.ref)}"></label><button class="cta blue" data-wsend>${esc(tf("wGetBtn", {p: ptFmt(get)}))} · ${money(amt)}</button>`}
    </section>
    <h2>${t("wHist")}</h2>
-   <div class="card wtx">${(w.tx || []).map(x => `<div class="wtx-r${x.status !== "ok" ? " " + x.status : ""}"><div><b>${kind(x)}${x.booking_no ? ` · #${x.booking_no}` : ""}</b><small>${esc(x.club)} · ${esc(fmtDay(new Date(x.created_at)))}${x.status === "pending" ? " · " + t("sPend") : x.status === "rejected" ? " · " + t("sRej") : ""}</small></div><span class="${+x.amount >= 0 ? "up" : "down"}">${+x.amount >= 0 ? "+" : "−"}${money(Math.abs(+x.amount))}</span></div>`).join("") || `<p class="note" style="margin:0">${t("wNone")}</p>`}</div>
+   <div class="card wtx">${rows.map(r => r.html).join("") || `<p class="note" style="margin:0">${t("wNone")}</p>`}</div>
   </main>${nav("me")}`; };
+
+/* ---------- spending points: PlayPal Box, shop, desk code, entry fees ---------- */
+async function loadShop(){ if (!S.user) return; try { const [s, f] = await Promise.all([sb.rpc("shop_list"), sb.rpc("my_fees")]); if (!s.error) S.shop = s.data; if (!f.error) S.myFees = f.data; } catch (e) {} }
+const itName = x => (lang === "ar" && x.name_ar) || x.name;
+const przName = x => (lang === "ar" && x.label_ar) || x.label;
+const TIER_C = {common: "#9fb0a8", rare: "#4f9dff", epic: "#b26bff", legend: "#ffb020", jackpot: "#ffe14f"};
+function ptSpend(){ const sh = S.shop, bal = ptBal(); if (!sh) return `<div class="card note">…</div>`;
+  const box = sh.items.find(x => x.kind === "box" && x.active), items = sh.items.filter(x => x.kind === "item" && x.active), prizes = box ? sh.prizes.filter(p => p.box === box.id) : [];
+  const fees = S.myFees || {t: [], l: []}, usedBox = +sh.boxes_today > 0;
+  const code = S.ptCode && new Date(S.ptCode.expires_at) > new Date() ? S.ptCode : null;
+  return `${box ? `<div class="ptbox"><div class="bx-top"><span class="bx-ic">${icI(box)}</span><div><b class="nm">${esc(itName(box))}</b><div class="sub">${t("ptBoxS")}</div></div></div>
+      <div class="ptodds"><small style="color:#cbbff5;font-weight:700">${t("ptBoxOdds")}</small>${prizes.map(p => `<div><span class="tr t-${p.tier}"></span><span style="display:flex;align-items:center">${icP(p)}${esc(przName(p))}</span><b>${p.chance}%</b></div>`).join("")}</div>
+      <button class="ptcta" data-ptbox="${box.id}"${bal < box.pts || usedBox ? " disabled" : ""}>${coin()}${usedBox ? t("ptBoxDay") : bal < box.pts ? esc(tf("ptNeed", {p: ptFmt(box.pts - bal)})) : esc(tf("ptBoxOpen", {p: ptFmt(box.pts)}))}</button>
+      <span class="sub" style="text-align:center">${t("ptBoxDay")}</span></div>` : ""}
+   <h2>${t("ptShopT")}</h2><span class="note" style="margin-top:-8px">${t("ptShopS")}</span>
+   <div class="ptshop">${items.map(x => { const out = x.stock != null && x.stock <= 0, lack = bal < x.pts, sure = S.ptSure === x.id;
+     return `<div class="ptitem"><span class="em">${icI(x)}</span><b>${esc(itName(x))}</b><span class="pr">${coin()}${ptFmt(x.pts)}</span><button data-ptbuy="${x.id}" class="${sure ? "sure" : ""}"${out || lack ? " disabled" : ""}>${out ? t("ptSold") : lack ? esc(tf("ptNeed", {p: ptFmt(x.pts - bal)})) : sure ? t("ptSure") : t("ptBuy")}</button></div>`; }).join("")}</div>
+   <h2>${t("ptDeskT")}</h2>
+   ${code ? `<div class="ptcode"><span class="note" style="color:#b5c4bc">${t("ptDeskS")}</span><span class="cd" dir="ltr">${esc(code.code)}</span><small style="color:#9fb0a8">${t("ptDeskExp")}</small></div>`
+     : `<div class="ptfee"><span class="bigic">${ICN("desk")}</span><span class="tx"><b>${t("ptDeskT")}</b><small>${t("ptDeskS")}</small></span><button data-ptcode>${t("ptDeskBtn")}</button></div>`}
+   ${fees.t.length || fees.l.length ? `<h2>${t("ptFeesT")}</h2><div style="display:flex;flex-direction:column;gap:8px">
+     ${fees.t.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}${f.cat ? " · " + esc(f.cat) : ""}</b><small>${esc(tf("ptFeeHalf", {x: money(+f.half)}))}</small></span><button data-pttfee="${f.id}"${bal < Math.ceil(f.half * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.half * PT_USD))}))}</button></div>`).join("")}
+     ${fees.l.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}</b><small>${esc(tf("ptFeeTeam", {x: money(+f.fee)}))}</small></span><button data-ptlfee="${f.id}"${bal < Math.ceil(f.fee * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.fee * PT_USD))}))}</button></div>`).join("")}</div>` : ""}
+   <h2>${t("ptBookT")}</h2><span class="note" style="margin-top:-8px">${t("ptBookS")}</span>
+   ${sh.orders.length ? `<h2>${t("ptOrdT")}</h2><div class="card wtx">${sh.orders.map(o => `<div class="wtx-r"><div><b>${esc(o.label)}</b><small>${esc(fmtDay(new Date(o.created_at)))} · ${o.status === "waiting" ? t("ptOrdWait") : o.status === "handed" ? t("ptOrdHand") : o.status === "done" ? t("ptOrdDone") : t("ptOrdCanc")}</small></div><span class="down">−${ptFmt(o.pts)}</span></div>`).join("")}</div>` : ""}`; }
+function ptReelTiles(win){ const P = ((S.shop && S.shop.prizes) || []).filter(p => p.box === (S.ptOpen && S.ptOpen.box)); const tot = P.reduce((a, p) => a + +p.chance, 0) || 1;
+  const pick = () => { let r = Math.random() * tot; for (const p of P){ r -= +p.chance; if (r < 0) return p; } return P[0]; };
+  const tiles = Array.from({length: 60}, pick); tiles[52] = win; return tiles; }
+function ptOpenHtml(){ const o = S.ptOpen; if (!o) return "";
+  if (!o.prize) return `<div class="ptopen"><div class="card2"><span class="bxa">${ICN("box")}</span><b class="lbl">${t("ptBoxWait")}</b></div></div>`;
+  if (!o.shown){ const tiles = o.tiles || (o.tiles = ptReelTiles(o.prize)), off = o.off != null ? o.off : (o.off = Math.round((Math.random() - .5) * 70));
+    return `<div class="ptopen"><div class="ptreel"><b class="hint">${t("ptBoxWait")}</b><div class="win"><div class="strip" id="ptstrip" data-off="${off}">${tiles.map(p => `<div class="tile t-${p.tier}"><span class="e">${icP(p)}</span><small>${esc(przName(p))}</small></div>`).join("")}</div><div class="fade"></div><div class="mk"></div></div></div></div>`; }
+  const p = o.prize, c = TIER_C[p.tier] || "#9fb0a8";
+  return `<div class="ptopen" data-ptopenx><div class="card2" style="box-shadow:0 0 60px ${c}55"><span class="tier" style="background:${c}">${esc(p.tier)}</span><span class="won">${icP(p)}</span><small style="color:#cbbff5">${t("ptBoxWon")}</small><b class="lbl">${esc(przName(p))}</b>
+    <span class="note" style="color:#cbbff5">${p.items ? t("ptBoxPick") : ""}${p.pts_back ? ` ${esc(tf("ptBoxPts", {p: ptFmt(p.pts_back)}))}` : ""}</span><button class="ptcta" data-ptopenx>${t("ptDoneB")}</button></div></div>`; }
+
+function ptSpin(){ const s = document.getElementById("ptstrip"); if (!s) return; const win = s.parentElement, W = win.clientWidth, step = 104, idx = 52;
+  const target = idx * step + 48 - W / 2 + (+s.dataset.off || 0);
+  s.style.transition = "none"; s.style.transform = "translateX(0)"; void s.offsetWidth;
+  s.style.transition = "transform 5.6s cubic-bezier(.06,.72,.14,1)"; s.style.transform = `translateX(${-target}px)`;
+  let done = false; const fin = async () => { if (done) return; done = true; await new Promise(z => setTimeout(z, 500)); if (!S.ptOpen) return;
+    S.ptOpen.rolling = false; try { await Promise.all([loadShop(), loadPoints()]); } catch (x) {} if (!S.ptOpen) return; S.ptOpen.shown = true; if (S.pts) S.pts.bal = S.ptOpen.bal; try { ding(); } catch (x) {} render(); };
+  s.addEventListener("transitionend", fin, {once: true}); setTimeout(fin, 6500); }
+/* staff: charge points with the player's code */
+V.mpoints = () => { if (!S.user || !S.staff.length) return V.me(); const m = S.mp || (S.mp = {});
+  return `<main>${backBar(t("mpT"), "manager")}<span class="note" style="margin-top:-6px">${t("mpS")}</span>
+   <form id="mpF" class="card" style="display:flex;flex-direction:column;gap:10px">
+    <label class="fld"><span>${t("mpPhone")}</span><input id="mp-phone" inputmode="tel" dir="ltr" autocomplete="off" value="${esc(m.phone || "")}"></label>
+    <label class="fld"><span>${t("mpCode")}</span><input id="mp-code" inputmode="numeric" dir="ltr" maxlength="6" autocomplete="off" value=""></label>
+    <label class="fld"><span>${t("mpAmt")}</span><input id="mp-amt" inputmode="decimal" dir="ltr" autocomplete="off" value="${esc(m.amt || "")}"></label>
+    <label class="fld"><span>${t("mpNote")}</span><input id="mp-note" autocomplete="off" value=""></label>
+    <button class="cta blue" type="submit">${t("mpT")}</button></form>
+   ${m.done ? `<div class="card" style="background:var(--green-soft)"><b>✓ ${esc(m.done)}</b></div>` : ""}</main>`; };
+app.addEventListener("submit", async e => { if (e.target.id !== "mpF") return; e.preventDefault(); const v = id => (document.getElementById(id) || {}).value || "";
+  const amt = +v("mp-amt").replace(/[^\d.]/g, ""); const btn = e.target.querySelector("button"); btn.disabled = true;
+  const r = await sb.rpc("staff_points_charge", {p_club: S.mClub, p_phone: v("mp-phone"), p_code: v("mp-code").trim(), p_usd: amt, p_note: v("mp-note")}); btn.disabled = false;
+  if (r.error){ toast(errMsg(r.error)); return; }
+  S.mp = {done: tf("mpDone", {n: r.data.name, p: ptFmt(r.data.pts)}) + ` · ${money(amt)}`}; render(); });
+
+/* admin: watch list, orders, prices */
+function admPtWatch(){ const W2 = S.admW; if (!W2){ if (!S.admWL){ S.admWL = true; sb.rpc("admin_points_watch").then(r => { S.admWL = false; S.admW = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => { S.admWL = false; }); } return `<div class="card note">…</div>`; }
+  if (W2.err) return `<div class="card note">${esc(W2.err)} · Run Step 90 on the SQL page.</div>`;
+  const kindTxt = k => ({play: "Club match", score: "Score", ppost: "Posted match", pscore: "Score (posted)", share: "Share", friend: "Friend", lb: "Top 3", streak: "Streak", tour: "Tournament", league: "League"})[k] || k;
+  return `<div class="card adm-watch"><h2 style="font-size:17px">🔎 Watch list · last 7 days</h2><span class="note">Who earned what. ⚠️ marks posted matches and new accounts. Remove takes the points back (even if claimed) and tells the player.</span>
+     ${W2.top.length ? W2.top.map(u => `<details${S.admWOpen === u.id ? " open" : ""}><summary class="between" style="padding:8px 0;cursor:pointer"><b>${esc(u.name)}${u.new_acc ? '<span class="fl">new account</span>' : ""}${u.posted ? `<span class="fl">${u.posted} posted</span>` : ""}</b><span>${ptFmt(u.pts)} pts · ${u.n}</span></summary>
+       ${u.items.map(it => `<div class="row2"><span>${kindTxt(it.kind)}${it.data && it.data.club ? " · " + esc(it.data.club) : ""}${it.data && it.data.name ? " · " + esc(it.data.name) : ""} · ${esc(fmtDay(new Date(it.at)))}${(it.flags || []).map(f => `<span class="fl">${esc(f)}</span>`).join("")}${it.hold ? '<span class="fl">held 48h</span>' : ""}${it.claimed ? " · claimed" : ""}</span><span style="display:flex;gap:6px;align-items:center"><b>+${ptFmt(it.pts)}</b><button class="sbtn" data-ptrm="${it.id}|${u.id}">Remove</button></span></div>`).join("")}</details>`).join("") : `<p class="note">No rewards yet this week.</p>`}</div>
+   <div class="card"><h2 style="font-size:17px">📦 Orders to hand over · ${W2.orders.length}</h2>${W2.orders.map(o => `<div class="dep-row"><div class="who"><b>${esc(o.name)} · ${esc(o.label)}</b><small>${esc(fmtDay(new Date(o.at)))}${o.phone ? " · " + esc(o.phone) : ""}</small></div><div class="row" style="gap:6px"><button class="sbtn ok" data-ptord="${o.id}|0">Handed</button><button class="sbtn" data-ptord="${o.id}|1">Cancel</button></div></div>`).join("") || `<p class="note" style="margin:0">Nothing waiting.</p>`}</div>
+   <div class="card adm-shop"><h2 style="font-size:17px">🛍️ Shop prices (200 pts = $1)</h2>${W2.shop.map(x => `<div class="dep-row"><div class="who"><b>${x.emoji} ${esc(x.name)}</b><small>${x.kind === "box" ? "Box" : "Item"} · ${money(x.pts / PT_USD)}</small></div><div class="row" style="gap:6px;align-items:center"><input id="sp-${x.id}" inputmode="numeric" value="${x.pts}" aria-label="Points"><input id="ss-${x.id}" inputmode="numeric" value="${x.stock == null ? "" : x.stock}" placeholder="stock ∞" aria-label="Stock"><button class="sbtn ok" data-ptshop="${x.id}">Save</button><button class="sbtn" data-ptshopon="${x.id}|${x.active ? 0 : 1}">${x.active ? "Hide" : "Show"}</button></div></div>`).join("")}</div>`; }
+
+app.addEventListener("click", async e => {
+  const el = e.target.closest("[data-pttab],[data-ptbox],[data-ptbuy],[data-ptcode],[data-pttfee],[data-ptlfee],[data-ptopenx],[data-ptrm],[data-ptord],[data-ptshop],[data-ptshopon],[data-mpopen]"); if (!el) return; const d = el.dataset;
+  if (d.pttab){ S.ptTab = d.pttab; S.ptSure = null; if (d.pttab === "spend") loadShop().then(() => { if (S.view === "rewards") render(); }); render(); return; }
+  if (d.ptbox){ el.disabled = true; S.ptOpen = {}; render(); const t0 = Date.now(); const r = await sb.rpc("box_open", {p_box: +d.ptbox});
+    if (r.error){ S.ptOpen = null; render(); toast(errMsg(r.error)); return; }
+    S.ptOpen = Object.assign({box: +d.ptbox, rolling: true}, r.data); render(); ptSpin(); return; }
+  if (d.ptopenx != null){ if (el.classList.contains("ptopen") && e.target !== el) return; S.ptOpen = null; render(); return; }
+  if (d.ptbuy){ const id = +d.ptbuy; if (S.ptSure !== id){ S.ptSure = id; render(); return; } S.ptSure = null; el.disabled = true;
+    const r = await sb.rpc("shop_buy", {p_item: id}); if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } toast(t("ptBought")); await Promise.all([loadShop(), loadPoints()]); render(); return; }
+  if ("ptcode" in d){ const r = await sb.rpc("points_code"); if (r.error){ toast(errMsg(r.error)); return; } S.ptCode = r.data; render(); setTimeout(() => { if (S.view === "rewards") render(); }, 600500); return; }
+  if (d.pttfee || d.ptlfee){ el.disabled = true; const r = d.pttfee ? await sb.rpc("t_pay_points", {p_entry: d.pttfee}) : await sb.rpc("league_pay_points", {p_entry: d.ptlfee});
+    if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } toast(t("ptFeeDone")); await Promise.all([loadShop(), loadPoints()]); render(); return; }
+  if (d.ptrm){ const [id, uid] = d.ptrm.split("|"); const why = prompt("Why are you removing these points? (the player sees this)", "Not real activity"); if (why === null) return;
+    const r = await sb.rpc("admin_points_remove", {p_reward: +id, p_reason: why}); if (r.error){ toast(errMsg(r.error)); return; } toast("Removed"); S.admWOpen = uid; S.admW = null; render(); return; }
+  if (d.ptord){ const [id, c] = d.ptord.split("|"); const r = await sb.rpc("admin_order_done", {p_order: +id, p_cancel: c === "1"}); if (r.error){ toast(errMsg(r.error)); return; } S.admW = null; render(); return; }
+  if (d.ptshop){ const id = +d.ptshop, pts = +(document.getElementById("sp-" + id) || {}).value, st = (document.getElementById("ss-" + id) || {}).value;
+    const r = await sb.rpc("admin_shop_set", {p_item: id, p_pts: pts, p_stock: st === "" ? null : +st, p_active: null}); if (r.error){ toast(errMsg(r.error)); return; } toast("Saved"); S.admW = null; render(); return; }
+  if (d.ptshopon){ const [id, on] = d.ptshopon.split("|"); const x = (S.admW.shop || []).find(s => s.id === +id) || {};
+    const r = await sb.rpc("admin_shop_set", {p_item: +id, p_pts: x.pts, p_stock: x.stock, p_active: on === "1"}); if (r.error){ toast(errMsg(r.error)); return; } S.admW = null; render(); return; }
+  if ("mpopen" in d){ S.sheet = null; S.mp = null; go("mpoints"); return; }
+});
+
+/* admin: monthly settle-up with each club */
+function admPoints(){ return admPtWatch() + admSettle(); }
+function admSettle(){ const m = S.admPtM || 0, D = S.admPt && S.admPt[m];
+  if (!D){ if (!S.admPtLoading){ S.admPtLoading = true; const dd = new Date(); dd.setDate(1); dd.setMonth(dd.getMonth() - m);
+      sb.rpc("admin_points_month", {p_month: dd.toISOString().slice(0, 10)}).then(r => { S.admPtLoading = false; (S.admPt || (S.admPt = {}))[m] = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => { S.admPtLoading = false; }); }
+    return ``; }
+  if (D.err) return `<div class="card"><b>Couldn't load points</b><span class="note">${esc(D.err)} · Run Step 89 on the SQL page.</span></div>`;
+  const tot = D.clubs.reduce((a, c) => a + +c.owe, 0);
+  return `<div class="chips">${["This month", "Last month"].map((l, i) => `<button class="chip" data-admptm="${i}" aria-pressed="${m === i}">${l}</button>`).join("")}</div>
+   <div class="card"><h2 style="font-size:17px">💰 Settle-up · ${esc(D.month)}</h2>
+    <span class="note">Collected = top-up cash the club's desk took for PlayPal. Spent = bookings players paid with points at the club. Positive: PlayPal pays the club. Negative: the club pays PlayPal.</span>
+    <table class="adm-pt"><tr><th>Club</th><th>Collected</th><th>Spent</th><th>Settle</th></tr>${D.clubs.map(c => `<tr><td>${esc(c.club)}</td><td>${money(+c.collected)}</td><td>${money(+c.spent)}</td><td><b style="color:${+c.owe > 0 ? "var(--red)" : +c.owe < 0 ? "var(--green)" : "inherit"}">${+c.owe > 0 ? "You pay " + money(+c.owe) : +c.owe < 0 ? "Club pays " + money(-c.owe) : "–"}</b></td></tr>`).join("")}</table>
+    <span class="note">Overall: ${tot > 0 ? "you pay clubs " + money(tot) : tot < 0 ? "clubs pay you " + money(-tot) : "nothing to settle"}</span></div>
+   <div class="card"><h2 style="font-size:17px">🪙 Points cost</h2>
+    <div class="between"><span>Rewards claimed this month</span><b>${ptFmt(D.rewards)} pts · ${money(D.rewards / PT_USD)}</b></div>
+    <div class="between"><span>Top-up bonus this month</span><b>${ptFmt(D.bonus)} pts · ${money(D.bonus / PT_USD)}</b></div>
+    <div class="between"><span>Points players hold now</span><b>${ptFmt(D.unspent)} pts · ${money(D.unspent / PT_USD)}</b></div>
+    <div class="between"><span>Waiting to be claimed</span><b>${ptFmt(D.unclaimed)} pts · ${money(D.unclaimed / PT_USD)}</b></div></div>
+   ${S.battle === undefined ? (sb.rpc("club_battle").then(r => { S.battle = r.error ? null : r.data; if (S.view === "admin") render(); }).catch(() => {}), (S.battle = null), "") : ""}${S.battle ? `<div class="card cb"><b>⚔️ ${esc(tf("cbT", {m: S.battle.month || ""}))}</b><span class="note">Only you see this.</span>${(S.battle.clubs || []).map((c, i) => `<div class="cb-r${i === 0 && c.n ? " lead" : ""}"><div class="between"><b>${esc(c.name)}</b><span>${tf("cbM", {n: c.n})} · ${tf("cbP", {n: c.players})}</span></div></div>`).join("")}</div>` : ""}`; }
+
+app.addEventListener("click", async e => {
+  const el = e.target.closest("[data-ptclaim],[data-ptdone],[data-ptwallet],[data-admptm],[data-ptdim]"); if (!el) return; const d = el.dataset;
+  if ("ptdim" in d){ if (e.target !== el) return; S.ptDone = null; render(); return; }
+  if ("ptclaim" in d){ el.disabled = true; const r = await sb.rpc("claim_points"); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; }
+    S.ptDone = r.data; if (S.wallet) S.wallet.points = r.data.bal; ding(); await loadPoints(); render(); return; }
+  if ("ptdone" in d){ S.ptDone = null; render(); return; }
+  if ("ptwallet" in d){ S.ptDone = null; go("wallet"); return; }
+  if (d.admptm != null){ S.admPtM = +d.admptm; render(); return; }
+});
+function ptShare(bid){ if (!S.user || !bid) return; sb.rpc("points_share", {p_booking: bid}).then(r => { if (r && r.data > 0){ toast(t("ptShared")); loadPoints().then(() => { if (S.view === "home" || S.view === "rewards") render(true); }); } }).catch(() => {}); }
 
 /* staff: cash top-up at the desk */
 V.mwallet = () => { if (!S.user || !S.staff.length) return V.me(); const m = S.mw || (S.mw = {phone: "", p: null, amt: ""});
   return `<main>${backBar(t("mwT"), "manager")}
-   <span class="note" style="margin-top:-6px">${t("mwS")}</span>
+   <span class="note" style="margin-top:-6px">${t("mwS2")}</span>
    <form id="mwF" class="card" style="display:flex;flex-direction:column;gap:10px"><label class="fld"><span>${t("mwPhone")}</span><input id="mw-phone" inputmode="tel" dir="ltr" value="${esc(m.phone)}" autocomplete="off"></label><button class="ghost" type="submit">${t("mwFind")}</button></form>
    ${m.p ? `<div class="card twsec"><div class="between"><b>${esc(m.p.name)}</b><span class="tag g">${money(+m.p.balance)}</span></div>
      <div class="chips" style="flex-wrap:wrap">${[10, 20, 50, 100].map(a => `<button class="chip" data-mwa="${a}" aria-pressed="${+m.amt === a}">$${a}</button>`).join("")}<input class="wamt" id="mw-amt" inputmode="decimal" placeholder="$" value="${[10, 20, 50, 100].includes(+m.amt) ? "" : esc(m.amt)}"></div>
@@ -6647,8 +7044,8 @@ Object.assign(W.ar, {lbT:"الترتيب", lbWeek:"هالأسبوع", lbMonth:"�
 W.en.seasonBtn = "Leaderboards"; W.ar.seasonBtn = "الترتيب";
 
 const boardClub = () => S.boardClubId || (S.profile && S.profile.home_club) || (S.card && S.card.season && S.card.season.club_id) || (S.clubs[0] || {}).id;
-async function loadBoards(){ const id = boardClub(); S.boardClubId = id; if (!id) return;
-  const [w, cb, sbd] = await Promise.all([sb.rpc("week_board", {p_club: id}), sb.rpc("club_battle"), sb.rpc("season_board", {p_club: id})]);
+async function loadBoards(){ const adm = !!(S.profile && S.profile.is_admin);
+  const [w, cb, sbd] = await Promise.all([sb.rpc("week_board", {p_club: null}), adm ? sb.rpc("club_battle") : {error: 1}, sb.rpc("season_board", {p_club: null})]);
   S.wBoard = w.error ? null : w.data; S.battle = cb.error ? null : cb.data; S.board = sbd.error ? [] : sbd.data || []; }
 async function loadMeExtras(){ if (!S.user) return; try { const [ss, ra, rv] = await Promise.all([sb.rpc("my_season"), S.rarity ? null : sb.rpc("ach_rarity"), sb.rpc("my_rivals")]);
   if (!ss.error) S.season = ss.data; if (ra && !ra.error) S.rarity = ra.data; if (!rv.error) S.rivals = rv.data || []; } catch (e) {} }
@@ -6657,13 +7054,13 @@ const rivalIds = () => new Set((S.rivals || []).map(r => r.id));
 function lbRows(list, unit){ if (!list || !list.length) return `<p class="note" style="margin:6px 4px">${t("lbEmpty")}</p>`;
   return list.map((r, i) => `<div class="srow${r.me ? " me" : ""}"><span class="srk${i < 3 ? " top" : ""}">${i === 0 ? "👑" : i + 1}</span>${avF(r.name, r.level, r.b)}<b>${pLink(r.id, r.name)}${nameBadges(r.b)}</b><span class="spts">${unit(r)}</span></div>`).join(""); }
 
-V.season = () => { const tab = S.lbTab || "week", wb = S.wBoard, cid = boardClub(), club = S.clubs.find(c => c.id === cid) || {};
-  const tabs = `<div class="seg">${[["week", "lbWeek"], ["month", "lbMonth"], ["clubs", "lbClubs"]].map(([k, l]) => `<button data-lbtab="${k}" aria-pressed="${tab === k}">${t(l)}</button>`).join("")}</div>`;
-  const clubChips = tab !== "clubs" ? `<div class="chips" style="flex-wrap:wrap">${S.clubs.map(c => `<button class="chip" data-lbclub="${c.id}" aria-pressed="${c.id === cid}">${esc(c.name)}</button>`).join("")}</div>` : "";
+V.season = () => { const adm = !!(S.profile && S.profile.is_admin), tab = S.lbTab === "clubs" && !adm ? "week" : (S.lbTab || "week"), wb = S.wBoard, club = {name: t("lbAll")};
+  const tabs = `<div class="seg">${[["week", "lbWeek"], ["month", "lbMonth"]].concat(adm ? [["clubs", "lbClubs"]] : []).map(([k, l]) => `<button data-lbtab="${k}" aria-pressed="${tab === k}">${t(l)}</button>`).join("")}</div>`;
+  const clubChips = "";
   let body = "";
-  if (tab === "week"){ const k = S.lbKind || "matches";
-    body = `${wb && wb.prize ? `<div class="lb-prize">${esc(tf("lbPrize", {p: wb.prize}))}</div>` : ""}
-      <div class="chips">${[["matches", "lbMatches"], ["wins", "lbWins"], ["swing", "lbSwing"]].map(([x, l]) => `<button class="chip" data-lbkind="${x}" aria-pressed="${k === x}">${t(l)}</button>`).join("")}</div>
+  if (tab === "week"){ const k = S.lbKind === "swing" ? "matches" : (S.lbKind || "matches");
+    body = `<div class="lb-prize">${esc(t("lbTopPrize"))}</div>
+      <div class="chips">${[["matches", "lbMatches"], ["wins", "lbWins"]].map(([x, l]) => `<button class="chip" data-lbkind="${x}" aria-pressed="${k === x}">${t(l)}</button>`).join("")}</div>
       <div class="card" style="padding:6px 10px">${lbRows(wb && wb[k], r => k === "swing" ? `${Math.round(r.kmh)} <small>km/h</small>` : `${r.n}`)}</div>
       <span class="note" style="text-align:center">⏳ ${t("lbReset")}</span>
       ${wb && wb.duo ? `<div class="card duo"><small>💞 ${t("lbDuo")}</small><div class="duo-p">${avF(wb.duo.a, null, null)}${avF(wb.duo.b, null, null)}<b>${pLink(wb.duo.ai, wb.duo.a)} & ${pLink(wb.duo.bi, wb.duo.b)}</b></div><span class="note">${tf("lbDuoS", {w: wb.duo.w, n: wb.duo.n})}</span></div>` : ""}`; }
@@ -6689,10 +7086,10 @@ function relLine(){ if (S.relAt !== S.user.id){ S.relAt = S.user.id; sb.rpc("my_
   const r = S.rel; if (!r || !r.games) return "";
   const pc = Math.max(0, Math.round((r.games - r.missed) / r.games * 100));
   return `<div class="rel${r.missed ? " warn" : ""}"><b>${tf("relT", {p: pc})}</b><span>${r.paused ? tf("relPaused", {d: fmtDay(new Date(r.paused))}) : r.missed ? tf("relMissed", {n: r.missed}) : tf(r.games === 1 ? "relGood1" : "relGood", {n: r.games})}</span></div>`; }
-function meBoardCard(){ if (!S.user) return ""; const c = S.clubs.find(x => x.id === boardClub()) || {}, rk = S.card && S.card.season && S.card.season.rank;
+function meBoardCard(){ if (!S.user) return ""; const c = {name: t("lbAll")}, mr = (S.board || []).find(r => r.me), rk = mr && mr.rk;
   return `<button class="lbme" data-go="season"><img src="led-trophy.png" alt="" aria-hidden="true"><span class="lbme-b"><small>${t("lbKick")}</small><b>${t("lbT")}</b><span>${esc(tf("lbSub", {c: c.name || ""}))}</span></span>${rk ? `<span class="lbme-rk"><small>${t("lbYou")}</small><b>#${esc(rk)}</b></span>` : `<span class="lbme-go">→</span>`}</button>`; }
-function eventsBoardCard(){ if (!S.user) return ""; const c = S.clubs.find(x => x.id === boardClub()) || {};
-  return `<button class="card lbcard" data-go="season"><span class="w-ic">🏆</span><span class="tn-b"><b>${t("lbOpen")}</b><span class="note">${esc(tf("lbOpenS", {c: c.name || ""}))}</span></span><span class="tn-go">→</span></button>`; }
+function eventsBoardCard(){ if (!S.user) return "";
+  return `<button class="card lbcard" data-go="season"><span class="w-ic">🏆</span><span class="tn-b"><b>${t("lbOpen")}</b><span class="note">${esc(t("lbOpenS2"))}</span></span><span class="tn-go">→</span></button>`; }
 
 function prizeSettings(club){ if (!(S.profile && S.profile.is_admin)) return "";
   return `<div class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:17px">🎁 ${t("prizeT")}</h2><input id="wk-prize" placeholder="${t("prizePh")}" value="${esc(club.week_prize || "")}"><button class="ghost" data-prizesave>${t("prizeSave")}</button></div>`; }
