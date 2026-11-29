@@ -2769,7 +2769,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v145";
+const VERSION = "v146";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3215,17 +3215,17 @@ function pvBlock(){ if (coachSel()) return ""; const v = S.vis || "public";
     <div class="row" style="gap:8px"><input id="inv-ph" inputmode="tel" dir="ltr" placeholder="+963 9XX XXX XXX" style="flex:1"><button type="button" class="sbtn" data-invadd>${t("pvAdd")}</button></div>
     <span class="note">${t("pvLinkLater")}</span>`;
   return h; }
-function lobbyCard(m){ const L = S.lobby; if (!L || !L.vis || L.vis === "public") return "";
+function lobbyCard(m){ const L = S.lobby; if (!L || !L.vis) return ""; const pub = L.vis === "public"; if (pub && (!L.host || m.status === "cancelled")) return "";
   const d = new Date(m.starts_at); if (d <= new Date()) return "";
   const ppl = m.players || [], inv = L.invited || [], free = Math.max(0, (m.open_spots || 0) - inv.length);
   const slot = (p, st, cls) => `<div class="lslot${cls ? " " + cls : ""}">${avF(p.name, p.level, p.b)}<small>${esc(p.me ? t("you") : String(p.name || "").split(" ")[0])}</small>${lvChip(p.level, p.b)}<i class="${cls === "wait" ? "pd" : "ok"}">${st}</i></div>`;
   const left = L.until ? Math.max(0, new Date(L.until) - new Date()) : 0, hh = Math.floor(left / 36e5), mm = Math.floor(left % 36e5 / 6e4);
-  return `<div class="card lobby"><div class="lobh"><span class="lk">${L.vis === "private" ? "🔒" : "⏳"}</span><div><b>${t(L.vis === "private" ? "lobT" : "lobFrT")}</b><small>${L.vis === "private" ? t("lobS") : tf("lobFrS", {t: `${hh}h ${mm}m`})}</small></div></div>
+  return `<div class="card lobby"><div class="lobh"><span class="lk">${pub ? "✉️" : L.vis === "private" ? "🔒" : "⏳"}</span><div><b>${t(pub ? "lobPubT" : L.vis === "private" ? "lobT" : "lobFrT")}</b><small>${pub ? t("lobPubS") : L.vis === "private" ? t("lobS") : tf("lobFrS", {t: `${hh}h ${mm}m`})}</small></div></div>
     <div class="lslots">${ppl.map(p => slot(p, p.booker ? t("lobHost") : t("lobJoined"))).join("")}${inv.map(p => slot(p, t("lobInvd"), "wait")).join("")}${Array.from({length: free}, () => `<button type="button" class="lslot empty"${L.host ? " data-lbmore" : ""}><span class="av0">＋</span><small>${t("lobInv")}</small><i>${tf("lobLeft", {n: m.open_spots})}</i></button>`).join("")}</div>
     ${L.host ? `${S.lbMore ? `<div class="invl">${(S.partners || []).filter(p => !ppl.some(x => x.id === p.id) && !inv.some(x => x.id === p.id)).map(p => `<button type="button" class="invr" data-lbinv="${p.id}"><span class="ivck">＋</span><span class="nm">${esc(p.name)}<small>${tf("pvTimes", {n: p.n})}</small></span>${lvChip(p.level, p.b)}</button>`).join("")}</div>
       <div class="row" style="gap:8px"><input id="lb-ph" inputmode="tel" dir="ltr" placeholder="+963 9XX XXX XXX" style="flex:1"><button type="button" class="sbtn" data-lbph="${m.id}">${t("pvAdd")}</button></div>` : ""}
       <div class="invbtns"><button type="button" data-lbmore>${t("lobMore")}</button><button type="button" data-lbshare="${m.id}">${t("lobShare")}</button></div>
-      ${m.open_spots > 0 ? `<button class="cta blue wide" data-lbopen="${m.id}">${t("lobOpen")}</button><span class="note">${t("lobOpenS")}</span>` : ""}` : ""}</div>`; }
+      ${m.open_spots > 0 && !pub ? `<button class="cta blue wide" data-lbopen="${m.id}">${t("lobOpen")}</button><span class="note">${t("lobOpenS")}</span>` : ""}` : ""}</div>`; }
 V.checkout = () => { const c = S.club; const sl = c && slotsFor(c).list.find(x => x.iso === S.slot && !x.off);
  if (!sl) { S.view = "club"; return V.club(); }
  if (!S.user) return V.auth(t("needSign"));
@@ -3522,7 +3522,7 @@ async function loadMatch(id){
   const [d, m] = await Promise.all([sb.rpc("match_detail", {p_booking: id}), sb.rpc("match_messages", {p_booking: id, p_after: 0})]);
   if (d.error){ toast(errMsg(d.error)); S.match = null; return; }
   S.match = d.data; S.chat = m.data || []; S.lobby = null; S.lbMore = false;
-  if (d.data && d.data.vis && d.data.vis !== "public"){ try { const l = await sb.rpc("lobby_info", {p_booking: id}); S.lobby = l.error ? null : l.data; } catch (e) {} if (S.lobby && S.lobby.host && S.partners == null){ try { const r = await sb.rpc("my_partners"); S.partners = r.error ? [] : r.data || []; } catch (e) { S.partners = []; } } } S.chatLast = S.chat.length ? S.chat[S.chat.length - 1].id : 0;
+  if (d.data && d.data.vis){ try { const l = await sb.rpc("lobby_info", {p_booking: id}); S.lobby = l.error ? null : l.data; } catch (e) {} if (S.lobby && S.lobby.host && S.partners == null){ try { const r = await sb.rpc("my_partners"); S.partners = r.error ? [] : r.data || []; } catch (e) { S.partners = []; } } } S.chatLast = S.chat.length ? S.chat[S.chat.length - 1].id : 0;
   sb.rpc("read_notifications", {p_booking: id}).then(() => loadNotifN());
 }
 function setsStr(sets){ return (sets || []).map(s => `${s[0]}-${s[1]}`).join("  "); }
@@ -5203,7 +5203,7 @@ Object.assign(W.en, {hmEv:"Events", wnDraw:"Live draw tonight at {w}", wnDrawS:"
   sdSwapT:"Positions", sdSwapN:"Tap a player, then tap another spot to swap them.", sdSwapped:"Positions updated.", pvT:"Public or private?", pvPub:"Public", pvPubS:"Anyone at your level", pvPriv:"Private", pvPrivS:"Only people you invite", pvFr:"Friends first", pvFrS:"Private, then public",
   pvPrivN:"Hidden from Open Matches and alerts. Pick who gets your spots:", pvFrN:"Your friends get the spots first. Then the empty spots open to everyone at your level.", pvOpenIn:"Opens to everyone after", pvH:"{n} h",
   pvByPh:"＋ By phone number", pvAdd:"Add", pvLinkLater:"After booking you can also share a WhatsApp link.", pvTimes:"Played together {n}×", pvNoPart:"No recent partners yet. Add them by phone number.",
-  lobT:"Private lobby", lobS:"Only invited players can see and join this match", lobFrT:"Friends first", lobFrS:"Spots open to everyone in {t}", lobHost:"Host", lobJoined:"✓ Joined", lobInvd:"Invited…", lobInv:"Invite", lobLeft:"{n} left",
+  lobT:"Private lobby", lobPubT:"Invite friends", lobPubS:"Invited friends get a notification and can join at any level.", lobS:"Only invited players can see and join this match", lobFrT:"Friends first", lobFrS:"Spots open to everyone in {t}", lobHost:"Host", lobJoined:"✓ Joined", lobInvd:"Invited…", lobInv:"Invite", lobLeft:"{n} left",
   lobMore:"＋ Invite more", lobShare:"🔗 Share link", lobOpen:"🌍 Open to everyone", lobOpenS:"Friends cancelled? Open the empty spots to all players at your level in one tap.", lobOpened:"Your match is now open to everyone.",
   lobSent:"Invited {n}.", lobShareTxt:"Join my padel match on PlayPal: {w} at {c}", lobYou:"You're invited to a private match", lobPrivTag:"🔒 Private · you're invited",
   mfToday:"Today", mfTonight:"Tonight", mfTom:"Tomorrow", mfWeek:"This week", mfLvl:"My level", mfAllC:"All clubs", mfMine:"⭐ My clubs", mfOne:"🔥 1 spot left", mfTwo:"2+ spots", mfN:"{n} matches", mfN1:"1 match", mfClear:"Clear filters", mfNone:"Nothing matches these filters. Try another day or club.", nLobby:"{n} invited you to a private match: {w} at {c}.",
@@ -5223,7 +5223,7 @@ Object.assign(W.ar, {hmEv:"الفعاليات", wnDraw:"القرعة مباشر 
   sdSwapT:"المراكز", sdSwapN:"اكبس على لاعب، بعدين على مكان تاني لتبدلهم.", sdSwapped:"تحدثت المراكز.", pvT:"عامة ولا خاصة؟", pvPub:"عامة", pvPubS:"أي حدا بمستواك", pvPriv:"خاصة", pvPrivS:"بس يلي بتعزمهم", pvFr:"الأصحاب أول", pvFrS:"خاصة، بعدين عامة",
   pvPrivN:"ما بتطلع بالمباريات المفتوحة ولا بالتنبيهات. اختار مين ياخد الأماكن:", pvFrN:"أصحابك بياخدوا الأماكن أول. بعدين الأماكن الفاضية بتنفتح لكل يلي بمستواك.", pvOpenIn:"بتنفتح للكل بعد", pvH:"{n} ساعة",
   pvByPh:"＋ برقم الموبايل", pvAdd:"ضيف", pvLinkLater:"بعد الحجز فيك كمان تبعت رابط واتساب.", pvTimes:"لعبتوا سوا {n} مرات", pvNoPart:"ما في شركاء مؤخراً. ضيفهم برقم الموبايل.",
-  lobT:"مباراة خاصة", lobS:"بس المعزومين بيشوفوا المباراة وبينضموا", lobFrT:"الأصحاب أول", lobFrS:"الأماكن بتنفتح للكل بعد {t}", lobHost:"المضيف", lobJoined:"✓ انضم", lobInvd:"معزوم…", lobInv:"اعزم", lobLeft:"باقي {n}",
+  lobT:"مباراة خاصة", lobPubT:"اعزم أصحابك", lobPubS:"المعزومين بيوصلهم إشعار وفيهم ينضموا بأي مستوى.", lobS:"بس المعزومين بيشوفوا المباراة وبينضموا", lobFrT:"الأصحاب أول", lobFrS:"الأماكن بتنفتح للكل بعد {t}", lobHost:"المضيف", lobJoined:"✓ انضم", lobInvd:"معزوم…", lobInv:"اعزم", lobLeft:"باقي {n}",
   lobMore:"＋ اعزم كمان", lobShare:"🔗 شارك الرابط", lobOpen:"🌍 افتحها للكل", lobOpenS:"أصحابك اعتذروا؟ افتح الأماكن الفاضية لكل اللاعبين بمستواك بكبسة.", lobOpened:"مباراتك صارت مفتوحة للكل.",
   lobSent:"عزمت {n}.", lobShareTxt:"تعال العب معي بادل على PlayPal: {w} بـ{c}", lobYou:"أنت معزوم على مباراة خاصة", lobPrivTag:"🔒 خاصة · أنت معزوم",
   mfToday:"اليوم", mfTonight:"الليلة", mfTom:"بكرا", mfWeek:"هالأسبوع", mfLvl:"مستواي", mfAllC:"كل النوادي", mfMine:"⭐ نواديي", mfOne:"🔥 باقي مكان واحد", mfTwo:"مكانين أو أكتر", mfN:"{n} مباريات", mfN1:"مباراة وحدة", mfClear:"امسح الفلاتر", mfNone:"ما في مباريات بهالفلاتر. جرب يوم أو نادي تاني.", nLobby:"{n} عزمك على مباراة خاصة: {w} بـ{c}.",
