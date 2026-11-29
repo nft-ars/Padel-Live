@@ -190,6 +190,7 @@ header.top .hrow{align-items:center}header.top .hrow .tback2+.kick{margin-inline
 .desk-b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.chip.pay1 small{opacity:.75;font-weight:600}.ci-split{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .dk-main{padding-top:12px;padding-bottom:40px}.dk-main .desk{margin-top:0}
 .ts.tlv{display:flex;align-items:center;gap:3px;flex-shrink:0}.ts.tlv b{font:800 16px/1 var(--display);min-width:12px;text-align:center;font-variant-numeric:tabular-nums}.ts.tlv em{font:800 12px/1 var(--display);font-style:normal;background:#D9F03A;color:#111;border-radius:5px;padding:3px 4px;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}.ts.tlv i.s{font:700 11px/1 var(--display);font-style:normal;opacity:.6;min-width:8px;text-align:center}.ts.tlv.lead b{color:#D64545}
+.rf-wait{opacity:.6;cursor:default}.rf-note{font-size:12px;opacity:.7;margin:6px 0 0}
 </style><style>.phf{display:flex;align-items:stretch;gap:0;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:12px;overflow:hidden;background:var(--card,transparent)}
 .phf .phcc{position:relative;display:flex;align-items:center;padding:0 10px 0 12px;border-inline-end:1px solid var(--line,rgba(127,127,127,.35));white-space:nowrap;font-weight:700;font-size:15px;cursor:pointer;margin:0}
 .phf .phcc:after{content:"▾";font-size:11px;opacity:.6;margin-inline-start:6px}
@@ -3745,6 +3746,12 @@ function saveBar(){
 function banner(){ const t = (cur().notice || "").trim(); return t ? `<div class="notice" role="status"><b>Announcement</b><span>${esc(t)}</span></div>` : ""; }
 const TTHEME = () => { const dk = document.documentElement.dataset.theme !== "light"; return `<button class="tback2 tthm" data-tthm aria-label="${dk ? "Light mode" : "Dark mode"}">${dk ? '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>'}</button>`; };
 document.addEventListener("click", e => { if (!e.target.closest("[data-tthm]")) return; const r = document.documentElement; r.dataset.theme = r.dataset.theme === "light" ? "dark" : "light"; try { localStorage.setItem("pl-theme", r.dataset.theme); } catch (x) {} render(); });
+/* inside the PlayPal app (opened in its frame): links back to the app close the frame instead of loading the app again */
+const INAPP = (() => { try { return window.self !== window.top && window.parent.location.origin === location.origin; } catch (e) { return false; } })();
+if (INAPP){ document.documentElement.classList.add("inapp");
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[href]"); if (!a) return; const h = a.getAttribute("href") || "";
+    if (/^\.\/(#.*)?$|^index\.html/.test(h)){ e.preventDefault(); window.parent.postMessage({pp: "tf", act: "close", to: (h.split("#")[1] || "")}, location.origin); }
+    else if (/^t\.html\?/.test(h) && a.target !== "_blank"){ e.preventDefault(); window.parent.postMessage({pp: "tf", act: "open", href: h}, location.origin); } }, true); }
 const TBACK = `<a class="tback2" href="./#events" aria-label="Back to PlayPal"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
 function render(){
   if (MODE === "ref") return renderRef();
@@ -4115,6 +4122,10 @@ function brkTick(){
 }
 setInterval(brkTick, 500);
 function refMatches(){ return allMatches().filter(m => m.court === REF.court && m.A.id && m.B.id && !isDoneM(m)); }
+/* matches on this court whose teams aren't known yet (e.g. semis waiting for quarter-finals) */
+function refLater(){ return allMatches().filter(m => m.court === REF.court && !(m.A.id && m.B.id) && !isDoneM(m)).sort((a, b) => (a.day - b.day) || (a.t - b.t)); }
+function refLaterBox(){ const L = refLater(); if (!L.length) return "";
+  return `<div class="rf-card"><h3>Coming up · teams not known yet (${L.length})</h3>${L.map(x => `<div class="rf-other rf-wait"><span>${esc(DSHORT[x.day])} ${esc(tm(x.time))} · ${esc(x.tag)}</span><b>${esc(sideName(x.A))} vs ${esc(sideName(x.B))}</b></div>`).join("")}<p class="rf-note">They become tappable as soon as both teams are known.</p></div>`; }
 function refCurrent(){
   if (REF.mid){ const m = allMatches().find(x => x.id === REF.mid && x.court === REF.court); if (m) return m; }
   const list = refMatches(); if (!list.length) return null;
@@ -4165,7 +4176,7 @@ function renderRef(){
   }
   const m = refCurrent();
   const courtBar = `<div class="rf-ct"><span>${cname(REF.court)}</span><button class="rf-link" data-rf="court">Change court</button></div>`;
-  if (!m){ app.innerHTML = head + `<main class="rf">${courtBar}<div class="rf-card"><h2>No more matches on this court</h2><p>When the next matches are known, they appear here by themselves.</p></div></main>`; return; }
+  if (!m){ app.innerHTML = head + `<main class="rf">${courtBar}<div class="rf-card"><h2>No more matches on this court</h2><p>When the next matches are known, they appear here by themselves.</p></div>${refLaterBox()}</main>`; return; }
   const st0 = (cur().pts || {})[m.id];
   const kind = m.kind === "sets" ? "sets" : m.kind === 9 ? 9 : 6;
   const st = st0 && st0.kind === kind ? st0 : null;
@@ -4195,7 +4206,7 @@ function renderRef(){
       <div class="rf-row"><button class="rf-sec" data-rf="undo" data-mid="${m.id}"${(REF.hist[m.id] || []).length ? "" : " disabled"}>↶ Undo</button>${st.done ? `<button class="rf-sec" data-rf="next">Next match →</button>` : ""}</div></div>`;
   }
   const up = others.length ? `<div class="rf-card"><h3>Other matches on this court (${others.length})</h3>${others.map(x => `<button class="rf-other" data-rf="pick" data-mid="${x.id}"><span>${esc(DSHORT[x.day])} ${esc(tm(x.time))}</span><b>${esc(sideName(x.A))} vs ${esc(sideName(x.B))}</b></button>`).join("")}</div>` : "";
-  app.innerHTML = head + `<main class="rf">${courtBar}${REF.msg ? `<p class="rf-msg">${esc(REF.msg)}</p>` : ""}${body}${up}</main>`;
+  app.innerHTML = head + `<main class="rf">${courtBar}${REF.msg ? `<p class="rf-msg">${esc(REF.msg)}</p>` : ""}${body}${up}${refLaterBox()}</main>`;
 }
 document.addEventListener("submit", async e => {
   if (!e.target || e.target.id !== "rfPin") return; e.preventDefault();
@@ -4967,7 +4978,18 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) pull
 (async () => { try { const r = await sb.rpc("t_can_edit", {p_slug: SLUG}); if (r.data === true){ canEdit = true; render(); syncResults(); setInterval(() => syncResults(), 20000); } } catch (e) {} })();
 /* finished matches go to PlayPal: levels, wins, challenges (only teams that signed up in the app) */
 let lastSync = "";
-async function syncResults(pin){ if (!canEdit && !pin) return;
+/* read-only results text (Step 84): the organizer's page keeps a plain summary up to date, readable at rpc/t_sum?p_slug=... */
+let lastSum = "";
+function sumText(){ const sc = s => !s ? "" : Array.isArray(s) && Array.isArray(s[0]) ? s.map(x => x.join("-")).join(" ") : Array.isArray(s) ? s.join("-") : String(s);
+  const L = [TNAME + " · results"];
+  for (const c of CATS){ L.push("", "== " + (CATL[c] || ("Category " + c)) + " ==");
+    try { const r = resolve(c), F = r.F; if (F && F.win){ const lo = F.win === F.A.id ? F.B.id : F.A.id; L.push("CHAMPION: " + (nm(F.win) || F.win) + " (final " + sc(F.s) + " v " + (nm(lo) || lo) + ")"); } } catch (e) {}
+    allMatches().filter(m => m.cat === c).forEach(m => { const a = m.A.id ? (nm(m.A.id) || m.A.id) : (m.A.ph || "TBD"), b = m.B.id ? (nm(m.B.id) || m.B.id) : (m.B.ph || "TBD");
+      const st = isDoneM(m) ? sc(m.s) + " · winner " + (m.w === 0 ? a : b) + (m.flag ? " (" + m.flag + ")" : "") : isLive(m.id) ? "LIVE now" : "not played";
+      L.push("Day " + m.day + " " + m.time + " · " + (CN[m.court] || "Court " + m.court) + " · " + String(m.tag || "").replace(/<[^>]*>/g, "") + " · " + a + " v " + b + " · " + st); }); }
+  return L.join("\n"); }
+async function pushSum(){ if (!canEdit || secretNow()) return; try { const tx = sumText(); if (tx === lastSum) return; const r = await sb.rpc("t_sum_set", {p_slug: SLUG, p_txt: tx}); if (!r.error) lastSum = tx; } catch (e) {} }
+async function syncResults(pin){ if (!pin) pushSum(); if (!canEdit && !pin) return;
   try { const rows = allMatches().filter(m => m.A && m.B && m.A.id && m.B.id && m.s && m.w !== null && m.w !== undefined && !m.flag).map(m => ({mid: m.id, t1: m.A.id, t2: m.B.id, s: m.s, w: m.w}));
     const key = JSON.stringify(rows); if (!rows.length || key === lastSync) return;
     const r = await sb.rpc("t_sync_results", {p_slug: SLUG, p_rows: rows, p_pin: pin || null}); if (!r.error) lastSync = key; } catch (e) {} }
