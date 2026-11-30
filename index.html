@@ -2745,6 +2745,94 @@ html.scrolling .chatfab.cf-led{opacity:0;transform:translateY(12px);pointer-even
 .ptbox .bx-ic .icn{width:76px;height:76px}.ptodds .icn{width:22px;height:22px;margin-inline-end:4px}
 .ptitem .em .icn{width:64px;height:64px}.ptitem .em{align-self:center}
 .ptreel .tile .e .icn{width:56px;height:56px}.ptopen .won .icn{width:110px;height:110px}.ptopen .bxa .icn{width:120px;height:120px}
+/* ===== PlayPal Pass ===== */
+:root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
+:root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}}
+.pp-head{border-radius:22px;background:#050807;border:1px solid #1F2A24;padding:14px;display:flex;flex-direction:column;gap:12px;color:#F2F5F3;background-image:radial-gradient(#141c14 1px,transparent 1.3px);background-size:7px 7px}
+.pp-led{filter:drop-shadow(0 0 4px rgba(227,238,58,.7))}
+.pp-left{font-size:11px;font-weight:800;color:#8A9690;letter-spacing:1px}
+.pp-lvrow{display:flex;align-items:center;gap:12px}
+.pp-lvbox{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}.pp-lvbox small{font-size:10px;font-weight:800;color:#8A9690;letter-spacing:2px}
+.pp-lvbox b{width:64px;height:52px;border-radius:10px;background:#0B0F0D;border:2px solid #E3EE3A;display:grid;place-items:center;font:900 40px/1 var(--disp);font-style:italic;color:#E3EE3A;text-shadow:0 0 10px rgba(227,238,58,.8)}
+.pp-prog{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.pp-prog .between{font-size:12px;font-weight:800;gap:8px}.pp-prog .between span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pp-prog .between b{color:#E3EE3A;flex:none}
+.pp-prog small{font-size:11px;color:#8A9690}
+.pp-bar{height:14px;border-radius:3px;background:#1A2420;position:relative;overflow:hidden;border:1px solid #2A3B34}
+.pp-bar i{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,#E3EE3A 0 9px,#C6D100 9px 11px);box-shadow:0 0 10px rgba(227,238,58,.6);transition:width .6s}
+[dir=rtl] .pp-bar i{left:auto;right:0}
+.pp-pend{font-size:11px;color:#FFB020;font-weight:700}
+.pp-all{gap:8px}.pp-all .icn{width:30px;height:30px}
+.pp-fin{border-radius:18px;background:linear-gradient(120deg,#2A1206,#0A0605 70%);border:1px solid #5A2410;padding:10px 14px;display:flex;align-items:center;gap:12px;color:#fff;position:relative;overflow:hidden}
+.pp-fin::after{content:"";position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.45),transparent 70%);pointer-events:none}
+.pp-fin-rk .icn{width:52px;height:52px;transform:rotate(-14deg)}.pp-fin>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pp-fin b{font:900 19px/1 var(--disp);font-style:italic}.pp-fin small{font-size:11px;color:#E6C9B8}
+.pp-fin-n{font:900 15px/1.1 var(--disp);font-style:italic;color:#FF7A3A;text-align:end;max-width:96px;position:relative;z-index:1}
+.pp-road{position:relative;margin:4px -4px;background:linear-gradient(180deg,transparent,rgba(62,123,212,.08));border-radius:22px}
+.pp-path{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.pp-node{position:absolute;transform:translate(-50%,-50%);z-index:2;line-height:0}
+.pp-node svg{display:block}
+.pp-node.ready{filter:drop-shadow(0 0 14px rgba(227,238,58,.95));animation:ppBob 1.6s ease-in-out infinite}
+.pp-node.now{filter:drop-shadow(0 0 10px rgba(227,238,58,.6))}.pp-node.lock{opacity:.8}
+@keyframes ppBob{50%{transform:translate(-50%,-56%)}}
+.pp-lab{position:absolute;transform:translateY(-50%);z-index:3;display:flex;align-items:center;gap:7px;max-width:min(190px,calc(100% - 90px));min-width:120px}
+.pp-lab.l{flex-direction:row-reverse;text-align:end}
+.pp-lab .pp-ic{flex:none;width:46px;height:46px;border-radius:13px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.pp-lab .pp-ic .icn{width:36px;height:36px}
+.pp-lt{display:flex;flex-direction:column;gap:2px;min-width:0}.pp-lt b{font-size:12.5px;line-height:1.15}.pp-lt .pp-sb{font-size:10.5px;color:var(--ink-3);line-height:1.2;font-weight:600}
+.pp-lt small{font-size:10.5px;color:var(--ink-3);font-weight:700}.pp-lt small.pp-ok{color:var(--green)}
+.pp-lab.lock{opacity:.62}.pp-lab.lock .pp-ic{filter:grayscale(.6)}
+.pp-lab.ready .pp-ic{border:2px solid #E3EE3A;box-shadow:0 0 16px rgba(227,238,58,.5)}
+.pp-lab.rk .pp-ic{background:linear-gradient(135deg,#2A1206,#0A0605);border-color:#FF7A1A}
+.pp-go{align-self:flex-start;margin-top:3px;background:#E3EE3A;color:#10201A;border:2px solid #10201A;border-radius:8px;padding:4px 10px;font:900 12px/1 var(--body);letter-spacing:.5px;text-transform:uppercase;box-shadow:0 2px 0 #10201A}
+.pp-lab.l .pp-go{align-self:flex-end}.pp-go:disabled{opacity:.5}
+.pp-opts{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:2px}.pp-lab.l .pp-opts{justify-content:flex-end}.pp-opts small{width:100%}
+.pp-go.black{background:#141414;color:#fff;border-color:#141414}.pp-go.white{background:#fff;color:#141414}
+.pp-col{display:flex;flex-direction:column;gap:10px}.pp-col>div:first-child{display:flex;flex-direction:column}
+.pp-cols{display:flex;gap:10px;flex-wrap:wrap}.pp-cols button{width:38px;height:38px;border-radius:50%;background:var(--c);border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.pp-cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.pp-q{display:flex;flex-direction:column;gap:9px}.pp-qt{font:900 18px var(--disp);font-style:italic}
+.pp-qr{display:flex;align-items:center;gap:10px}.pp-qr b{flex:1;font-size:13px}
+.pp-qn{width:46px;height:30px;border-radius:6px;background:#0B0F0D;color:#E3EE3A;display:grid;place-items:center;font:900 18px var(--disp);font-style:italic;flex:none}
+.pp-qx{font:900 16px var(--disp);font-style:italic;color:var(--green)}.pp-qr.done{opacity:.7}.pp-qr.done .pp-qn{background:var(--green);color:#fff}
+.ptrw .pts small.pp-xp{background:#E3EE3A;color:#10201A}
+.pp-bar2 .icn{width:40px;height:40px}
+.pp-got .pp-got-ics{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.pp-got .pp-got-ics .icn{width:52px;height:52px;animation:bxPop .5s cubic-bezier(.2,1.6,.4,1) both}
+.pp-got{margin-top:0;max-height:88vh;overflow:auto}.pp-got .plus{font-size:34px;margin-top:4px}.pp-got-l{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700;text-align:center}
+/* looks */
+.av.pp-c{border-color:var(--pc)!important;box-shadow:0 0 0 2px var(--pc)}
+.av.pp-leg{border-color:#FF7A1A!important;animation:ppLeg 1.2s ease-in-out infinite alternate}
+@keyframes ppLeg{from{box-shadow:0 0 0 2px #FF4D1A,0 0 8px 2px rgba(255,90,26,.6),0 -3px 10px 1px rgba(255,200,60,.5)}to{box-shadow:0 0 0 3px #FF7A1A,0 0 14px 5px rgba(255,60,20,.7),0 -6px 14px 2px rgba(255,210,80,.7)}}
+.nbg.pp-s{font:900 10px/1 var(--body);font-style:normal;background:#10201A;color:#E3EE3A;border-radius:5px;padding:2px 4px;margin-inline-start:3px}
+.nbg.pp-s.gold{background:linear-gradient(135deg,#FFF0A0,#F7CC2A 50%,#B07A06);color:#10201A}
+.pp-fn,.pp-nc{display:none}
+b:has(.pc-lime)>.plink,div:has(>.nbgs .pc-lime)>.plink{color:var(--ppt-lime)}b:has(.pc-pink)>.plink{color:var(--ppt-pink)}b:has(.pc-sky)>.plink{color:var(--ppt-sky)}
+b:has(.pc-fire)>.plink{color:var(--ppt-fire)}b:has(.pc-violet)>.plink{color:var(--ppt-violet)}b:has(.pc-mint)>.plink{color:var(--ppt-mint)}
+b:has(.pp-fn)>.plink{background:linear-gradient(90deg,#FF2D1A,#FF9A1A,#FFD34D,#FF2D1A);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:ppFire 1.8s linear infinite;text-shadow:none;filter:drop-shadow(0 0 3px rgba(255,80,20,.55))}
+@keyframes ppFire{to{background-position:-250% 0}}
+.pcard.gc.pp-holo .pc-holo{background:linear-gradient(115deg,transparent 15%,rgba(255,0,150,.38) 30%,rgba(0,200,255,.38) 45%,rgba(120,255,160,.34) 58%,rgba(255,240,0,.34) 70%,transparent 85%)!important;background-size:300% 100%!important;mix-blend-mode:screen;opacity:1!important;animation:pcholo 3s linear infinite!important}
+.pp-emo{font:900 26px/1.05 var(--disp)!important;font-style:italic!important;color:#10201A;background:#E3EE3A!important;border:2px solid #10201A;border-radius:14px!important;padding:8px 14px!important;transform:rotate(-3deg);display:inline-block;box-shadow:0 3px 0 #10201A}
+.pp-emos{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.pp-emos::-webkit-scrollbar{display:none}
+.pp-emos button{flex:none;background:#10201A;color:#E3EE3A;border:0;border-radius:10px;padding:7px 10px;font:900 14px/1 var(--disp);font-style:italic}
+/* cosmic box */
+.ptbox.pp-cosmic{background:radial-gradient(120% 90% at 50% 0%,#2E1C6B,#0D0A22 75%);align-items:stretch}
+.pp-cosmic .pp-box{width:min(250px,80%);height:auto;align-self:center;margin:-6px 0 -10px;overflow:visible}
+.pp-cosmic .pp-bxh{text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.pp-box{overflow:visible}.pp-box .pp-beam{opacity:0}
+.pp-cosmic .pp-box .pp-lid{animation:ppIdle 3s ease-in-out infinite}
+@keyframes ppIdle{0%,80%,100%{transform:none}86%{transform:translateY(-6px) rotate(-2deg)}92%{transform:translateY(-2px) rotate(1.5deg)}}
+.pp-box .pp-lid,.pp-box .pp-body{transform-box:fill-box;transform-origin:50% 100%}
+.pp-price{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.pp-price s{opacity:.6;font-weight:700}
+.pp-dtag{background:#9B6BFF;color:#fff;border-radius:8px;padding:3px 8px;font:900 13px/1 var(--body)}
+.pp-sticker{position:absolute;top:14px;inset-inline-end:14px;transform:rotate(8deg);background:#E3EE3A;color:#10201A;border:2px solid #10201A;border-radius:8px;padding:4px 9px;font:900 15px/1 var(--disp);font-style:italic;z-index:2}
+.pp-opening{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff}
+.pp-opening .pp-box{width:min(300px,82vw);height:auto}
+.pp-opening .pp-box{animation:bxShake .9s ease-in-out 1}
+.pp-opening .pp-lid{animation:ppLidOff .6s cubic-bezier(.3,1.4,.5,1) .9s forwards}
+.pp-opening .pp-beam{animation:ppBeam .6s ease-out 1s forwards}
+@keyframes ppLidOff{to{transform:translate(70px,-120px) rotate(28deg);opacity:.0}}
+@keyframes ppBeam{to{opacity:1}}
+.pcard.gc.pp-holo .pc-in::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,#FF5FA2,#FFD34D,#2FD39A,#3FB6FF,#9B6BFF,#FF5FA2,#FFD34D);background-size:180% 180%;mix-blend-mode:hard-light;opacity:.55;animation:ppHolo 6s linear infinite}
+@keyframes ppHolo{0%{background-position:0 0}50%{background-position:100% 100%}100%{background-position:0 0}}
 .ptfee .bigic .icn{width:40px;height:40px}
 </style>
 </head>
@@ -2858,7 +2946,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v152";
+const VERSION = "v153";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3656,8 +3744,8 @@ V.match = () => { const m = S.match; if (!m) return V.me();
    ${res}
    ${rateCard(m)}
    ${m.in === false ? "" : `<h2>${t("chat")}</h2>
-   <div class="card chat"><div class="msgs" id="msgs">${(S.chat || []).map(x => `<div class="msg${x.mine ? " mine" : ""}">${x.mine ? "" : `<small>${esc(x.name)}</small>`}<span>${esc(x.body)}</span><time>${esc(fmtTime(new Date(x.created_at)))}</time></div>`).join("") || `<p class="note" style="margin:0;text-align:center">${t("chatEmpty")}</p>`}</div>
-    <form id="chatF" class="chatin"><input id="chat-in" maxlength="500" autocomplete="off" placeholder="${t("chatPh")}"><button class="cta blue sm" type="submit">${t("sendBtn")}</button></form></div>`}
+   <div class="card chat"><div class="msgs" id="msgs">${(S.chat || []).map(x => `<div class="msg${x.mine ? " mine" : ""}">${x.mine ? "" : `<small>${esc(x.name)}</small>`}${ppEmoBody(x.body)}<time>${esc(fmtTime(new Date(x.created_at)))}</time></div>`).join("") || `<p class="note" style="margin:0;text-align:center">${t("chatEmpty")}</p>`}</div>
+    ${ppEmoChips()}<form id="chatF" class="chatin"><input id="chat-in" maxlength="500" autocomplete="off" placeholder="${t("chatPh")}"><button class="cta blue sm" type="submit">${t("sendBtn")}</button></form></div>`}
    ${m.status !== "cancelled" && d > new Date() && me.id ? ((S.mine.find(b => b.id === m.id) || {}).mine || m.players.findIndex(p => p.me) === 0
      ? `<button class="cta wide mx-cx" data-cancel="${m.id}" data-ask="1">${t("cxBook")}</button>` : `<button class="cta wide mx-cx" data-leave="${m.id}" data-ask="1">${t("cxLeave")}</button>`) : ""}
   </main>`; };
@@ -3753,7 +3841,7 @@ function playerCard(c){
   const pl = c.placement > 0, [tn, col0] = TIER[c.category || "D"], col = pl ? "#B47CFF" : col0, st = subTier(c), pr = progressInfo(c), played = c.wins + c.losses;
   const wr = played ? Math.round(c.wins / played * 100) + "%" : "–", vet = !pl && (+c.rated || 0) >= VET_N;
   if (vet) setTimeout(() => vetReveal(c), 700);
-  return `<div class="gcard-wrap${vet ? " vet" : ""}" style="--tc:${col}" data-tilt><span class="g3d-sh"></span><div class="g3d-f"><div class="g3d">${[1, 2, 3, 4, 5, 6].map(z => `<i class="g3d-e" style="--z:${z}"></i>`).join("")}${vet ? vetFrame(c.category || "D", c.rated) : ""}<div class="pcard gc t-${pl ? "P" : c.category || "D"}" style="--tc:${col}"><div class="pc-in">
+  return `<div class="gcard-wrap${vet ? " vet" : ""}" style="--tc:${col}" data-tilt><span class="g3d-sh"></span><div class="g3d-f"><div class="g3d">${[1, 2, 3, 4, 5, 6].map(z => `<i class="g3d-e" style="--z:${z}"></i>`).join("")}${vet ? vetFrame(c.category || "D", c.rated) : ""}<div class="pcard gc t-${pl ? "P" : c.category || "D"}${c.ppHolo ? " pp-holo" : ""}" style="--tc:${col}"><div class="pc-in">
     <span class="gc-bg"></span><span class="gc-pat"></span><span class="gc-rays"></span><span class="pc-holo"></span><span class="gc-spark"></span>${pl ? `<span class="gc-scan"></span><span class="gc-qs">${"?".repeat(14).split("").map((q, i) => `<i style="--i:${i}">?</i>`).join("")}</span>` : ""}
     ${c.streak >= 2 ? `<span class="pc-streak">🔥 ${c.streak} ${t("weeks")}</span>` : ""}
     <div class="pc-top"><div class="pc-ovr"><b>${pl ? "?" : (+c.level).toFixed(2)}</b><small>${t("lvlU")} <i class="of7">${t("of7")}</i></small></div><div class="pc-rank">${emblem(col, 50)}<span class="gc-rib">${pl ? (bookLive() ? tf("plTag", {n: pr.done}) : t("plTagE")) : pr.series ? tf(pr.down ? "dmTag" : "serTag", {w: pr.w, l: pr.l}) : `${esc(tierName(c.category))} ${st}`}</span></div></div>
@@ -4617,7 +4705,7 @@ async function goLoad(v){
   if (v === "profile"){ S.pfSoc = null; await Promise.all([loadProfile(S.pfId), snLoad(S.pfId), loadSoc(S.pfId)]); }
   if (v === "match"){ S.rtEdit = false; S.rt = null; }
   const side = Promise.all([v === "wallet" || v === "checkout" || v === "me" || v === "club" || v === "matches" || v === "home" || v === "rewards" ? loadWallet() : null,
-    S.user && (v === "home" || v === "me" || v === "rewards" || v === "wallet") ? loadPoints() : null, S.user && v === "rewards" && S.ptTab === "spend" ? loadShop() : null,
+    S.user && (v === "home" || v === "me" || v === "rewards" || v === "wallet") ? loadPoints() : null, S.user && v === "rewards" && S.ptTab === "spend" ? loadShop() : null, S.user && v === "rewards" ? loadPass() : null,
     v === "me" ? loadWeek() : null, S.user && v === "me" ? sb.rpc("level_info").then(r => { if (!r.error) S.lvInfo = r.data; }).catch(() => {}) : null,
     S.user && v === "profile" ? sb.rpc("level_info", {p_user: S.pfId && S.pfId !== "me" ? S.pfId : null}).then(r => { S.pfLv = r.error ? null : r.data; }).catch(() => { S.pfLv = null; }) : null, v === "me" || v === "matches" || v === "home" ? loadMeExtras() : null, v === "me" ? loadClaims() : null,
     S.user && v === "home" ? sb.rpc("my_leagues").then(r => { S.myLeagues = r.data || []; }).catch(() => {}) : null,
@@ -6176,7 +6264,7 @@ V.me = () => { if (!S.user) return V.auth();
    <div class="row">${S.staff.length ? `<button class="pill" data-go="manager">${t("meMgr")}</button>` : ""}${bell()}</div></div>
   <div class="seg">${[["card", "meCard"], ["games", "meGames"], ["set", "meSet"]].map(([k, l]) => `<button data-metab="${k}" aria-pressed="${tab === k}">${k === "set" ? "⚙️ " : ""}${t(l)}${k === "games" && todo ? `<i class="dot"></i>` : ""}</button>`).join("")}</div>`;
  let body = "";
-  if (tab === "card") body = `${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard</span><b>→</b></button>` : ""}${ptMeCard()}${walletCard()}${playerCard(S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}<button class="cta wide pfbtn" data-profile="me">📊 ${t("pfMine")} →</button>`;
+  if (tab === "card") body = `${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard</span><b>→</b></button>` : ""}${ptMeCard()}${walletCard()}${playerCard(S.card && S.card.level_set ? Object.assign({}, S.card, {ppHolo: !!ppLooks().holo}) : S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}<button class="cta wide pfbtn" data-profile="me">📊 ${t("pfMine")} →</button>`;
  else if (tab === "games"){ const up = upcoming(), past = S.mine.filter(b => !up.includes(b));
    body = `${todo ? `<h2>⚑ ${t("meToDo")}</h2><div class="glist">${pendingScores().map(gameRow).join("")}</div>` : ""}
     ${schedSec()}
@@ -6497,8 +6585,6 @@ function qrSvg(text){ const m = PLQR(text), n = m.length, q = 3, S2 = n + q * 2;
   return `<svg class="qr" viewBox="0 0 ${S2} ${S2}" shape-rendering="crispEdges" aria-label="QR"><rect width="${S2}" height="${S2}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`; }
 
 /* badges after names */
-function nameBadges(b){ return b && b.t ? `<span class="nbgs"><i class="nbg t" title="${t("bgT")}">🏆${b.t > 1 ? b.t : ""}</i></span>` : ""; }
-
 /* pass on the match page */
 function passCard(m){
   const d = new Date(m.starts_at), ended = new Date(d.getTime() + m.minutes * 6e4) < new Date();
@@ -6648,7 +6734,7 @@ const ICN = (() => {
     racket(){ const k = ++n; const holes = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++){ const x = 22 + c * 6 + (r % 2 ? 3 : 0), y = 12 + r * 6; if ((x - 32) ** 2 / 196 + (y - 24) ** 2 / 300 < .75) holes.push(`<circle cx="${x}" cy="${y}" r="1.5" fill="#0B1712" opacity=".75"/>`); }
       return wrap(`${sh}<g transform="rotate(-24 32 32)"><path d="M32 3c11 0 17 9 17 21s-7 21-12 24h-10c-5-3-12-12-12-24S21 3 32 3z" fill="url(#rk${k})"/><path d="M32 6c9 0 14 8 14 18s-5 18-10 21h-8c-5-3-10-11-10-21S23 6 32 6z" fill="url(#rf${k})"/>${holes.join("")}<path d="M22 14c3-5 6-6 9-6" stroke="#fff" stroke-width="2" opacity=".55" fill="none" stroke-linecap="round"/><path d="M27 48h10l-1 5h-8z" fill="#10201A"/><rect x="28" y="52" width="8" height="10" rx="2" fill="url(#rh${k})"/><path d="M28 55h8M28 58h8" stroke="#fff" stroke-opacity=".3"/><path d="M24 30h16" stroke="#E3EE3A" stroke-width="2.6"/></g>`,
         G("rk" + k, [[0, "#E3EE3A"], [.5, "#2C5FAE"], [1, "#10201A"]], 0, 0, 1, 1) + G("rf" + k, [[0, "#3A4B44"], [.6, "#1D2A25"], [1, "#0E1714"]], 0, 0, 1, 1) + G("rh" + k, [[0, "#2B2B2B"], [1, "#0A0A0A"]], 0, 0, 1, 0)); },
-    box(){ const k = ++n; return wrap(`${sh}<path d="M8 22l24-10 24 10v24L32 58 8 46z" fill="url(#bx${k})"/><path d="M8 22l24 10 24-10" fill="none" stroke="#0A0716" stroke-width="1.4" opacity=".6"/><path d="M32 32v26" stroke="#0A0716" stroke-width="1.4" opacity=".6"/><path d="M8 22l24 10v26L8 46z" fill="#000" opacity=".18"/><path d="M20 17l24 10v6l-24-10z" fill="#E3EE3A"/><path d="M44 27l-2 1v31l2-1z" fill="#C6D100"/><path d="M20 17l24 10" stroke="#fff" stroke-opacity=".6"/><path d="M5 20l27-11 27 11-27 11z" fill="url(#bl2${k})"/><path d="M18 15l25 10" stroke="#E3EE3A" stroke-width="5"/><path d="M32 9c-4-7-13-6-11 0 2 4 11 0 11 0zm0 0c4-7 13-6 11 0-2 4-11 0-11 0z" fill="#E3EE3A" stroke="#A9B600" stroke-width="1"/><text x="36" y="46" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="11" fill="#E3EE3A" transform="skewY(-22 36 46)">PP</text>`,
+    box(){ const k = ++n; return wrap(`${sh}<path d="M8 22l24-10 24 10v24L32 58 8 46z" fill="url(#bx${k})"/><path d="M8 22l24 10 24-10" fill="none" stroke="#0A0716" stroke-width="1.4" opacity=".6"/><path d="M32 32v26" stroke="#0A0716" stroke-width="1.4" opacity=".6"/><path d="M8 22l24 10v26L8 46z" fill="#000" opacity=".18"/><path d="M20 17l24 10v6l-24-10z" fill="#E3EE3A"/><path d="M44 27l-2 1v31l2-1z" fill="#C6D100"/><path d="M20 17l24 10" stroke="#fff" stroke-opacity=".6"/><path d="M5 20l27-11 27 11-27 11z" fill="url(#bl2${k})"/><path d="M18 15l25 10" stroke="#E3EE3A" stroke-width="5"/><path d="M32 9c-4-7-13-6-11 0 2 4 11 0 11 0zm0 0c4-7 13-6 11 0-2 4-11 0-11 0z" fill="#E3EE3A" stroke="#A9B600" stroke-width="1"/><text x="36" y="46" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="11" fill="#E3EE3A" transform="translate(36 46) skewY(-22) translate(-36 -46)">PP</text>`,
       G("bx" + k, [[0, "#6A4FC0"], [.6, "#3B2D6B"], [1, "#1A1233"]], 0, 0, 1, 1) + G("bl2" + k, [[0, "#8C72E0"], [1, "#4A3888"]])); },
     /* earning */
     book(){ const k = ++n; return wrap(`${sh}<rect x="8" y="12" width="40" height="40" rx="6" fill="#fff"/><rect x="8" y="12" width="40" height="11" rx="6" fill="url(#bk${k})"/><rect x="8" y="18" width="40" height="5" fill="url(#bk${k})"/><rect x="16" y="7" width="4" height="10" rx="2" fill="#10201A"/><rect x="36" y="7" width="4" height="10" rx="2" fill="#10201A"/>${[0, 1, 2, 3].map(c => [0, 1, 2].map(r => `<rect x="${13 + c * 8.5}" y="${27 + r * 8}" width="5.5" height="5" rx="1" fill="${c === 2 && r === 1 ? "#2C5FAE" : "#DCE3DF"}"/>`).join("")).join("")}<circle cx="47" cy="46" r="11" fill="#1A6B3C"/><path d="M42 46l3.5 3.5L52 43" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`, G("bk" + k, [[0, "#3E7BD4"], [1, "#1B3F7A"]])); },
@@ -6744,12 +6830,6 @@ const coin = c => `<span class="coin${c ? " " + c : ""}" aria-hidden="true">P</s
 function ptLeft(ts){ const hrs = (new Date(ts) - Date.now()) / 36e5, d = Math.ceil(hrs / 24);
   const x = hrs < 24 ? tf("ptHs", {n: Math.max(1, Math.ceil(hrs))}) : d === 1 ? t("ptD1") : tf("ptDs", {n: d});
   return {x, cls: hrs < 24 ? "pt-hot" : hrs < 72 ? "pt-warn" : "pt-ok"}; }
-function ptPill(){ if (!S.user || !S.pts) return ""; const n = ptNow().length;
-  return `<button class="ptpill" data-go="rewards" aria-label="${t("rwT")}">${coin()}${ptFmt(ptBal())}${n ? `<i>${n}</i>` : ""}</button>`; }
-function ptClaimBar(){ if (!S.user) return ""; const r = ptNow(); if (!r.length) return ""; const sum = r.reduce((a, x) => a + +x.pts, 0);
-  return `<button class="ptbar" data-go="rewards">${coin("md")}<span class="t"><b>${esc(tf("ptToClaim", {p: ptFmt(sum)}))}</b><span>${r.length === 1 ? t("ptN1") : tf("ptN", {n: r.length})} · ${esc(tf("ptFirst", {x: ptLeft(r[0].expires_at).x}))}</span></span><span class="btn">${t("ptClaim")}</span></button>`; }
-function ptMeCard(){ if (!S.user || !S.pts) return ""; const n = ptNow().length;
-  return `<button class="ptme" data-go="rewards">${coin("md")}<span class="tn-b"><b>${t("rwT")}</b><span class="note">${esc(tf("ptMeS", {p: ptFmt(ptBal()), x: money(ptBal() / PT_USD)}))}</span></span>${n ? `<span class="gt">${esc(tf("ptMeGo", {n}))}</span>` : `<span class="tn-go">→</span>`}</button>`; }
 function ptRowText(r){ const d = r.data || {}, at = d.at ? new Date(d.at) : null, when = at ? `${fmtDay(at)} ${fmtTime(at)}` : "";
   switch (r.kind){
     case "play": return d.posted && d.host ? ["post", t("rkPost"), [d.club, when].filter(Boolean).join(" · ")] : d.host ? ["book", t("rkBook"), [d.club, when].filter(Boolean).join(" · ")] : ["match", t("rkJoin"), [d.club, when].filter(Boolean).join(" · ")];
@@ -6765,38 +6845,11 @@ function ptRowText(r){ const d = r.data || {}, at = d.at ? new Date(d.at) : null
 function ptRow(r, old){ const [ic, a, b] = ptRowText(r), hd = !old && ptHeld(r), L = old ? null : ptLeft(hd ? r.available_at : r.expires_at);
   return `<div class="ptrw${old ? " old" : ""}"><span class="ic">${icK(ic)}</span><span class="tx"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span><span class="pts">+${ptFmt(r.pts)}<small class="${old ? "" : hd ? "pt-warn" : L.cls}">${old ? t("ptExpired") : hd ? "⏳ " + esc(tf("ptHeld", {x: L.x})) : esc(tf("ptLeft", {x: L.x}))}</small></span></div>`; }
 
-V.rewards = () => { if (!S.user) return V.auth(); const P = S.pts, R = ptReady(), sum = ptNow().reduce((a, x) => a + +x.pts, 0), bal = ptBal(), tab = S.ptTab || "earn";
-  const ea = (e, a, v, s, cls) => `<div class="ptea${cls ? " " + cls : ""}"><span class="e">${icK(e)}</span><div><b>${a}</b><span>${v}</span>${s ? ` <small>${s}</small>` : ""}</div></div>`;
-  const done = S.ptDone ? `<div class="ptdim" data-ptdim><div class="ptdone" role="dialog" aria-modal="true"><div class="burst">${coin("big")}</div>
-      <div class="plus">+${ptFmt(S.ptDone.added)}<small> ${t("ptPts").toUpperCase()}</small></div><span class="note">${t("ptAdded")}</span>
-      <div class="nb"><div><small>${t("ptBalance")}</small><b>${ptFmt(S.ptDone.bal)}</b></div><div style="text-align:end"><small>${t("ptWorthS")}</small><b style="color:#1A6B3C">${money(S.ptDone.bal / PT_USD)}</b></div></div>
-      <button class="ptcta" data-ptwallet>${t("ptOpenW")}</button><button class="ghost" data-ptdone>${t("ptDoneB")}</button></div></div>` : "";
-  if (tab === "spend") return `<main>${backBar(t("rwT"), "me")}
-   <div class="pthero">${coin("big")}<div class="n">${ptFmt(bal)}<small>${t("ptPts").toUpperCase()}</small></div><div class="v">${tf("ptWorth", {x: `<b>${money(bal / PT_USD)}</b>`})}</div></div>
-   <div class="pttabs">${[["earn", "ptEarnT"], ["spend", "ptSpendT"]].map(([k, l]) => `<button data-pttab="${k}" aria-pressed="${tab === k}">${t(l)}</button>`).join("")}</div>
-   ${ptSpend()}</main>${nav("me")}${ptOpenHtml()}`;
-  return `<main>${backBar(t("rwT"), "me")}
-   <div class="pthero">${coin("big")}<div class="n">${ptFmt(bal)}<small>${t("ptPts").toUpperCase()}</small></div><div class="v">${tf("ptWorth", {x: `<b>${money(bal / PT_USD)}</b>`})}</div></div>
-   <div class="pttabs">${[["earn", "ptEarnT"], ["spend", "ptSpendT"]].map(([k, l]) => `<button data-pttab="${k}" aria-pressed="${tab === k}">${t(l)}</button>`).join("")}</div>
-   <h2>${t("ptReady")}</h2>
-   ${P ? (R.length ? `<div style="display:flex;flex-direction:column;gap:9px">${R.map(r => ptRow(r)).join("")}</div>
-     ${sum ? `<button class="ptcta" data-ptclaim>${coin()}${esc(tf("ptClaimAll", {p: ptFmt(sum)}))}</button>` : ""}${R.some(ptHeld) ? `<span class="note">⏳ ${t("ptHeldN")}</span>` : ""}` : `<div class="card note">${t("rwNone")}</div>`) : `<div class="card note">…</div>`}
-   <span class="note" style="text-align:center">${t("ptExpNote")}</span>
-   <h2>${t("ptWays")}</h2>
-   <div class="ptgrid">${ea("book", t("ptEClubB"), "+50")}${ea("match", t("ptEClubJ"), "+30")}${ea("score", t("ptEClubS"), "+20")}${ea("post", t("ptEPostD"), "+8", t("ptEDaily"))}
-    ${ea("pjoin", t("ptEPostJ"), "+5", t("ptEDaily"))}${ea("trophy", t("ptETour"), "+200")}${ea("league", t("ptELeague"), "+300")}${ea("friend", t("ptEFriend"), "+100", t("ptEFriendS2"))}${ea("share", t("ptEShare"), "+10", t("ptEShareS"))}
-    ${ea("crown", t("ptELb"), t("ptELbV"), "", "wide")}${ea("flame", t("ptEStreak"), t("ptEStreakV"), "", "wide gold")}</div>
-   <span class="note" style="text-align:center">${t("ptEDay")} · ${t("ptHow4")}</span>
-   <h2>${t("ptHow")}</h2>
-   <div style="display:flex;flex-direction:column;gap:9px">${[["1", "ptHow1", "ptHow1s"], ["2", "ptHow2", "ptHow2s"], ["3", "ptHow3", "ptHow3s"]].map(([n, a, b]) => `<div class="ptrw"><span class="ic">${n}</span><span class="tx"><b>${t(a)}</b><small>${t(b)}</small></span></div>`).join("")}</div>
-   ${P && P.expired && P.expired.length ? `<h2>${t("ptExpired")}</h2><div style="display:flex;flex-direction:column;gap:9px">${P.expired.map(r => ptRow(r, true)).join("")}</div>` : ""}
-  </main>${nav("me")}${done}`; };
-
 /* top-ups are always PlayPal points (+10%); history mixes club money and points */
 V.wallet = () => { if (!S.user) return V.auth(); const w = S.wallet || {clubs: [], tx: []}, f = S.wf || (S.wf = {club: (S.clubs[0] || {}).id, amt: 20, pay: "cash", ref: ""});
   const club = S.clubs.find(c => c.id === f.club) || {}, rate = +club.usd_syp_rate || 0, pb = ptBal(), cm = wTotal() - pb / PT_USD, amt = +f.amt || 0, get = Math.round(amt * PT_TOP);
   const kind = x => x.kind === "topup" ? t("kTopup") : x.kind === "charge" ? t("kCharge") : x.kind === "refund" ? t("kRefund") : t("kAdjust");
-  const pkind = x => x.kind === "claim" ? t("kPClaim") : x.kind === "topup" ? t("kPTop") : x.kind === "spend" ? t("kPSpend") : x.kind === "refund" ? t("kPRef") : t("kPAdj");
+  const pkind = x => x.kind === "claim" ? t("kPClaim") : x.kind === "topup" ? t("kPTop") : x.kind === "spend" ? t("kPSpend") : x.kind === "refund" ? t("kPRef") : x.note === "Box prize" ? t("ptBoxT") : String(x.note || "").startsWith("PlayPal Pass") ? "PlayPal Pass" : t("kPAdj");
   const rows = [...(w.tx || []).map(x => ({at: x.created_at, html: `<div class="wtx-r${x.status !== "ok" ? " " + x.status : ""}"><div><b>${kind(x)}${x.booking_no ? ` · #${x.booking_no}` : ""}</b><small>${esc(x.club)} · ${esc(fmtDay(new Date(x.created_at)))}${x.status === "pending" ? " · " + t("sPend") : x.status === "rejected" ? " · " + t("sRej") : ""}</small></div><span class="${+x.amount >= 0 ? "up" : "down"}">${+x.amount >= 0 ? "+" : "−"}${money(Math.abs(+x.amount))}</span></div>`})),
     ...(((S.pts && S.pts.tx) || [])).map(x => ({at: x.created_at, html: `<div class="wtx-r"><div><b>${pkind(x)}${x.booking_no ? ` · #${x.booking_no}` : ""}</b><small>${x.club ? esc(x.club) + " · " : ""}${esc(fmtDay(new Date(x.created_at)))}${x.kind === "topup" && x.usd ? " · " + money(+x.usd) : ""}</small></div><span class="${+x.pts >= 0 ? "up" : "down"}">${+x.pts >= 0 ? "+" : "−"}${ptFmt(Math.abs(+x.pts))} ${t("ptPts")}</span></div>`}))]
     .sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 40);
@@ -6828,9 +6881,10 @@ function ptSpend(){ const sh = S.shop, bal = ptBal(); if (!sh) return `<div clas
   const box = sh.items.find(x => x.kind === "box" && x.active), items = sh.items.filter(x => x.kind === "item" && x.active), prizes = box ? sh.prizes.filter(p => p.box === box.id) : [];
   const fees = S.myFees || {t: [], l: []}, usedBox = +sh.boxes_today > 0;
   const code = S.ptCode && new Date(S.ptCode.expires_at) > new Date() ? S.ptCode : null;
-  return `${box ? `<div class="ptbox"><div class="bx-top"><span class="bx-ic">${icI(box)}</span><div><b class="nm">${esc(itName(box))}</b><div class="sub">${t("ptBoxS")}</div></div></div>
+  const disc = +sh.disc || 0, price = box ? Math.round(box.pts * (100 - disc) / 100) : 0;
+  return `${box ? `<div class="ptbox pp-cosmic"><span class="pp-sticker">${t("ppOpenIt")}</span>${ppBoxArt()}<div class="pp-bxh"><b class="nm">${esc(itName(box))}</b><div class="sub">${t("ptBoxS")}</div>${disc ? `<div class="pp-price"><span class="pp-dtag">${esc(tf("ppDisc", {n: disc}))}</span><s>${ptFmt(box.pts)}</s><b>${ptFmt(price)} ${t("ptPts")}</b></div>` : ""}</div>
       <div class="ptodds"><small style="color:#cbbff5;font-weight:700">${t("ptBoxOdds")}</small>${prizes.map(p => `<div><span class="tr t-${p.tier}"></span><span style="display:flex;align-items:center">${icP(p)}${esc(przName(p))}</span><b>${p.chance}%</b></div>`).join("")}</div>
-      <button class="ptcta" data-ptbox="${box.id}"${bal < box.pts || usedBox ? " disabled" : ""}>${coin()}${usedBox ? t("ptBoxDay") : bal < box.pts ? esc(tf("ptNeed", {p: ptFmt(box.pts - bal)})) : esc(tf("ptBoxOpen", {p: ptFmt(box.pts)}))}</button>
+      <button class="ptcta" data-ptbox="${box.id}"${bal < price || usedBox ? " disabled" : ""}>${coin()}${usedBox ? t("ptBoxDay") : bal < price ? esc(tf("ptNeed", {p: ptFmt(price - bal)})) : esc(tf("ptBoxOpen", {p: ptFmt(price)}))}</button>
       <span class="sub" style="text-align:center">${t("ptBoxDay")}</span></div>` : ""}
    <h2>${t("ptShopT")}</h2><span class="note" style="margin-top:-8px">${t("ptShopS")}</span>
    <div class="ptshop">${items.map(x => { const out = x.stock != null && x.stock <= 0, lack = bal < x.pts, sure = S.ptSure === x.id;
@@ -6842,12 +6896,12 @@ function ptSpend(){ const sh = S.shop, bal = ptBal(); if (!sh) return `<div clas
      ${fees.t.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}${f.cat ? " · " + esc(f.cat) : ""}</b><small>${esc(tf("ptFeeHalf", {x: money(+f.half)}))}</small></span><button data-pttfee="${f.id}"${bal < Math.ceil(f.half * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.half * PT_USD))}))}</button></div>`).join("")}
      ${fees.l.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}</b><small>${esc(tf("ptFeeTeam", {x: money(+f.fee)}))}</small></span><button data-ptlfee="${f.id}"${bal < Math.ceil(f.fee * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.fee * PT_USD))}))}</button></div>`).join("")}</div>` : ""}
    <h2>${t("ptBookT")}</h2><span class="note" style="margin-top:-8px">${t("ptBookS")}</span>
-   ${sh.orders.length ? `<h2>${t("ptOrdT")}</h2><div class="card wtx">${sh.orders.map(o => `<div class="wtx-r"><div><b>${esc(o.label)}</b><small>${esc(fmtDay(new Date(o.created_at)))} · ${o.status === "waiting" ? t("ptOrdWait") : o.status === "handed" ? t("ptOrdHand") : o.status === "done" ? t("ptOrdDone") : t("ptOrdCanc")}</small></div><span class="down">−${ptFmt(o.pts)}</span></div>`).join("")}</div>` : ""}`; }
+   ${sh.orders.length ? `<h2>${t("ptOrdT")}</h2><div class="card wtx">${sh.orders.map(o => `<div class="wtx-r"><div><b>${esc(o.label)}</b><small>${esc(fmtDay(new Date(o.created_at)))} · ${o.status === "waiting" ? t("ptOrdWait") : o.status === "handed" ? t("ptOrdHand") : o.status === "done" ? t("ptOrdDone") : t("ptOrdCanc")}</small></div>${+o.pts ? `<span class="down">−${ptFmt(o.pts)}</span>` : `<span class="up">${t("ppOrdPass")}</span>`}</div>`).join("")}</div>` : ""}`; }
 function ptReelTiles(win){ const P = ((S.shop && S.shop.prizes) || []).filter(p => p.box === (S.ptOpen && S.ptOpen.box)); const tot = P.reduce((a, p) => a + +p.chance, 0) || 1;
   const pick = () => { let r = Math.random() * tot; for (const p of P){ r -= +p.chance; if (r < 0) return p; } return P[0]; };
   const tiles = Array.from({length: 60}, pick); tiles[52] = win; return tiles; }
 function ptOpenHtml(){ const o = S.ptOpen; if (!o) return "";
-  if (!o.prize) return `<div class="ptopen"><div class="card2"><span class="bxa">${ICN("box")}</span><b class="lbl">${t("ptBoxWait")}</b></div></div>`;
+  if (!o.prize || !o.ready) return `<div class="ptopen"><div class="pp-opening">${ppBoxArt()}<b class="lbl">${t("ptBoxWait")}</b></div></div>`;
   if (!o.shown){ const tiles = o.tiles || (o.tiles = ptReelTiles(o.prize)), off = o.off != null ? o.off : (o.off = Math.round((Math.random() - .5) * 70));
     return `<div class="ptopen"><div class="ptreel"><b class="hint">${t("ptBoxWait")}</b><div class="win"><div class="strip" id="ptstrip" data-off="${off}">${tiles.map(p => `<div class="tile t-${p.tier}"><span class="e">${icP(p)}</span><small>${esc(przName(p))}</small></div>`).join("")}</div><div class="fade"></div><div class="mk"></div></div></div></div>`; }
   const p = o.prize, c = TIER_C[p.tier] || "#9fb0a8";
@@ -6892,7 +6946,7 @@ app.addEventListener("click", async e => {
   if (d.pttab){ S.ptTab = d.pttab; S.ptSure = null; if (d.pttab === "spend") loadShop().then(() => { if (S.view === "rewards") render(); }); render(); return; }
   if (d.ptbox){ el.disabled = true; S.ptOpen = {}; render(); const t0 = Date.now(); const r = await sb.rpc("box_open", {p_box: +d.ptbox});
     if (r.error){ S.ptOpen = null; render(); toast(errMsg(r.error)); return; }
-    S.ptOpen = Object.assign({box: +d.ptbox, rolling: true}, r.data); render(); ptSpin(); return; }
+    await new Promise(z => setTimeout(z, Math.max(0, 1500 - (Date.now() - t0)))); S.ptOpen = Object.assign({box: +d.ptbox, rolling: true, ready: true}, r.data); render(); ptSpin(); return; }
   if (d.ptopenx != null){ if (el.classList.contains("ptopen") && e.target !== el) return; S.ptOpen = null; render(); return; }
   if (d.ptbuy){ const id = +d.ptbuy; if (S.ptSure !== id){ S.ptSure = id; render(); return; } S.ptSure = null; el.disabled = true;
     const r = await sb.rpc("shop_buy", {p_item: id}); if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } toast(t("ptBought")); await Promise.all([loadShop(), loadPoints()]); render(); return; }
@@ -6910,7 +6964,7 @@ app.addEventListener("click", async e => {
 });
 
 /* admin: monthly settle-up with each club */
-function admPoints(){ return admPtWatch() + admSettle(); }
+function admPoints(){ return admPass() + admPtWatch() + admSettle(); }
 function admSettle(){ const m = S.admPtM || 0, D = S.admPt && S.admPt[m];
   if (!D){ if (!S.admPtLoading){ S.admPtLoading = true; const dd = new Date(); dd.setDate(1); dd.setMonth(dd.getMonth() - m);
       sb.rpc("admin_points_month", {p_month: dd.toISOString().slice(0, 10)}).then(r => { S.admPtLoading = false; (S.admPt || (S.admPt = {}))[m] = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => { S.admPtLoading = false; }); }
@@ -6939,6 +6993,216 @@ app.addEventListener("click", async e => {
   if (d.admptm != null){ S.admPtM = +d.admptm; render(); return; }
 });
 function ptShare(bid){ if (!S.user || !bid) return; sb.rpc("points_share", {p_booking: bid}).then(r => { if (r && r.data > 0){ toast(t("ptShared")); loadPoints().then(() => { if (S.view === "home" || S.view === "rewards") render(true); }); } }).catch(() => {}); }
+/* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
+Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} club matches", ppToGo1:"{x} XP to go · about 1 club match",
+  ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
+  ppCollectAll:"Collect {n} rewards", ppCollect1:"Collect your reward", ppCollect:"Collect", ppPickC:"Pick a colour:", ppBlack:"Black", ppWhite:"White", ppDone:"Collected", ppLvlXp:"Level {n} · {x} XP",
+  ppFinT:"LEVEL 20 · THE RACKET", ppFinS:"Babolat Viper Soft Juan Lebrón 3.0 · first 3 players only", ppFinLeft:"{n} of 3 left", ppFinGone:"All 3 won · level 20 still gets the Season trophy",
+  ppQT:"THIS WEEK'S QUESTS", ppQReset:"Resets Monday", ppQ1:"Club match + desk check-in", ppQ2:"Enter 3 scores", ppQDone:"Done ✓",
+  ppFeed:"Recent XP", ppFeedNone:"Play a match to start your road.", ppWays:"Ways to earn XP", ppCap:"Up to 1,500 XP a week from matches, scores, invites and shares.",
+  ppHowT:"How the Pass works", ppHow1:"Play and get XP right away", ppHow1s:"Nothing to claim: XP lands by itself", ppHow2:"Climb the road", ppHow2s:"Each level needs 30 XP more · level 20 = 7,700 XP",
+  ppHow3:"Collect your rewards", ppHow3s:"Points, looks, box discounts and real PlayPal merch", ppFree:"FREE",
+  ppOver:"{s} is over. Collect what you reached before {d}.", ppNone:"The next season starts soon.",
+  ppGotT:"Collected!", ppGotPts:"+{p} points added to your wallet", ppGotItem:"Pick it up at the next PlayPal event", ppGotRacket:"YOU WON THE RACKET!", ppGotRacketS:"Babolat Viper Soft Juan Lebrón 3.0 · we'll contact you to hand it over", ppGotTrophy:"Season trophy added to your profile",
+  ppColT:"Your colour", ppColS:"On your name and photo everywhere",
+  ppSubPts:"Added to your wallet", ppSubEmo:"Big reactions in match chat", ppSubCol:"Pick a colour for your name and photo", ppSubBadge:"Next to your name, kept forever", ppSubHolo:"Your card on Me turns rainbow",
+  ppSubFire:"Your name burns red all season", ppSubLeg:"Flames around your photo all season", ppSubDisc:"On every box you buy this season", ppSubItem:"Pick up at a PlayPal event", ppSubShirt:"Black or white · logo on the left chest", ppSubRk:"First 3 players only",
+  ppBarT:"Level {n} reached!", ppBarS:"{n} rewards waiting on your PlayPal Pass", ppBarS1:"1 reward waiting on your PlayPal Pass", ppBarNo:"PlayPal Pass · level {n} · {x} XP",
+  ppDisc:"-{n}% Pass discount", ppOpenIt:"OPEN IT!", rkQuest:"Weekly quest done", rkQuest1:"Club match + check-in", rkQuest2:"3 scores entered", ppUnlock:"unlocks in {x}",
+  ptMeS:"Level {l} · {p} pts", ptMeGo:"{n} to collect", nPtsNew:"+{p} XP for your PlayPal Pass.", nPtsHeld:"+{p} XP for your PlayPal Pass. It counts in 48 hours.", ptShared:"+10 XP for sharing.",
+  ptBoxS:"Win 1,000 or 1,500 points, merch, a free court hour, a lesson with coach Ghaith Slim or a padel racket.", ppOrdPass:"Pass reward", ppEmo:"Emotes", admPassT:"PlayPal Pass", lbTopPrize:"🎁 Top 3 this week win 500 · 300 · 200 XP"});
+Object.assign(W.ar, {ppTab:"الباس", ppLeft:"باقي {d} يوم {h} ساعة", ppLevel:"المستوى", ppNext:"الجاي: {r}", ppXp:"{a}/{b} XP", ppToGo:"باقي {x} XP · تقريباً {n} مباريات بالنادي", ppToGo1:"باقي {x} XP · تقريباً مباراة وحدة بالنادي",
+  ppMax:"خلّصت الطريق! كملت الموسم.", ppPend:"+{x} XP بالطريق · المباريات المنشورة بتنحسب بعد ٤٨ ساعة من تأكيد النتيجة",
+  ppCollectAll:"استلم {n} مكافآت", ppCollect1:"استلم مكافأتك", ppCollect:"استلم", ppPickC:"اختار اللون:", ppBlack:"أسود", ppWhite:"أبيض", ppDone:"استلمتها", ppLvlXp:"المستوى {n} · {x} XP",
+  ppFinT:"المستوى ٢٠ · المضرب", ppFinS:"Babolat Viper Soft Juan Lebrón 3.0 · لأول ٣ لاعبين بس", ppFinLeft:"باقي {n} من ٣", ppFinGone:"انربحوا الـ٣ · المستوى ٢٠ لسا إله كأس الموسم",
+  ppQT:"مهمات هالأسبوع", ppQReset:"بتتجدد يوم الاثنين", ppQ1:"مباراة بالنادي + تسجيل حضور", ppQ2:"سجّل ٣ نتائج", ppQDone:"تمّت ✓",
+  ppFeed:"آخر XP", ppFeedNone:"العب مباراة لتبلّش طريقك.", ppWays:"كيف تجمع XP", ppCap:"لحد 1,500 XP بالأسبوع من المباريات والنتائج والدعوات والمشاركة.",
+  ppHowT:"كيف بيشتغل الباس", ppHow1:"العب وخود XP فوراً", ppHow1s:"ما في شي تستلمه: الـXP بيوصل لحاله", ppHow2:"اطلع عالطريق", ppHow2s:"كل مستوى بدو ٣٠ XP زيادة · المستوى ٢٠ = 7,700 XP",
+  ppHow3:"استلم مكافآتك", ppHow3s:"نقاط، ستايلات، خصومات عالصندوق وأغراض PlayPal حقيقية", ppFree:"مجاني",
+  ppOver:"خلص {s}. استلم يلي وصلتله قبل {d}.", ppNone:"الموسم الجاي قريباً.",
+  ppGotT:"استلمت!", ppGotPts:"انضافت {p} نقطة لمحفظتك", ppGotItem:"استلمها بأول فعالية لـPlayPal", ppGotRacket:"ربحت المضرب!", ppGotRacketS:"Babolat Viper Soft Juan Lebrón 3.0 · رح نتواصل معك لنسلمك ياه", ppGotTrophy:"انضاف كأس الموسم لبروفايلك",
+  ppColT:"لونك", ppColS:"على اسمك وصورتك بكل مكان",
+  ppSubPts:"بتنضاف لمحفظتك", ppSubEmo:"ردود فعل كبيرة بمحادثة المباراة", ppSubCol:"اختار لون لاسمك وصورتك", ppSubBadge:"جنب اسمك، إلك للأبد", ppSubHolo:"بطاقتك بصفحتي بتصير قوس قزح",
+  ppSubFire:"اسمك بيولّع أحمر كل الموسم", ppSubLeg:"نار حوالين صورتك كل الموسم", ppSubDisc:"على كل صندوق بتشتريه هالموسم", ppSubItem:"بتستلمها بفعالية لـPlayPal", ppSubShirt:"أسود أو أبيض · اللوغو عاليسار", ppSubRk:"لأول ٣ لاعبين بس",
+  ppBarT:"وصلت للمستوى {n}!", ppBarS:"في {n} مكافآت ناطرينك بالباس", ppBarS1:"في مكافأة ناطرتك بالباس", ppBarNo:"باس PlayPal · المستوى {n} · {x} XP",
+  ppDisc:"خصم الباس -{n}%", ppOpenIt:"افتحه!", rkQuest:"خلّصت مهمة الأسبوع", rkQuest1:"مباراة بالنادي + تسجيل حضور", rkQuest2:"سجّلت ٣ نتائج", ppUnlock:"بتنحسب بعد {x}",
+  ptMeS:"المستوى {l} · {p} نقطة", ptMeGo:"{n} للاستلام", nPtsNew:"+{p} XP لباس PlayPal.", nPtsHeld:"+{p} XP لباس PlayPal. بتنحسب بعد ٤٨ ساعة.", ptShared:"+10 XP عالمشاركة.",
+  ptBoxS:"اربح 1,000 أو 1,500 نقطة، أغراض، ساعة ملعب مجانية، درس مع الكوتش غيث سليم أو مضرب بادل.", ppOrdPass:"مكافأة الباس", ppEmo:"إيموجيات", admPassT:"باس PlayPal", lbTopPrize:"🎁 أول ٣ هالأسبوع بياخدوا 500 · 300 · 200 XP"});
+
+async function loadPass(){ if (!S.user) return; try { const r = await sb.rpc("my_pass"); if (!r.error && r.data) S.pass = r.data; } catch (e) {} }
+const PP_COL = ["lime", "pink", "sky", "fire", "violet", "mint"], PP_HEX = {lime: "#D7E51F", pink: "#FF5FA2", sky: "#3FB6FF", fire: "#FF6A1A", violet: "#9B6BFF", mint: "#2FD39A"};
+const PP_EMO = ["GG!", "SMASH!", "VAMOS!", "REMATCH?", "LET'S GO!", "WHAT A SHOT!"];
+const ppLooks = () => (S.pass && S.pass.looks) || (S.pts && S.pts.looks) || {};
+const ppLbl = l => (lang === "ar" && l.label_ar) || l.label;
+const ppHas = n => !!(S.pass && (S.pass.claims || []).find(c => c.lvl === n));
+const ppCollectN = () => S.pts ? +S.pts.collect || 0 : 0;
+
+/* 5x7 LED dot font (same look as the PlayPal wordmark) */
+const LEDF = {S:["01111","10000","10000","01110","00001","00001","11110"], E:["11111","10000","10000","11110","10000","10000","11111"], A:["01110","10001","10001","11111","10001","10001","10001"],
+  O:["01110","10001","10001","10001","10001","10001","01110"], N:["10001","11001","10101","10011","10001","10001","10001"], " ":["00000","00000","00000","00000","00000","00000","00000"],
+  0:["01110","10001","10011","10101","11001","10001","01110"], 1:["00100","01100","00100","00100","00100","00100","01110"], 2:["01110","10001","00001","00010","00100","01000","11111"],
+  3:["11110","00001","00001","01110","00001","00001","11110"], 4:["00010","00110","01010","10010","11111","00010","00010"], 5:["11111","10000","11110","00001","00001","10001","01110"],
+  6:["00110","01000","10000","11110","10001","10001","01110"], 7:["11111","00001","00010","00100","01000","01000","01000"], 8:["01110","10001","10001","01110","10001","10001","01110"], 9:["01110","10001","10001","01111","00001","00010","01100"]};
+function ppLed(txt, sz){ const st = sz + sz * .3; let x = 0, out = "";
+  for (const ch of String(txt).toUpperCase()){ const g = LEDF[ch] || LEDF[" "];
+    g.forEach((row, r) => { for (let c = 0; c < 5; c++) if (row[c] === "1") out += `<circle cx="${(x + c * st + sz / 2).toFixed(1)}" cy="${(r * st + sz / 2).toFixed(1)}" r="${(sz / 2).toFixed(1)}"/>`; });
+    x += 6 * st; }
+  const w = x - st, h = 7 * st - sz * .3; return `<svg class="pp-led" width="${w.toFixed(0)}" height="${h.toFixed(0)}" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" aria-hidden="true" fill="#E3EE3A">${out}</svg>`; }
+
+/* icons for the road */
+const ppSvg = (b) => `<span class="icn"><svg viewBox="0 0 64 64" aria-hidden="true">${b}</svg></span>`;
+function ppIc(l){
+  if (l.kind === "pts") return ICN(l.pts >= 100 ? "coins2" : "coins1");
+  if (l.kind === "item") return ICN({1: "grip", 2: "balls", 3: "shirt", 4: "hoodie"}[l.item] || "box");
+  if (l.kind === "racket") return ICN("racket");
+  if (l.kind === "disc") return ppSvg(`<path d="M8 22l14-14h26a6 6 0 0 1 6 6v26L40 54a5 5 0 0 1-7 0L8 29a5 5 0 0 1 0-7z" fill="#9B6BFF" stroke="#2A1666" stroke-width="2.5"/><circle cx="44" cy="18" r="4" fill="#2A1666"/><text x="30" y="40" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#E3EE3A" transform="rotate(-45 30 36)">-${l.disc}%</text>`);
+  switch (l.look){
+    case "emotes": return ppSvg(`<path d="M8 14a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H28l-12 12v-12a8 8 0 0 1-8-8z" fill="#10201A" stroke="#E3EE3A" stroke-width="3"/><text x="32" y="33" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="20" fill="#E3EE3A">GG!</text>`);
+    case "color": return ppSvg(PP_COL.map((c, i) => { const a = i / 6 * Math.PI * 2 - Math.PI / 2; return `<circle cx="${(32 + 17 * Math.cos(a)).toFixed(1)}" cy="${(32 + 17 * Math.sin(a)).toFixed(1)}" r="9" fill="${PP_HEX[c]}" stroke="#10201A" stroke-width="2"/>`; }).join("") + `<circle cx="32" cy="32" r="6" fill="#fff" stroke="#10201A" stroke-width="2"/>`);
+    case "badge": return ppSvg(`<path d="M32 4l24 9v18c0 15-10 25-24 29C18 56 8 46 8 31V13z" fill="#10201A" stroke="#E3EE3A" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="22" fill="#E3EE3A">S1</text>`);
+    case "holo": return ppSvg(`<defs><linearGradient id="pph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5FA2"/><stop offset=".35" stop-color="#3FB6FF"/><stop offset=".7" stop-color="#2FD39A"/><stop offset="1" stop-color="#F7CC2A"/></linearGradient></defs><rect x="14" y="4" width="36" height="56" rx="6" fill="url(#pph)" stroke="#10201A" stroke-width="2.5"/><path d="M20 12l24 40" stroke="#fff" stroke-opacity=".6" stroke-width="5"/><circle cx="32" cy="24" r="7" fill="#fff" opacity=".85"/>`);
+    case "fire": return ICN("flame");
+    case "legend": return ppSvg(`<circle cx="32" cy="34" r="17" fill="#10201A" stroke="#FF7A1A" stroke-width="4"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M32 9c3 4 5 7 3 11h-6c-2-4 0-7 3-11z" fill="#FF7A1A" transform="rotate(${i * 45} 32 34)"/>`).join("")}<text x="32" y="40" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="15" fill="#FFD34D">TD</text>`);
+  }
+  return ICN("box"); }
+function ppSub(l){ if (l.kind === "pts") return t("ppSubPts"); if (l.kind === "disc") return t("ppSubDisc"); if (l.kind === "racket") return t("ppSubRk");
+  if (l.kind === "item") return l.opts ? t("ppSubShirt") : t("ppSubItem");
+  return t({emotes: "ppSubEmo", color: "ppSubCol", badge: "ppSubBadge", holo: "ppSubHolo", fire: "ppSubFire", legend: "ppSubLeg"}[l.look] || "ppSubItem"); }
+
+/* the Cosmic PlayPal Box (with the LED wordmark on the front) */
+let ppBoxN = 0;
+function ppBoxArt(cls){ const k = ++ppBoxN;
+  const stars = [[62,128,1.6],[84,150,1.1],[104,124,1.3],[200,128,1.2],[226,150,1.5],[240,124,1],[70,226,1.2],[232,224,1],[118,232,1],[186,230,1.3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".8"/>`).join("");
+  const sp = (x, y, s, c) => `<path class="pp-sp" d="M${x} ${y - s}l${s * .3} ${s * .7} ${s * .7} ${s * .3} ${-s * .7} ${s * .3} ${-s * .3} ${s * .7} ${-s * .3} ${-s * .7} ${-s * .7} ${-s * .3} ${s * .7} ${-s * .3}z" fill="${c}"/>`;
+  return `<svg class="pp-box${cls ? " " + cls : ""}" viewBox="0 0 300 270" role="img" aria-label="PlayPal Box"><defs>
+   <linearGradient id="cf${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B3FD1"/><stop offset=".6" stop-color="#3A1F86"/><stop offset="1" stop-color="#1A0F45"/></linearGradient>
+   <linearGradient id="ct${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E66F0"/><stop offset="1" stop-color="#4C2BA8"/></linearGradient>
+   <radialGradient id="cg${k}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#B98CFF" stop-opacity=".6"/><stop offset="1" stop-color="#B98CFF" stop-opacity="0"/></radialGradient>
+   <radialGradient id="bm${k}" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#F4FFB0" stop-opacity=".95"/><stop offset=".5" stop-color="#E3EE3A" stop-opacity=".35"/><stop offset="1" stop-color="#E3EE3A" stop-opacity="0"/></radialGradient></defs>
+   <ellipse cx="150" cy="140" rx="150" ry="120" fill="url(#cg${k})"/><path class="pp-beam" d="M150 116L40 -40h220z" fill="url(#bm${k})"/>
+   <ellipse cx="150" cy="248" rx="112" ry="14" fill="#000" opacity=".45"/>
+   <g class="pp-body"><path d="M40 110h220v120c0 6-4 10-10 10H50c-6 0-10-4-10-10z" fill="url(#cf${k})"/><path d="M150 110v54M150 210v30" stroke="#E3EE3A" stroke-width="14"/>${stars}
+   <text x="70" y="148" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="900" font-size="26" fill="#E3EE3A" transform="rotate(-12 70 148)">?</text><text x="232" y="150" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="900" font-size="24" fill="#fff" transform="rotate(12 232 150)">?</text>
+   <rect x="64" y="164" width="172" height="46" rx="9" fill="#05070A" stroke="#E3EE3A" stroke-width="2.5"/><image href="playpal-word.png" x="70" y="169" width="160" height="36" preserveAspectRatio="xMidYMid meet"/></g>
+   <g class="pp-lid"><path d="M30 82h240v34H30z" fill="url(#ct${k})" stroke="#2A1666" stroke-width="2"/><path d="M150 82v34" stroke="#E3EE3A" stroke-width="16"/>
+   <path d="M150 82c-22-40-62-36-52-10 8 18 52 10 52 10zm0 0c22-40 62-36 52-10-8 18-52 10-52 10z" fill="#E3EE3A" stroke="#9EAA00" stroke-width="2"/><circle cx="150" cy="82" r="10" fill="#C6D100"/>
+   <g transform="translate(196 92) rotate(18)"><path d="M0 0h40l8 10-8 10H0z" fill="#10201A" stroke="#E3EE3A" stroke-width="1.5"/><text x="22" y="14" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="900" font-size="11" fill="#E3EE3A">PLAYPAL</text></g></g>
+   ${sp(36, 58, 12, "#E3EE3A")}${sp(266, 54, 9, "#fff")}${sp(276, 170, 7, "#E3EE3A")}${sp(22, 190, 6, "#fff")}</svg>`; }
+
+/* padel-ball node */
+function ppBall(st, label, size){ const fill = st === "done" ? "pp-bd" : st === "lock" ? "pp-bg" : "pp-bl", ink = st === "done" || st === "lock" ? "#fff" : "#10201A";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="33" r="27" fill="#000" opacity=".22"/><circle cx="30" cy="30" r="27" fill="url(#${fill})"/><path d="M5 22c12 2 15 14 9 30M55 38c-12-2-15-14-9-30" stroke="#fff" stroke-width="2.6" fill="none" opacity=".85"/><text x="30" y="38" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="900" font-size="${label.length > 1 ? 22 : 24}" fill="${ink}">${label}</text></svg>`; }
+
+function ppRoad(P){ const L = P.levels || [], lv = +P.lvl || 0, can = P.season && P.season.collect, rowH = 104, top = 56, H = top + L.length * rowH;
+  const xs = [50, 74, 80, 62, 38, 22, 26, 48, 72, 80, 64, 40, 22, 24, 46, 70, 80, 66, 42, 50];
+  const pts = L.map((l, i) => [xs[i % 20], top + i * rowH]);
+  let d = `M${pts[0][0]} 0`, prev = [pts[0][0], 0];
+  for (const [x, y] of pts.concat([[50, H]])){ const my = (prev[1] + y) / 2; d += ` C${prev[0]} ${my} ${x} ${my} ${x} ${y}`; prev = [x, y]; }
+  const doneH = lv >= 20 ? H : lv > 0 ? top + (lv - 1) * rowH + rowH * ((+P.xp - P.cur) / Math.max(1, (P.next || P.cur) - P.cur)) : top * Math.min(1, (+P.xp || 0) / 100);
+  const nodes = L.map((l, i) => { const [x, y] = pts[i], got = (P.claims || []).find(c => c.lvl === l.lvl), reached = l.lvl <= lv;
+    const st = got ? "done" : reached ? "ready" : l.lvl === lv + 1 ? "now" : "lock", size = st === "ready" || st === "now" ? 64 : 52, right = x <= 50;
+    let act = "";
+    if (st === "ready" && can) act = l.opts ? `<span class="pp-opts"><small>${t("ppPickC")}</small>${l.opts.map(o => `<button class="pp-go ${o}" data-ppc="${l.lvl}|${o}">${t(o === "black" ? "ppBlack" : "ppWhite")}</button>`).join("")}</span>` : `<button class="pp-go" data-ppc="${l.lvl}">${t("ppCollect")}</button>`;
+    else if (st === "done") act = `<small class="pp-ok">✓ ${t("ppDone")}${got.opt === "racket" ? " · 🏆" : got.opt && got.opt !== "trophy" ? " · " + t(got.opt === "black" ? "ppBlack" : "ppWhite") : ""}</small>`;
+    else act = `<small>${esc(tf("ppLvlXp", {n: l.lvl, x: ptFmt(l.need)}))}</small>`;
+    return `<div class="pp-node ${st}" style="left:${x}%;top:${y}px" data-lvl="${l.lvl}">${ppBall(st, st === "done" ? "✓" : String(l.lvl), size)}</div>
+     <div class="pp-lab ${st}${right ? " r" : " l"}${l.kind === "racket" ? " rk" : ""}" style="${right ? `left:calc(${x}% + ${size / 2 + 8}px)` : `right:calc(${100 - x}% + ${size / 2 + 8}px)`};top:${y}px"><span class="pp-ic">${ppIc(l)}</span><span class="pp-lt"><b>${esc(ppLbl(l))}</b><span class="pp-sb">${esc(ppSub(l))}</span>${act}</span></div>`; }).join("");
+  return `<div class="pp-road" style="height:${H + 20}px"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pp-bl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F7FF9A"/><stop offset=".55" stop-color="#DCEB2A"/><stop offset="1" stop-color="#9DAE00"/></radialGradient><radialGradient id="pp-bg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#7C8A84"/><stop offset="1" stop-color="#3A4741"/></radialGradient><radialGradient id="pp-bd" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#4BD38A"/><stop offset="1" stop-color="#14673A"/></radialGradient><clipPath id="pp-clip"><rect x="0" y="0" width="100" height="${doneH.toFixed(0)}"/></clipPath></defs></svg>
+    <svg class="pp-path" viewBox="0 0 100 ${H + 20}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--pp-court)" stroke-width="30" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#E3EE3A" stroke-width="30" stroke-linecap="round" vector-effect="non-scaling-stroke" clip-path="url(#pp-clip)" opacity=".35"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/></svg>${nodes}</div>`; }
+
+function ppFeedRow(r){ const hd = r.available_at && new Date(r.available_at) > new Date(), d = r.data || {};
+  const [ic, a, b] = r.kind === "quest" ? ["trophy", t("rkQuest"), t(+d.q === 2 ? "rkQuest2" : "rkQuest1")] : ptRowText(r);
+  return `<div class="ptrw"><span class="ic">${icK(ic)}</span><span class="tx"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span><span class="pts">+${ptFmt(r.pts)}<small class="${hd ? "pt-warn" : "pp-xp"}">${hd ? "⏳ " + esc(tf("ppUnlock", {x: ptLeft(r.available_at).x})) : "XP"}</small></span></div>`; }
+
+function ppPassTab(){ const P = S.pass; if (!P) return `<div class="card note">…</div>`;
+  const s = P.season; if (!s) return `<div class="card note">${t("ppNone")}</div>`;
+  const L = P.levels || [], lv = +P.lvl || 0, nxt = L.find(l => l.lvl === lv + 1), ms = new Date(s.ends_at) - Date.now(), dd = Math.max(0, Math.floor(ms / 864e5)), hh = Math.max(0, Math.floor(ms % 864e5 / 36e5));
+  const span = P.next ? P.next - P.cur : 1, inLv = P.next ? +P.xp - P.cur : span, pct = Math.max(0, Math.min(100, inLv / span * 100)), rem = P.next ? P.next - P.xp : 0, nm = Math.max(1, Math.ceil(rem / 50));
+  const ready = L.filter(l => l.lvl <= lv && !ppHas(l.lvl)), easy = ready.filter(l => !l.opts);
+  const sName = (lang === "ar" && s.name_ar) || s.name, num = String(s.id);
+  const head = `<div class="pp-head"><div class="between">${ppLed("SEASON " + num, 3)}<span class="pp-left">${s.open ? esc(tf("ppLeft", {d: dd, h: String(hh).padStart(2, "0")})) : esc(sName)}</span></div>
+    <div class="pp-lvrow"><div class="pp-lvbox"><small>${t("ppLevel")}</small><b>${String(lv).padStart(2, "0")}</b></div>
+     <div class="pp-prog"><div class="between"><span>${nxt ? esc(tf("ppNext", {r: ppLbl(nxt)})) : esc(t("ppMax"))}</span><b>${P.next ? esc(tf("ppXp", {a: ptFmt(inLv), b: ptFmt(span)})) : ptFmt(P.xp) + " XP"}</b></div>
+      <div class="pp-bar"><i style="width:${pct.toFixed(1)}%"></i></div><small>${P.next ? esc(tf(nm === 1 ? "ppToGo1" : "ppToGo", {x: ptFmt(rem), n: nm})) : ""}</small></div></div>
+    ${+P.pend ? `<small class="pp-pend">⏳ ${esc(tf("ppPend", {x: ptFmt(P.pend)}))}</small>` : ""}</div>`;
+  const over = !s.open ? `<div class="card note">${esc(tf("ppOver", {s: sName, d: fmtDay(new Date(new Date(s.ends_at).getTime() + 7 * 864e5))}))}</div>` : "";
+  const coll = ready.length && s.collect ? `<button class="ptcta pp-all" data-ppall${easy.length ? "" : " disabled"}>${ICN("box")}${esc(ready.length === 1 ? t("ppCollect1") : tf("ppCollectAll", {n: ready.length}))}</button>` : "";
+  const left = +P.racket_left;
+  const fin = `<div class="pp-fin"><span class="pp-fin-rk">${ICN("racket")}</span><div><b>${t("ppFinT")}</b><small>${t("ppFinS")}</small></div><span class="pp-fin-n">${left > 0 ? esc(tf("ppFinLeft", {n: left})) : esc(t("ppFinGone"))}</span></div>`;
+  const lk = P.looks || {};
+  const col = lk.color_ok ? `<div class="card pp-col"><div><b>${t("ppColT")}</b><span class="note">${t("ppColS")}</span></div><div class="pp-cols">${PP_COL.map(c => `<button data-ppcol="${c}" aria-pressed="${lk.color === c}" style="--c:${PP_HEX[c]}" aria-label="${c}"></button>`).join("")}</div></div>` : "";
+  const Q = P.quests || [];
+  const quests = `<div class="card pp-q"><div class="between"><b class="pp-qt">${t("ppQT")}</b><small class="note">${t("ppQReset")}</small></div>${Q.map(q => `<div class="pp-qr${q.n >= q.goal ? " done" : ""}"><span class="pp-qn">${q.n}/${q.goal}</span><b>${t(q.k === 1 ? "ppQ1" : "ppQ2")}</b><span class="pp-qx">${q.n >= q.goal ? t("ppQDone") : "+" + q.xp + " XP"}</span></div>`).join("")}</div>`;
+  const ea = (e, a, v, sx, cls) => `<div class="ptea${cls ? " " + cls : ""}"><span class="e">${icK(e)}</span><div><b>${a}</b><span>${v}</span>${sx ? ` <small>${sx}</small>` : ""}</div></div>`;
+  const ways = `<h2>${t("ppWays")}</h2><div class="ptgrid">${ea("book", t("ptEClubB"), "+50 XP")}${ea("match", t("ptEClubJ"), "+30 XP")}${ea("score", t("ptEClubS"), "+20 XP")}${ea("post", t("ptEPostD"), "+8 XP", t("ptEDaily"))}
+    ${ea("pjoin", t("ptEPostJ"), "+5 XP", t("ptEDaily"))}${ea("trophy", t("ptETour"), "+200 XP")}${ea("league", t("ptELeague"), "+300 XP")}${ea("friend", t("ptEFriend"), "+100 XP", t("ptEFriendS2"))}${ea("share", t("ptEShare"), "+10 XP", t("ptEShareS"))}
+    ${ea("crown", t("ptELb"), "+500 · +300 · +200 XP", "", "wide")}${ea("flame", t("ptEStreak"), "+100 XP · 4 weeks", "", "wide gold")}</div><span class="note" style="text-align:center">${t("ppCap")} ${t("ptHow4")}</span>`;
+  const feed = `<h2>${t("ppFeed")}</h2>${(P.feed || []).length ? `<div style="display:flex;flex-direction:column;gap:9px">${P.feed.map(ppFeedRow).join("")}</div>` : `<div class="card note">${t("ppFeedNone")}</div>`}`;
+  const how = `<h2>${t("ppHowT")}</h2><div style="display:flex;flex-direction:column;gap:9px">${[["1", "ppHow1", "ppHow1s"], ["2", "ppHow2", "ppHow2s"], ["3", "ppHow3", "ppHow3s"]].map(([n, a, b]) => `<div class="ptrw"><span class="ic">${n}</span><span class="tx"><b>${t(a)}</b><small>${t(b)}</small></span></div>`).join("")}</div>`;
+  if (!S.ppScrolled){ S.ppScrolled = true; setTimeout(() => { const n = document.querySelector(".pp-node.ready") || document.querySelector(".pp-node.now"); if (n && +n.dataset.lvl > 2) n.scrollIntoView({block: "center", behavior: "smooth"}); }, 350); }
+  return `${head}${over}${coll}${fin}${ppRoad(P)}${coll}${col}${quests}${feed}${ways}${how}`; }
+
+function ppGotHtml(){ const g = S.ppGot; if (!g) return ""; const got = g.got || [], L = (S.pass && S.pass.levels) || [];
+  const pts = got.reduce((a, x) => a + (+x.pts || 0), 0), items = got.filter(x => x.kind === "item" || (x.kind === "racket" && x.opt === "racket")), rk = got.find(x => x.kind === "racket");
+  return `<div class="ptdim" data-ppgotx><div class="ptdone pp-got" role="dialog" aria-modal="true">
+    <div class="pp-got-ics">${got.slice(0, 8).map(x => { const l = L.find(y => y.lvl === x.lvl); return l ? `<span>${ppIc(l)}</span>` : ""; }).join("")}</div>
+    <div class="plus">${rk && rk.opt === "racket" ? t("ppGotRacket") : t("ppGotT")}</div>
+    ${rk && rk.opt === "racket" ? `<span class="note">${t("ppGotRacketS")}</span>` : ""}${rk ? `<span class="note">🏆 ${t("ppGotTrophy")}</span>` : ""}
+    ${got.length ? `<div class="pp-got-l">${got.map(x => { const l = L.find(y => y.lvl === x.lvl); return l ? `<span>✓ ${esc(ppLbl(l))}${x.opt && x.opt !== "racket" && x.opt !== "trophy" ? " · " + t(x.opt === "black" ? "ppBlack" : "ppWhite") : ""}</span>` : ""; }).join("")}</div>` : ""}
+    ${pts ? `<span class="note"><b>${esc(tf("ppGotPts", {p: ptFmt(pts)}))}</b></span>` : ""}${items.length ? `<span class="note">${t("ppGotItem")}</span>` : ""}
+    <button class="ptcta" data-ppgotx>${t("ptDoneB")}</button></div></div>`; }
+
+/* rewards page: Pass + Spend */
+V.rewards = () => { if (!S.user) return V.auth(); const bal = ptBal(), tab = S.ptTab === "spend" ? "spend" : "pass";
+  const tabs = `<div class="pttabs">${[["pass", "ppTab"], ["spend", "ptSpendT"]].map(([k, l]) => `<button data-pttab="${k}" aria-pressed="${tab === k}">${t(l)}</button>`).join("")}</div>`;
+  if (tab === "spend") return `<main>${backBar(t("rwT"), "me")}
+   <div class="pthero">${coin("big")}<div class="n">${ptFmt(bal)}<small>${t("ptPts").toUpperCase()}</small></div><div class="v">${tf("ptWorth", {x: `<b>${money(bal / PT_USD)}</b>`})}</div></div>
+   ${tabs}${ptSpend()}</main>${nav("me")}${ptOpenHtml()}`;
+  return `<main class="pp-main">${backBar(t("rwT"), "me", `<button class="ptpill" data-pttab="spend">${coin()}${ptFmt(bal)}</button>`)}${tabs}${ppPassTab()}</main>${nav("me")}${ppGotHtml()}`; };
+
+/* home + Me entry points */
+function ptPill(){ if (!S.user || !S.pts) return ""; const n = ppCollectN();
+  return `<button class="ptpill" data-go="rewards" aria-label="${t("rwT")}">${coin()}${ptFmt(ptBal())}${n ? `<i>${n}</i>` : ""}</button>`; }
+function ptClaimBar(){ if (!S.user || !S.pts) return ""; const n = ppCollectN(); if (!n) return "";
+  return `<button class="ptbar pp-bar2" data-go="rewards" data-pptab>${ICN("box")}<span class="t"><b>${esc(tf("ppBarT", {n: S.pts.lvl}))}</b><span>${esc(n === 1 ? t("ppBarS1") : tf("ppBarS", {n}))}</span></span><span class="btn">${t("ppCollect")}</span></button>`; }
+function ptMeCard(){ if (!S.user || !S.pts) return ""; const n = ppCollectN();
+  return `<button class="ptme" data-go="rewards" data-pptab>${coin("md")}<span class="tn-b"><b>PlayPal Pass</b><span class="note">${esc(tf("ptMeS", {l: +S.pts.lvl || 0, p: ptFmt(ptBal())}))}</span></span>${n ? `<span class="gt">${esc(tf("ptMeGo", {n}))}</span>` : `<span class="tn-go">→</span>`}</button>`; }
+
+/* looks next to names: colour ring, Season Legend fire frame, season badges, fire name */
+function avF(name, level, b, extra){ b = b || {}; const cls = (b.pc && PP_HEX[b.pc] ? " pp-c" : "") + (b.pl ? " pp-leg" : ""), v = b.pc && PP_HEX[b.pc] ? `--pc:${PP_HEX[b.pc]};` : "";
+  let ex = extra || ""; if (v) ex = /style="/.test(ex) ? ex.replace('style="', `style="${v}`) : `${ex} style="${v}"`;
+  return `<span class="av${cls}"${ex ? " " + ex.trim() : ""}>${esc(initials(name))}</span>`; }
+function nameBadges(b){ if (!b) return ""; const out = [];
+  if (b.t) out.push(`<i class="nbg t" title="${t("bgT")}">🏆${b.t > 1 ? b.t : ""}</i>`);
+  (b.ps || []).forEach(n => out.push(`<i class="nbg pp-s${(b.pt || []).includes(n) ? " gold" : ""}">S${n}</i>`));
+  if (b.pn) out.push(`<i class="pp-fn" aria-hidden="true"></i>`);
+  if (b.pc && PP_HEX[b.pc]) out.push(`<i class="pp-nc pc-${b.pc}" aria-hidden="true"></i>`);
+  return out.length ? `<span class="nbgs">${out.join("")}</span>` : ""; }
+
+/* match chat emotes (level 2) */
+const ppEmoBody = s => PP_EMO.includes(String(s || "").trim()) ? `<span class="pp-emo">${esc(String(s).trim())}</span>` : `<span>${esc(s)}</span>`;
+const ppEmoChips = () => ppLooks().emotes ? `<div class="pp-emos" aria-label="${t("ppEmo")}">${PP_EMO.map(x => `<button type="button" data-emo="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : "";
+
+const ppSocRefresh = () => S.user ? sb.rpc("player_social", {p_user: S.user.id}).then(r => { if (!r.error) S.mySoc = r.data; }).catch(() => {}) : null;
+/* admin: who is close to the racket */
+function admPass(){ if (S.admPass === undefined){ S.admPass = null; sb.rpc("admin_pass").then(r => { S.admPass = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  const A = S.admPass; if (!A) return ""; if (A.err) return `<div class="card"><b>${t("admPassT")}</b><span class="note">${esc(A.err)} · Run Step 92 on the SQL page.</span></div>`;
+  return `<div class="card"><h2 style="font-size:17px">🎟️ ${t("admPassT")} · ${esc(A.season || "")}</h2>
+   <span class="note">Racket winners (first 3 at level 20): ${A.rackets.length ? A.rackets.map(r => esc(r.name)).join(", ") : "none yet"}</span>
+   ${(A.top || []).map((r, i) => `<div class="between"><span>${i + 1}. ${pLink(r.id, r.name)}</span><b>Lv ${r.lvl} · ${ptFmt(r.xp)} XP</b></div>`).join("") || `<span class="note">No XP yet.</span>`}</div>`; }
+
+app.addEventListener("click", async e => {
+  const el = e.target.closest("[data-ppc],[data-ppall],[data-ppcol],[data-ppgotx],[data-emo],[data-pptab]"); if (!el) return; const d = el.dataset;
+  if ("pptab" in d){ S.ptTab = "pass"; return; }
+  if ("ppgotx" in d){ if (el.classList.contains("ptdim") && e.target !== el) return; S.ppGot = null; render(); return; }
+  if (d.ppc || "ppall" in d){ el.disabled = true; const [lv, opt] = (d.ppc || "").split("|");
+    const r = d.ppc ? await sb.rpc("pass_collect", {p_lvl: +lv, p_opt: opt || null}) : await sb.rpc("pass_collect_all");
+    if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; }
+    S.ppGot = r.data; if (S.pts) S.pts.bal = r.data.bal; try { ding(); } catch (x) {} await Promise.all([loadPass(), loadPoints(), ppSocRefresh()]); render(); return; }
+  if (d.ppcol){ const r = await sb.rpc("pass_color", {p_color: d.ppcol}); if (r.error){ toast(errMsg(r.error)); return; } if (S.pass && S.pass.looks) S.pass.looks.color = d.ppcol; await ppSocRefresh(); render(); return; }
+  if (d.emo && S.match){ el.disabled = true; const r = await sb.rpc("send_message", {p_booking: S.match.id, p_body: d.emo}); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; }
+    await chatPoll(); const mb = document.getElementById("msgs"); if (mb) mb.scrollTop = mb.scrollHeight; return; }
+});
 
 /* staff: cash top-up at the desk */
 V.mwallet = () => { if (!S.user || !S.staff.length) return V.me(); const m = S.mw || (S.mw = {phone: "", p: null, amt: ""});
@@ -7003,8 +7267,6 @@ async function loadWeek(){ if (!S.user) return; try { const [w, a] = await Promi
 const achList = a => a ? ["globetrotter", "social", "centurion", "early_bird", "warrior", "fire"].map(k => ({k, got: !!a[k]})) : [];
 
 /* avatar with a border for the player's tier; the top 10 get fire */
-function avF(name, level, b, extra){ return `<span class="av"${extra ? " " + extra : ""}>${esc(initials(name))}</span>`; }
-
 /* Home: free courts today at your home club */
 async function loadHomeFree(){ const hc = S.user && S.profile && S.profile.home_club; if (!hc || !(S.clubs || []).some(c => c.id === hc)) return; const day = nextDays(1)[0];
   try { const r = await sb.rpc("busy_slots", {p_club: hc, p_day: day}); if (!S.fDay) S.fDay = day; if (S.fDay === day) S.fBusy = Object.assign({}, S.fBusy, {[hc]: r.data || []}); S.hfReady = day; } catch (e) {} }
