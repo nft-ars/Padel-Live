@@ -2745,6 +2745,12 @@ html.scrolling .chatfab.cf-led{opacity:0;transform:translateY(12px);pointer-even
 .ptbox .bx-ic .icn{width:76px;height:76px}.ptodds .icn{width:22px;height:22px;margin-inline-end:4px}
 .ptitem .em .icn{width:64px;height:64px}.ptitem .em{align-self:center}
 .ptreel .tile .e .icn{width:56px;height:56px}.ptopen .won .icn{width:110px;height:110px}.ptopen .bxa .icn{width:120px;height:120px}
+.wpacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.wpack{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.wpack b{font:900 22px/1 var(--disp);font-style:italic}.wpack small{font-size:11px;color:var(--ink-3);font-weight:700}.wpack span{margin-top:4px;font-weight:800;font-size:13px;background:var(--bg-2,rgba(0,0,0,.05));border-radius:999px;padding:3px 10px}
+.wpack[aria-pressed=true]{border-color:#E3EE3A;box-shadow:0 0 0 2px #E3EE3A;background:#10201A;color:#fff}.wpack[aria-pressed=true] small{color:#cfd8d3}.wpack[aria-pressed=true] span{background:#E3EE3A;color:#10201A}
+.pp-tier{font-size:11px!important;text-transform:uppercase;letter-spacing:.5px}.pp-tier{background:none!important}.pp-tier.pt-common{color:#c9d3ce}.pp-tier.pt-rare{color:#6fb1ff}.pp-tier.pt-epic{color:#c99bff}.pp-tier.pt-legend{color:#ffbe45}.pp-tier.pt-jackpot{color:#ffe14f}
+.pp-oddsb{align-self:center;margin-top:4px;background:none;border:0;color:#cbbff5;font-size:12px;font-weight:700;text-decoration:underline}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -2833,6 +2839,17 @@ b:has(.pp-fn)>.plink{background:linear-gradient(90deg,#FF2D1A,#FF9A1A,#FFD34D,#F
 @keyframes ppBeam{to{opacity:1}}
 .pcard.gc.pp-holo .pc-in::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,#FF5FA2,#FFD34D,#2FD39A,#3FB6FF,#9B6BFF,#FF5FA2,#FFD34D);background-size:180% 180%;mix-blend-mode:hard-light;opacity:.55;animation:ppHolo 6s linear infinite}
 @keyframes ppHolo{0%{background-position:0 0}50%{background-position:100% 100%}100%{background-position:0 0}}
+.pp-rep{align-self:center;color:var(--red,#c0392b)!important;border-color:currentColor!important}
+.pp-repf{display:flex;flex-direction:column;gap:8px}.pp-repf textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);padding:8px;font:inherit;background:var(--card);color:var(--ink)}
+.pp-ban{background:#3a0d0d!important;color:#ffd6d6!important;border:1px solid #a33!important;font-weight:700}
+.pp-rule .ic{background:#3a0d0d!important}.pp-rule b{color:var(--red,#c0392b)}
+.adm-cheat{display:flex;flex-direction:column;gap:10px}.pp-adrep{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.pm-warn{color:#B26A00!important;font-weight:700}
+.pp-flag{flex:none;align-self:center;background:none;border:0;font-size:16px;padding:6px;opacity:.75}
+.pp-x2{border-radius:14px;padding:9px 12px;font:900 15px/1.2 var(--disp);font-style:italic;text-align:center;background:#1C0F08;color:#FF9A4A;border:1px solid #5A2410}
+.pp-x2.on{background:linear-gradient(90deg,#FF5A1F,#FFB020);color:#10201A;border:0;animation:ppX2 1.4s ease-in-out infinite alternate}
+@keyframes ppX2{to{box-shadow:0 0 18px rgba(255,140,30,.7)}}
+.pp-x2t{font-style:normal;font-weight:900;font-size:10px;background:#FF7A1A;color:#fff;border-radius:5px;padding:1px 4px;margin-inline-end:4px}
 .ptfee .bigic .icn{width:40px;height:40px}
 </style>
 </head>
@@ -2946,7 +2963,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v153";
+const VERSION = "v158";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3728,7 +3745,7 @@ V.match = () => { const m = S.match; if (!m) return V.me();
       <div class="sets"><div class="sh"><span></span><b>${t("set")} 1</b><b>${t("set")} 2</b><b>${t("set")} 3</b></div>
        <div class="sr"><span>${t("you")} + ${esc(nameOf(partner))}</span>${[0,1,2].map(i => `<input inputmode="numeric" maxlength="2" id="sa${i}" aria-label="${t("set")} ${i + 1}">`).join("")}</div>
        <div class="sr"><span>${esc(opp.map(p => p.name).join(" + "))}</span>${[0,1,2].map(i => `<input inputmode="numeric" maxlength="2" id="sb${i}" aria-label="${t("set")} ${i + 1}">`).join("")}</div></div>
-      <input type="hidden" id="r-partner" value="${partner}"><button class="cta blue" type="submit">${t("sendRes")}</button><span class="note">${t("resNote")}</span>${m.friendly ? "" : `<span class="note">${t("resSetsNote")}</span>`}</form>`;
+      <input type="hidden" id="r-partner" value="${partner}">${m.posted ? `<span class="note">${t("geoNote")}</span>` : ""}<button class="cta blue" type="submit">${t("sendRes")}</button><span class="note">${t("resNote")}</span>${m.friendly ? "" : `<span class="note">${t("resSetsNote")}</span>`}</form>`;
   } else if (!r && !ended) res = `<div class="card note">${t("resLater")}</div>`;
   else if (!r && !started) res = `<div class="card note">🎟️ ${t("resCheckin")}</div>`;
   else if (!r && !full) res = `<div class="card note">${t("resNeed4")}</div>`;
@@ -3741,7 +3758,7 @@ V.match = () => { const m = S.match; if (!m) return V.me();
     ${Array.from({length: m.open_spots}, () => `<div class="prow">${av("", 1)}<span class="note">${t("openSpot")}</span></div>`).join("")}
     ${m.split ? `<p class="note" style="margin:0">${t("splitInfo").replace("{x}", money(share))}</p>` : ""}</div>
    ${mxExtras(m)}
-   ${res}
+   ${res}${ppRepHtml(m)}
    ${rateCard(m)}
    ${m.in === false ? "" : `<h2>${t("chat")}</h2>
    <div class="card chat"><div class="msgs" id="msgs">${(S.chat || []).map(x => `<div class="msg${x.mine ? " mine" : ""}">${x.mine ? "" : `<small>${esc(x.name)}</small>`}${ppEmoBody(x.body)}<time>${esc(fmtTime(new Date(x.created_at)))}</time></div>`).join("") || `<p class="note" style="margin:0;text-align:center">${t("chatEmpty")}</p>`}</div>
@@ -4255,7 +4272,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_round: tf("nLgRound", {r: d.round, x, b: d.box, d: esc(d.until || "")}), league_result: tf("nLgResult", {n: nm}),
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
-    tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
+    tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
 const nLink = n => n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
@@ -4333,7 +4350,7 @@ Object.assign(W.ar, {pfTitle:"ملف اللاعب", pfMine:"ملفي وإحصا�
   pfFind:"ابحث عن لاعب", pfFindPh:"اكتب اسم", pfLeague:"دوري", pfNoData:"العب أكتر لتفتح"});
 Object.assign(S, {pf:null, pfId:null, pfQ:"", pfList:[]});
 async function loadProfile(id){ let r, mo, ra; if (id && S.user && id !== S.user.id) Promise.resolve(sb.rpc("log_profile_view", {p_user: id})).catch(() => {}); try { [r, mo, ra] = await Promise.all([sb.rpc("player_profile", {p_user: id || null}), Promise.resolve(sb.rpc("player_more", {p_user: id || null})).catch(() => ({})), S.rarity ? null : Promise.resolve(sb.rpc("ach_rarity")).catch(() => null)]); } catch (e) { r = {error: e}; }
-  if (r.error){ toast(errMsg(r.error)); S.pf = null; S.pfErr = true; return; } S.pfErr = false; S.pf = r.data; S.pfMore = mo && !mo.error ? mo.data : null; if (ra && !ra.error) S.rarity = ra.data; }
+  if (r.error){ toast(errMsg(r.error)); S.pf = null; S.pfErr = true; return; } S.pfErr = false; S.pf = r.data; S.pfMore = mo && !mo.error ? mo.data : null; S.pfPosted = null; if (id && S.user && id !== S.user.id) Promise.resolve(sb.rpc("posted_recent", {p_user: id})).then(x => { if (!x.error){ S.pfPosted = x.data; if (S.view === "profile") render(); } }).catch(() => {}); if (ra && !ra.error) S.rarity = ra.data; }
 const pLink = (id, name) => id ? `<button class="plink" data-profile="${id}">${esc(name)}</button>` : esc(name);
 function spark(vals){ if (!vals || vals.length < 2) return "";
   const w = 300, h = 70, mn = Math.min(...vals) - .05, mx = Math.max(...vals) + .05, x = i => i / (vals.length - 1) * w, y = v => h - (v - mn) / (mx - mn) * h;
@@ -4414,7 +4431,7 @@ V.profile = () => { if (!S.user) return V.auth(); const p = S.pf;
    ${p.biggest ? `<div class="card wide"><small>💥 ${t("pfBiggest")}</small><b>${esc(sets(p.biggest.sets))}</b><span class="note">${t("pfVs")} ${esc(p.biggest.opps || "")}</span></div>` : ""}</div>
   ${(p.levels || []).length > 1 ? `<div class="card"><div class="between"><b>${t("pfLevel")}</b><span class="note">${lvl2(p.levels[0])} → ${lvl2(p.levels[p.levels.length - 1])}</span></div>${spark(p.levels)}</div>` : ""}
   <h2>${t("pfRecent")}</h2>
-  <div class="card">${(p.recent || []).map(g => `<div class="grow ${g.won ? "w" : "l"}"><span class="res">${g.won ? "W" : "L"}</span><div style="flex:1;min-width:0"><b>${esc(sets(g.sets))}</b><span class="note">${g.mate ? `${t("pfWith")} ${esc(g.mate)} · ` : ""}${t("pfVs")} ${esc(g.opps || "")}</span><span class="note">${esc(fmtDay(new Date(g.at)))} · ${esc(g.club)}${g.kind === "league" ? ` · ${t("pfLeague")}` : g.kind === "tournament" ? ` · ${t("pfTourK")}` : ""}</span></div></div>`).join("")}</div>`}
+  <div class="card">${(p.recent || []).map(g => `<div class="grow ${g.won ? "w" : "l"}"><span class="res">${g.won ? "W" : "L"}</span><div style="flex:1;min-width:0"><b>${esc(sets(g.sets))}</b><span class="note">${g.mate ? `${t("pfWith")} ${esc(g.mate)} · ` : ""}${t("pfVs")} ${esc(g.opps || "")}</span><span class="note">${esc(fmtDay(new Date(g.at)))} · ${esc(g.club)}${g.kind === "league" ? ` · ${t("pfLeague")}` : g.kind === "tournament" ? ` · ${t("pfTourK")}` : ""}</span></div>${ppRepFlag(g)}</div>`).join("")}</div>${ppRepProfile()}`}
   <form id="pfFindF" class="card" style="display:flex;flex-direction:column;gap:8px"><b>${t("pfFind")}</b><div class="row" style="gap:8px"><input id="pf-q" value="${esc(S.pfQ)}" placeholder="${t("pfFindPh")}" style="flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px"><button class="cta blue sm" type="submit">${t("apFind")}</button></div>
    ${(S.pfList || []).map(x => `<div class="prow2"><b>${pLink(x.id, x.name)}</b>${lvChip(x.level)}</div>`).join("")}</form>
  </main>${nav("me")}`; };
@@ -5011,7 +5028,7 @@ app.addEventListener("click", async e => {
   if ("lvreq" in d){ const r = await sb.rpc("request_levelling"); if (r.error){ toast(errMsg(r.error)); return; } S.lvReq = r.data === false ? t("coachAgain") : t("coachSent"); render(); return; }
   if ("guestlv" in d && d.guestlv){ S.revealLevel = +d.guestlv; go("reveal"); return; }
   if (d.partner){ S.partner = d.partner; render(); return; }
-  if ("confres" in d){ const r = await sb.rpc("confirm_result", {p_booking: S.match.id, p_ok: d.confres === "1"}); if (r.error) toast(errMsg(r.error)); else toast("✓"); await afterAuth(true); await loadMatch(S.match.id); render(); setTimeout(celebrate, 300); return; }
+  if ("confres" in d){ const g = S.match.posted && d.confres === "1" ? await ppGeo(S.match.id) : null; const r = await sb.rpc("confirm_result", {p_booking: S.match.id, p_ok: d.confres === "1"}); if (r.error) toast(errMsg(r.error)); else if (g) ppGeoMsg(g); else toast("✓"); await afterAuth(true); await loadMatch(S.match.id); render(); setTimeout(celebrate, 300); return; }
   if (d.lvr){ S.lvRange = d.lvr; render(); return; }
   if ("split" in d && d.split !== undefined && b.closest(".card")){ S.split = d.split === "1"; render(); return; }
   if (d.joinpay){ const rf = document.getElementById("join-ref"); if (rf) S.joinRef = rf.value; S.joinPay = d.joinpay; render(); return; }
@@ -5072,8 +5089,9 @@ app.addEventListener("submit", async e => {
   if (f.id === "resF"){ const m = S.match, partner = document.getElementById("r-partner").value, me = m.players.find(p => p.me);
     const ta = [me.id, partner], tb = m.players.map(p => p.id).filter(id => !ta.includes(id)), sets = [];
     for (let i = 0; i < 3; i++){ const a = document.getElementById("sa" + i).value.trim(), bb = document.getElementById("sb" + i).value.trim(); if (a === "" && bb === "") continue; sets.push([+a || 0, +bb || 0]); }
+    const g = m.posted ? await ppGeo(m.id) : null;
     const r = await sb.rpc("report_result", {p_booking: m.id, p_team_a: ta, p_team_b: tb, p_sets: sets}); if (r.error){ toast(errMsg(r.error)); return; }
-    toast("✓"); await loadMatch(m.id); render(); return; }
+    if (g) ppGeoMsg(g); else toast("✓"); await loadMatch(m.id); render(); return; }
   if (f.id === "clubF"){ const r = await sb.rpc("staff_update_club", {p_club: S.mClub, p_about: document.getElementById("cf-about").value, p_area: document.getElementById("cf-area").value.trim(), p_maps: document.getElementById("cf-maps").value.trim(), p_phone: document.getElementById("cf-phone").value.trim(), p_photo: S.newPhoto != null ? S.newPhoto : null});
     if (r.error){ toast(errMsg(r.error)); return; } S.newPhoto = null; toast(t("saved")); await loadClubs(); render(); return; }
   if (f.id === "newClubF"){ const r = await sb.rpc("admin_create_club", {p_name: document.getElementById("nc-name").value, p_city: document.getElementById("nc-city").value, p_area: document.getElementById("nc-area").value, p_courts: document.getElementById("nc-courts").value.split(",").map(x => x.trim()).filter(Boolean)});
@@ -6308,7 +6326,7 @@ function pmSheet(){ const P = S.pm, c = S.clubs.find(x => x.id === P.club); if (
    <div class="pm-l">${t("pmType")}</div>
    <div class="chips">${chip('data-pmfr="0"', !P.fr, t("pmComp"))}${chip('data-pmfr="1"', P.fr, t("pmFr"))}</div>
    ${L != null ? `<div class="chips">${chip('data-pmany="0"', !P.any, tf("pmLv", {a: lvl2(lo), b: lvl2(hi)}))}${chip('data-pmany="1"', P.any, t("pmAny"))}</div>` : ""}
-   <p class="note pm-note">${t("pmNote")}</p>
+   <p class="note pm-note">${t("pmNote")} ${t("pmXp1h")}</p>${P.at && new Date(P.at) - Date.now() < 36e5 ? `<p class="note pm-warn">${t("pmSoon")}</p>` : ""}
    <button class="cta wide pm-cta" data-pmgo${P.at && P.court ? "" : " disabled"}>${P.busy ? "…" : P.open === 1 ? t("pmGo1") : tf("pmGo", {n: P.open})}</button></div>`; }
 /* update the Post a match sheet in place: no re-opening animation, scroll positions kept */
 function pmPaint(){ const sh = document.querySelector(".sheet"); if (!sh || !sh.querySelector(".pmx")){ render(); return; }
@@ -6690,18 +6708,19 @@ Object.assign(W.ar, {wPay:"المحفظة", wT:"محفظتي", wTotal:"الرص�
 
 async function loadWallet(){ if (!S.user) return; try { const r = await sb.rpc("my_wallet"); if (!r.error) S.wallet = r.data; } catch (e) {} }
 const wBal = clubId => { const c = S.wallet && S.wallet.clubs.find(x => x.club_id === clubId); return (c ? +c.balance : 0) + ptBal() / PT_USD; };
+const wClubM = () => S.wallet ? S.wallet.clubs.reduce((a, c) => a + +c.balance, 0) : 0;
 const wTotal = () => (S.wallet ? S.wallet.clubs.reduce((a, c) => a + +c.balance, 0) : 0) + ptBal() / PT_USD;
 
 /* the wallet option shown wherever players pay */
 function walletOpt(club, amount, cur){
   const bal = wBal(club.id), ok = bal >= amount - 0.001;
-  return `<button class="opt wopt${ok ? "" : " low"}" data-pay="wallet" aria-pressed="${cur === "wallet"}"${ok ? "" : " disabled"}><i></i><span><b>💳 ${t("wOpt")}</b><span>${esc(tf("wOptS", {c: club.name, x: money(bal)}))}${ok ? "" : ` · ${esc(tf("wLow", {x: money(amount - bal)}))}`}</span></span></button>${ok ? "" : `<button class="linkbtn" data-wtopfor="${club.id}" style="align-self:flex-start;margin-top:-4px">${t("wTopLink")} →</button>`}`;
+  return `<button class="opt wopt${ok ? "" : " low"}" data-pay="wallet" aria-pressed="${cur === "wallet"}"${ok ? "" : " disabled"}><i></i><span><b>💳 ${t("wOpt")}</b><span>${esc(tf("wOptS", {c: club.name, x: (() => { const c = S.wallet && S.wallet.clubs.find(y => y.club_id === club.id), m = c ? +c.balance : 0, pp = ptBal(); return [m > 0.001 || !pp ? money(m) : "", pp ? ptFmt(pp) + " " + t("ptPts") : ""].filter(Boolean).join(" + "); })()}))}${ok ? "" : ` · ${esc(t("wLow2"))}`}</span></span></button>${ok ? "" : `<button class="linkbtn" data-wtopfor="${club.id}" style="align-self:flex-start;margin-top:-4px">${t("wTopLink")} →</button>`}`;
 }
 const wChip = (clubId, amount, cur, attr) => { const ok = wBal(clubId) >= amount - 0.001;
-  return `<button class="chip" ${attr}="wallet" aria-pressed="${cur === "wallet"}"${ok ? "" : " disabled"}>💳 ${t("wPay")} · ${money(wBal(clubId))}</button>`; };
+  return `<button class="chip" ${attr}="wallet" aria-pressed="${cur === "wallet"}"${ok ? "" : " disabled"}>💳 ${t("wPay")}${(() => { const c = S.wallet && S.wallet.clubs.find(x => x.club_id === clubId), m = c ? +c.balance : 0, p = ptBal(); return (m > 0.001 ? " · " + money(m) : "") + (p ? " · " + ptFmt(p) + " " + t("ptPts") : ""); })()}</button>`; };
 
 function walletCard(){ if (!S.wallet || (!bookLive() && !(S.staff || []).length)) return "";
-  return `<button class="card wcard" data-go="wallet"><span class="w-ic">💳</span><span class="tn-b"><b>${t("wT")} · ${money(wTotal())}</b><span class="note">${t("wCardS")}</span></span><span class="tn-go">→</span></button>`; }
+  return `<button class="card wcard" data-go="wallet"><span class="w-ic">💳</span><span class="tn-b"><b>${t("wT")} · ${wClubM() > 0.001 ? money(wClubM()) + " · " : ""}${ptFmt(ptBal())} ${t("ptPts")}</b><span class="note">${t("wCardS")}</span></span><span class="tn-go">→</span></button>`; }
 
 /* PlayPal reward icons: hand-drawn SVG with light and shade, 64x64 */
 const ICN = (() => {
@@ -6760,7 +6779,7 @@ const ITEM_IC = {1: "grip", 2: "balls", 3: "shirt", 4: "hoodie", 5: "court", 6: 
 const PRIZE_IC = {1: "coins1", 2: "coins2", 3: "grip", 4: "balls", 5: "shirt", 6: "hoodie", 7: "court", 8: "coach", 9: "racket"};
 const icI = x => ICN(ITEM_IC[x.id]) || x.emoji, icP = x => ICN(PRIZE_IC[x.id]) || x.emoji, icK = k => ICN(k) || k;
 /* ---------- PlayPal points: rewards to claim, wallet points, top-ups +10% ---------- */
-const PT_USD = 200, PT_TOP = 220;
+const PT_USD = 200, PT_TOP = 220, PT_PACKS = [5, 10, 15, 20, 30];
 Object.assign(W.en, {ptEarnT:"Earn", ptSpendT:"Spend", ptHeld:"Unlocks in {x}", ptHeldN:"Posted matches unlock 48 hours after the score is confirmed.",
   ptBoxT:"PlayPal Box", ptBoxS:"Win merch, a free court hour, a lesson with coach Ghaith Slim or a padel racket. The rarer the prize, the bigger it is.", ptBoxOpen:"Open for {p} pts", ptBoxDay:"1 box a day", ptBoxOdds:"What's inside",
   ptBoxWait:"Opening…", ptBoxWon:"You got", ptBoxPick:"Pick it up at the next PlayPal event.", ptBoxPts:"{p} points added to your wallet.", ptShopT:"PlayPal shop", ptShopS:"Picked up at PlayPal events.",
@@ -6846,7 +6865,7 @@ function ptRow(r, old){ const [ic, a, b] = ptRowText(r), hd = !old && ptHeld(r),
   return `<div class="ptrw${old ? " old" : ""}"><span class="ic">${icK(ic)}</span><span class="tx"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span><span class="pts">+${ptFmt(r.pts)}<small class="${old ? "" : hd ? "pt-warn" : L.cls}">${old ? t("ptExpired") : hd ? "⏳ " + esc(tf("ptHeld", {x: L.x})) : esc(tf("ptLeft", {x: L.x}))}</small></span></div>`; }
 
 /* top-ups are always PlayPal points (+10%); history mixes club money and points */
-V.wallet = () => { if (!S.user) return V.auth(); const w = S.wallet || {clubs: [], tx: []}, f = S.wf || (S.wf = {club: (S.clubs[0] || {}).id, amt: 20, pay: "cash", ref: ""});
+V.wallet = () => { if (!S.user) return V.auth(); const w = S.wallet || {clubs: [], tx: []}, f = S.wf || (S.wf = {club: (S.clubs[0] || {}).id, amt: 10, pay: "cash", ref: ""});
   const club = S.clubs.find(c => c.id === f.club) || {}, rate = +club.usd_syp_rate || 0, pb = ptBal(), cm = wTotal() - pb / PT_USD, amt = +f.amt || 0, get = Math.round(amt * PT_TOP);
   const kind = x => x.kind === "topup" ? t("kTopup") : x.kind === "charge" ? t("kCharge") : x.kind === "refund" ? t("kRefund") : t("kAdjust");
   const pkind = x => x.kind === "claim" ? t("kPClaim") : x.kind === "topup" ? t("kPTop") : x.kind === "spend" ? t("kPSpend") : x.kind === "refund" ? t("kPRef") : x.note === "Box prize" ? t("ptBoxT") : String(x.note || "").startsWith("PlayPal Pass") ? "PlayPal Pass" : t("kPAdj");
@@ -6854,13 +6873,12 @@ V.wallet = () => { if (!S.user) return V.auth(); const w = S.wallet || {clubs: [
     ...(((S.pts && S.pts.tx) || [])).map(x => ({at: x.created_at, html: `<div class="wtx-r"><div><b>${pkind(x)}${x.booking_no ? ` · #${x.booking_no}` : ""}</b><small>${x.club ? esc(x.club) + " · " : ""}${esc(fmtDay(new Date(x.created_at)))}${x.kind === "topup" && x.usd ? " · " + money(+x.usd) : ""}</small></div><span class="${+x.pts >= 0 ? "up" : "down"}">${+x.pts >= 0 ? "+" : "−"}${ptFmt(Math.abs(+x.pts))} ${t("ptPts")}</span></div>`}))]
     .sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 40);
   return `<main>${backBar(t("wT"), "me")}
-   <div class="hero wsum"><span class="kick2">${t("wTotal")}</span><span class="big">${money(wTotal())}</span>
+   <div class="hero wsum"><span class="kick2">${t("wPtsOnly")}</span><span class="big">${coin("md")} ${ptFmt(pb)}</span>
     <div class="ptsplit"><div class="ptbx"><small>💳 ${t("wClub")}</small><b>${money(cm)}</b><span>${esc(w.clubs.filter(c => +c.balance).map(c => `${c.club} ${money(+c.balance)}`).join(" · ") || "–")}</span></div>
-     <button class="ptbx p" data-go="rewards"><small>${coin()} ${t("wPts")}</small><b>${ptFmt(pb)}</b><span>= ${money(pb / PT_USD)} · ${t("wAny")}</span></button></div>
+     <button class="ptbx p" data-go="rewards"><small>${coin()} ${t("wPts")}</small><b>${ptFmt(pb)}</b><span>${t("wAny")}</span></button></div>
     ${w.clubs.some(c => +c.pending) ? `<div class="wclubs">${w.clubs.filter(c => +c.pending).map(c => `<span>${esc(c.club)} <small>+${money(+c.pending)} ⏳</small></span>`).join("")}</div>` : ""}</div>
-   <section class="card twsec" id="wtop"><div class="between"><b>${t("wTop")}</b><span class="tag pend">${t("wBonus")}</span></div>
-    <span class="note">${t("wAmt")}</span><div class="chips" style="flex-wrap:wrap">${[10, 20, 50, 100].map(a => `<button class="chip" data-wfa="${a}" aria-pressed="${+f.amt === a}">$${a}</button>`).join("")}<input class="wamt" id="w-amt" inputmode="decimal" placeholder="$" value="${[10, 20, 50, 100].includes(+f.amt) ? "" : esc(f.amt)}"></div>
-    <div class="ptcalc">${coin("md")}<span>${esc(tf("wGetS", {x: money(amt), y: money(get / PT_USD)}))}<br><em>${esc(tf("wGet", {p: ptFmt(get)}))}</em></span></div>
+   <section class="card twsec" id="wtop"><b>${t("wBuyT")}</b>
+    <span class="note">${t("wBuyS")}</span><div class="wpacks">${PT_PACKS.map(a => `<button class="wpack" data-wfa="${a}" aria-pressed="${+f.amt === a}">${coin("md")}<b>${ptFmt(Math.round(a * PT_TOP))}</b><small>${t("ptPts")}</small><span>${money(a)}</span></button>`).join("")}</div>
     <span class="note">${t("wDesk")}</span>
     <div class="chips" style="flex-wrap:wrap">${S.clubs.map(c => `<button class="chip" data-wfc="${c.id}" aria-pressed="${f.club === c.id}">${esc(c.name)}</button>`).join("")}</div>
     <span class="note">${t("wHow")}</span>
@@ -6883,7 +6901,7 @@ function ptSpend(){ const sh = S.shop, bal = ptBal(); if (!sh) return `<div clas
   const code = S.ptCode && new Date(S.ptCode.expires_at) > new Date() ? S.ptCode : null;
   const disc = +sh.disc || 0, price = box ? Math.round(box.pts * (100 - disc) / 100) : 0;
   return `${box ? `<div class="ptbox pp-cosmic"><span class="pp-sticker">${t("ppOpenIt")}</span>${ppBoxArt()}<div class="pp-bxh"><b class="nm">${esc(itName(box))}</b><div class="sub">${t("ptBoxS")}</div>${disc ? `<div class="pp-price"><span class="pp-dtag">${esc(tf("ppDisc", {n: disc}))}</span><s>${ptFmt(box.pts)}</s><b>${ptFmt(price)} ${t("ptPts")}</b></div>` : ""}</div>
-      <div class="ptodds"><small style="color:#cbbff5;font-weight:700">${t("ptBoxOdds")}</small>${prizes.map(p => `<div><span class="tr t-${p.tier}"></span><span style="display:flex;align-items:center">${icP(p)}${esc(przName(p))}</span><b>${p.chance}%</b></div>`).join("")}</div>
+      <div class="ptodds"><small style="color:#cbbff5;font-weight:700">${t("ptBoxOdds")}</small>${prizes.map(p => `<div><span class="tr t-${p.tier}"></span><span style="display:flex;align-items:center">${icP(p)}${esc(przName(p))}</span><b class="pp-tier pt-${p.tier}">${S.ptOdds ? p.chance + "%" : t("tr_" + p.tier)}</b></div>`).join("")}<button class="pp-oddsb" data-ptodds>${t(S.ptOdds ? "ptOddsHide" : "ptOddsShow")}</button></div>
       <button class="ptcta" data-ptbox="${box.id}"${bal < price || usedBox ? " disabled" : ""}>${coin()}${usedBox ? t("ptBoxDay") : bal < price ? esc(tf("ptNeed", {p: ptFmt(price - bal)})) : esc(tf("ptBoxOpen", {p: ptFmt(price)}))}</button>
       <span class="sub" style="text-align:center">${t("ptBoxDay")}</span></div>` : ""}
    <h2>${t("ptShopT")}</h2><span class="note" style="margin-top:-8px">${t("ptShopS")}</span>
@@ -6893,8 +6911,8 @@ function ptSpend(){ const sh = S.shop, bal = ptBal(); if (!sh) return `<div clas
    ${code ? `<div class="ptcode"><span class="note" style="color:#b5c4bc">${t("ptDeskS")}</span><span class="cd" dir="ltr">${esc(code.code)}</span><small style="color:#9fb0a8">${t("ptDeskExp")}</small></div>`
      : `<div class="ptfee"><span class="bigic">${ICN("desk")}</span><span class="tx"><b>${t("ptDeskT")}</b><small>${t("ptDeskS")}</small></span><button data-ptcode>${t("ptDeskBtn")}</button></div>`}
    ${fees.t.length || fees.l.length ? `<h2>${t("ptFeesT")}</h2><div style="display:flex;flex-direction:column;gap:8px">
-     ${fees.t.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}${f.cat ? " · " + esc(f.cat) : ""}</b><small>${esc(tf("ptFeeHalf", {x: money(+f.half)}))}</small></span><button data-pttfee="${f.id}"${bal < Math.ceil(f.half * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.half * PT_USD))}))}</button></div>`).join("")}
-     ${fees.l.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}</b><small>${esc(tf("ptFeeTeam", {x: money(+f.fee)}))}</small></span><button data-ptlfee="${f.id}"${bal < Math.ceil(f.fee * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.fee * PT_USD))}))}</button></div>`).join("")}</div>` : ""}
+     ${fees.t.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}${f.cat ? " · " + esc(f.cat) : ""}</b><small>${t("ptFeeHalfP")}</small></span><button data-pttfee="${f.id}"${bal < Math.ceil(f.half * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.half * PT_USD))}))}</button></div>`).join("")}
+     ${fees.l.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}</b><small>${t("ptFeeTeamP")}</small></span><button data-ptlfee="${f.id}"${bal < Math.ceil(f.fee * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.fee * PT_USD))}))}</button></div>`).join("")}</div>` : ""}
    <h2>${t("ptBookT")}</h2><span class="note" style="margin-top:-8px">${t("ptBookS")}</span>
    ${sh.orders.length ? `<h2>${t("ptOrdT")}</h2><div class="card wtx">${sh.orders.map(o => `<div class="wtx-r"><div><b>${esc(o.label)}</b><small>${esc(fmtDay(new Date(o.created_at)))} · ${o.status === "waiting" ? t("ptOrdWait") : o.status === "handed" ? t("ptOrdHand") : o.status === "done" ? t("ptOrdDone") : t("ptOrdCanc")}</small></div>${+o.pts ? `<span class="down">−${ptFmt(o.pts)}</span>` : `<span class="up">${t("ppOrdPass")}</span>`}</div>`).join("")}</div>` : ""}`; }
 function ptReelTiles(win){ const P = ((S.shop && S.shop.prizes) || []).filter(p => p.box === (S.ptOpen && S.ptOpen.box)); const tot = P.reduce((a, p) => a + +p.chance, 0) || 1;
@@ -6936,7 +6954,7 @@ function admPtWatch(){ const W2 = S.admW; if (!W2){ if (!S.admWL){ S.admWL = tru
   if (W2.err) return `<div class="card note">${esc(W2.err)} · Run Step 90 on the SQL page.</div>`;
   const kindTxt = k => ({play: "Club match", score: "Score", ppost: "Posted match", pscore: "Score (posted)", share: "Share", friend: "Friend", lb: "Top 3", streak: "Streak", tour: "Tournament", league: "League"})[k] || k;
   return `<div class="card adm-watch"><h2 style="font-size:17px">🔎 Watch list · last 7 days</h2><span class="note">Who earned what. ⚠️ marks posted matches and new accounts. Remove takes the points back (even if claimed) and tells the player.</span>
-     ${W2.top.length ? W2.top.map(u => `<details${S.admWOpen === u.id ? " open" : ""}><summary class="between" style="padding:8px 0;cursor:pointer"><b>${esc(u.name)}${u.new_acc ? '<span class="fl">new account</span>' : ""}${u.posted ? `<span class="fl">${u.posted} posted</span>` : ""}</b><span>${ptFmt(u.pts)} pts · ${u.n}</span></summary>
+     ${W2.top.length ? W2.top.map(u => `<details${S.admWOpen === u.id ? " open" : ""}><summary class="between" style="padding:8px 0;cursor:pointer"><b>${esc(u.name)}${u.new_acc ? '<span class="fl">new account</span>' : ""}${u.posted ? `<span class="fl">${u.posted} posted</span>` : ""}</b><span>${ptFmt(u.pts)} XP · ${u.n} <button class="sbtn" data-ppban="${u.id}|1">Lock Pass</button></span></summary>
        ${u.items.map(it => `<div class="row2"><span>${kindTxt(it.kind)}${it.data && it.data.club ? " · " + esc(it.data.club) : ""}${it.data && it.data.name ? " · " + esc(it.data.name) : ""} · ${esc(fmtDay(new Date(it.at)))}${(it.flags || []).map(f => `<span class="fl">${esc(f)}</span>`).join("")}${it.hold ? '<span class="fl">held 48h</span>' : ""}${it.claimed ? " · claimed" : ""}</span><span style="display:flex;gap:6px;align-items:center"><b>+${ptFmt(it.pts)}</b><button class="sbtn" data-ptrm="${it.id}|${u.id}">Remove</button></span></div>`).join("")}</details>`).join("") : `<p class="note">No rewards yet this week.</p>`}</div>
    <div class="card"><h2 style="font-size:17px">📦 Orders to hand over · ${W2.orders.length}</h2>${W2.orders.map(o => `<div class="dep-row"><div class="who"><b>${esc(o.name)} · ${esc(o.label)}</b><small>${esc(fmtDay(new Date(o.at)))}${o.phone ? " · " + esc(o.phone) : ""}</small></div><div class="row" style="gap:6px"><button class="sbtn ok" data-ptord="${o.id}|0">Handed</button><button class="sbtn" data-ptord="${o.id}|1">Cancel</button></div></div>`).join("") || `<p class="note" style="margin:0">Nothing waiting.</p>`}</div>
    <div class="card adm-shop"><h2 style="font-size:17px">🛍️ Shop prices (200 pts = $1)</h2>${W2.shop.map(x => `<div class="dep-row"><div class="who"><b>${x.emoji} ${esc(x.name)}</b><small>${x.kind === "box" ? "Box" : "Item"} · ${money(x.pts / PT_USD)}</small></div><div class="row" style="gap:6px;align-items:center"><input id="sp-${x.id}" inputmode="numeric" value="${x.pts}" aria-label="Points"><input id="ss-${x.id}" inputmode="numeric" value="${x.stock == null ? "" : x.stock}" placeholder="stock ∞" aria-label="Stock"><button class="sbtn ok" data-ptshop="${x.id}">Save</button><button class="sbtn" data-ptshopon="${x.id}|${x.active ? 0 : 1}">${x.active ? "Hide" : "Show"}</button></div></div>`).join("")}</div>`; }
@@ -6964,7 +6982,7 @@ app.addEventListener("click", async e => {
 });
 
 /* admin: monthly settle-up with each club */
-function admPoints(){ return admPass() + admPtWatch() + admSettle(); }
+function admPoints(){ return admPass() + admCheat() + admPtWatch() + admSettle(); }
 function admSettle(){ const m = S.admPtM || 0, D = S.admPt && S.admPt[m];
   if (!D){ if (!S.admPtLoading){ S.admPtLoading = true; const dd = new Date(); dd.setDate(1); dd.setMonth(dd.getMonth() - m);
       sb.rpc("admin_points_month", {p_month: dd.toISOString().slice(0, 10)}).then(r => { S.admPtLoading = false; (S.admPt || (S.admPt = {}))[m] = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => { S.admPtLoading = false; }); }
@@ -6993,14 +7011,15 @@ app.addEventListener("click", async e => {
   if (d.admptm != null){ S.admPtM = +d.admptm; render(); return; }
 });
 function ptShare(bid){ if (!S.user || !bid) return; sb.rpc("points_share", {p_booking: bid}).then(r => { if (r && r.data > 0){ toast(t("ptShared")); loadPoints().then(() => { if (S.view === "home" || S.view === "rewards") render(true); }); } }).catch(() => {}); }
+app.addEventListener("click", e => { if (e.target.closest("[data-ptodds]")){ S.ptOdds = !S.ptOdds; render(); } });
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
-Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} club matches", ppToGo1:"{x} XP to go · about 1 club match",
+Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
   ppCollectAll:"Collect {n} rewards", ppCollect1:"Collect your reward", ppCollect:"Collect", ppPickC:"Pick a colour:", ppBlack:"Black", ppWhite:"White", ppDone:"Collected", ppLvlXp:"Level {n} · {x} XP",
   ppFinT:"LEVEL 20 · THE RACKET", ppFinS:"Babolat Viper Soft Juan Lebrón 3.0 · first 3 players only", ppFinLeft:"{n} of 3 left", ppFinGone:"All 3 won · level 20 still gets the Season trophy",
-  ppQT:"THIS WEEK'S QUESTS", ppQReset:"Resets Monday", ppQ1:"Club match + desk check-in", ppQ2:"Enter 3 scores", ppQDone:"Done ✓",
+  ppQT:"THIS WEEK'S QUESTS", ppQReset:"Resets Monday", ppQ1:"Play 3 matches", ppQ2:"Enter 3 scores", ppQDone:"Done ✓",
   ppFeed:"Recent XP", ppFeedNone:"Play a match to start your road.", ppWays:"Ways to earn XP", ppCap:"Up to 1,500 XP a week from matches, scores, invites and shares.",
-  ppHowT:"How the Pass works", ppHow1:"Play and get XP right away", ppHow1s:"Nothing to claim: XP lands by itself", ppHow2:"Climb the road", ppHow2s:"Each level needs 30 XP more · level 20 = 7,700 XP",
+  ppHowT:"How the Pass works", ppHow1:"Play and get XP right away", ppHow1s:"Nothing to claim: XP lands by itself", ppHow2:"Climb the road", ppHow2s:"Each level needs {s} XP more · level 20 = {x} XP",
   ppHow3:"Collect your rewards", ppHow3s:"Points, looks, box discounts and real PlayPal merch", ppFree:"FREE",
   ppOver:"{s} is over. Collect what you reached before {d}.", ppNone:"The next season starts soon.",
   ppGotT:"Collected!", ppGotPts:"+{p} points added to your wallet", ppGotItem:"Pick it up at the next PlayPal event", ppGotRacket:"YOU WON THE RACKET!", ppGotRacketS:"Babolat Viper Soft Juan Lebrón 3.0 · we'll contact you to hand it over", ppGotTrophy:"Season trophy added to your profile",
@@ -7008,16 +7027,17 @@ Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppN
   ppSubPts:"Added to your wallet", ppSubEmo:"Big reactions in match chat", ppSubCol:"Pick a colour for your name and photo", ppSubBadge:"Next to your name, kept forever", ppSubHolo:"Your card on Me turns rainbow",
   ppSubFire:"Your name burns red all season", ppSubLeg:"Flames around your photo all season", ppSubDisc:"On every box you buy this season", ppSubItem:"Pick up at a PlayPal event", ppSubShirt:"Black or white · logo on the left chest", ppSubRk:"First 3 players only",
   ppBarT:"Level {n} reached!", ppBarS:"{n} rewards waiting on your PlayPal Pass", ppBarS1:"1 reward waiting on your PlayPal Pass", ppBarNo:"PlayPal Pass · level {n} · {x} XP",
-  ppDisc:"-{n}% Pass discount", ppOpenIt:"OPEN IT!", rkQuest:"Weekly quest done", rkQuest1:"Club match + check-in", rkQuest2:"3 scores entered", ppUnlock:"unlocks in {x}",
+  ppDisc:"-{n}% Pass discount", ppOpenIt:"OPEN IT!", rkQuest:"Weekly quest done", rkQuest1:"3 matches played", rkQuest2:"3 scores entered", ppUnlock:"unlocks in {x}",
   ptMeS:"Level {l} · {p} pts", ptMeGo:"{n} to collect", nPtsNew:"+{p} XP for your PlayPal Pass.", nPtsHeld:"+{p} XP for your PlayPal Pass. It counts in 48 hours.", ptShared:"+10 XP for sharing.",
-  ptBoxS:"Win 1,000 or 1,500 points, merch, a free court hour, a lesson with coach Ghaith Slim or a padel racket.", ppOrdPass:"Pass reward", ppEmo:"Emotes", admPassT:"PlayPal Pass", lbTopPrize:"🎁 Top 3 this week win 500 · 300 · 200 XP"});
-Object.assign(W.ar, {ppTab:"الباس", ppLeft:"باقي {d} يوم {h} ساعة", ppLevel:"المستوى", ppNext:"الجاي: {r}", ppXp:"{a}/{b} XP", ppToGo:"باقي {x} XP · تقريباً {n} مباريات بالنادي", ppToGo1:"باقي {x} XP · تقريباً مباراة وحدة بالنادي",
+  ptBoxS:"Win 1,000 or 1,500 points, PlayPal merch, a free court hour or a padel racket.", ppOrdPass:"Pass reward", ppEmo:"Emotes", admPassT:"PlayPal Pass", ppEPostS:"Score of a posted match", ppX2On:"🔥 DOUBLE XP TODAY · every match and score counts 2×", ppX2Off:"🔥 Double XP every Friday and Saturday", ppX2Note:"Matches played on Friday and Saturday give double XP this season.", ppHow4P:"Posted matches count when a trusted player from the other team confirms the score, and unlock after 48 hours.", wBuyT:"Buy points", wLow2:"Not enough, buy more points", wBuyS:"Pick a pack", wPtsOnly:"PlayPal points", ptOddsShow:"See the odds", ptOddsHide:"Hide the odds", tr_common:"Common", tr_rare:"Rare", tr_epic:"Epic", tr_legend:"Legendary", tr_jackpot:"Jackpot",
+  kPTop:"Bought points", nWTopupP:"Your {x} at {c} is in: {p} points.", nPtsPaid:"You paid with {p} points at {c}.", ptFeeHalfP:"Pay your half with points", ptFeeTeamP:"Pay the team fee with points", ptHow3s:"Shop, PlayPal Box, entry fees or the club desk", lbTopPrize:"🎁 Top 3 this week win 500 · 300 · 200 XP"});
+Object.assign(W.ar, {ppTab:"الباس", ppLeft:"باقي {d} يوم {h} ساعة", ppLevel:"المستوى", ppNext:"الجاي: {r}", ppXp:"{a}/{b} XP", ppToGo:"باقي {x} XP · تقريباً {n} مباريات", ppToGo1:"باقي {x} XP · تقريباً مباراة وحدة",
   ppMax:"خلّصت الطريق! كملت الموسم.", ppPend:"+{x} XP بالطريق · المباريات المنشورة بتنحسب بعد ٤٨ ساعة من تأكيد النتيجة",
   ppCollectAll:"استلم {n} مكافآت", ppCollect1:"استلم مكافأتك", ppCollect:"استلم", ppPickC:"اختار اللون:", ppBlack:"أسود", ppWhite:"أبيض", ppDone:"استلمتها", ppLvlXp:"المستوى {n} · {x} XP",
   ppFinT:"المستوى ٢٠ · المضرب", ppFinS:"Babolat Viper Soft Juan Lebrón 3.0 · لأول ٣ لاعبين بس", ppFinLeft:"باقي {n} من ٣", ppFinGone:"انربحوا الـ٣ · المستوى ٢٠ لسا إله كأس الموسم",
-  ppQT:"مهمات هالأسبوع", ppQReset:"بتتجدد يوم الاثنين", ppQ1:"مباراة بالنادي + تسجيل حضور", ppQ2:"سجّل ٣ نتائج", ppQDone:"تمّت ✓",
+  ppQT:"مهمات هالأسبوع", ppQReset:"بتتجدد يوم الاثنين", ppQ1:"العب ٣ مباريات", ppQ2:"سجّل ٣ نتائج", ppQDone:"تمّت ✓",
   ppFeed:"آخر XP", ppFeedNone:"العب مباراة لتبلّش طريقك.", ppWays:"كيف تجمع XP", ppCap:"لحد 1,500 XP بالأسبوع من المباريات والنتائج والدعوات والمشاركة.",
-  ppHowT:"كيف بيشتغل الباس", ppHow1:"العب وخود XP فوراً", ppHow1s:"ما في شي تستلمه: الـXP بيوصل لحاله", ppHow2:"اطلع عالطريق", ppHow2s:"كل مستوى بدو ٣٠ XP زيادة · المستوى ٢٠ = 7,700 XP",
+  ppHowT:"كيف بيشتغل الباس", ppHow1:"العب وخود XP فوراً", ppHow1s:"ما في شي تستلمه: الـXP بيوصل لحاله", ppHow2:"اطلع عالطريق", ppHow2s:"كل مستوى بدو {s} XP زيادة · المستوى ٢٠ = {x} XP",
   ppHow3:"استلم مكافآتك", ppHow3s:"نقاط، ستايلات، خصومات عالصندوق وأغراض PlayPal حقيقية", ppFree:"مجاني",
   ppOver:"خلص {s}. استلم يلي وصلتله قبل {d}.", ppNone:"الموسم الجاي قريباً.",
   ppGotT:"استلمت!", ppGotPts:"انضافت {p} نقطة لمحفظتك", ppGotItem:"استلمها بأول فعالية لـPlayPal", ppGotRacket:"ربحت المضرب!", ppGotRacketS:"Babolat Viper Soft Juan Lebrón 3.0 · رح نتواصل معك لنسلمك ياه", ppGotTrophy:"انضاف كأس الموسم لبروفايلك",
@@ -7025,11 +7045,15 @@ Object.assign(W.ar, {ppTab:"الباس", ppLeft:"باقي {d} يوم {h} ساع�
   ppSubPts:"بتنضاف لمحفظتك", ppSubEmo:"ردود فعل كبيرة بمحادثة المباراة", ppSubCol:"اختار لون لاسمك وصورتك", ppSubBadge:"جنب اسمك، إلك للأبد", ppSubHolo:"بطاقتك بصفحتي بتصير قوس قزح",
   ppSubFire:"اسمك بيولّع أحمر كل الموسم", ppSubLeg:"نار حوالين صورتك كل الموسم", ppSubDisc:"على كل صندوق بتشتريه هالموسم", ppSubItem:"بتستلمها بفعالية لـPlayPal", ppSubShirt:"أسود أو أبيض · اللوغو عاليسار", ppSubRk:"لأول ٣ لاعبين بس",
   ppBarT:"وصلت للمستوى {n}!", ppBarS:"في {n} مكافآت ناطرينك بالباس", ppBarS1:"في مكافأة ناطرتك بالباس", ppBarNo:"باس PlayPal · المستوى {n} · {x} XP",
-  ppDisc:"خصم الباس -{n}%", ppOpenIt:"افتحه!", rkQuest:"خلّصت مهمة الأسبوع", rkQuest1:"مباراة بالنادي + تسجيل حضور", rkQuest2:"سجّلت ٣ نتائج", ppUnlock:"بتنحسب بعد {x}",
+  ppDisc:"خصم الباس -{n}%", ppOpenIt:"افتحه!", rkQuest:"خلّصت مهمة الأسبوع", rkQuest1:"لعبت ٣ مباريات", rkQuest2:"سجّلت ٣ نتائج", ppUnlock:"بتنحسب بعد {x}",
   ptMeS:"المستوى {l} · {p} نقطة", ptMeGo:"{n} للاستلام", nPtsNew:"+{p} XP لباس PlayPal.", nPtsHeld:"+{p} XP لباس PlayPal. بتنحسب بعد ٤٨ ساعة.", ptShared:"+10 XP عالمشاركة.",
-  ptBoxS:"اربح 1,000 أو 1,500 نقطة، أغراض، ساعة ملعب مجانية، درس مع الكوتش غيث سليم أو مضرب بادل.", ppOrdPass:"مكافأة الباس", ppEmo:"إيموجيات", admPassT:"باس PlayPal", lbTopPrize:"🎁 أول ٣ هالأسبوع بياخدوا 500 · 300 · 200 XP"});
+  ptBoxS:"اربح 1,000 أو 1,500 نقطة، أغراض PlayPal، ساعة ملعب مجانية أو مضرب بادل.", ppOrdPass:"مكافأة الباس", ppEmo:"إيموجيات", admPassT:"باس PlayPal", ppEPostS:"نتيجة مباراة منشورة", ppX2On:"🔥 XP مضاعف اليوم · كل مباراة ونتيجة بتنحسب ٢×", ppX2Off:"🔥 XP مضاعف كل جمعة وسبت", ppX2Note:"المباريات يلي بتنلعب يوم الجمعة والسبت بتعطي XP مضاعف هالموسم.", ppHow4P:"المباريات المنشورة بتنحسب لما لاعب موثوق من الفريق التاني يأكد النتيجة، وبتنفتح بعد ٤٨ ساعة.", wBuyT:"اشتري نقاط", wLow2:"ما بيكفي، اشتري نقاط كمان", wBuyS:"اختار باقة", wPtsOnly:"نقاط PlayPal", ptOddsShow:"شوف الاحتمالات", ptOddsHide:"خبّي الاحتمالات", tr_common:"عادي", tr_rare:"نادر", tr_epic:"ملحمي", tr_legend:"أسطوري", tr_jackpot:"الجائزة الكبرى",
+  kPTop:"شراء نقاط", nWTopupP:"وصلت {x} بـ{c}: {p} نقطة.", nPtsPaid:"دفعت {p} نقطة بـ{c}.", ptFeeHalfP:"ادفع حصتك بالنقاط", ptFeeTeamP:"ادفع رسوم الفريق بالنقاط", ptHow3s:"المتجر، صندوق PlayPal، رسوم المشاركة أو استقبال النادي", lbTopPrize:"🎁 أول ٣ هالأسبوع بياخدوا 500 · 300 · 200 XP"});
 
-async function loadPass(){ if (!S.user) return; try { const r = await sb.rpc("my_pass"); if (!r.error && r.data) S.pass = r.data; } catch (e) {} }
+async function loadPass(){ if (!S.user) return; try { const [r, i] = await Promise.all([sb.rpc("my_pass"), S.passInfo ? null : Promise.resolve(sb.rpc("pass_season_info")).catch(() => null)]); if (!r.error && r.data) S.pass = r.data; if (i && !i.error) S.passInfo = i.data || {}; } catch (e) {} }
+const ppCurve = P => { const L = (P && P.levels) || [], n = k => (L.find(l => l.lvl === k) || {}).need || 0; return {s: (n(3) - n(2)) - (n(2) - n(1)) || 20, x: ptFmt(n(20))}; };
+const ppX2Day = () => { const d = new Date().getDay(); return d === 5 || d === 6; };
+const ppX2 = () => S.passInfo && S.passInfo.double_weekend ? `<div class="pp-x2${ppX2Day() ? " on" : ""}">${t(ppX2Day() ? "ppX2On" : "ppX2Off")}</div>` : "";
 const PP_COL = ["lime", "pink", "sky", "fire", "violet", "mint"], PP_HEX = {lime: "#D7E51F", pink: "#FF5FA2", sky: "#3FB6FF", fire: "#FF6A1A", violet: "#9B6BFF", mint: "#2FD39A"};
 const PP_EMO = ["GG!", "SMASH!", "VAMOS!", "REMATCH?", "LET'S GO!", "WHAT A SHOT!"];
 const ppLooks = () => (S.pass && S.pass.looks) || (S.pts && S.pts.looks) || {};
@@ -7059,7 +7083,7 @@ function ppIc(l){
   switch (l.look){
     case "emotes": return ppSvg(`<path d="M8 14a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H28l-12 12v-12a8 8 0 0 1-8-8z" fill="#10201A" stroke="#E3EE3A" stroke-width="3"/><text x="32" y="33" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="20" fill="#E3EE3A">GG!</text>`);
     case "color": return ppSvg(PP_COL.map((c, i) => { const a = i / 6 * Math.PI * 2 - Math.PI / 2; return `<circle cx="${(32 + 17 * Math.cos(a)).toFixed(1)}" cy="${(32 + 17 * Math.sin(a)).toFixed(1)}" r="9" fill="${PP_HEX[c]}" stroke="#10201A" stroke-width="2"/>`; }).join("") + `<circle cx="32" cy="32" r="6" fill="#fff" stroke="#10201A" stroke-width="2"/>`);
-    case "badge": return ppSvg(`<path d="M32 4l24 9v18c0 15-10 25-24 29C18 56 8 46 8 31V13z" fill="#10201A" stroke="#E3EE3A" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="22" fill="#E3EE3A">S1</text>`);
+    case "badge": return ppSvg(`<path d="M32 4l24 9v18c0 15-10 25-24 29C18 56 8 46 8 31V13z" fill="#10201A" stroke="#E3EE3A" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-style="italic" font-size="22" fill="#E3EE3A">S${(S.pass && S.pass.season && S.pass.season.id) || 1}</text>`);
     case "holo": return ppSvg(`<defs><linearGradient id="pph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5FA2"/><stop offset=".35" stop-color="#3FB6FF"/><stop offset=".7" stop-color="#2FD39A"/><stop offset="1" stop-color="#F7CC2A"/></linearGradient></defs><rect x="14" y="4" width="36" height="56" rx="6" fill="url(#pph)" stroke="#10201A" stroke-width="2.5"/><path d="M20 12l24 40" stroke="#fff" stroke-opacity=".6" stroke-width="5"/><circle cx="32" cy="24" r="7" fill="#fff" opacity=".85"/>`);
     case "fire": return ICN("flame");
     case "legend": return ppSvg(`<circle cx="32" cy="34" r="17" fill="#10201A" stroke="#FF7A1A" stroke-width="4"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M32 9c3 4 5 7 3 11h-6c-2-4 0-7 3-11z" fill="#FF7A1A" transform="rotate(${i * 45} 32 34)"/>`).join("")}<text x="32" y="40" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="15" fill="#FFD34D">TD</text>`);
@@ -7112,12 +7136,12 @@ function ppRoad(P){ const L = P.levels || [], lv = +P.lvl || 0, can = P.season &
 
 function ppFeedRow(r){ const hd = r.available_at && new Date(r.available_at) > new Date(), d = r.data || {};
   const [ic, a, b] = r.kind === "quest" ? ["trophy", t("rkQuest"), t(+d.q === 2 ? "rkQuest2" : "rkQuest1")] : ptRowText(r);
-  return `<div class="ptrw"><span class="ic">${icK(ic)}</span><span class="tx"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span><span class="pts">+${ptFmt(r.pts)}<small class="${hd ? "pt-warn" : "pp-xp"}">${hd ? "⏳ " + esc(tf("ppUnlock", {x: ptLeft(r.available_at).x})) : "XP"}</small></span></div>`; }
+  return `<div class="ptrw"><span class="ic">${icK(ic)}</span><span class="tx"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span><span class="pts">${d.x2 ? `<i class="pp-x2t">2×</i>` : ""}+${ptFmt(r.pts)}<small class="${hd ? "pt-warn" : "pp-xp"}">${hd ? "⏳ " + esc(tf("ppUnlock", {x: ptLeft(r.available_at).x})) : "XP"}</small></span></div>`; }
 
 function ppPassTab(){ const P = S.pass; if (!P) return `<div class="card note">…</div>`;
   const s = P.season; if (!s) return `<div class="card note">${t("ppNone")}</div>`;
   const L = P.levels || [], lv = +P.lvl || 0, nxt = L.find(l => l.lvl === lv + 1), ms = new Date(s.ends_at) - Date.now(), dd = Math.max(0, Math.floor(ms / 864e5)), hh = Math.max(0, Math.floor(ms % 864e5 / 36e5));
-  const span = P.next ? P.next - P.cur : 1, inLv = P.next ? +P.xp - P.cur : span, pct = Math.max(0, Math.min(100, inLv / span * 100)), rem = P.next ? P.next - P.xp : 0, nm = Math.max(1, Math.ceil(rem / 50));
+  const span = P.next ? P.next - P.cur : 1, inLv = P.next ? +P.xp - P.cur : span, pct = Math.max(0, Math.min(100, inLv / span * 100)), rem = P.next ? P.next - P.xp : 0, nm = Math.max(1, Math.ceil(rem / (bookLive() ? 50 : 25)));
   const ready = L.filter(l => l.lvl <= lv && !ppHas(l.lvl)), easy = ready.filter(l => !l.opts);
   const sName = (lang === "ar" && s.name_ar) || s.name, num = String(s.id);
   const head = `<div class="pp-head"><div class="between">${ppLed("SEASON " + num, 3)}<span class="pp-left">${s.open ? esc(tf("ppLeft", {d: dd, h: String(hh).padStart(2, "0")})) : esc(sName)}</span></div>
@@ -7134,13 +7158,14 @@ function ppPassTab(){ const P = S.pass; if (!P) return `<div class="card note">�
   const Q = P.quests || [];
   const quests = `<div class="card pp-q"><div class="between"><b class="pp-qt">${t("ppQT")}</b><small class="note">${t("ppQReset")}</small></div>${Q.map(q => `<div class="pp-qr${q.n >= q.goal ? " done" : ""}"><span class="pp-qn">${q.n}/${q.goal}</span><b>${t(q.k === 1 ? "ppQ1" : "ppQ2")}</b><span class="pp-qx">${q.n >= q.goal ? t("ppQDone") : "+" + q.xp + " XP"}</span></div>`).join("")}</div>`;
   const ea = (e, a, v, sx, cls) => `<div class="ptea${cls ? " " + cls : ""}"><span class="e">${icK(e)}</span><div><b>${a}</b><span>${v}</span>${sx ? ` <small>${sx}</small>` : ""}</div></div>`;
-  const ways = `<h2>${t("ppWays")}</h2><div class="ptgrid">${ea("book", t("ptEClubB"), "+50 XP")}${ea("match", t("ptEClubJ"), "+30 XP")}${ea("score", t("ptEClubS"), "+20 XP")}${ea("post", t("ptEPostD"), "+8 XP", t("ptEDaily"))}
-    ${ea("pjoin", t("ptEPostJ"), "+5 XP", t("ptEDaily"))}${ea("trophy", t("ptETour"), "+200 XP")}${ea("league", t("ptELeague"), "+300 XP")}${ea("friend", t("ptEFriend"), "+100 XP", t("ptEFriendS2"))}${ea("share", t("ptEShare"), "+10 XP", t("ptEShareS"))}
-    ${ea("crown", t("ptELb"), "+500 · +300 · +200 XP", "", "wide")}${ea("flame", t("ptEStreak"), "+100 XP · 4 weeks", "", "wide gold")}</div><span class="note" style="text-align:center">${t("ppCap")} ${t("ptHow4")}</span>`;
+  const club = bookLive();
+  const ways = `<h2>${t("ppWays")}</h2><div class="ptgrid">${club ? ea("book", t("ptEClubB"), "+50 XP") + ea("match", t("ptEClubJ"), "+30 XP") + ea("score", t("ptEClubS"), "+20 XP") : ""}${ea("post", t("ptEPostD"), "+20 XP", t("ptEDaily"))}${ea("pjoin", t("ptEPostJ"), "+15 XP", t("ptEDaily"))}${ea("score", t("ppEPostS"), "+10 XP", t("ptEDaily"))}
+    ${ea("trophy", t("ptETour"), "+200 XP")}${ea("league", t("ptELeague"), "+300 XP")}${ea("friend", t("ptEFriend"), "+100 XP", t("ptEFriendS"))}${ea("share", t("ptEShare"), "+10 XP", t("ptEShareS"))}
+    ${ea("crown", t("ptELb"), "+500 · +300 · +200 XP", "", "wide")}${ea("flame", t("ptEStreak"), "+100 XP · 4 weeks", "", "wide gold")}</div><span class="note" style="text-align:center">${S.passInfo && S.passInfo.double_weekend ? t("ppX2Note") + " " : ""}${t("ppCap")} ${club ? t("ptHow4") : t("ppHow4P")}</span>`;
   const feed = `<h2>${t("ppFeed")}</h2>${(P.feed || []).length ? `<div style="display:flex;flex-direction:column;gap:9px">${P.feed.map(ppFeedRow).join("")}</div>` : `<div class="card note">${t("ppFeedNone")}</div>`}`;
-  const how = `<h2>${t("ppHowT")}</h2><div style="display:flex;flex-direction:column;gap:9px">${[["1", "ppHow1", "ppHow1s"], ["2", "ppHow2", "ppHow2s"], ["3", "ppHow3", "ppHow3s"]].map(([n, a, b]) => `<div class="ptrw"><span class="ic">${n}</span><span class="tx"><b>${t(a)}</b><small>${t(b)}</small></span></div>`).join("")}</div>`;
+  const how = `<h2>${t("ppHowT")}</h2><div style="display:flex;flex-direction:column;gap:9px">${[["1", "ppHow1", "ppHow1s"], ["2", "ppHow2", "ppHow2s"], ["3", "ppHow3", "ppHow3s"]].map(([n, a, b]) => `<div class="ptrw"><span class="ic">${n}</span><span class="tx"><b>${t(a)}</b><small>${b === "ppHow2s" ? esc(tf(b, ppCurve(P))) : t(b)}</small></span></div>`).join("")}<div class="ptrw pp-rule"><span class="ic">⚠️</span><span class="tx"><b>${t("ppRule")}</b><small>${t("ppHow4P")}</small></span></div></div>`;
   if (!S.ppScrolled){ S.ppScrolled = true; setTimeout(() => { const n = document.querySelector(".pp-node.ready") || document.querySelector(".pp-node.now"); if (n && +n.dataset.lvl > 2) n.scrollIntoView({block: "center", behavior: "smooth"}); }, 350); }
-  return `${head}${over}${coll}${fin}${ppRoad(P)}${coll}${col}${quests}${feed}${ways}${how}`; }
+  return `${head}${ppX2()}${P.banned ? `<div class="card pp-ban">⛔ ${t("ppBanned")}</div>` : ""}${over}${P.banned ? "" : coll}${fin}${ppRoad(P)}${coll}${col}${quests}${feed}${ways}${how}`; }
 
 function ppGotHtml(){ const g = S.ppGot; if (!g) return ""; const got = g.got || [], L = (S.pass && S.pass.levels) || [];
   const pts = got.reduce((a, x) => a + (+x.pts || 0), 0), items = got.filter(x => x.kind === "item" || (x.kind === "racket" && x.opt === "racket")), rk = got.find(x => x.kind === "racket");
@@ -7156,7 +7181,7 @@ function ppGotHtml(){ const g = S.ppGot; if (!g) return ""; const got = g.got ||
 V.rewards = () => { if (!S.user) return V.auth(); const bal = ptBal(), tab = S.ptTab === "spend" ? "spend" : "pass";
   const tabs = `<div class="pttabs">${[["pass", "ppTab"], ["spend", "ptSpendT"]].map(([k, l]) => `<button data-pttab="${k}" aria-pressed="${tab === k}">${t(l)}</button>`).join("")}</div>`;
   if (tab === "spend") return `<main>${backBar(t("rwT"), "me")}
-   <div class="pthero">${coin("big")}<div class="n">${ptFmt(bal)}<small>${t("ptPts").toUpperCase()}</small></div><div class="v">${tf("ptWorth", {x: `<b>${money(bal / PT_USD)}</b>`})}</div></div>
+   <div class="pthero">${coin("big")}<div class="n">${ptFmt(bal)}<small>${t("ptPts").toUpperCase()}</small></div></div>
    ${tabs}${ptSpend()}</main>${nav("me")}${ptOpenHtml()}`;
   return `<main class="pp-main">${backBar(t("rwT"), "me", `<button class="ptpill" data-pttab="spend">${coin()}${ptFmt(bal)}</button>`)}${tabs}${ppPassTab()}</main>${nav("me")}${ppGotHtml()}`; };
 
@@ -7202,6 +7227,75 @@ app.addEventListener("click", async e => {
   if (d.ppcol){ const r = await sb.rpc("pass_color", {p_color: d.ppcol}); if (r.error){ toast(errMsg(r.error)); return; } if (S.pass && S.pass.looks) S.pass.looks.color = d.ppcol; await ppSocRefresh(); render(); return; }
   if (d.emo && S.match){ el.disabled = true; const r = await sb.rpc("send_message", {p_booking: S.match.id, p_body: d.emo}); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; }
     await chatPoll(); const mb = document.getElementById("msgs"); if (mb) mb.scrollTop = mb.scrollHeight; return; }
+});
+
+/* ---------- fake-match protection: location check, report, penalty ---------- */
+Object.assign(W.en, {geoOk:"📍 You're at the club · this match gives XP", geoFar:"📍 You're not at the club, so this match won't give XP. The score still counts for your level.", geoLate:"📍 Too long after the match to give XP. The score still counts for your level.",
+  geoNo:"📍 Allow location to get XP for this match. The score still counts for your level.", geoNote:"📍 Enter or confirm the score at the club to get Pass XP. We check your location once.",
+  pmXp1h:"Post at least 1 hour before the start to earn Pass XP.", pmSoon:"⏳ Starts in under 1 hour: this match won't give Pass XP.",
+  repB:"🚩 Report: this match didn't happen", repPh:"What happened? (optional)", repSend:"Send report", repDone:"Thanks. We'll check this match.", repCancel:"Cancel",
+  ppRule:"Fake matches: you lose all your season XP and Pass rewards.", ppBanned:"Your PlayPal Pass is locked this season because of fake matches.", nPassBan:"Your PlayPal Pass is locked for {s} because of fake matches.",
+  nPtsRemoved:"{p} XP was removed: the activity couldn't be confirmed as real."});
+Object.assign(W.ar, {geoOk:"📍 إنت بالنادي · هالمباراة بتعطي XP", geoFar:"📍 إنت مو بالنادي، فهالمباراة ما رح تعطي XP. النتيجة بتنحسب لمستواك.", geoLate:"📍 صار وقت طويل بعد المباراة لتعطي XP. النتيجة بتنحسب لمستواك.",
+  geoNo:"📍 اسمح بالموقع لتاخد XP عهالمباراة. النتيجة بتنحسب لمستواك.", geoNote:"📍 سجّل أو أكّد النتيجة وإنت بالنادي لتاخد XP. منشيك على موقعك مرة وحدة.",
+  pmXp1h:"انشر قبل ساعة عالأقل من البداية لتاخد XP بالباس.", pmSoon:"⏳ باقي أقل من ساعة: هالمباراة ما رح تعطي XP.",
+  repB:"🚩 بلّغ: هالمباراة ما صارت", repPh:"شو صار؟ (اختياري)", repSend:"ابعت البلاغ", repDone:"شكراً. رح نتأكد من هالمباراة.", repCancel:"إلغاء",
+  ppRule:"المباريات المزيفة: بتخسر كل XP الموسم ومكافآت الباس.", ppBanned:"باس PlayPal تبعك مسكّر هالموسم بسبب مباريات مزيفة.", nPassBan:"باس PlayPal تبعك مسكّر بـ{s} بسبب مباريات مزيفة.",
+  nPtsRemoved:"انشال {p} XP: ما قدرنا نتأكد إنو النشاط حقيقي."});
+
+/* phone location → server (never blocks the score) */
+function ppGeo(bid){
+  return new Promise(res => {
+    if (!navigator.geolocation){ res({err: "none"}); return; }
+    let done = false; const fin = v => { if (!done){ done = true; res(v); } };
+    setTimeout(() => fin({err: "timeout"}), 12000);
+    navigator.geolocation.getCurrentPosition(async p => {
+      try { const r = await sb.rpc("match_geo", {p_booking: bid, p_lat: p.coords.latitude, p_lng: p.coords.longitude, p_acc: Math.round(p.coords.accuracy || 0)}); fin(r.error ? {err: "rpc"} : r.data); } catch (e) { fin({err: "rpc"}); }
+    }, () => fin({err: "denied"}), {enableHighAccuracy: true, timeout: 10000, maximumAge: 60000});
+  });
+}
+function ppGeoMsg(g){ if (!g) return; if (g.err) { if (g.err !== "rpc") toast(t("geoNo")); return; } if (g.club_set === false) return;
+  toast(g.near && g.in_time ? t("geoOk") : g.near ? t("geoLate") : t("geoFar")); }
+
+/* report a posted match (for players who aren't in it) */
+function ppRepForm(bid){ if (S.repDone === bid) return `<div class="card note">✓ ${t("repDone")}</div>`;
+  return `<div class="card pp-repf"><b>${t("repB")}</b><textarea id="rep-why" maxlength="300" rows="2" placeholder="${esc(t("repPh"))}"></textarea><div class="row"><button class="cta sm" data-reps="${bid}">${t("repSend")}</button><button class="ghost sm" data-repo="">${t("repCancel")}</button></div></div>`; }
+function ppRepHtml(m){ if (!S.user || !m || !m.posted || m.players.some(p => p.me) || m.status === "cancelled") return "";
+  if (S.repDone === m.id || S.repOpen === m.id) return ppRepForm(m.id);
+  return `<button class="ghost sm pp-rep" data-repo="${m.id}">${t("repB")}</button>`; }
+/* profile: 🚩 on posted matches the viewer wasn't in */
+const ppPostedAt = at => { const L = S.pfPosted || []; const x = L.find(y => Math.abs(new Date(y.at) - new Date(at)) < 1000); return x && !x.mine ? x : null; };
+const ppRepFlag = g => { const x = g.kind === "match" ? ppPostedAt(g.at) : null; return x ? `<button class="pp-flag" data-repo="${x.bid}" aria-label="${esc(t("repB"))}">🚩</button>` : ""; };
+const ppRepProfile = () => { const id = S.repOpen || S.repDone; return id && (S.pfPosted || []).some(x => x.bid === id) ? ppRepForm(id) : ""; };
+
+/* admin: club locations, reported matches, bans */
+function ppParseLL(s){ s = String(s || "").trim(); let m = s.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || s.match(/[?&](?:q|query|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || s.match(/^\s*(-?\d+\.\d+)\s*[, ]\s*(-?\d+\.\d+)\s*$/);
+  return m ? [+m[1], +m[2]] : null; }
+function admCheat(){ if (S.admCh === undefined){ S.admCh = null; sb.rpc("admin_cheat").then(r => { S.admCh = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  const A = S.admCh; if (!A) return ""; if (A.err) return `<div class="card"><b>🛡️ Fake matches</b><span class="note">${esc(A.err)} · Run Step 96 on the SQL page.</span></div>`;
+  const clubs = (A.clubs || []).map(c => `<div class="dep-row"><div class="who"><b>${esc(c.name)}</b><small>${c.lat != null ? `📍 ${(+c.lat).toFixed(5)}, ${(+c.lng).toFixed(5)}` : "⚠️ Location not set: posted matches here aren't location-checked"}</small></div>
+     <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end"><input id="cg-${c.id}" placeholder="Paste Google Maps link or 33.51, 36.29" style="min-width:170px"><button class="sbtn ok" data-cgsave="${c.id}">Save</button><button class="sbtn" data-cghere="${c.id}">📍 I'm here</button></div></div>`).join("");
+  const reps = (A.reports || []).map(r => `<div class="card2 pp-adrep"><b>🚩 ${esc(r.club || "")} · ${esc(fmtDay(new Date(r.at)))} ${esc(fmtTime(new Date(r.at)))} · ${r.n} report${r.n > 1 ? "s" : ""}</b>
+     <small>${(r.players || []).map(p => pLink(p.id, p.name)).join(", ")}</small><small>${r.geo_ok ? "📍 A player's phone was at the club" : "📍 No phone at the club"}</small>
+     ${(r.reasons || []).map(x => `<small>“${esc(x)}”</small>`).join("")}
+     <div class="row" style="gap:6px"><button class="sbtn" data-repdone="${r.id}|1">Remove XP</button><button class="sbtn ok" data-repdone="${r.id}|0">It was real</button></div></div>`).join("") || `<p class="note" style="margin:0">No reports.</p>`;
+  const bans = (A.bans || []).map(b => `<div class="between"><span>${pLink(b.id, b.name)}${b.reason ? ` · ${esc(b.reason)}` : ""}</span><button class="sbtn" data-ppban="${b.id}|0">Unlock</button></div>`).join("") || `<p class="note" style="margin:0">Nobody.</p>`;
+  return `<div class="card adm-cheat"><h2 style="font-size:17px">🛡️ Fake matches</h2>
+    <b>Club locations</b><span class="note">XP from posted matches only counts if a player's phone was near the club. Set each club once: stand at the club and tap “I'm here”, or paste its Google Maps link.</span>${clubs}
+    <b>Reported matches</b>${reps}
+    <b>Locked from the Pass this season</b><span class="note">To lock someone, open the watch list below and tap “Lock Pass”.</span>${bans}</div>`; }
+
+app.addEventListener("click", async e => {
+  const el = e.target.closest("[data-repo],[data-reps],[data-cgsave],[data-cghere],[data-repdone],[data-ppban]"); if (!el) return; const d = el.dataset;
+  if ("repo" in d){ S.repOpen = d.repo || null; render(); return; }
+  if (d.reps){ el.disabled = true; const w = (document.getElementById("rep-why") || {}).value || ""; const r = await sb.rpc("report_match", {p_booking: d.reps, p_reason: w}); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; } S.repOpen = null; S.repDone = d.reps; render(); return; }
+  if (d.cgsave){ const ll = ppParseLL((document.getElementById("cg-" + d.cgsave) || {}).value); if (!ll){ toast("Couldn't read a location. Paste a Google Maps link or “33.51, 36.29”."); return; }
+    const r = await sb.rpc("admin_club_geo", {p_club: d.cgsave, p_lat: ll[0], p_lng: ll[1]}); if (r.error){ toast(errMsg(r.error)); return; } toast("✓ Saved"); S.admCh = undefined; render(); return; }
+  if (d.cghere){ if (!navigator.geolocation){ toast("Location isn't available on this phone."); return; } el.disabled = true;
+    navigator.geolocation.getCurrentPosition(async p => { const r = await sb.rpc("admin_club_geo", {p_club: d.cghere, p_lat: p.coords.latitude, p_lng: p.coords.longitude}); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; } toast(`✓ Saved (±${Math.round(p.coords.accuracy)} m)`); S.admCh = undefined; render(); },
+      () => { el.disabled = false; toast("Allow location to use this."); }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 0}); return; }
+  if (d.repdone){ const [id, rm] = d.repdone.split("|"); el.disabled = true; const r = await sb.rpc("admin_report_done", {p_booking: id, p_remove: rm === "1"}); if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } toast("✓"); S.admCh = undefined; S.admW = null; render(); return; }
+  if (d.ppban){ e.preventDefault(); const [id, on] = d.ppban.split("|"); const r = await sb.rpc("admin_pass_ban", {p_user: id, p_on: on === "1", p_reason: on === "1" ? "fake matches" : null}); if (r.error){ toast(errMsg(r.error)); return; } toast(on === "1" ? "Pass locked for this season" : "Unlocked"); S.admCh = undefined; S.admPass = undefined; render(); return; }
 });
 
 /* staff: cash top-up at the desk */
