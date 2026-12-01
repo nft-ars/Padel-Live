@@ -2997,6 +2997,11 @@ html[dir=rtl] .g-m .bb{border-radius:14px 14px 4px 14px}html[dir=rtl] .g-m.me .b
 :root:not([data-theme=dark]) .fr-plus{color:#10201A;border-color:#10201A}
 .hs-find .fr-plus{border-color:#6CC8FF;color:#6CC8FF}:root:not([data-theme=dark]) .hs-find .fr-plus{color:#2F6BE0;border-color:#2F6BE0}
 .np-p .fr-b{width:auto;flex:none;padding:6px 14px}
+.pk-list .cpop{cursor:pointer}
+.hn{position:relative}.hn.off{opacity:.45;filter:grayscale(.85);cursor:default;box-shadow:0 3px 0 #10201A}.hn.off:active{transform:none}
+:root[data-theme=dark] .hn.off{box-shadow:0 3px 0 #000}
+.hn-soon{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font:800 9.5px var(--body);letter-spacing:.08em;text-transform:uppercase;font-style:normal;white-space:nowrap;background:#FFB020;color:#10201A;border-radius:99px;padding:3px 8px;filter:none}
+.hn.off .hn-soon{opacity:1}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3209,7 +3214,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v172";
+const VERSION = "v175";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3268,7 +3273,9 @@ async function boot(){
   if (RECOVERY && S.user){ S.view = "reset"; history.replaceState(null, "", location.pathname + "#reset"); render(); }
   else {
     let h = location.hash.slice(1);
-    if (!V[h] || ["club","checkout","done","reset"].includes(h)) h = "home";
+    try { const x = JSON.parse(sessionStorage.getItem("pl-ctx") || "{}"); if (x.m) S.matchId = x.m; if (x.p) S.pfId = x.p; if (x.g) S.grpId = x.g; if (x.l) S.leagueId = x.l; if (x.c){ const k = S.clubs.find(c => c.id === x.c); if (k) S.club = k; } } catch (e) {}
+    if (!V[h] || ["checkout","done","reset"].includes(h)) h = "home";
+    if ((h === "group" && !S.grpId) || (h === "match" && !S.matchId) || (h === "league" && !S.leagueId) || (h === "club" && !S.club)) h = "home";
     if (h === "home" && !S.user && !ls.get("pl-seen")) h = "welcome";
     if (ls.get("pl-tjoin") && ["home", "welcome"].includes(h)) h = "tjoin";
     S.step = "page " + h; try { await within(go(h)); } catch (e) { S.lastErr = "page " + (e && e.message); S.view = "home"; render(); }
@@ -4345,7 +4352,7 @@ async function loadClubExtras(){ const id = S.club.id;
 async function loadMems(){ if (!S.user){ S.mems = []; return; } try { const r = await sb.rpc("my_memberships"); S.mems = r.data || []; } catch (e) {} }
 
 /* ---------- club page extras ---------- */
-function coachChips(){ if (!S.coaches.some(x => x.active)) return "";
+function coachChips(){ return "";
   return `<div class="row" style="flex-wrap:wrap"><b style="font-size:13px;color:var(--ink-2)">${t("withCoach")}</b>${[{id:"", name:t("coachNone")}].concat(S.coaches.filter(x => x.active)).map(x => `<button class="chip" data-coach="${x.id}" aria-pressed="${(S.coach || "") === x.id}">${esc(x.name)}${x.id ? ` · +$${+x.price_hour}/h` : ""}</button>`).join("")}</div>`; }
 function classRow(k, staff){ const d = new Date(k.starts_at), left = k.spots - k.taken;
   const sheet = S.classJoin === k.id ? `<div class="jsheet"><b>${t("joinHow")} · ${money(k.price)}</b><div class="chips" style="flex-wrap:wrap">${["club","shamcash","syriatel"].map(x => `<button class="chip" data-cpay="${x}" aria-pressed="${S.cPay === x}">${payName(x)}</button>`).join("")}</div>${S.cPay !== "club" ? `<label class="fld"><span>${t("ref")}</span><input id="c-ref" inputmode="numeric"></label>` : ""}<button class="cta blue sm" data-cgo="${k.id}">${t("joinClass")} · ${money(k.price)}</button></div>` : "";
@@ -4360,7 +4367,7 @@ function planCard(p, c){ const mine = memberOf(c.id), pend = (S.mems || []).find
   return `<div class="card plan"><div class="between"><b class="pn">${esc(p.name)}</b><span class="pp"><b>${money(p.price)}</b><small> / ${tf("memMonths", {n: p.months})}</small></span></div>
    <div class="perks">${p.discount ? `<span>✓ ${tf("memOff", {p: p.discount})}</span>` : ""}<span>✓ ${tf("memAhead", {n: p.book_days})}</span>${p.perks ? `<span>✓ ${esc(p.perks)}</span>` : ""}</div>
    ${mine ? "" : pend ? `<span class="tag pend" style="align-self:flex-start">${t("memPend")}</span>` : `<button class="cta gold sm" data-plan="${p.id}">${t("memJoin")}</button>`}${sheet}</div>`; }
-function clubExtras(c){ const co = S.coaches.filter(x => x.active), cl = S.classes, pl = S.plans.filter(x => x.active), mine = memberOf(c.id);
+function clubExtras(c){ const co = [], cl = [], pl = S.plans.filter(x => x.active), mine = memberOf(c.id);
   return `${mine ? `<div class="card membadge"><b>★ ${t("memberOf")} · ${esc(mine.plan)}</b><span class="note">${tf("memUntil", {d: fmtDay(new Date(mine.ends_on + "T12:00:00+03:00"))})}${mine.discount ? ` · ${tf("memOff", {p: mine.discount})}` : ""} · ${tf("memAhead", {n: mine.book_days})}</span></div>` : ""}
   ${co.length || cl.length ? `<h2>${t("coaches")}</h2>
    ${co.map(x => `<div class="card coach"><span class="av">${esc(initials(x.name))}</span><div class="mid"><b>${esc(x.name)}</b>${x.bio ? `<span class="note">${esc(x.bio)}</span>` : ""}<span class="note"><b>$${+x.price_hour}</b>${t("perHr")}</span></div>
@@ -4437,7 +4444,7 @@ async function loadLeague(id, rnd){ const r = await sb.rpc("league_get", {p_leag
 /* ---------- manager: tabs ---------- */
 const clubSwitch = () => S.staff.length > 1 ? `<div class="chips mclubs">${S.staff.map(c => `<button class="chip" data-mclub="${c.id}" aria-pressed="${S.mClub === c.id}">${esc(c.name)}</button>`).join("")}</div>` : "";
 const mGroup = () => { const k = S.mTab || "day"; return k === "mem" || k === "coach" ? "people" : k === "stats" || k === "set" ? "club" : "day"; };
-const mgrTabs = () => { const g = mGroup(), sub = g === "people" ? [["mem","mTabMem"],["coach","mTabCoach"]] : g === "club" ? [["stats","mTabStats"],["set","mTabSet"]] : null;
+const mgrTabs = () => { const g = mGroup(), sub = g === "people" ? [["mem","mTabMem"]] : g === "club" ? [["stats","mTabStats"],["set","mTabSet"]] : null;
   return clubSwitch() + `<div class="mtabs m3">${[["day","mTabDay"],["people","mTabPeople"],["club","mTabClub"]].map(([k, l]) => `<button data-mtab="${k}" aria-pressed="${g === k}">${t(l)}</button>`).join("")}</div>`
    + (sub ? `<div class="seg sm">${sub.map(([k, l]) => `<button data-mtab="${k}" aria-pressed="${S.mTab === k}">${t(l)}</button>`).join("")}</div>` : "")
    + (S.mTab === "post" ? `<button class="linkbtn" data-mtab="day" style="align-self:flex-start">← ${t("backToday")}</button>` : ""); };
@@ -4461,7 +4468,7 @@ function mgrStats(club){ const s = S.stats; if (!s) return `<div class="card not
    <div class="card kpi"><small>${t("stBk")}</small><b>${s.bookings}</b><span class="note">${t("stCancel")} ${s.cancelled}</span></div>
    <div class="card kpi"><small>${t("stPl")}</small><b>${s.players}</b><span class="note">+${s.new_players} ${t("stNew")}</span></div>
    <div class="card kpi"><small>${t("stMem")}</small><b>${s.members}</b><span class="note">${s.members_pending ? `+${s.members_pending} ${t("memReq")}` : money(s.member_income)}</span></div>
-   <div class="card kpi"><small>${t("stLes")} · ${t("stCls")}</small><b>${s.lessons} · ${s.classes}</b><span class="note">${s.class_players} ${t("players")}</span></div>
+   
    <div class="card kpi"><small>${t("stNext")}</small><b>${money(s.upcoming_revenue)}</b><span class="note">${Math.round(s.upcoming_minutes / 60)} h</span></div></div>
   ${+s.minutes ? `<div class="card"><h2 style="font-size:16px">${t("stByDay")}</h2><div class="bars" dir="ltr">${days.map((d, i) => `<div class="bcol" title="${esc(d.d)} · ${money(d.revenue)}"><i style="height:${Math.round(+d.revenue / mx * 100)}%"></i>${days.length <= 31 && (i % Math.ceil(days.length / 8) === 0) ? `<small>${esc(String(d.d).slice(8,10))}</small>` : ""}</div>`).join("")}</div></div>
   <div class="card"><h2 style="font-size:16px">${t("stBand")}</h2>${bandRev.map(([b, r, m]) => `<div class="hbar"><span>${t("band_" + b)}</span><div class="meter"><i style="width:${Math.round(r / bMax * 100)}%"></i></div><b>${money(r)}</b><small>${Math.round(m / 60)} h</small></div>`).join("")}</div>
@@ -5028,7 +5035,7 @@ function prefetchPages(){ if (S.prefetched || !S.user) return; S.prefetched = tr
   const run = async () => { for (const v of ["matches", "clubs", "events", "me"]){ if (S.seen && S.seen[v]) continue; try { await goLoad(v); S.seen = S.seen || {}; S.seen[v] = 1; } catch (e) {} } };
   (window.requestIdleCallback || (f => setTimeout(f, 1)))(() => setTimeout(run, 1500)); }
 async function go(v){
-  if (!V[v]) v = "home"; if (!S._back && S.view && S.view !== v && S.loaded) S.navStack = (S.navStack || []).concat(S.view).slice(-30); S._back = false; S.view = v;
+  if (!V[v]) v = "home"; try { sessionStorage.setItem("pl-ctx", JSON.stringify({m: S.matchId || null, p: S.pfId || null, g: S.grpId || null, l: S.leagueId || null, c: S.club ? S.club.id : null})); } catch (e) {} if (!S._back && S.view && S.view !== v && S.loaded) S.navStack = (S.navStack || []).concat(S.view).slice(-30); S._back = false; S.view = v;
   if (v === "events") voice("events");
   if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
   const seq = ++goSeq; S.seen = S.seen || {};
@@ -7372,7 +7379,7 @@ function clubSoonHtml(c){ const n = S.courts.filter(x => x.club_id === c.id).len
 Object.assign(W.en, {rxSoon:"Opening soon", rxSoonK:"OPENING SOON", rxSoonT:"{c} is almost ready", rxSoonS:"{n} new courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonS0:"New courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonToast:"This club opens soon. You can post matches there once it opens."});
 Object.assign(W.ar, {rxSoon:"قريباً", rxSoonK:"بيفتح قريباً", rxSoonT:"{c} قرّب يفتح", rxSoonS:"{n} ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonS0:"ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonToast:"هالنادي بيفتح قريباً. فيك تنشر ماتشات فيه أول ما يفتح."});
 /* ---------- New layout: Home · Community · Profile, page headers, Find a Match, Community (feed, groups, chat) ---------- */
-Object.assign(W.en, {ppWelcome:"🎁 Welcome gift: +{p} points from your PlayPal Pass!", nChamp:"🏆 You're the champion of {x} · {c}!", ctAskT:"Find your friends on PlayPal", ctAskS:"PlayPal checks which of your contacts already play, so you can add each other and fill matches faster. You pick the contacts; nothing is posted.", ctLater:"Later", frAddL:"+ Add friends", frAddT:"Add friends", frAddS:"Search players already on PlayPal, or find them in your contacts.", frNone:"Search a name to find players.", frMore:"Find friends", frMoreS:"Search names or your contacts", frMoreS2:"Search names or invite", frFind:"Find", tCom:"Community", tProfile:"Profile", khPlay:"PLAYPAL · PLAY", khBook:"PLAYPAL · BOOK", khComp:"PLAYPAL · COMPETE", khPro:"PLAYPAL · PROFILE", khCom:"PLAYPAL · PLAYERS",
+Object.assign(W.en, {hSoon:"Coming soon", gGone:"This group isn't available any more.", ppWelcome:"🎁 Welcome gift: +{p} points from your PlayPal Pass!", nChamp:"🏆 You're the champion of {x} · {c}!", ctAskT:"Find your friends on PlayPal", ctAskS:"PlayPal checks which of your contacts already play, so you can add each other and fill matches faster. You pick the contacts; nothing is posted.", ctLater:"Later", frAddL:"+ Add friends", frAddT:"Add friends", frAddS:"Search players already on PlayPal, or find them in your contacts.", frNone:"Search a name to find players.", frMore:"Find friends", frMoreS:"Search names or your contacts", frMoreS2:"Search names or invite", frFind:"Find", tCom:"Hub", tProfile:"Profile", khPlay:"PLAYPAL · PLAY", khBook:"PLAYPAL · BOOK", khComp:"PLAYPAL · COMPETE", khPro:"PLAYPAL · PROFILE", khCom:"PLAYPAL · HUB",
   fmT:"Find a Match", bkT:"Book a Court", ctOpen:"{n} OPEN", ctClubs:"{n} CLUBS", ctLive:"{n} LIVE", ctSoon:"{n} COMING UP", ctToday:"{n} ACTIVE TODAY",
   fmPost:"Post a match", fmNote:"📞 Already booked a court with the club? Post it here so it counts for your level and Pass XP.", fmSwipe:"SWIPE FOR MORE →",
   pkWhere:"Where did you book?", pkWhereS:"Pick your club, then the court, day and time.",
@@ -7397,7 +7404,7 @@ Object.assign(W.en, {ppWelcome:"🎁 Welcome gift: +{p} points from your PlayPal
   gK:"GROUP · {c} · {n} PLAYERS", gK0:"GROUP · {n} PLAYERS", gCreated:"{n} created the group", gJoined:"{n} joined", gLeftS:"{n} left", gHost:"Posted by {n}", gWants:"{n} wants to join", gAccept:"Accept",
   gNotIn:"Join this group to see the chat.", gAddT:"Add players", gAdded:"Added ✓", noFriends:"Add friends from Suggested for you on Home.",
   nFriend:"{n} added you as a friend 👋", nTag:"{n} tagged you in a post", nLike:"{n} liked your post ❤️", nCmt:"{n} commented on your post 💬", nGAdd:"{n} added you to {x}", nGAsk:"{n} wants to join {x}"});
-Object.assign(W.ar, {ppWelcome:"🎁 هدية ترحيب: +{p} نقطة من باس PlayPal!", nChamp:"🏆 إنت بطل {x} · {c}!", ctAskT:"لاقي رفقاتك عـPlayPal", ctAskS:"PlayPal بيشوف مين من جهات اتصالك عم يلعب، لتضيفوا بعض وتكمّلوا الماتشات أسرع. إنت بتختار الجهات، وما بينتشر شي.", ctLater:"بعدين", frAddL:"+ ضيف رفقات", frAddT:"ضيف رفقات", frAddS:"دوّر على لاعبين عـPlayPal، أو لاقيهم بجهات اتصالك.", frNone:"اكتب اسم لتلاقي لاعبين.", frMore:"لاقي رفقات", frMoreS:"دوّر بالاسم أو بجهات اتصالك", frMoreS2:"دوّر بالاسم أو ادعي", frFind:"دوّر", tCom:"المجتمع", tProfile:"حسابي", khPlay:"PLAYPAL · العب", khBook:"PLAYPAL · احجز", khComp:"PLAYPAL · تنافس", khPro:"PLAYPAL · حسابي", khCom:"PLAYPAL · اللاعبين",
+Object.assign(W.ar, {hSoon:"قريباً", gGone:"هالمجموعة ما عادت موجودة.", ppWelcome:"🎁 هدية ترحيب: +{p} نقطة من باس PlayPal!", nChamp:"🏆 إنت بطل {x} · {c}!", ctAskT:"لاقي رفقاتك عـPlayPal", ctAskS:"PlayPal بيشوف مين من جهات اتصالك عم يلعب، لتضيفوا بعض وتكمّلوا الماتشات أسرع. إنت بتختار الجهات، وما بينتشر شي.", ctLater:"بعدين", frAddL:"+ ضيف رفقات", frAddT:"ضيف رفقات", frAddS:"دوّر على لاعبين عـPlayPal، أو لاقيهم بجهات اتصالك.", frNone:"اكتب اسم لتلاقي لاعبين.", frMore:"لاقي رفقات", frMoreS:"دوّر بالاسم أو بجهات اتصالك", frMoreS2:"دوّر بالاسم أو ادعي", frFind:"دوّر", tCom:"الملتقى", tProfile:"حسابي", khPlay:"PLAYPAL · العب", khBook:"PLAYPAL · احجز", khComp:"PLAYPAL · تنافس", khPro:"PLAYPAL · حسابي", khCom:"PLAYPAL · الملتقى",
   fmT:"لاقي ماتش", bkT:"احجز ملعب", ctOpen:"{n} مفتوح", ctClubs:"{n} نوادي", ctLive:"{n} مباشر", ctSoon:"{n} جاي", ctToday:"{n} نشط اليوم",
   fmPost:"انشر ماتش", fmNote:"📞 حجزت ملعب من النادي؟ انشره هون ليتحسب لمستواك وXP الباس.", fmSwipe:"اسحب لتشوف أكتر ←",
   pkWhere:"وين حجزت؟", pkWhereS:"اختار النادي، بعدين الملعب واليوم والوقت.",
@@ -7461,7 +7468,7 @@ function nav3(cur){ cur = NAV_OF(cur === "clubs" || cur === "matches" || cur ===
   return `<nav class="tabs tabs3${pop ? " pop" : ""}" aria-label="Main">${[["home", IC.home, "home"], ["community", IC.com, "tCom"], ["me", IC.me, "tProfile"]].map(([v, i, k]) => `<button data-go="${v}"${cur === v ? ' aria-current="page"' : ""}>${i}${t(k)}${v === "community" && S.comUnread ? `<span class="nav-dot"></span>` : ""}</button>`).join("")}</nav>`; }
 
 /* ---------- Home ---------- */
-function hNeon(){ return `<div class="hneon"><button class="hn" data-go="matches">${NEON.match}<span>${t("hFind")}</span></button><button class="hn" data-go="events">${NEON.trophy}<span>${t("hComp")}</span></button><button class="hn" data-hbook>${NEON.book}<span>${t("hBook")}</span></button></div>`; }
+function hNeon(){ return `<div class="hneon"><button class="hn" data-go="matches">${NEON.match}<span>${t("hFind")}</span></button><button class="hn" data-go="events">${NEON.trophy}<span>${t("hComp")}</span></button>${bookLive() ? `<button class="hn" data-hbook>${NEON.book}<span>${t("hBook")}</span></button>` : `<button class="hn off" disabled aria-disabled="true"><em class="hn-soon">${t("hSoon")}</em>${NEON.book}<span>${t("hBook")}</span></button>`}</div>`; }
 function hPass(){ const P = S.pass; if (!S.user || !P || !P.season) return "";
   const L = P.levels || [], lv = +P.lvl || 0, nxt = L.find(l => l.lvl === lv + 1), span = P.next ? P.next - P.cur : 1, inLv = P.next ? +P.xp - P.cur : span, pct = Math.max(0, Math.min(100, inLv / span * 100));
   const dd = Math.max(0, Math.floor((new Date(P.season.ends_at) - Date.now()) / 864e5));
@@ -7498,7 +7505,7 @@ V.home = () => { const name = S.profile && S.profile.full_name ? first(S.profile
 
 /* ---------- Find a Match: post-a-match club picker ---------- */
 function pmPickSheet(){ const keep = [S.pmPick, S.city]; S.pmPick = true; S.city = ""; let html = "";
-  try { const tp = document.createElement("template"); tp.innerHTML = V.clubs(); html = [...tp.content.querySelectorAll(".cpop")].map(e => e.outerHTML).join(""); } catch (e) {}
+  try { const tp = document.createElement("template"); tp.innerHTML = V.clubs(); html = [...tp.content.querySelectorAll(".cpop")].map(e => { e.querySelectorAll("[data-club]").forEach(x => { x.setAttribute("data-postm", x.getAttribute("data-club")); x.removeAttribute("data-club"); }); e.setAttribute("data-postm", (e.querySelector("[data-postm]") || {getAttribute: () => ""}).getAttribute("data-postm")); return e.outerHTML; }).join(""); } catch (e) {}
   [S.pmPick, S.city] = keep;
   return `<div class="pk-hd"><b>${t("pkWhere")}</b><span>${t("pkWhereS")}</span></div><div class="pk-list">${html}</div>`; }
 function fmDots(){ const l = document.querySelector("main.fm .g4-list"), d = document.querySelector("main.fm .fm-dots"); if (!l || !d) return;
@@ -7619,13 +7626,15 @@ async function grpLoad(full){ const id = S.grpId; if (!id) return;
   const after = !full && S.grp && S.grp.id === id && S.grp.msgs && S.grp.msgs.length ? S.grp.msgs[S.grp.msgs.length - 1].id : 0;
   try { const r = await sb.rpc("group_get", {p_group: id, p_after: after}); if (r.error) throw r.error;
     if (after){ const add = (r.data.msgs || []).filter(m => !S.grp.msgs.some(x => x.id === m.id)); Object.assign(S.grp, r.data, {msgs: S.grp.msgs.concat(add)}); return add.length; }
-    S.grp = r.data; return 1; } catch (e) { if (full) toast(errMsg(e)); return 0; } }
+    S.grp = r.data; S.grpErr = null; return 1; } catch (e) { if (full){ S.grpErr = errMsg(e); } return 0; } }
 function grpMsg(m){ const u = m.user || {}, nm = esc(first(u.name));
   if (m.sys) return `<span class="g-sys">${tf(m.sys === "created" ? "gCreated" : m.sys === "joined" ? "gJoined" : "gLeftS", {n: nm})}</span>`;
   if (m.match){ const x = m.match; return `<button class="g-mc" data-match="${x.id}">${coverOf(x.club) ? `<img src="${esc(coverOf(x.club))}" alt="">` : ""}<span><b>${esc(x.club || "")} · ${esc(fmtDay(new Date(x.at)))} ${esc(fmtTime(new Date(x.at)))}</b><small>${tf("gHost", {n: esc(first(x.host))})} · ${x.over ? t("pOver") : +x.open ? (+x.open === 1 ? t("pSpots") : tf("pSpotsN", {n: x.open})) : t("pFull")}</small></span>${!x.over && +x.open && !x.in ? `<em>${t("pJoin")}</em>` : ""}</button>`; }
   if (m.post) return `<div class="g-post">${postCard(m.post)}</div>`;
   return `<div class="g-m${m.mine ? " me" : ""}">${m.mine ? "" : cAv(u, 30)}<div class="bb">${m.mine ? "" : `<small>${esc(u.name || "")}</small>`}<span dir="auto">${esc(m.body || "")}</span></div></div>`; }
-V.group = () => { if (!S.user) return V.auth(); const g = S.grp; if (!g || g.id !== S.grpId) return `<main class="grp"><div class="card note">…</div></main>${nav("community")}`;
+V.group = () => { if (!S.user) return V.auth(); const g = S.grp;
+ if (!S.grpId || S.grpErr) return `<main class="grp">${kHead(t("khCom"), t("cmGroups"), "", "community")}<div class="card note">${esc(S.grpErr || t("gGone"))}</div><button class="b3s wide" data-back="community">${t("cmGroups")}</button></main>${nav("community")}`;
+ if (!g || g.id !== S.grpId){ if (!S.grpBusy){ S.grpBusy = true; grpLoad(true).then(() => { S.grpBusy = false; if (S.view === "group"){ render(); grpBottom(); } }); } return `<main class="grp"><div class="card note">…</div></main>${nav("community")}`; }
  const cov = g.photo || coverOf(g.club), n = (g.members || []).filter(m => m.role !== "pending").length, pend = g.owner ? (g.members || []).filter(m => m.role === "pending") : [];
  return `<main class="grp"><div class="g-head">${cov ? `<img src="${esc(cov)}" alt="">` : courtsArt()}<span class="f"></span><button class="kh-bk g-bk" data-back="community" aria-label="Back">${IC.back}</button>${g.member ? `<button class="g-leave" data-gleave>${t("gLeave")}</button>` : ""}<div class="t"><small>${esc(g.club ? tf("gK", {c: g.club, n}) : tf("gK0", {n}))}</small><b>${esc(g.name)}</b></div></div>
   ${g.member ? `<div class="g-act"><button class="a" data-gpost>${t("gPostM")}</button><button data-ginv>${t("gInvBtn")}</button></div>
@@ -7670,6 +7679,7 @@ function goBack(fallback){ const st = S.navStack || []; let v;
 function npReady(){ if (!S.np) S.np = npNew(); return S.np; }
 async function loadShare(){ if (S.share) return; try { const r = await sb.rpc("my_share_matches"); S.share = r.error ? {scores: [], hosted: []} : r.data; } catch (e) { S.share = {scores: [], hosted: []}; } }
 function sheetKeep(){ const sh = document.querySelector(".sheet"), top = sh ? sh.scrollTop : 0; render(); const s2 = document.querySelector(".sheet"); if (s2) s2.scrollTop = top; }
+app.addEventListener("click", e => { const card = e.target.closest(".pk-list .cpop"); if (!card || e.target.closest("button,a")) return; const b = card.querySelector(".pm-go,[data-postm]"); if (b){ e.preventDefault(); e.stopPropagation(); b.click(); } }, true);
 app.addEventListener("click", async e => {
   const el = e.target.closest("[data-back],[data-hbook],[data-frfind],[data-hpass],[data-fadd],[data-sugx],[data-pmpick],[data-comtab],[data-comfab],[data-npnew],[data-ngnew],[data-grp],[data-gjoin],[data-plike],[data-pcm],[data-pdel],[data-pshare],[data-fmore],[data-ctallow],[data-ctinv],[data-ctx],[data-npatt],[data-npphoto],[data-npscore],[data-npneed],[data-npclub],[data-npaud],[data-nptag],[data-nprm],[data-npgo],[data-ngstep],[data-ngclub],[data-ngmode],[data-nglv],[data-ngpick],[data-nggo],[data-gpost],[data-ginv],[data-gaddu],[data-gleave],[data-gacc]");
   if (!el) return; const d = el.dataset; e.preventDefault(); e.stopPropagation();
@@ -7685,7 +7695,7 @@ app.addEventListener("click", async e => {
   if ("comfab" in d){ S.sheet = "comfab"; render(); return; }
   if ("npnew" in d){ if (!needUser()) return; S.np = npNew(); S.sheet = null; go("npost"); return; }
   if ("ngnew" in d){ if (!needUser()) return; S.ng = null; S.sheet = null; go("ngroup"); return; }
-  if (d.grp){ S.grpId = d.grp; S.sheet = null; if (S.view === "group") { await grpLoad(true); render(); grpBottom(); } else { S.grp = null; await go("group"); } return; }
+  if (d.grp){ S.grpId = d.grp; S.grpErr = null; S.sheet = null; if (S.view === "group") { await grpLoad(true); render(); grpBottom(); } else { S.grp = null; await go("group"); } return; }
   if (d.gjoin){ if (!needUser()) return; try { const r = await sb.rpc("group_join", {p_group: d.gjoin}); if (r.error) throw r.error; toast(r.data === "pending" ? t("gAsked") : "✅"); if (r.data === "member"){ S.grpId = d.gjoin; S.grp = null; await go("group"); } else { await comGroups(); if (S.view === "group") await grpLoad(true); render(); } } catch (x) { toast(errMsg(x)); } return; }
   if (d.plike){ const all = [].concat((S.com && S.com.feed) || [], ((S.grp && S.grp.msgs) || []).map(m => m.post).filter(Boolean)), ps = all.filter(p => p.id === d.plike);
     ps.forEach(p => { p.liked = !p.liked; p.likes = +p.likes + (p.liked ? 1 : -1); }); render();
@@ -7789,10 +7799,8 @@ Object.assign(W.ar, {ppTab:"الباس", ppLeft:"باقي {d} يوم {h} ساع�
   ptBoxS:"اربح 1,000 أو 1,500 نقطة، أغراض PlayPal، ساعة ملعب مجانية أو مضرب بادل.", ppOrdPass:"مكافأة الباس", ppEmo:"إيموجيات", admPassT:"باس PlayPal", ppEPostS:"نتيجة مباراة منشورة", ppX2On:"🔥 XP مضاعف اليوم · كل مباراة ونتيجة بتنحسب ٢×", ppX2Off:"🔥 XP مضاعف كل جمعة وسبت", ppX2Note:"المباريات يلي بتنلعب يوم الجمعة والسبت بتعطي XP مضاعف هالموسم.", ppHow4P:"المباريات المنشورة بتنحسب لما لاعب موثوق من الفريق التاني يأكد النتيجة، وبتنفتح بعد ٤٨ ساعة.", wBuyT:"اشتري نقاط", wLow2:"ما بيكفي، اشتري نقاط كمان", wBuyS:"اختار باقة", wPtsOnly:"نقاط PlayPal", ptOddsShow:"شوف الاحتمالات", ptOddsHide:"خبّي الاحتمالات", tr_common:"عادي", tr_rare:"نادر", tr_epic:"ملحمي", tr_legend:"أسطوري", tr_jackpot:"الجائزة الكبرى",
   kPTop:"شراء نقاط", nWTopupP:"وصلت {x} بـ{c}: {p} نقطة.", nPtsPaid:"دفعت {p} نقطة بـ{c}.", ptFeeHalfP:"ادفع حصتك بالنقاط", ptFeeTeamP:"ادفع رسوم الفريق بالنقاط", ptHow3s:"المتجر، صندوق PlayPal، رسوم المشاركة أو استقبال النادي", lbTopPrize:"🎁 أول ٣ هالأسبوع بياخدوا 500 · 300 · 200 XP"});
 
-async function loadPass(){ if (!S.user) return;
-  if (!S.ppWel){ S.ppWel = 1; try { const w = await sb.rpc("pass_welcome"); if (w && !w.error && w.data && w.data.got){ toast(tf("ppWelcome", {p: w.data.pts})); try { await loadPoints(); } catch (e) {} } } catch (e) {} }
-  try { const [r, i] = await Promise.all([sb.rpc("my_pass"), S.passInfo ? null : Promise.resolve(sb.rpc("pass_season_info")).catch(() => null)]); if (!r.error && r.data) S.pass = r.data; if (i && !i.error) S.passInfo = i.data || {}; } catch (e) {} }
-const ppCurve = P => { const L = (P && P.levels) || [], n = k => (L.find(l => l.lvl === k) || {}).need || 0; return {s: (n(3) - n(2)) - (n(2) - n(1)) || 20, x: ptFmt(n(20))}; };
+async function loadPass(){ if (!S.user) return; try { const [r, i] = await Promise.all([sb.rpc("my_pass"), S.passInfo ? null : Promise.resolve(sb.rpc("pass_season_info")).catch(() => null)]); if (!r.error && r.data) S.pass = r.data; if (i && !i.error) S.passInfo = i.data || {}; } catch (e) {} }
+const ppCurve = P => { const L = (P && P.levels) || [], n = k => (L.find(l => l.lvl === k) || {}).need || 0; return {s: (n(4) - n(3)) - (n(3) - n(2)) || 20, x: ptFmt(n(20))}; };
 const ppX2Day = () => { const d = new Date().getDay(); return d === 5 || d === 6; };
 const ppX2 = () => S.passInfo && S.passInfo.double_weekend ? `<div class="pp-x2${ppX2Day() ? " on" : ""}">${t(ppX2Day() ? "ppX2On" : "ppX2Off")}</div>` : "";
 const PP_COL = ["lime", "pink", "sky", "fire", "violet", "mint"], PP_HEX = {lime: "#D7E51F", pink: "#FF5FA2", sky: "#3FB6FF", fire: "#FF6A1A", violet: "#9B6BFF", mint: "#2FD39A"};
