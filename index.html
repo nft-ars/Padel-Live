@@ -835,7 +835,7 @@ details.lrules{border:2px solid #E8C96A;background:linear-gradient(160deg,var(--
 .pm-b{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;border-radius:20px;padding:14px;min-height:132px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);cursor:pointer}
 .pm-b b{font:italic 900 22px/1 var(--disp);text-transform:uppercase;margin-top:auto}.pm-b small{font-size:12.5px;opacity:.8}
 .pm-b.on{background:#E3EE3A;border-color:#E3EE3A;color:#0B1510;box-shadow:0 0 24px rgba(227,238,58,.35)}
-.pm-ic svg{display:block;width:52px;height:auto}
+.pm-ic svg{display:block;width:64px;height:64px}
 .cp-t .mo.pm-go,.cp-t button.mo.pm-go{background:#E3EE3A!important;color:#0B1510!important;border:0!important;font-weight:800;opacity:1}
 .m3-chip.pmtag{background:#F2B544;color:#0B1510}
 .sheet:has(.pmx){max-height:90vh;overflow-y:auto;align-items:stretch;text-align:start}
@@ -2751,6 +2751,23 @@ html.scrolling .chatfab.cf-led{opacity:0;transform:translateY(12px);pointer-even
 .wpack[aria-pressed=true]{border-color:#E3EE3A;box-shadow:0 0 0 2px #E3EE3A;background:#10201A;color:#fff}.wpack[aria-pressed=true] small{color:#cfd8d3}.wpack[aria-pressed=true] span{background:#E3EE3A;color:#10201A}
 .pp-tier{font-size:11px!important;text-transform:uppercase;letter-spacing:.5px}.pp-tier{background:none!important}.pp-tier.pt-common{color:#c9d3ce}.pp-tier.pt-rare{color:#6fb1ff}.pp-tier.pt-epic{color:#c99bff}.pp-tier.pt-legend{color:#ffbe45}.pp-tier.pt-jackpot{color:#ffe14f}
 .pp-oddsb{align-self:center;margin-top:4px;background:none;border:0;color:#cbbff5;font-size:12px;font-weight:700;text-decoration:underline}
+.mpA,.popA{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px!important;padding:6px 2px 10px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.mpA button,.popA button{height:48px!important;border-radius:14px!important;border:2.5px solid #10201A!important;background:#fff!important;color:#10201A!important;opacity:1!important;font:900 16px/1 var(--disp)!important;font-style:italic!important;letter-spacing:.3px;text-transform:uppercase;box-shadow:0 5px 0 #10201A!important;transform:translateY(0);transition:transform .12s,box-shadow .12s}
+.mpA button.on,.popA button[aria-pressed=true]{background:#E3EE3A!important;transform:translateY(-4px) rotate(-1.5deg)!important;box-shadow:0 9px 0 #10201A,0 14px 22px rgba(0,0,0,.18)!important}
+.mpA button:active,.popA button:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #10201A!important}
+:root[data-theme=dark] .mpA button:not(.on),:root[data-theme=dark] .popA button:not([aria-pressed=true]){background:#1B2621!important;color:#E9F0EC!important;border-color:#000!important;box-shadow:0 5px 0 #000!important}
+:root[data-theme=dark] .mpA button.on,:root[data-theme=dark] .popA button[aria-pressed=true]{border-color:#000!important;box-shadow:0 9px 0 #000,0 0 22px rgba(227,238,58,.35)!important}
+
+/* sticker style for Book a court / Post a match */
+.pm-sw{gap:12px!important;padding:4px 2px 8px}
+.pm-b{border:2.5px solid #10201A!important;box-shadow:0 6px 0 #10201A!important;transition:transform .12s,box-shadow .12s}
+.pm-b.on{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 10px 0 #10201A,0 16px 24px rgba(0,0,0,.18)!important;border-color:#10201A!important}
+.pm-b:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #10201A!important}
+:root[data-theme=dark] .pm-b{border-color:#000!important;box-shadow:0 6px 0 #000!important}
+:root[data-theme=dark] .pm-b:not(.on){background:#1B2621!important}
+:root[data-theme=dark] .pm-b.on{box-shadow:0 10px 0 #000,0 0 24px rgba(227,238,58,.35)!important}
+.city-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.city-chips::-webkit-scrollbar{display:none}.city-chips .chip{flex:none}
+.city-soon{display:flex;flex-direction:column;gap:4px}.city-soon b{font-size:15px}.city-soon span{font-size:13.5px;color:var(--ink-2);line-height:1.45}.city-soon a{font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -2963,7 +2980,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v158";
+const VERSION = "v161";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3092,9 +3109,10 @@ const playHead = on => `<div class="top"><h1 class="play-h">${ledImg(t("tMatches
 const pxIcon = (rows, cols, un) => { const p = 4; let h = ""; rows.forEach((r, y) => [...r].forEach((ch, x) => { const c = ch === "." ? un : cols[ch]; if (c) h += `<circle cx="${x * p + 2}" cy="${y * p + 2}" r="1.7" fill="${c}"/>`; })); return `<svg viewBox="0 0 ${rows[0].length * 4} ${rows.length * 4}" width="${rows[0].length * 4}" height="${rows.length * 4}" aria-hidden="true">${h}</svg>`; };
 const PX_BOOK = (dk) => pxIcon(["wwwwwwwwwwwww","w.....w.....w","w.....w.....w","wwwwwwwwwwwww","w.....w.....w","w..yyyyyyy..w","w..y.....y..w","wwwyy...yywww","...y.y.y.y...","...y..y..y...","...yyyyyyy..."], {w: dk ? "#E9EFEB" : "#10201A", y: "#F2B800"}, dk ? "rgba(255,255,255,.08)" : "rgba(16,32,26,.08)");
 const PX_POST = () => pxIcon(["..kkkkk....g.",".kkkkkkk...g.","kk.kk.kk.ggggg","kkkkkkkkk..g.","kk.kk.kkk..g.","kkkkkkkkk....",".kk.kk.k.....","..kkkkk......","....kk.......","....kk.......","....kk......."], {k: "#0B1510", g: "#0B1510"}, "rgba(11,21,16,.1)");
+const PM_NEON = {book: `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="2" y="2" width="64" height="64" rx="14" fill="#0B0F0D" stroke="#10201A" stroke-width="2"/><g fill="none" stroke="#5CB8FF" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #5CB8FF)"><rect x="12" y="14" width="40" height="36" rx="3"/><path d="M12 32h40M32 14v6M32 44v6"/></g><circle cx="44" cy="22" r="9" fill="#0B0F0D" stroke="#E3EE3A" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #E3EE3A)"/><path d="M44 17v5l3 2" fill="none" stroke="#E3EE3A" stroke-width="2.4" stroke-linecap="round"/></svg>`, post: `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="2" y="2" width="64" height="64" rx="14" fill="#0B0F0D" stroke="#10201A" stroke-width="2"/><rect x="20" y="10" width="22" height="42" rx="5" fill="none" stroke="#FF5FA2" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #FF5FA2)"/><circle cx="31" cy="31" r="6" fill="none" stroke="#E3EE3A" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #E3EE3A)"/><g fill="none" stroke="#5CB8FF" stroke-width="2.4" stroke-linecap="round" style="filter:drop-shadow(0 0 3px #5CB8FF)"><path d="M47 22c3 3 3 9 0 12M51 18c5 5 5 15 0 20"/></g></svg>`};
 const pmMode = () => S.pMode || (bookLive() ? "book" : "post");
 const pmSwitch = () => { const m = pmMode(), dk = document.documentElement.dataset.theme === "dark";
-  return `<div class="pm-sw">${[["book", PX_BOOK(dk && m !== "book"), "pmBook", "pmBookS"], ["post", PX_POST(), "pmPost", "pmPostS"]].map(([k, ic, a, b]) => `<button class="pm-b${m === k ? " on" : ""}" data-pmode="${k}" aria-pressed="${m === k}"><span class="pm-ic">${k === "book" && m === "book" ? PX_BOOK(false).replace(/#10201A/g, "#0B1510") : ic}</span><b>${t(a)}</b><small>${t(b)}</small></button>`).join("")}</div>`; };
+  return `<div class="pm-sw">${[["book", PX_BOOK(dk && m !== "book"), "pmBook", "pmBookS"], ["post", PX_POST(), "pmPost", "pmPostS"]].map(([k, ic, a, b]) => `<button class="pm-b${m === k ? " on" : ""}" data-pmode="${k}" aria-pressed="${m === k}"><span class="pm-ic">${PM_NEON[k]}</span><b>${t(a)}</b><small>${t(b)}</small></button>`).join("")}</div>`; };
 const backBar = (title, to, extra) => `<div class="top"><div class="back"><button class="ib" data-go="${to}" aria-label="Back">${IC.back}</button><h1>${esc(title)}</h1></div>${extra || ""}</div>`;
 const statusTag = s => s === "deposit_pending" ? `<span class="tag pend">${t("pending")}</span>` : s === "cancelled" ? `<span class="tag b">${t("cancelled")}</span>` : `<span class="tag g">${t("confirmedS")}</span>`;
 function courtsArt(){ return `<svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1A2C"/><stop offset="1" stop-color="#1F3F70"/></linearGradient></defs><rect width="400" height="110" fill="url(#cs)"/><g fill="#FFE7A8" opacity=".85"><circle cx="40" cy="18" r="3"/><circle cx="360" cy="18" r="3"/></g><path d="M40 18 L10 110 H80Z M360 18 L320 110 H390Z" fill="#FFE7A8" opacity=".08"/><polygon points="120,40 200,40 196,110 90,110" fill="#2C5FAE" stroke="#fff" stroke-width="2"/><polygon points="210,40 290,40 320,110 214,110" fill="#C4452F" stroke="#fff" stroke-width="2"/><line x1="105" y1="72" x2="198" y2="72" stroke="#fff" stroke-width="2"/><line x1="212" y1="72" x2="305" y2="72" stroke="#fff" stroke-width="2"/><circle cx="170" cy="92" r="4" fill="#E3EE3A"/></svg>`; }
@@ -3203,14 +3221,13 @@ V.home = () => { const next = S.mine.find(b => b.status !== "cancelled" && new D
   ${installCard()}
  </main>${nav("home")}`; };
 
-V.clubs = () => { const areas = [...new Set(S.clubs.map(c => c.area).filter(Boolean))];
- const list = S.clubs.filter(c => !S.area || c.area === S.area).map(c => ({c, st: findStatus(c)}));
+V.clubs = () => { const list = S.clubs.filter(c => !S.city || cityOf(c) === S.city).map(c => ({c, st: findStatus(c)}));
  if (S.fTime) list.sort((a, b) => a.st.rank - b.st.rank);
  const anyFree = list.some(x => x.st.rank === 0);
  return `<main>${playHead("c")}
   ${pmSwitch()}
   ${findBar()}
-  ${areas.length > 1 ? `<div class="chips">${[["", t("areaAll")]].concat(areas.map(a => [a, a])).map(([k, l]) => `<button class="chip" data-area="${esc(k)}" aria-pressed="${S.area === k}">${esc(l)}</button>`).join("")}</div>` : ""}
+  <div class="chips city-chips">${[["", t("cityAll")]].concat(CITIES.map(([k, a]) => [k, lang === "ar" ? a : k])).map(([k, l]) => `<button class="chip" data-city="${esc(k)}" aria-pressed="${(S.city || "") === k}">${esc(l)}</button>`).join("")}</div>
   ${S.fTime && !anyFree && list.length ? `<div class="notice">${tf("fNoneAll", {t: esc(fmtTime(findTimes().find(([k]) => k === S.fTime)?.[1] || new Date()).replace(/:00/, ""))})}</div>` : ""}
   ${list.map(({c, st}) => { const min = Math.min(...S.prices.filter(p => p.club_id === c.id && p.price != null && p.minutes === 60).map(p => +p.price));
    const n = S.courts.filter(x => x.club_id === c.id).length, k = /let.?s.?\s*padel/i.test(c.name || "") ? Object.assign({}, clubSkin(c), {a: "#4B3BC4", b: "#C9F23E", d: "#0B0826", flip: null}) : clubSkin(c), ph = clubCover(c); /* Let's Padel book card: night-sky indigo, same as its open matches */
@@ -3221,7 +3238,7 @@ V.clubs = () => { const areas = [...new Set(S.clubs.map(c => c.area).filter(Bool
     <button class="cp-bd" data-club="${c.id}">${ph && k.logo ? `<img class="cp-lg" src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}<span class="cp-h"><b>${esc(c.name)}</b>${isFinite(min) ? `<small>$${min}<i>/${t("hr").replace(/^\/\s*/, "")}</i></small>` : ""}</span>
      <span class="cp-m">${esc([c.area, c.city].filter(Boolean).join(", "))} · ${n} ${n === 1 ? "court" : "courts"} · ${esc(c.opens.slice(0,5))}–${esc(c.closes.slice(0,5))}</span>${+c.deal_pct ? `<span class="cp-m cp-dl">🔥 ${tf("dealTxt", {p: c.deal_pct, h: c.deal_hours})}</span>` : ""}</button>
     <div class="cp-t">${pmMode() === "post" ? `<button class="mo pm-go" data-postm="${c.id}">${t("pmHere")} →</button>` : !bookOpen(c) ? `<button class="mo soon" data-club="${c.id}">📞 ${t("bkSoonTag")}</button>` : chips.length ? chips.map((x, i) => `<button class="${(S.fTime ? hm(x.d) === S.fTime : i === 0) ? "on" : ""}" data-fgo="${c.id}|${x.courts[0]}|${x.iso}">${esc(fmtTime(x.d).replace(/:00/, ""))}${x.deal ? " 🔥" : ""}</button>`).join("") + (more > 0 ? `<button class="mo" data-club="${c.id}">+${more}</button>` : "") : st.html}</div>
-    ${pmMode() !== "post" && S.fTime && chips.length && st.rank !== 0 ? `<div class="cp-why">${st.html}</div>` : ""}</div>`; }).join("") || `<div class="card note">No clubs yet.</div>`}
+    ${pmMode() !== "post" && S.fTime && chips.length && st.rank !== 0 ? `<div class="cp-why">${st.html}</div>` : ""}</div>`; }).join("") || (S.city ? citySoon(S.city) : `<div class="card note">No clubs yet.</div>`)}
   <div class="card note" style="text-align:center">More clubs coming. Club owners can list their courts for free.</div>
  </main>${nav("clubs")}`; };
 
@@ -6280,7 +6297,7 @@ V.me = () => { if (!S.user) return V.auth();
  const p = S.profile || {}, tab = S.meTab || "card", todo = pendingScores().length;
  const head = `<div class="top"><div class="row" style="gap:12px;min-width:0">${avF(p.full_name, myLevel(), S.mySoc && S.mySoc.b, 'style="width:48px;height:48px;font-size:16px;margin:0"')}<div style="min-width:0"><h2 class="me-nm">${esc(p.full_name || "")}</h2><span class="note">${S.card && S.card.placement > 0 ? esc(bookLive() ? tf("plTag", {n: 5 - S.card.placement}) : t("plTagE")) : myLevel() != null ? `${t("lvlU")} ${lvl2(myLevel())} · ${esc(tierName((S.card && S.card.category) || lvCat(myLevel())))} ${S.card ? subTier(S.card) : ""}` : esc(S.user.email || "")}</span></div></div>
    <div class="row">${S.staff.length ? `<button class="pill" data-go="manager">${t("meMgr")}</button>` : ""}${bell()}</div></div>
-  <div class="seg">${[["card", "meCard"], ["games", "meGames"], ["set", "meSet"]].map(([k, l]) => `<button data-metab="${k}" aria-pressed="${tab === k}">${k === "set" ? "⚙️ " : ""}${t(l)}${k === "games" && todo ? `<i class="dot"></i>` : ""}</button>`).join("")}</div>`;
+  <div class="seg popA">${[["card", "meCard"], ["games", "meGames"], ["set", "meSet"]].map(([k, l]) => `<button data-metab="${k}" aria-pressed="${tab === k}">${k === "set" ? "⚙️ " : ""}${t(l)}${k === "games" && todo ? `<i class="dot"></i>` : ""}</button>`).join("")}</div>`;
  let body = "";
   if (tab === "card") body = `${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard</span><b>→</b></button>` : ""}${ptMeCard()}${walletCard()}${playerCard(S.card && S.card.level_set ? Object.assign({}, S.card, {ppHolo: !!ppLooks().holo}) : S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}<button class="cta wide pfbtn" data-profile="me">📊 ${t("pfMine")} →</button>`;
  else if (tab === "games"){ const up = upcoming(), past = S.mine.filter(b => !up.includes(b));
@@ -7012,6 +7029,14 @@ app.addEventListener("click", async e => {
 });
 function ptShare(bid){ if (!S.user || !bid) return; sb.rpc("points_share", {p_booking: bid}).then(r => { if (r && r.data > 0){ toast(t("ptShared")); loadPoints().then(() => { if (S.view === "home" || S.view === "rewards") render(true); }); } }).catch(() => {}); }
 app.addEventListener("click", e => { if (e.target.closest("[data-ptodds]")){ S.ptOdds = !S.ptOdds; render(); } });
+/* Play → cities: Damascus is live, the rest are coming */
+const CITIES = [["Damascus", "دمشق"], ["Tartous", "طرطوس"], ["Lattakia", "اللاذقية"], ["Homs", "حمص"], ["Aleppo", "حلب"]];
+const cityOf = c => { const v = String((c && (c.city || c.area)) || "").toLowerCase(); const m = CITIES.find(([k, a]) => v.includes(k.toLowerCase()) || v.includes(a)); return m ? m[0] : "Damascus"; };
+Object.assign(W.en, {cityAll:"All cities", citySoonT:"{c} is next on our map 📍", citySoonS:"Got a padel club in {c}? Let's put it on PlayPal. DM us on Instagram"});
+Object.assign(W.ar, {cityAll:"كل المدن", citySoonT:"{c} الجاية عالخريطة 📍", citySoonS:"عندك نادي بادل بـ{c}؟ خلينا نحطه على PlayPal. راسلنا عالانستغرام"});
+const citySoon = k => { const c = (CITIES.find(x => x[0] === k) || [k, k])[lang === "ar" ? 1 : 0];
+  return `<div class="card city-soon"><b>${esc(tf("citySoonT", {c}))}</b><span>${esc(tf("citySoonS", {c}))} <a href="https://ig.me/m/playpal_app" target="_blank" rel="noopener" dir="ltr">@playpal_app</a></span></div>`; };
+app.addEventListener("click", e => { const el = e.target.closest("[data-city]"); if (!el) return; S.city = el.dataset.city || ""; render(); const on = document.querySelector(".city-chips [aria-pressed=true]"); if (on) on.scrollIntoView({inline: "center", block: "nearest"}); });
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
