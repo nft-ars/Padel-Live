@@ -2870,7 +2870,7 @@ html[dir=rtl] .hp-bar i{margin-inline-start:auto}
 html[dir=rtl] .hn-k{letter-spacing:0;font-size:11px}
 .hn-tx b{font:700 14px/1.25 var(--body);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hn-tx small{font:600 11.5px var(--body);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Find a Match */
-.fm-post{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;width:100%;border-radius:16px;border:3px solid #10201A;background:#E3EE3A;color:#10201A;font:italic 900 22px var(--disp);text-transform:uppercase;box-shadow:0 6px 0 #10201A}
+.fm-post{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 14px;width:100%;border-radius:16px;border:3px solid #10201A;background:#E3EE3A;color:#10201A;font:italic 900 22px var(--disp);text-transform:uppercase;box-shadow:0 6px 0 #10201A}
 .fm-post svg{width:24px;height:24px}.fm-post:active{transform:translateY(4px);box-shadow:0 2px 0 #10201A}
 :root[data-theme=dark] .fm-post{border-color:#000;box-shadow:0 6px 0 #000}
 .fm-note{margin-top:-4px;font:600 13px/1.4 var(--body);color:var(--ink-2);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:9px 12px}
@@ -2951,7 +2951,7 @@ html[dir=rtl] .np-h>b{font-style:normal;font-size:20px}
 .np-ml{display:flex;flex-direction:column;gap:8px;align-self:stretch;text-align:start}
 .np-m,.np-o,.np-p{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:start;color:inherit}
 .np-m.on{border:2px solid #E3EE3A}.np-m img,.np-o img{flex:none;width:54px;height:40px;border-radius:8px;object-fit:cover}
-.np-m>span:not(.cav),.np-o>span:not(.cav),.np-p>span:not(.cav){flex:1;min-width:0;display:flex;flex-direction:column}.np-m b,.np-o b,.np-p b{font:800 13.5px var(--body)}.np-m small,.np-o small,.np-p small{font:600 11.5px var(--body);color:var(--ink-3)}
+.np-m>span:not(.cav),.np-o>span:not(.cav),.np-p>span:not(.cav):not(.hs-ok){flex:1;min-width:0;display:flex;flex-direction:column}.np-m b,.np-o b,.np-p b{font:800 13.5px var(--body)}.np-m small,.np-o small,.np-p small{font:600 11.5px var(--body);color:var(--ink-3)}
 .np-m .ck,.np-p .ck{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font:900 13px var(--body);font-style:normal;color:#10201A}
 .np-m.on .ck,.np-p .ck.on{background:#E3EE3A;border-color:#E3EE3A}
 .np-o .gi{flex:none;width:40px;height:40px;border-radius:12px;background:#0B0F0D;display:grid;place-items:center}.np-o .gi svg{width:24px;height:24px}
@@ -3002,6 +3002,68 @@ html[dir=rtl] .g-m .bb{border-radius:14px 14px 4px 14px}html[dir=rtl] .g-m.me .b
 :root[data-theme=dark] .hn.off{box-shadow:0 3px 0 #000}
 .hn-soon{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font:800 9.5px var(--body);letter-spacing:.08em;text-transform:uppercase;font-style:normal;white-space:nowrap;background:#FFB020;color:#10201A;border-radius:99px;padding:3px 8px;filter:none}
 .hn.off .hn-soon{opacity:1}
+.np-p .hs-add,.np-p .hs-ok{width:auto;flex:none;padding:7px 16px;margin-inline-start:auto}
+.np-p>span:not(.cav){min-width:0}.np-p>span:not(.cav) b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fm-post>span{display:flex;align-items:center;gap:10px}.fm-post small{font:600 12px/1.3 var(--body);text-transform:none;font-style:normal;opacity:.78;text-align:center}
+.fm-pills{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}.fm-pills::-webkit-scrollbar{display:none}
+.fmp{flex:none;display:flex;align-items:center;gap:7px;height:40px;padding:0 12px 0 5px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font:700 13.5px var(--body);color:var(--ink)}
+.fmp img,.fmp .fmp-all{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.fmp .fmp-all{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:6px;background:var(--bg)}.fmp-all i{border-radius:3px}.fmp-all i:nth-child(1){background:#E3EE3A}.fmp-all i:nth-child(2){background:#6CC8FF}.fmp-all i:nth-child(3){background:#FF8A45}.fmp-all i:nth-child(4){background:#10201A}
+.fmp b{font:italic 900 13px var(--disp);background:var(--chip);border-radius:99px;padding:1px 7px;color:var(--ink-2)}
+.fmp.on{background:#10201A;color:#fff;border-color:#10201A}.fmp.on b{background:#E3EE3A;color:#10201A}
+:root[data-theme=dark] .fmp.on{background:#E3EE3A;color:#10201A;border-color:#E3EE3A}:root[data-theme=dark] .fmp.on b{background:#10201A;color:#E3EE3A}
+.fm-frow{display:flex;gap:8px;align-items:center}.fm-frow .mfrow{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+.fm-fbtn{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--ink);background:var(--card);font:800 13px var(--body);color:var(--ink);position:relative}
+.fm-fbtn i{position:absolute;top:-2px;inset-inline-end:-2px;width:10px;height:10px;border-radius:50%;background:#E5484D;border:2px solid var(--bg)}
+.fm-on{display:flex;justify-content:space-between;align-items:center;font:700 13px var(--body);color:var(--ink-2);margin-top:-4px}.fm-on button{background:none;border:0;font:800 13px var(--body);color:var(--blue)}
+.fm-empty{flex:1 0 100%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:26px 16px;border:1.5px dashed var(--line);border-radius:20px;color:var(--ink-2);font:600 14px var(--body)}
+.fm-empty svg{width:64px;height:64px}.fm-empty b{font:italic 900 20px var(--disp);text-transform:uppercase;color:var(--ink)}
+.mfsheet{display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}.mfs-n{font:700 13px var(--body);color:var(--ink-2);align-self:stretch;text-align:start}
+.sheet:has(.mfsheet){align-items:stretch;text-align:start}
+/* club picker: pop-out logos */
+.fm-pills{gap:14px;padding:10px 16px 12px}
+.fmp{flex-direction:column;height:auto;padding:0;border:0;background:none!important;gap:6px;font:800 11.5px var(--body);color:var(--ink-2)!important;position:relative}
+.fmp .nm{max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmp img,.fmp .fmp-all{width:58px;height:58px;background:#fff;border:3px solid #10201A;box-shadow:0 5px 0 #10201A;transition:transform .12s,box-shadow .12s}
+:root[data-theme=dark] .fmp img,:root[data-theme=dark] .fmp .fmp-all{border-color:#000;box-shadow:0 5px 0 #000}
+.fmp .fmp-all{padding:12px;gap:4px}
+.fmp b{position:absolute;top:-4px;right:-6px;min-width:24px;height:24px;display:grid;place-items:center;border-radius:99px;background:#E5484D;color:#fff;font:italic 900 14px var(--disp);border:2.5px solid var(--bg);padding:0 5px}
+html[dir=rtl] .fmp b{right:auto;left:-6px}
+.fmp b.z{background:#C9D1CC;color:#56635c}:root[data-theme=dark] .fmp b.z{background:#2E3F37;color:#A7B5AE}
+.fmp.on{color:var(--ink)!important}
+.fmp.on img,.fmp.on .fmp-all{box-shadow:0 5px 0 #10201A,0 0 0 4px #E3EE3A;transform:translateY(-4px) rotate(-4deg)}
+:root[data-theme=dark] .fmp.on img,:root[data-theme=dark] .fmp.on .fmp-all{box-shadow:0 5px 0 #000,0 0 0 4px #E3EE3A}
+.fmp.on b{background:#E3EE3A;color:#10201A}
+.fmp:active img,.fmp:active .fmp-all{transform:translateY(3px);box-shadow:0 2px 0 #10201A}
+/* Home: the racket hunt */
+.rh{position:relative;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px;color:#E9EFEB;cursor:pointer;overflow:hidden;
+ background:radial-gradient(90% 80% at 15% 40%,rgba(255,96,40,.45),transparent 60%),radial-gradient(60% 60% at 100% 0%,rgba(108,200,255,.18),transparent 60%),#050807;border:3px solid #10201A;box-shadow:0 6px 0 #10201A}
+:root[data-theme=dark] .rh{border-color:#000;box-shadow:0 6px 0 #000,0 0 26px rgba(255,96,40,.18)}
+.rh-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.rh-k{font:800 10px var(--body);letter-spacing:.14em;color:#A7B5AE}
+.rh-live{flex:none;font:800 10.5px var(--body);letter-spacing:.1em;background:#E5484D;color:#fff;border-radius:99px;padding:4px 10px;animation:rhPulse 1.6s ease-in-out infinite}
+html[dir=rtl] .rh-k,html[dir=rtl] .rh-live{letter-spacing:0;font-size:11.5px}
+@keyframes rhPulse{50%{box-shadow:0 0 0 6px rgba(229,72,77,.18)}}
+.rh-mid{display:flex;gap:10px;align-items:center}.rh-rk{flex:none;width:108px;height:176px;object-fit:contain;transform:rotate(-12deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(255,96,40,.55));margin:-6px -4px -10px 0;animation:rhFloat 3.2s ease-in-out infinite}
+@keyframes rhFloat{50%{transform:rotate(-8deg) translateY(-6px)}}
+.rh-tx{flex:1;min-width:0}.rh-tx h3{margin:0;font:italic 900 27px/1 var(--disp);text-transform:uppercase}.rh-tx h3 em{display:block;color:#FF8A45;font-style:inherit;text-shadow:0 0 14px rgba(255,138,69,.5)}
+html[dir=rtl] .rh-tx h3{font-style:normal;font-size:24px;line-height:1.25}
+.rh-tx p{margin:6px 0 0;font:600 12.5px/1.35 var(--body);color:#C7D1CC}
+.rh-slots{display:flex;gap:6px;margin-top:10px}.rh-slots i{flex:1;height:30px;border-radius:8px;border:2px dashed #FF8A45;display:grid;place-items:center;font:italic 900 14px var(--disp);color:#FF8A45;font-style:normal}
+.rh-slots i.won{border-style:solid;background:#FF8A45;color:#10201A}
+.rh-me{display:flex;justify-content:space-between;gap:8px;font:800 12.5px var(--body)}.rh-me b{color:#E3EE3A}
+.rh-bar{position:relative;height:12px;border-radius:3px;background:#1A2420;border:1px solid #2A3B34}.rh-bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#E3EE3A 0 9px,#C6D100 9px 11px);box-shadow:0 0 10px rgba(227,238,58,.6);border-radius:2px}
+html[dir=rtl] .rh-bar i{margin-inline-start:auto}
+.rh-cta{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;border:2.5px solid #000;box-shadow:0 4px 0 #000;background:#E3EE3A;color:#10201A;font:italic 900 17px var(--disp);text-transform:uppercase;width:100%}
+html[dir=rtl] .rh-cta{font-style:normal;font-size:16px}
+.rh-cta:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.rh-spend{align-self:center;display:flex;align-items:center;gap:6px;background:none;border:0;color:#A7B5AE;font:700 12.5px var(--body);margin-top:-4px}
+@media (prefers-reduced-motion:reduce){.rh-rk,.rh-live{animation:none}}
+.pf-go{display:flex;align-items:center;gap:12px;width:100%;border-radius:16px;border:2.5px solid #10201A;box-shadow:0 5px 0 #10201A;background:#E3EE3A;color:#10201A;padding:10px 14px;text-align:start}
+:root[data-theme=dark] .pf-go{border-color:#000;box-shadow:0 5px 0 #000}.pf-go:active{transform:translateY(3px);box-shadow:0 2px 0 #10201A}
+.pf-gi{font-size:26px}.pf-gt{flex:1;min-width:0;display:flex;flex-direction:column}.pf-gt b{font:italic 900 19px var(--disp);text-transform:uppercase}.pf-gt small{font:600 12px var(--body);opacity:.75}
+html[dir=rtl] .pf-gt b{font-style:normal;font-size:17px}.pf-go em{font:900 22px var(--body);font-style:normal}html[dir=rtl] .pf-go em{transform:scaleX(-1)}
+.pf-st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pf-st div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 4px;text-align:center}
+.pf-st b{display:block;font:italic 900 22px/1 var(--disp);color:var(--ink)}.pf-st small{font:700 10.5px var(--body);color:var(--ink-3)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3214,7 +3276,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v175";
+const VERSION = "v181";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3734,14 +3796,15 @@ V.matches = () => {
   if (S.fClub && !cl) S.fClub = "";
   const ch = (k, v, l) => `<button class="chip${k === "lvl" && f.lvl ? " on2" : ""}" data-mf="${k}|${v}" aria-pressed="${k === "lvl" ? f.lvl : f[k] === v}">${l}</button>`;
   const clubs = [...new Map(S.matches.map(m => [m.club_id, m.club_name])).entries()];
+  const fOn = f.side !== "all" || f.spots !== "all" || (myLevel() != null && !f.lvl), byClub = id => base.filter(m => m.club_id === id).length;
+  const pills = [`<button class="fmp${!cl ? " on" : ""}" data-fclub=""><span class="fmp-all"><i></i><i></i><i></i><i></i></span><span class="nm">${t("fmAll")}</span><b${base.length ? "" : ' class="z"'}>${base.length}</b></button>`].concat(clubSort(S.clubs.filter(c => !c.soon && (byClub(c.id) || S.matches.some(m => m.club_id === c.id) || true))).map(c => { const lg = clubSkin(c).logo; return `<button class="fmp${cl && cl.id === c.id ? " on" : ""}" data-fclub="${c.id}">${lg ? `<img src="${esc(lg)}" alt="" onerror="this.remove()">` : `<span class="fmp-all"></span>`}<span class="nm">${esc(c.name.replace(/\s*(padel\s*(club|arena)?|club)$/i, ""))}</span><b${byClub(c.id) ? "" : ' class="z"'}>${byClub(c.id)}</b></button>`; })).join("");
+  S.mfSheet = () => `<div class="pk-hd"><b>${t("fmFilt")}</b></div><div class="mfsheet">${myLevel() != null ? ch("lvl", "x", (f.lvl ? "✓ " : "") + t("mfLvl")) : ""}${ch("side", "L", t("mfSideL"))}${ch("side", "R", t("mfSideR"))}${ch("spots", "one", t("mfOne"))}${ch("spots", "two", t("mfTwo"))}</div><div class="mfs-n">${f.side === "L" ? tf("mfNL", {n: list.length}) : f.side === "R" ? tf("mfNR", {n: list.length}) : list.length === 1 ? t("mfN1") : tf("mfN", {n: list.length})}</div>${fOn ? `<button class="ghost wide" data-mfclear>${t("mfClear")}</button>` : ""}<button class="b3s wide" data-shx>${t("okBtn2")}</button>`;
   return `<main class="fm">${kHead(t("khPlay"), t("fmT"), tf("ctOpen", {n: base.length}), "home")}
-  <button class="fm-post" data-pmpick>${NEON.plus}${t("fmPost")}</button><div class="fm-note">${t("fmNote")}</div>
-  ${clubStrip(base)}
-  <div class="mfbar"><div class="mfrow">${ch("when", "today", t("mfToday"))}${ch("when", "tonight", t("mfTonight"))}${ch("when", "tomorrow", t("mfTom"))}${ch("when", "week", t("mfWeek"))}</div>
-   <div class="mfrow">${myLevel() != null ? ch("lvl", "x", (f.lvl ? "✓ " : "") + t("mfLvl")) : ""}${ch("side", "L", t("mfSideL"))}${ch("side", "R", t("mfSideR"))}${ch("spots", "one", t("mfOne"))}${ch("spots", "two", t("mfTwo"))}</div>
-   <div class="mfcount"><span>${f.side === "L" ? tf("mfNL", {n: list.length}) : f.side === "R" ? tf("mfNR", {n: list.length}) : list.length === 1 ? t("mfN1") : tf("mfN", {n: list.length})}</span>${on ? `<button data-mfclear>${t("mfClear")}</button>` : ""}</div></div>
-  ${cl ? `<button class="fc-ban" data-club="${cl.id}">${clubSkin(cl).logo ? `<img src="${esc(clubSkin(cl).logo)}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(cl.name)}</b><small>${esc([cl.area, cl.city].filter(Boolean).join(", "))} · ${S.courts.filter(x => x.club_id === cl.id).length} courts · ${esc(cl.opens.slice(0,5))}–${esc(cl.closes.slice(0,5))}</small></span><em>${t("fcPage")} →</em></button>` : ""}
-  ${list.length > 1 ? `<div class="fm-sw">${t("fmSwipe")}</div>` : ""}<div class="g4-list">${list.map(matchRow).join("") || `<div class="card note fc-empty"><span>${cl ? t("fcEmpty") : S.matches.length ? t("mfNone") : t("fcEmpty")}</span><button class="cta wide pm-cta" ${cl ? `data-fcpost="${cl.id}"` : "data-pmpick"}>${t("fcPost")}</button></div>`}</div>
+  <button class="fm-post" data-pmpick><span>${NEON.plus}${t("fmPost")}</span><small>${t("fmSub")}</small></button>
+  <div class="fm-pills">${pills}</div>
+  <div class="fm-frow"><div class="mfrow">${ch("when", "today", t("mfToday"))}${ch("when", "tonight", t("mfTonight"))}${ch("when", "tomorrow", t("mfTom"))}${ch("when", "week", t("mfWeek"))}</div><button class="fm-fbtn" data-mffilt>⚙ ${t("fmFilt")}${fOn ? "<i></i>" : ""}</button></div>
+  ${fOn ? `<div class="fm-on"><span>${f.side === "L" ? tf("mfNL", {n: list.length}) : f.side === "R" ? tf("mfNR", {n: list.length}) : list.length === 1 ? t("mfN1") : tf("mfN", {n: list.length})}</span><button data-mfclear>${t("mfClear")}</button></div>` : ""}
+  <div class="g4-list">${list.map(matchRow).join("") || `<div class="fm-empty">${NEON.match}<b>${t("fmNone")}</b><span>${t("fmNoneS")}</span></div>`}</div>
   ${list.length > 1 ? `<div class="fm-dots">${list.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
  </main>${nav("matches")}`; };
 
@@ -4977,6 +5040,7 @@ function render(soft){
 const QUICK = ["home", "matches", "me", "clubs", "events", "feed", "season", "inbox", "wallet", "manager", "rewards", "community"];
 async function goLoad(v){
   if (COM_V.includes(v)) await comLoad(v);
+  if (v === "me" && S.user) loadMyPf().then(() => { if (S.view === "me") softRender(); });
   if (v === "home" && S.user){ homeSug().then(() => { if (S.view === "home") softRender(); }); if (!S.pass) loadPass().then(() => { if (S.view === "home") softRender(); }); }
   if (v === "club" && S.club){ if (!S.day) S.day = nextDays(1)[0]; const cs = S.courts.filter(x => x.club_id === S.club.id); if (!cs.some(x => x.id === S.court) && cs[0]) S.court = cs[0].id; await Promise.all([loadBusy(), loadClubExtras(), loadClubPosts()]); }
   if (v === "clubs"){ await loadFindBusy(); }
@@ -6546,7 +6610,7 @@ V.me = () => { if (!S.user) return V.auth();
  const head = `${kHead(t("khPro"), p.full_name || "", myLevel() != null ? tierName((S.card && S.card.category) || lvCat(myLevel())).toUpperCase() + (S.card ? " " + subTier(S.card) : "") + " · " + lvl2(myLevel()) : "")}
   <div class="seg popA">${[["card", "meCard"], ["games", "meGames"], ["set", "meSet"]].map(([k, l]) => `<button data-metab="${k}" aria-pressed="${tab === k}">${k === "set" ? "⚙️ " : ""}${t(l)}${k === "games" && todo ? `<i class="dot"></i>` : ""}</button>`).join("")}</div>`;
  let body = "";
-  if (tab === "card") body = `${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard</span><b>→</b></button>` : ""}${ptMeCard()}${walletCard()}${playerCard(S.card && S.card.level_set ? Object.assign({}, S.card, {ppHolo: !!ppLooks().holo}) : S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}<button class="cta wide pfbtn" data-profile="me">📊 ${t("pfMine")} →</button>`;
+  if (tab === "card") body = `${pfTop()}${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard</span><b>→</b></button>` : ""}${ptMeCard()}${walletCard()}${playerCard(S.card && S.card.level_set ? Object.assign({}, S.card, {ppHolo: !!ppLooks().holo}) : S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}`;
  else if (tab === "games"){ const up = upcoming(), past = S.mine.filter(b => !up.includes(b));
    body = `${todo ? `<h2>⚑ ${t("meToDo")}</h2><div class="glist">${pendingScores().map(gameRow).join("")}</div>` : ""}
     ${schedSec()}
@@ -6613,6 +6677,7 @@ function sheetHtml(){
   else if (S.sheet === "evdel"){ const [k, id, nm] = S.evDelArg; inner = `<span class="sh-ic">🗑</span><b>${esc(tf("evDelT", {n: nm}))}</b><p class="note">${t("evDelS")}</p><button class="cta wide" style="background:var(--red);color:#fff" data-evdelgo>${t("evDelGo")}</button><button class="ghost" data-shx>${t("cxKeep") === "Keep my booking" ? "Cancel" : "إلغاء"}</button>`; }
   else if (S.sheet === "postm") inner = pmSheet();
   else if (S.sheet === "postok") inner = pmOkSheet();
+  else if (S.sheet === "mffilt" && S.mfSheet) inner = S.mfSheet();
   else if (COM_SHEETS[S.sheet]) inner = COM_SHEETS[S.sheet]();
   else if (S.sheet === "fab") inner = `<b style="align-self:flex-start">${t("fabT")}</b><button class="fab-it" data-ciopen><span>📷</span><div><b>${t("fabCi")}</b><small>${t("fabCiS")}</small></div></button><button class="fab-it" data-mwopen><span>💵</span><div><b>${t("fabW")}</b><small>${t("fabWS")}</small></div></button><button class="fab-it" data-mpopen><span>🪙</span><div><b>${t("fabP")}</b><small>${t("fabPS")}</small></div></button>${[["book", "📅", "fabBook", "fabBookS"], ...(S.profile && S.profile.is_admin ? [["post", "📣", "fabPost", "fabPostS"]] : []), ["deal", "🔥", "fabDeal", "fabDealS"]].map(([k, i, a, b]) => `<button class="fab-it" data-fabgo="${k}"><span>${i}</span><div><b>${t(a)}</b><small>${t(b)}</small></div></button>`).join("")}`;
   return `<div class="sheet-bg" data-shx></div><div class="sheet" role="dialog">${inner}</div>`;
@@ -7379,7 +7444,7 @@ function clubSoonHtml(c){ const n = S.courts.filter(x => x.club_id === c.id).len
 Object.assign(W.en, {rxSoon:"Opening soon", rxSoonK:"OPENING SOON", rxSoonT:"{c} is almost ready", rxSoonS:"{n} new courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonS0:"New courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonToast:"This club opens soon. You can post matches there once it opens."});
 Object.assign(W.ar, {rxSoon:"قريباً", rxSoonK:"بيفتح قريباً", rxSoonT:"{c} قرّب يفتح", rxSoonS:"{n} ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonS0:"ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonToast:"هالنادي بيفتح قريباً. فيك تنشر ماتشات فيه أول ما يفتح."});
 /* ---------- New layout: Home · Community · Profile, page headers, Find a Match, Community (feed, groups, chat) ---------- */
-Object.assign(W.en, {hSoon:"Coming soon", gGone:"This group isn't available any more.", ppWelcome:"🎁 Welcome gift: +{p} points from your PlayPal Pass!", nChamp:"🏆 You're the champion of {x} · {c}!", ctAskT:"Find your friends on PlayPal", ctAskS:"PlayPal checks which of your contacts already play, so you can add each other and fill matches faster. You pick the contacts; nothing is posted.", ctLater:"Later", frAddL:"+ Add friends", frAddT:"Add friends", frAddS:"Search players already on PlayPal, or find them in your contacts.", frNone:"Search a name to find players.", frMore:"Find friends", frMoreS:"Search names or your contacts", frMoreS2:"Search names or invite", frFind:"Find", tCom:"Hub", tProfile:"Profile", khPlay:"PLAYPAL · PLAY", khBook:"PLAYPAL · BOOK", khComp:"PLAYPAL · COMPETE", khPro:"PLAYPAL · PROFILE", khCom:"PLAYPAL · HUB",
+Object.assign(W.en, {pfGoS:"What other players see · form, partners, rivals", stPl:"Played", stWn:"Won", stWr:"Win rate", stSk:"Streak", rhK:"SEASON {s} · {d} DAYS LEFT", rhLeft:"{n} OF 3 LEFT", rhGone:"ALL 3 WON", rhT1:"Win a", rhT2:"Juan Lebrón racket", rhS:"Babolat Viper Soft 3.0. The first 3 players to reach level 20 take it home.", rhMe:"You · Level {l} of 20", rhGo:"{x} XP to level {n}", rhCta:"Play to climb the Pass", rhCta2:"Play to climb · double XP Fri & Sat", fmSub:"Booked with the club? Post and invite your friends to make it count.", fmAll:"All", fmFilt:"Filters", fmNone:"No open matches yet", fmNoneS:"Be the first. Post one ↑", gDel:"Delete group", gDelQ:"Delete this group and its chat for everyone?", gDeleted:"Group deleted", ctFound1:"1 friend on PlayPal", hSoon:"Coming soon", gGone:"This group isn't available any more.", ppWelcome:"🎁 Welcome gift: +{p} points from your PlayPal Pass!", nChamp:"🏆 You're the champion of {x} · {c}!", ctAskT:"Find your friends on PlayPal", ctAskS:"PlayPal checks which of your contacts already play, so you can add each other and fill matches faster. You pick the contacts; nothing is posted.", ctLater:"Later", frAddL:"+ Add friends", frAddT:"Add friends", frAddS:"Search players already on PlayPal, or find them in your contacts.", frNone:"Search a name to find players.", frMore:"Find friends", frMoreS:"Search names or your contacts", frMoreS2:"Search names or invite", frFind:"Find", tCom:"Hub", tProfile:"Profile", khPlay:"PLAYPAL · PLAY", khBook:"PLAYPAL · BOOK", khComp:"PLAYPAL · COMPETE", khPro:"PLAYPAL · PROFILE", khCom:"PLAYPAL · HUB",
   fmT:"Find a Match", bkT:"Book a Court", ctOpen:"{n} OPEN", ctClubs:"{n} CLUBS", ctLive:"{n} LIVE", ctSoon:"{n} COMING UP", ctToday:"{n} ACTIVE TODAY",
   fmPost:"Post a match", fmNote:"📞 Already booked a court with the club? Post it here so it counts for your level and Pass XP.", fmSwipe:"SWIPE FOR MORE →",
   pkWhere:"Where did you book?", pkWhereS:"Pick your club, then the court, day and time.",
@@ -7404,7 +7469,7 @@ Object.assign(W.en, {hSoon:"Coming soon", gGone:"This group isn't available any 
   gK:"GROUP · {c} · {n} PLAYERS", gK0:"GROUP · {n} PLAYERS", gCreated:"{n} created the group", gJoined:"{n} joined", gLeftS:"{n} left", gHost:"Posted by {n}", gWants:"{n} wants to join", gAccept:"Accept",
   gNotIn:"Join this group to see the chat.", gAddT:"Add players", gAdded:"Added ✓", noFriends:"Add friends from Suggested for you on Home.",
   nFriend:"{n} added you as a friend 👋", nTag:"{n} tagged you in a post", nLike:"{n} liked your post ❤️", nCmt:"{n} commented on your post 💬", nGAdd:"{n} added you to {x}", nGAsk:"{n} wants to join {x}"});
-Object.assign(W.ar, {hSoon:"قريباً", gGone:"هالمجموعة ما عادت موجودة.", ppWelcome:"🎁 هدية ترحيب: +{p} نقطة من باس PlayPal!", nChamp:"🏆 إنت بطل {x} · {c}!", ctAskT:"لاقي رفقاتك عـPlayPal", ctAskS:"PlayPal بيشوف مين من جهات اتصالك عم يلعب، لتضيفوا بعض وتكمّلوا الماتشات أسرع. إنت بتختار الجهات، وما بينتشر شي.", ctLater:"بعدين", frAddL:"+ ضيف رفقات", frAddT:"ضيف رفقات", frAddS:"دوّر على لاعبين عـPlayPal، أو لاقيهم بجهات اتصالك.", frNone:"اكتب اسم لتلاقي لاعبين.", frMore:"لاقي رفقات", frMoreS:"دوّر بالاسم أو بجهات اتصالك", frMoreS2:"دوّر بالاسم أو ادعي", frFind:"دوّر", tCom:"الملتقى", tProfile:"حسابي", khPlay:"PLAYPAL · العب", khBook:"PLAYPAL · احجز", khComp:"PLAYPAL · تنافس", khPro:"PLAYPAL · حسابي", khCom:"PLAYPAL · الملتقى",
+Object.assign(W.ar, {pfGoS:"شو بيشوفوا اللاعبين · الفورمة، الشركاء، المنافسين", stPl:"لعبت", stWn:"ربحت", stWr:"نسبة الربح", stSk:"سلسلة", rhK:"الموسم {s} · باقي {d} يوم", rhLeft:"باقي {n} من 3", rhGone:"انربحوا الـ3", rhT1:"اربح مضرب", rhT2:"خوان ليبرون", rhS:"Babolat Viper Soft 3.0. أول 3 لاعبين بيوصلوا للمستوى 20 بياخدوه.", rhMe:"إنت · المستوى {l} من 20", rhGo:"{x} XP للمستوى {n}", rhCta:"العب لتطلع بالباس", rhCta2:"العب لتطلع · XP مضاعف الجمعة والسبت", fmSub:"حجزت من النادي؟ انشره وادعي رفقاتك لتنحسب.", fmAll:"الكل", fmFilt:"فلاتر", fmNone:"ما في ماتشات مفتوحة لسا", fmNoneS:"كون أول واحد. انشر واحد ↑", gDel:"احذف المجموعة", gDelQ:"تحذف المجموعة والشات للكل؟", gDeleted:"انحذفت المجموعة", ctFound1:"صديق واحد عـPlayPal", hSoon:"قريباً", gGone:"هالمجموعة ما عادت موجودة.", ppWelcome:"🎁 هدية ترحيب: +{p} نقطة من باس PlayPal!", nChamp:"🏆 إنت بطل {x} · {c}!", ctAskT:"لاقي رفقاتك عـPlayPal", ctAskS:"PlayPal بيشوف مين من جهات اتصالك عم يلعب، لتضيفوا بعض وتكمّلوا الماتشات أسرع. إنت بتختار الجهات، وما بينتشر شي.", ctLater:"بعدين", frAddL:"+ ضيف رفقات", frAddT:"ضيف رفقات", frAddS:"دوّر على لاعبين عـPlayPal، أو لاقيهم بجهات اتصالك.", frNone:"اكتب اسم لتلاقي لاعبين.", frMore:"لاقي رفقات", frMoreS:"دوّر بالاسم أو بجهات اتصالك", frMoreS2:"دوّر بالاسم أو ادعي", frFind:"دوّر", tCom:"الملتقى", tProfile:"حسابي", khPlay:"PLAYPAL · العب", khBook:"PLAYPAL · احجز", khComp:"PLAYPAL · تنافس", khPro:"PLAYPAL · حسابي", khCom:"PLAYPAL · الملتقى",
   fmT:"لاقي ماتش", bkT:"احجز ملعب", ctOpen:"{n} مفتوح", ctClubs:"{n} نوادي", ctLive:"{n} مباشر", ctSoon:"{n} جاي", ctToday:"{n} نشط اليوم",
   fmPost:"انشر ماتش", fmNote:"📞 حجزت ملعب من النادي؟ انشره هون ليتحسب لمستواك وXP الباس.", fmSwipe:"اسحب لتشوف أكتر ←",
   pkWhere:"وين حجزت؟", pkWhereS:"اختار النادي، بعدين الملعب واليوم والوقت.",
@@ -7470,12 +7535,18 @@ function nav3(cur){ cur = NAV_OF(cur === "clubs" || cur === "matches" || cur ===
 /* ---------- Home ---------- */
 function hNeon(){ return `<div class="hneon"><button class="hn" data-go="matches">${NEON.match}<span>${t("hFind")}</span></button><button class="hn" data-go="events">${NEON.trophy}<span>${t("hComp")}</span></button>${bookLive() ? `<button class="hn" data-hbook>${NEON.book}<span>${t("hBook")}</span></button>` : `<button class="hn off" disabled aria-disabled="true"><em class="hn-soon">${t("hSoon")}</em>${NEON.book}<span>${t("hBook")}</span></button>`}</div>`; }
 function hPass(){ const P = S.pass; if (!S.user || !P || !P.season) return "";
-  const L = P.levels || [], lv = +P.lvl || 0, nxt = L.find(l => l.lvl === lv + 1), span = P.next ? P.next - P.cur : 1, inLv = P.next ? +P.xp - P.cur : span, pct = Math.max(0, Math.min(100, inLv / span * 100));
-  const dd = Math.max(0, Math.floor((new Date(P.season.ends_at) - Date.now()) / 864e5));
+  const L = P.levels || [], lv = +P.lvl || 0, left = P.racket_left == null ? 3 : +P.racket_left, toGo = P.next ? Math.max(0, P.next - P.xp) : 0;
+  const dd = Math.max(0, Math.floor((new Date(P.season.ends_at) - Date.now()) / 864e5)), x2 = S.passInfo && S.passInfo.double_weekend;
+  const slots = [1, 2, 3].map(n => `<i class="${n > left ? "won" : ""}">${n > left ? "🏆" : n}</i>`).join("");
   return `<div class="hd2"><h2>${t("hPassT")}</h2><button class="lnk" data-hpass="pass">${t("hOpen")}</button></div>
-  <div class="hpass"><div class="hp-lv"><small>${t("ppLevel")}</small><b>${String(lv).padStart(2, "0")}</b></div>
-   <div class="hp-in"><span class="hp-k">${esc(tf("hPassK", {s: P.season.id, d: dd}))}</span><div class="hp-n"><span>${nxt ? esc(tf("hNext", {r: ppLbl(nxt)})) : t("hMax")}</span><b dir="ltr">${P.next ? `${ptFmt(inLv)} / ${ptFmt(span)} XP` : ptFmt(P.xp) + " XP"}</b></div><div class="hp-bar"><i style="width:${pct}%"></i></div></div>
-   <div class="hp-bt"><button class="a" data-hpass="pass">🎟️ ${t("ppTab")}</button><button class="b" data-hpass="spend">${coin()} ${t("hSpend")} · ${ptFmt(ptBal())}</button></div></div>`; }
+  <div class="rh" data-hpass="pass" role="button" tabindex="0">
+   <div class="rh-top"><span class="rh-k">${esc(tf("rhK", {s: P.season.id, d: dd}))}</span><span class="rh-live">● ${left > 0 ? esc(tf("rhLeft", {n: left})) : esc(t("rhGone"))}</span></div>
+   <div class="rh-mid"><img class="rh-rk" src="racket-prize.png" alt="" loading="lazy"><div class="rh-tx"><h3>${t("rhT1")} <em>${t("rhT2")}</em></h3><p>${t("rhS")}</p><div class="rh-slots">${slots}</div></div></div>
+   <div class="rh-me"><span>${esc(tf("rhMe", {l: lv}))}</span><b dir="auto">${P.next ? esc(tf("rhGo", {x: ptFmt(toGo), n: lv + 1})) : esc(t("hMax"))}</b></div>
+   <div class="rh-bar"><i style="width:${Math.min(100, lv / 20 * 100)}%"></i><span style="left:${Math.min(100, lv / 20 * 100)}%"></span></div>
+   <button class="rh-cta" data-hpass="pass">🔥 ${t(x2 ? "rhCta2" : "rhCta")}</button>
+   <button class="rh-spend" data-hpass="spend">${coin()} ${t("hSpend")} · ${ptFmt(ptBal())}</button>
+  </div>`; }
 function hSug(){ if (!S.user) return ""; const hid = (() => { try { return JSON.parse(ls.get("pl-sugx") || "[]"); } catch (e) { return []; } })(), cids = contactIds();
   const list = (S.sug || []).filter(p => !hid.includes(p.id)).slice(0, 10);
   const why = p => cids.includes(p.id) ? t("whyContact") : p.why === "played" ? (+p.n > 1 ? tf("whyPlayedN", {n: p.n}) : t("whyPlayed")) : (() => { const c = (S.clubs || []).find(x => S.profile && x.id === S.profile.home_club); return c ? tf("whyLevel", {c: c.name}) : t("whyLevel2"); })();
@@ -7636,7 +7707,7 @@ V.group = () => { if (!S.user) return V.auth(); const g = S.grp;
  if (!S.grpId || S.grpErr) return `<main class="grp">${kHead(t("khCom"), t("cmGroups"), "", "community")}<div class="card note">${esc(S.grpErr || t("gGone"))}</div><button class="b3s wide" data-back="community">${t("cmGroups")}</button></main>${nav("community")}`;
  if (!g || g.id !== S.grpId){ if (!S.grpBusy){ S.grpBusy = true; grpLoad(true).then(() => { S.grpBusy = false; if (S.view === "group"){ render(); grpBottom(); } }); } return `<main class="grp"><div class="card note">…</div></main>${nav("community")}`; }
  const cov = g.photo || coverOf(g.club), n = (g.members || []).filter(m => m.role !== "pending").length, pend = g.owner ? (g.members || []).filter(m => m.role === "pending") : [];
- return `<main class="grp"><div class="g-head">${cov ? `<img src="${esc(cov)}" alt="">` : courtsArt()}<span class="f"></span><button class="kh-bk g-bk" data-back="community" aria-label="Back">${IC.back}</button>${g.member ? `<button class="g-leave" data-gleave>${t("gLeave")}</button>` : ""}<div class="t"><small>${esc(g.club ? tf("gK", {c: g.club, n}) : tf("gK0", {n}))}</small><b>${esc(g.name)}</b></div></div>
+ return `<main class="grp"><div class="g-head">${cov ? `<img src="${esc(cov)}" alt="">` : courtsArt()}<span class="f"></span><button class="kh-bk g-bk" data-back="community" aria-label="Back">${IC.back}</button>${g.owner ? `<button class="g-leave" data-gdel>${t("gDel")}</button>` : g.member ? `<button class="g-leave" data-gleave>${t("gLeave")}</button>` : ""}<div class="t"><small>${esc(g.club ? tf("gK", {c: g.club, n}) : tf("gK0", {n}))}</small><b>${esc(g.name)}</b></div></div>
   ${g.member ? `<div class="g-act"><button class="a" data-gpost>${t("gPostM")}</button><button data-ginv>${t("gInvBtn")}</button></div>
    ${pend.map(p => `<div class="g-pend">${cAv(p, 30)}<span>${esc(tf("gWants", {n: first(p.name)}))}</span><button data-gacc="${p.id}">${t("gAccept")}</button></div>`).join("")}
    <div class="g-msgs" id="g-msgs">${(g.msgs || []).map(grpMsg).join("")}</div>
@@ -7663,7 +7734,7 @@ const COM_SHEETS = {
     <div class="np-ml">${rows.map(({p, why}) => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name || "")}</b><small>${esc([p.level != null ? lvl2(p.level) : "", why].filter(Boolean).join(" · "))}</small></span>${seen.has(p.id) ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add fr-b" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("") || `<div class="note">${t("frNone")}</div>`}</div>
     ${canContacts() ? `<button class="b3s wide" data-ctallow>📇 ${t("ctAllow")}</button>` : ""}<button class="ghost wide" data-ctinv>${t("ctInv")} · WhatsApp</button>`; },
  ctask: () => `<span class="sh-ic">📇</span><b>${t("ctAskT")}</b><p class="note">${t("ctAskS")}</p><button class="b3s wide" data-ctallow>${t("ctAllow")}</button><button class="ghost wide" data-shx>${t("ctLater")}</button>`,
- contacts: () => { const L = S.ctList || []; return `<div class="pk-hd"><b>${L.length ? tf("ctFound", {n: L.length}) : t("ctFind")}</b></div>${L.length ? `<div class="np-ml">${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name)}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span>${(S.frIds || []).includes(p.id) || p.friend ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>` : `<div class="card note">${t("ctNone")}</div>`}<button class="b3s wide" data-ctinv>${t("ctInv")}</button>`; }};
+ contacts: () => { const L = S.ctList || []; return `<div class="pk-hd"><b>${L.length ? (L.length === 1 ? t("ctFound1") : tf("ctFound", {n: L.length})) : t("ctFind")}</b></div>${L.length ? `<div class="np-ml">${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name)}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span>${(S.frIds || []).includes(p.id) || p.friend ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>` : `<div class="card note">${t("ctNone")}</div>`}<button class="b3s wide" data-ctinv>${t("ctInv")}</button>`; }};
 
 /* ---------- notifications ---------- */
 const COM_N = {tour_champ: d => tf("nChamp", {x: esc(d.title || ""), c: esc(d.c || d.cat || "")}), friend_add: d => tf("nFriend", {n: esc(d.name || t("someone"))}), post_tag: d => tf("nTag", {n: esc(d.name || t("someone"))}), post_like: d => tf("nLike", {n: esc(d.name || t("someone"))}),
@@ -7681,9 +7752,10 @@ async function loadShare(){ if (S.share) return; try { const r = await sb.rpc("m
 function sheetKeep(){ const sh = document.querySelector(".sheet"), top = sh ? sh.scrollTop : 0; render(); const s2 = document.querySelector(".sheet"); if (s2) s2.scrollTop = top; }
 app.addEventListener("click", e => { const card = e.target.closest(".pk-list .cpop"); if (!card || e.target.closest("button,a")) return; const b = card.querySelector(".pm-go,[data-postm]"); if (b){ e.preventDefault(); e.stopPropagation(); b.click(); } }, true);
 app.addEventListener("click", async e => {
-  const el = e.target.closest("[data-back],[data-hbook],[data-frfind],[data-hpass],[data-fadd],[data-sugx],[data-pmpick],[data-comtab],[data-comfab],[data-npnew],[data-ngnew],[data-grp],[data-gjoin],[data-plike],[data-pcm],[data-pdel],[data-pshare],[data-fmore],[data-ctallow],[data-ctinv],[data-ctx],[data-npatt],[data-npphoto],[data-npscore],[data-npneed],[data-npclub],[data-npaud],[data-nptag],[data-nprm],[data-npgo],[data-ngstep],[data-ngclub],[data-ngmode],[data-nglv],[data-ngpick],[data-nggo],[data-gpost],[data-ginv],[data-gaddu],[data-gleave],[data-gacc]");
+  const el = e.target.closest("[data-back],[data-mffilt],[data-hbook],[data-frfind],[data-hpass],[data-fadd],[data-sugx],[data-pmpick],[data-comtab],[data-comfab],[data-npnew],[data-ngnew],[data-grp],[data-gjoin],[data-plike],[data-pcm],[data-pdel],[data-pshare],[data-fmore],[data-ctallow],[data-ctinv],[data-ctx],[data-npatt],[data-npphoto],[data-npscore],[data-npneed],[data-npclub],[data-npaud],[data-nptag],[data-nprm],[data-npgo],[data-ngstep],[data-ngclub],[data-ngmode],[data-nglv],[data-ngpick],[data-nggo],[data-gpost],[data-ginv],[data-gaddu],[data-gleave],[data-gdel],[data-gacc]");
   if (!el) return; const d = el.dataset; e.preventDefault(); e.stopPropagation();
   const needUser = () => { if (S.user) return true; go("auth"); toast(t("needSign")); return false; };
+  if ("mffilt" in d){ S.sheet = "mffilt"; render(); return; }
   if (d.back !== undefined){ goBack(d.back); return; }
   if ("frfind" in d){ if (!needUser()) return; S.pplQ = ""; S.pplRes = null; if (!S.sug) await homeSug(); S.sheet = "frfind"; render(); return; }
   if ("hbook" in d){ S.pMode = "book"; go("clubs"); return; }
@@ -7744,6 +7816,7 @@ app.addEventListener("click", async e => {
   if (d.gaddu){ if (((S.grp && S.grp.members) || []).some(m => m.id === d.gaddu) || (S.gAdded || []).includes(d.gaddu)) return;
     try { const r = await sb.rpc("group_add", {p_group: S.grpId, p_users: [d.gaddu]}); if (r.error) throw r.error; S.gAdded = (S.gAdded || []).concat(d.gaddu); sheetKeep(); grpLoad(true).then(() => sheetKeep()); } catch (x) { toast(errMsg(x)); } return; }
   if (d.gacc){ try { const r = await sb.rpc("group_add", {p_group: S.grpId, p_users: [d.gacc]}); if (r.error) throw r.error; await grpLoad(true); render(); } catch (x) { toast(errMsg(x)); } return; }
+  if ("gdel" in d){ if (!confirm(t("gDelQ"))) return; try { const r = await sb.rpc("group_delete", {p_group: S.grpId}); if (r.error) throw r.error; toast(t("gDeleted")); S.grp = null; S.grpId = null; S.com = S.com || {}; S.com.groups = null; S.com.tab = "groups"; S.navStack = (S.navStack || []).filter(v => v !== "group"); go("community"); } catch (x) { toast(errMsg(x)); } return; }
   if ("gleave" in d){ if (!confirm(t("gLeave") + "?")) return; try { const r = await sb.rpc("group_leave", {p_group: S.grpId}); if (r.error) throw r.error; toast(t("gLeft")); S.grp = null; S.grpId = null; if (S.com) S.com.groups = null; S.com.tab = "groups"; go("community"); } catch (x) { toast(errMsg(x)); } return; }
 }, true);
 app.addEventListener("input", e => { if (e.target.id === "np-body" && S.np) S.np.body = e.target.value; if (e.target.id === "ng-name" && S.ng) S.ng.name = e.target.value; });
@@ -7759,6 +7832,14 @@ app.addEventListener("submit", async e => {
     try { const r = await sb.rpc("post_comment", {p_post: S.cmPost, p_body: v}); if (r.error) throw r.error; const c = await sb.rpc("post_comments", {p_post: S.cmPost}); S.cmts = c.data || [];
       const p = [].concat((S.com && S.com.feed) || [], ((S.grp && S.grp.msgs) || []).map(m => m.post).filter(Boolean)).filter(x => x.id === S.cmPost); p.forEach(x => x.comments = S.cmts.length); sheetKeep(); const s = document.querySelector(".sheet"); if (s) s.scrollTop = s.scrollHeight; } catch (x) { toast(errMsg(x)); } return; }
 }, true);
+
+/* Profile: my profile & stats near the top */
+function pfTop(){ const m = S.myPf, form = m && m.form || [];
+  const sk = (() => { if (!form.length) return "–"; let n = 0; const w = form[0]; for (const x of form){ if (x === w) n++; else break; } return (w ? "W" : "L") + n; })();
+  const box = (v, l) => `<div><b dir="ltr">${v}</b><small>${t(l)}</small></div>`;
+  return `<button class="pf-go" data-profile="me"><span class="pf-gi">📊</span><span class="pf-gt"><b>${t("pfMine")}</b><small>${t("pfGoS")}</small></span><em>›</em></button>
+   <div class="pf-st">${box(m ? m.played : "–", "stPl")}${box(m ? m.wins : "–", "stWn")}${box(m && m.played ? Math.round(100 * m.wins / m.played) + "%" : "–", "stWr")}${box(sk, "stSk")}</div>`; }
+async function loadMyPf(){ if (!S.user) return; try { const r = await sb.rpc("player_profile", {p_user: null}); if (!r.error && r.data) S.myPf = r.data; } catch (e) {} }
 
 grpPoll();
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
