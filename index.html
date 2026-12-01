@@ -2993,6 +2993,10 @@ html[dir=rtl] .g-m .bb{border-radius:14px 14px 4px 14px}html[dir=rtl] .g-m.me .b
 .g-bar input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:11px 14px;font:600 14px var(--body);color:var(--ink)}
 .g-bar button{flex:none;width:44px;height:44px;border-radius:50%;background:#E3EE3A;border:0;font:900 17px var(--body);color:#10201A}html[dir=rtl] .g-bar button{transform:scaleX(-1)}
 .sheet:has(.np-ml),.sheet:has(.cm-menu){align-items:stretch;text-align:start;max-height:86vh;overflow-y:auto}
+.fr-plus{width:var(--sz);height:var(--sz);background:var(--card);color:#E3EE3A;border:2px dashed #E3EE3A;box-shadow:none}.fr-plus svg{width:24px;height:24px}
+:root:not([data-theme=dark]) .fr-plus{color:#10201A;border-color:#10201A}
+.hs-find .fr-plus{border-color:#6CC8FF;color:#6CC8FF}:root:not([data-theme=dark]) .hs-find .fr-plus{color:#2F6BE0;border-color:#2F6BE0}
+.np-p .fr-b{width:auto;flex:none;padding:6px 14px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3205,7 +3209,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v169";
+const VERSION = "v172";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3339,7 +3343,7 @@ const PM_NEON = {book: `<svg viewBox="0 0 64 64" width="64" height="64" aria-hid
 const pmMode = () => S.pmPick ? "post" : "book";
 const pmSwitch = () => { const m = pmMode(), dk = document.documentElement.dataset.theme === "dark";
   return `<div class="pm-sw">${[["book", PX_BOOK(dk && m !== "book"), "pmBook", "pmBookS"], ["post", PX_POST(), "pmPost", "pmPostS"]].map(([k, ic, a, b]) => `<button class="pm-b${m === k ? " on" : ""}" data-pmode="${k}" aria-pressed="${m === k}"><span class="pm-ic">${PM_NEON[k]}</span><b>${t(a)}</b><small>${t(b)}</small></button>`).join("")}</div>`; };
-const backBar = (title, to, extra) => `<div class="top"><div class="back"><button class="ib" data-go="${to}" aria-label="Back">${IC.back}</button><h1>${esc(title)}</h1></div>${extra || ""}</div>`;
+const backBar = (title, to, extra) => `<div class="top"><div class="back"><button class="ib" data-back="${to}" aria-label="Back">${IC.back}</button><h1>${esc(title)}</h1></div>${extra || ""}</div>`;
 const statusTag = s => s === "deposit_pending" ? `<span class="tag pend">${t("pending")}</span>` : s === "cancelled" ? `<span class="tag b">${t("cancelled")}</span>` : `<span class="tag g">${t("confirmedS")}</span>`;
 function courtsArt(){ return `<svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1A2C"/><stop offset="1" stop-color="#1F3F70"/></linearGradient></defs><rect width="400" height="110" fill="url(#cs)"/><g fill="#FFE7A8" opacity=".85"><circle cx="40" cy="18" r="3"/><circle cx="360" cy="18" r="3"/></g><path d="M40 18 L10 110 H80Z M360 18 L320 110 H390Z" fill="#FFE7A8" opacity=".08"/><polygon points="120,40 200,40 196,110 90,110" fill="#2C5FAE" stroke="#fff" stroke-width="2"/><polygon points="210,40 290,40 320,110 214,110" fill="#C4452F" stroke="#fff" stroke-width="2"/><line x1="105" y1="72" x2="198" y2="72" stroke="#fff" stroke-width="2"/><line x1="212" y1="72" x2="305" y2="72" stroke="#fff" stroke-width="2"/><circle cx="170" cy="92" r="4" fill="#E3EE3A"/></svg>`; }
 function gameRow(b){
@@ -5024,7 +5028,7 @@ function prefetchPages(){ if (S.prefetched || !S.user) return; S.prefetched = tr
   const run = async () => { for (const v of ["matches", "clubs", "events", "me"]){ if (S.seen && S.seen[v]) continue; try { await goLoad(v); S.seen = S.seen || {}; S.seen[v] = 1; } catch (e) {} } };
   (window.requestIdleCallback || (f => setTimeout(f, 1)))(() => setTimeout(run, 1500)); }
 async function go(v){
-  if (!V[v]) v = "home"; S.view = v;
+  if (!V[v]) v = "home"; if (!S._back && S.view && S.view !== v && S.loaded) S.navStack = (S.navStack || []).concat(S.view).slice(-30); S._back = false; S.view = v;
   if (v === "events") voice("events");
   if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
   const seq = ++goSeq; S.seen = S.seen || {};
@@ -7368,7 +7372,7 @@ function clubSoonHtml(c){ const n = S.courts.filter(x => x.club_id === c.id).len
 Object.assign(W.en, {rxSoon:"Opening soon", rxSoonK:"OPENING SOON", rxSoonT:"{c} is almost ready", rxSoonS:"{n} new courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonS0:"New courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonToast:"This club opens soon. You can post matches there once it opens."});
 Object.assign(W.ar, {rxSoon:"قريباً", rxSoonK:"بيفتح قريباً", rxSoonT:"{c} قرّب يفتح", rxSoonS:"{n} ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonS0:"ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonToast:"هالنادي بيفتح قريباً. فيك تنشر ماتشات فيه أول ما يفتح."});
 /* ---------- New layout: Home · Community · Profile, page headers, Find a Match, Community (feed, groups, chat) ---------- */
-Object.assign(W.en, {tCom:"Community", tProfile:"Profile", khPlay:"PLAYPAL · PLAY", khBook:"PLAYPAL · BOOK", khComp:"PLAYPAL · COMPETE", khPro:"PLAYPAL · PROFILE", khCom:"PLAYPAL · PLAYERS",
+Object.assign(W.en, {ppWelcome:"🎁 Welcome gift: +{p} points from your PlayPal Pass!", nChamp:"🏆 You're the champion of {x} · {c}!", ctAskT:"Find your friends on PlayPal", ctAskS:"PlayPal checks which of your contacts already play, so you can add each other and fill matches faster. You pick the contacts; nothing is posted.", ctLater:"Later", frAddL:"+ Add friends", frAddT:"Add friends", frAddS:"Search players already on PlayPal, or find them in your contacts.", frNone:"Search a name to find players.", frMore:"Find friends", frMoreS:"Search names or your contacts", frMoreS2:"Search names or invite", frFind:"Find", tCom:"Community", tProfile:"Profile", khPlay:"PLAYPAL · PLAY", khBook:"PLAYPAL · BOOK", khComp:"PLAYPAL · COMPETE", khPro:"PLAYPAL · PROFILE", khCom:"PLAYPAL · PLAYERS",
   fmT:"Find a Match", bkT:"Book a Court", ctOpen:"{n} OPEN", ctClubs:"{n} CLUBS", ctLive:"{n} LIVE", ctSoon:"{n} COMING UP", ctToday:"{n} ACTIVE TODAY",
   fmPost:"Post a match", fmNote:"📞 Already booked a court with the club? Post it here so it counts for your level and Pass XP.", fmSwipe:"SWIPE FOR MORE →",
   pkWhere:"Where did you book?", pkWhereS:"Pick your club, then the court, day and time.",
@@ -7393,7 +7397,7 @@ Object.assign(W.en, {tCom:"Community", tProfile:"Profile", khPlay:"PLAYPAL · PL
   gK:"GROUP · {c} · {n} PLAYERS", gK0:"GROUP · {n} PLAYERS", gCreated:"{n} created the group", gJoined:"{n} joined", gLeftS:"{n} left", gHost:"Posted by {n}", gWants:"{n} wants to join", gAccept:"Accept",
   gNotIn:"Join this group to see the chat.", gAddT:"Add players", gAdded:"Added ✓", noFriends:"Add friends from Suggested for you on Home.",
   nFriend:"{n} added you as a friend 👋", nTag:"{n} tagged you in a post", nLike:"{n} liked your post ❤️", nCmt:"{n} commented on your post 💬", nGAdd:"{n} added you to {x}", nGAsk:"{n} wants to join {x}"});
-Object.assign(W.ar, {tCom:"المجتمع", tProfile:"حسابي", khPlay:"PLAYPAL · العب", khBook:"PLAYPAL · احجز", khComp:"PLAYPAL · تنافس", khPro:"PLAYPAL · حسابي", khCom:"PLAYPAL · اللاعبين",
+Object.assign(W.ar, {ppWelcome:"🎁 هدية ترحيب: +{p} نقطة من باس PlayPal!", nChamp:"🏆 إنت بطل {x} · {c}!", ctAskT:"لاقي رفقاتك عـPlayPal", ctAskS:"PlayPal بيشوف مين من جهات اتصالك عم يلعب، لتضيفوا بعض وتكمّلوا الماتشات أسرع. إنت بتختار الجهات، وما بينتشر شي.", ctLater:"بعدين", frAddL:"+ ضيف رفقات", frAddT:"ضيف رفقات", frAddS:"دوّر على لاعبين عـPlayPal، أو لاقيهم بجهات اتصالك.", frNone:"اكتب اسم لتلاقي لاعبين.", frMore:"لاقي رفقات", frMoreS:"دوّر بالاسم أو بجهات اتصالك", frMoreS2:"دوّر بالاسم أو ادعي", frFind:"دوّر", tCom:"المجتمع", tProfile:"حسابي", khPlay:"PLAYPAL · العب", khBook:"PLAYPAL · احجز", khComp:"PLAYPAL · تنافس", khPro:"PLAYPAL · حسابي", khCom:"PLAYPAL · اللاعبين",
   fmT:"لاقي ماتش", bkT:"احجز ملعب", ctOpen:"{n} مفتوح", ctClubs:"{n} نوادي", ctLive:"{n} مباشر", ctSoon:"{n} جاي", ctToday:"{n} نشط اليوم",
   fmPost:"انشر ماتش", fmNote:"📞 حجزت ملعب من النادي؟ انشره هون ليتحسب لمستواك وXP الباس.", fmSwipe:"اسحب لتشوف أكتر ←",
   pkWhere:"وين حجزت؟", pkWhereS:"اختار النادي، بعدين الملعب واليوم والوقت.",
@@ -7434,7 +7438,7 @@ IC.com = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 
 /* ---------- shared bits ---------- */
 const COM_V = ["community", "npost", "ngroup", "group"];
-const kHead = (kick, title, ctr, back) => `<div class="top kh">${back ? `<button class="kh-bk" data-go="${back}" aria-label="Back">${IC.back}</button>` : ""}<div class="kh-t"><small>${esc(kick)}</small><h1>${esc(title)}</h1></div>${ctr ? `<span class="kh-ctr" dir="auto">● ${esc(ctr)}</span>` : ""}</div>`;
+const kHead = (kick, title, ctr, back) => `<div class="top kh">${back ? `<button class="kh-bk" data-back="${back}" aria-label="Back">${IC.back}</button>` : ""}<div class="kh-t"><small>${esc(kick)}</small><h1>${esc(title)}</h1></div>${ctr ? `<span class="kh-ctr" dir="auto">● ${esc(ctr)}</span>` : ""}</div>`;
 const tierCol = lv => (TIER[lvCat(lv)] || [])[1] || "#3A4741";
 const cAv = (p, sz) => `<span class="cav" style="--tr:${tierCol(p && p.level)};--sz:${sz || 44}px">${avF(p && p.name, p && p.level, p && p.b, `style="width:${sz || 44}px;height:${sz || 44}px;font-size:${Math.round((sz || 44) * .34)}px;margin:0"`)}</span>`;
 const first = n => String(n || "").trim().split(/\s+/)[0] || "";
@@ -7457,7 +7461,7 @@ function nav3(cur){ cur = NAV_OF(cur === "clubs" || cur === "matches" || cur ===
   return `<nav class="tabs tabs3${pop ? " pop" : ""}" aria-label="Main">${[["home", IC.home, "home"], ["community", IC.com, "tCom"], ["me", IC.me, "tProfile"]].map(([v, i, k]) => `<button data-go="${v}"${cur === v ? ' aria-current="page"' : ""}>${i}${t(k)}${v === "community" && S.comUnread ? `<span class="nav-dot"></span>` : ""}</button>`).join("")}</nav>`; }
 
 /* ---------- Home ---------- */
-function hNeon(){ return `<div class="hneon"><button class="hn" data-go="matches">${NEON.match}<span>${t("hFind")}</span></button><button class="hn mid" data-go="events">${NEON.trophy}<span>${t("hComp")}</span></button><button class="hn" data-hbook>${NEON.book}<span>${t("hBook")}</span></button></div>`; }
+function hNeon(){ return `<div class="hneon"><button class="hn" data-go="matches">${NEON.match}<span>${t("hFind")}</span></button><button class="hn" data-go="events">${NEON.trophy}<span>${t("hComp")}</span></button><button class="hn" data-hbook>${NEON.book}<span>${t("hBook")}</span></button></div>`; }
 function hPass(){ const P = S.pass; if (!S.user || !P || !P.season) return "";
   const L = P.levels || [], lv = +P.lvl || 0, nxt = L.find(l => l.lvl === lv + 1), span = P.next ? P.next - P.cur : 1, inLv = P.next ? +P.xp - P.cur : span, pct = Math.max(0, Math.min(100, inLv / span * 100));
   const dd = Math.max(0, Math.floor((new Date(P.season.ends_at) - Date.now()) / 864e5));
@@ -7466,9 +7470,9 @@ function hPass(){ const P = S.pass; if (!S.user || !P || !P.season) return "";
    <div class="hp-in"><span class="hp-k">${esc(tf("hPassK", {s: P.season.id, d: dd}))}</span><div class="hp-n"><span>${nxt ? esc(tf("hNext", {r: ppLbl(nxt)})) : t("hMax")}</span><b dir="ltr">${P.next ? `${ptFmt(inLv)} / ${ptFmt(span)} XP` : ptFmt(P.xp) + " XP"}</b></div><div class="hp-bar"><i style="width:${pct}%"></i></div></div>
    <div class="hp-bt"><button class="a" data-hpass="pass">🎟️ ${t("ppTab")}</button><button class="b" data-hpass="spend">${coin()} ${t("hSpend")} · ${ptFmt(ptBal())}</button></div></div>`; }
 function hSug(){ if (!S.user) return ""; const hid = (() => { try { return JSON.parse(ls.get("pl-sugx") || "[]"); } catch (e) { return []; } })(), cids = contactIds();
-  const list = (S.sug || []).filter(p => !hid.includes(p.id)).slice(0, 10); if (!list.length) return "";
+  const list = (S.sug || []).filter(p => !hid.includes(p.id)).slice(0, 10);
   const why = p => cids.includes(p.id) ? t("whyContact") : p.why === "played" ? (+p.n > 1 ? tf("whyPlayedN", {n: p.n}) : t("whyPlayed")) : (() => { const c = (S.clubs || []).find(x => S.profile && x.id === S.profile.home_club); return c ? tf("whyLevel", {c: c.name}) : t("whyLevel2"); })();
-  return `<div class="hd2"><h2>${t("hSug")}</h2></div><div class="hsug">${list.map(p => `<div class="hs"><button class="hs-x" data-sugx="${p.id}" aria-label="Hide">×</button><button class="hs-p" data-profile="${p.id}">${cAv(p, 52)}${p.level != null ? `<span class="hs-lv">${lvl2(p.level)}</span>` : ""}<b>${esc(first(p.name))} ${esc((String(p.name || "").split(/\s+/)[1] || "").slice(0, 1))}${String(p.name || "").split(/\s+/)[1] ? "." : ""}</b><small>${esc(why(p))}</small></button>${(S.frIds || []).includes(p.id) ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>`; }
+  return `<div class="hd2"><h2>${t("hSug")}</h2></div><div class="hsug">${list.map(p => `<div class="hs"><button class="hs-x" data-sugx="${p.id}" aria-label="Hide">×</button><button class="hs-p" data-profile="${p.id}">${cAv(p, 52)}${p.level != null ? `<span class="hs-lv">${lvl2(p.level)}</span>` : ""}<b>${esc(first(p.name))} ${esc((String(p.name || "").split(/\s+/)[1] || "").slice(0, 1))}${String(p.name || "").split(/\s+/)[1] ? "." : ""}</b><small>${esc(why(p))}</small></button>${(S.frIds || []).includes(p.id) ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}<div class="hs hs-find"><button class="hs-p" data-frfind><span class="cav fr-plus" style="--tr:#6CC8FF;--sz:52px">${NEON.plus}</span><b>${t("frMore")}</b><small>${t(canContacts() ? "frMoreS" : "frMoreS2")}</small></button><button class="hs-add" data-frfind>${t("frFind")}</button></div></div>`; }
 function hNews(){ let all = []; try { all = wnItems(); const big = wnBig(); if (big) all.unshift({at: Date.now(), bd: big.st === "live" ? "🔴" : "📝", t: esc(big.name.split(" · ").slice(-1)[0]) + (big.prize ? " · " + esc(big.prize.replace(/^prize pool\s*/i, "")) : ""), sub: esc(big.club || ""), href: `t.html?${encodeURIComponent(big.slug)}${big.st === "open" ? "#signup" : ""}`, club: null, cname: big.club}); } catch (e) {}
   (S.clubs || []).filter(c => c.soon).forEach(c => all.splice(1, 0, {at: Date.now(), k: "nkNew", t: esc(c.name), sub: tf("nNewS", {n: S.courts.filter(x => x.club_id === c.id).length, a: c.area || c.city || ""}), clubId: c.id, cover: clubCover(c)}));
   if (S.passInfo && S.passInfo.double_weekend) all.splice(2, 0, {at: Date.now(), k: "nkX2", t: t("nX2"), sub: t("nX2s"), x2: 1, go: "rewards"});
@@ -7482,7 +7486,7 @@ function hNews(){ let all = []; try { all = wnItems(); const big = wnBig(); if (
 V.home = () => { const name = S.profile && S.profile.full_name ? first(S.profile.full_name) : "";
  return `<main class="h3">
   <div class="top hm-top"><div class="hm-id"><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><div class="hello">${S.user ? `${t("hi")} ${esc(name)}` : t("guest")}</div></div>
-   <div class="row">${ptPill()}${bell()}${S.user ? "" : `<button class="pill" data-lang>${lang === "en" ? "عربي" : "EN"}</button><button class="pill" data-go="auth">${t("signin")}</button>`}</div></div>
+   <div class="row">${ptPill()}${themeBtn()}${bell()}<button class="pill" data-lang>${lang === "en" ? "عربي" : "EN"}</button>${S.user ? "" : `<button class="pill" data-go="auth">${t("signin")}</button>`}</div></div>
   ${homeInstall()}
   ${(HOME_TOP.html = smartCard())}
   ${ptClaimBar()}
@@ -7504,6 +7508,7 @@ document.addEventListener("scroll", e => { if (e.target && e.target.classList &&
 
 /* ---------- Community data ---------- */
 async function comLoad(v){ if (!S.user) return; S.com = S.com || {tab: "feed"};
+  if (v === "community" && canContacts() && ls.get("pl-ctok") !== "1" && ls.get("pl-ctask") !== dayKey(new Date()) && !S.sheet){ ls.set("pl-ctask", dayKey(new Date())); S.sheet = "ctask"; }
   const jobs = [];
   if (v === "community"){ jobs.push(sb.rpc("community_stats").then(r => { if (!r.error) S.com.stats = r.data; }).catch(() => {}));
     if (S.com.tab === "groups") jobs.push(comGroups()); else jobs.push(comFeed());
@@ -7531,17 +7536,18 @@ function postCard(p){ const a = p.author || {}, tags = (p.tags || []);
    ${p.body ? `<p class="cm-txt" dir="auto">${esc(p.body)}</p>` : ""}${p.photo ? `<img class="cm-ph" src="${p.photo}" alt="" loading="lazy">` : ""}${sbHtml(p.score)}${needHtml(p.need)}
    ${tags.length ? `<div class="cm-tags">${t("pWith")} ${tags.map(x => `<button data-profile="${x.id}">@${esc(first(x.name))}</button>`).join(" ")}</div>` : ""}
    <div class="cm-ac"><button data-plike="${p.id}" class="${p.liked ? "on" : ""}">${p.liked ? "♥" : "♡"} ${+p.likes || ""}</button><button data-pcm="${p.id}">${t("pCm")} ${+p.comments || ""}</button><button data-pshare="${p.id}">${t("pShare")}</button></div></article>`; }
-function ctBar(){ if (ls.get("pl-ctdone") === "1") return ""; const ok = canContacts();
+const ctHidden = () => ls.get("pl-ctok") === "1" || (!canContacts() && ls.get("pl-ctinv") === "1");
+function ctBar(){ if (ctHidden()) return ""; const ok = canContacts();
   const f = (S.com && S.com.friends || []).slice(0, 3);
-  return `<div class="cm-ct"><span class="faces">${f.length ? f.map(p => `<i>${esc(initials(p.name))}</i>`).join("") : "<i>+</i><i>+</i><i>+</i>"}</span><span class="tx"><b>${t(ok ? "ctFind" : "ctInv")}</b><small>${t(ok ? "ctFindS" : "ctInvS")}</small></span><button class="go" ${ok ? "data-ctallow" : "data-ctinv"}>${t(ok ? "ctAllow" : "ctInv")}</button><button class="x" data-ctx aria-label="Hide">×</button></div>`; }
+  return `<div class="cm-ct"><span class="faces">${f.length ? f.map(p => `<i>${esc(initials(p.name))}</i>`).join("") : "<i>+</i><i>+</i><i>+</i>"}</span><span class="tx"><b>${t(ok ? "ctFind" : "ctInv")}</b><small>${t(ok ? "ctFindS" : "ctInvS")}</small></span><button class="go" ${ok ? "data-ctallow" : "data-ctinv"}>${t(ok ? "ctAllow" : "ctInv")}</button></div>`; }
 function cmFeedTab(){ const C = S.com || {}, list = C.feed;
   if (list == null) return `<div class="card note">…</div>`;
   return `${ctBar()}${list.length ? list.map(postCard).join("") : `<div class="card note cm-empty">${C.err ? esc(C.err) : t("pEmpty")}<button class="b3s" data-npnew>${t("npT")}</button></div>`}${C.more ? `<button class="ghost wide" data-fmore>${t("pMore")}</button>` : ""}`; }
 function grpCover(g){ return g.photo || coverOf(g.club) || ""; }
 function cmGroupsTab(){ const C = S.com || {}, G = C.groups || {}, fr = C.friends || [];
   const gRow = g => `<button class="cm-gr" data-grp="${g.id}">${grpCover(g) ? `<img src="${esc(grpCover(g))}" alt="" loading="lazy">` : `<span class="noimg">${courtsArt()}</span>`}<span class="m"><b>${esc(g.name)}</b><small>${esc([tf("gPlayers", {n: g.n}), g.club].filter(Boolean).join(" · "))}</small>${g.pending ? `<small class="wait">${t("gWait")}</small>` : g.faces ? `<span class="fc">${g.faces.map(p => `<i style="--t:${tierCol(p.level)}"></i>`).join("")}</span>` : ""}</span>${+g.unread ? `<span class="n">${g.unread}</span>` : ""}</button>`;
-  return `<div class="hd2"><h2>${t("gFriends")}</h2><button class="lnk" data-ctinv>${t("gInvite")}</button></div>
-   ${fr.length ? `<div class="cm-fr">${fr.map(p => `<button data-profile="${p.id}">${cAv(p, 54)}<b>${esc(first(p.name))}</b></button>`).join("")}</div>` : `<div class="card note">${t("noFriends")}</div>`}
+  return `<div class="hd2"><h2>${t("gFriends")}</h2><button class="lnk" data-frfind>${t("frAddL")}</button></div>
+   <div class="cm-fr"><button class="fr-add" data-frfind><span class="cav fr-plus" style="--tr:#E3EE3A;--sz:54px">${NEON.plus}</span><b>${t("add")}</b></button>${fr.map(p => `<button data-profile="${p.id}">${cAv(p, 54)}<b>${esc(first(p.name))}</b></button>`).join("")}</div>
    ${ctBar()}
    <div class="hd2"><h2>${t("gMine")}</h2></div>
    ${(G.mine || []).length ? G.mine.map(gRow).join("") : `<div class="card note cm-empty">${t("gNone")}<button class="b3s" data-ngnew>${t("ngT")}</button></div>`}
@@ -7557,7 +7563,7 @@ const npNew = () => ({body: "", photo: null, score: null, need: null, club: null
 V.npost = () => { if (!S.user) return V.auth(); const N = S.np || (S.np = npNew()), me = {name: S.profile && S.profile.full_name, level: myLevel(), b: S.mySoc && S.mySoc.b};
  const g = N.group && ((S.com.groups || {}).mine || []).find(x => x.id === N.group), aud = N.aud === "friends" ? "👥 " + t("npFr") : g ? "🔒 " + esc(g.name) : "🌍 " + t("npAll"), cl = N.club && S.clubs.find(c => c.id === N.club);
  const att = (k, ic, l) => `<button class="${N[k] ? "on" : ""}" ${k === "photo" ? `data-npphoto` : `data-npatt="${k}"`}><i>${ic}</i>${l}</button>`;
- return `<main class="np"><div class="np-h"><button class="np-x" data-go="community" aria-label="Close">✕</button><b>${t("npT")}</b><button class="np-go" data-npgo${N.busy ? " disabled" : ""}>${t("npGo")}</button></div>
+ return `<main class="np"><div class="np-h"><button class="np-x" data-back="community" aria-label="Close">✕</button><b>${t("npT")}</b><button class="np-go" data-npgo${N.busy ? " disabled" : ""}>${t("npGo")}</button></div>
   <div class="np-me">${cAv(me, 44)}<div><b>${esc(me.name || "")}</b><button class="np-aud" data-npatt="aud">${aud} ▾</button></div></div>
   <textarea id="np-body" class="np-t" rows="3" maxlength="1000" placeholder="${t("npPh")}" dir="auto">${esc(N.body)}</textarea>
   ${N.photo ? `<div class="np-prev"><img class="cm-ph" src="${N.photo}" alt=""><button class="np-rm" data-nprm="photo">${t("npRm")}</button></div>` : ""}
@@ -7597,7 +7603,7 @@ V.ngroup = () => { if (!S.user) return V.auth(); const G = S.ng || (S.ng = {step
    ${pplSheet("", G.members.map(x => x.id), "data-ngpick").replace(/<div class="pk-hd">.*?<\/div>/, "")}
    <button class="np-p ng-link" data-ctinv>${cAv({name: "+"}, 40)}<span><b>${t("ngLink")}</b><small>${t("ngLinkS")}</small></span></button>
   </main>`;
- return `<main class="np"><div class="np-h"><button class="np-x" data-go="community" aria-label="Close">✕</button><b>${t("ngT")}</b><button class="np-go" data-ngstep="2">${t("ngNext")}</button></div>
+ return `<main class="np"><div class="np-h"><button class="np-x" data-back="community" aria-label="Close">✕</button><b>${t("ngT")}</b><button class="np-go" data-ngstep="2">${t("ngNext")}</button></div>
   <label class="ng-cov">${G.photo || (cl && clubCover(cl)) ? `<img src="${esc(G.photo || clubCover(cl))}" alt="">` : courtsArt()}<span>${t("ngPic")}</span><input id="ng-file" type="file" accept="image/*" hidden></label>
   <label class="ng-fld"><small>${t("ngName")}</small><input id="ng-name" maxlength="40" value="${esc(G.name)}" placeholder="${t("ngNamePh")}" autocomplete="off" dir="auto"></label>
   <span class="np-k">${t("ngClub")}</span>
@@ -7621,7 +7627,7 @@ function grpMsg(m){ const u = m.user || {}, nm = esc(first(u.name));
   return `<div class="g-m${m.mine ? " me" : ""}">${m.mine ? "" : cAv(u, 30)}<div class="bb">${m.mine ? "" : `<small>${esc(u.name || "")}</small>`}<span dir="auto">${esc(m.body || "")}</span></div></div>`; }
 V.group = () => { if (!S.user) return V.auth(); const g = S.grp; if (!g || g.id !== S.grpId) return `<main class="grp"><div class="card note">…</div></main>${nav("community")}`;
  const cov = g.photo || coverOf(g.club), n = (g.members || []).filter(m => m.role !== "pending").length, pend = g.owner ? (g.members || []).filter(m => m.role === "pending") : [];
- return `<main class="grp"><div class="g-head">${cov ? `<img src="${esc(cov)}" alt="">` : courtsArt()}<span class="f"></span><button class="kh-bk g-bk" data-go="community" aria-label="Back">${IC.back}</button>${g.member ? `<button class="g-leave" data-gleave>${t("gLeave")}</button>` : ""}<div class="t"><small>${esc(g.club ? tf("gK", {c: g.club, n}) : tf("gK0", {n}))}</small><b>${esc(g.name)}</b></div></div>
+ return `<main class="grp"><div class="g-head">${cov ? `<img src="${esc(cov)}" alt="">` : courtsArt()}<span class="f"></span><button class="kh-bk g-bk" data-back="community" aria-label="Back">${IC.back}</button>${g.member ? `<button class="g-leave" data-gleave>${t("gLeave")}</button>` : ""}<div class="t"><small>${esc(g.club ? tf("gK", {c: g.club, n}) : tf("gK0", {n}))}</small><b>${esc(g.name)}</b></div></div>
   ${g.member ? `<div class="g-act"><button class="a" data-gpost>${t("gPostM")}</button><button data-ginv>${t("gInvBtn")}</button></div>
    ${pend.map(p => `<div class="g-pend">${cAv(p, 30)}<span>${esc(tf("gWants", {n: first(p.name)}))}</span><button data-gacc="${p.id}">${t("gAccept")}</button></div>`).join("")}
    <div class="g-msgs" id="g-msgs">${(g.msgs || []).map(grpMsg).join("")}</div>
@@ -7642,25 +7648,37 @@ const COM_SHEETS = {
  gadd: () => pplSheet(t("gAddT"), ((S.grp && S.grp.members) || []).map(m => m.id).concat(S.gAdded || []), "data-gaddu"),
  cmts: () => { const L = S.cmts; return `<div class="pk-hd"><b>${t("cmT")}</b></div><div class="np-ml cm-cl">${L == null ? `<div class="note">…</div>` : L.length ? L.map(c => `<div class="cm-c">${cAv(c.user, 32)}<div><b>${esc((c.user || {}).name || "")}</b> <small>${esc(ago(c.at))}</small><p dir="auto">${esc(c.body)}</p></div></div>`).join("") : `<div class="note">${t("cmNone")}</div>`}</div>
    <form id="cm-f" class="g-bar"><input id="cm-in" placeholder="${t("cmPh")}" autocomplete="off" maxlength="500" dir="auto"><button aria-label="${t("send")}">➤</button></form>`; },
+ frfind: () => { const seen = new Set(S.frIds || []), rows = []; const add = (p, why) => { if (!p || !p.id || (S.user && p.id === S.user.id) || rows.some(r => r.p.id === p.id)) return; rows.push({p, why}); };
+   (S.pplRes || []).forEach(p => add(p, "")); (S.ctList || []).forEach(p => add(p, t("whyContact"))); (S.sug || []).forEach(p => add(p, p.why === "played" ? t("whyPlayed") : t("whyLevel2")));
+   return `<div class="pk-hd"><b>${t("frAddT")}</b><span>${t("frAddS")}</span></div><form id="ppl-f" class="np-srch"><input id="ppl-q" placeholder="${t("npSearch")}" value="${esc(S.pplQ || "")}" autocomplete="off"><button>⌕</button></form>
+    <div class="np-ml">${rows.map(({p, why}) => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name || "")}</b><small>${esc([p.level != null ? lvl2(p.level) : "", why].filter(Boolean).join(" · "))}</small></span>${seen.has(p.id) ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add fr-b" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("") || `<div class="note">${t("frNone")}</div>`}</div>
+    ${canContacts() ? `<button class="b3s wide" data-ctallow>📇 ${t("ctAllow")}</button>` : ""}<button class="ghost wide" data-ctinv>${t("ctInv")} · WhatsApp</button>`; },
+ ctask: () => `<span class="sh-ic">📇</span><b>${t("ctAskT")}</b><p class="note">${t("ctAskS")}</p><button class="b3s wide" data-ctallow>${t("ctAllow")}</button><button class="ghost wide" data-shx>${t("ctLater")}</button>`,
  contacts: () => { const L = S.ctList || []; return `<div class="pk-hd"><b>${L.length ? tf("ctFound", {n: L.length}) : t("ctFind")}</b></div>${L.length ? `<div class="np-ml">${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name)}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span>${(S.frIds || []).includes(p.id) || p.friend ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>` : `<div class="card note">${t("ctNone")}</div>`}<button class="b3s wide" data-ctinv>${t("ctInv")}</button>`; }};
 
 /* ---------- notifications ---------- */
-const COM_N = {friend_add: d => tf("nFriend", {n: esc(d.name || t("someone"))}), post_tag: d => tf("nTag", {n: esc(d.name || t("someone"))}), post_like: d => tf("nLike", {n: esc(d.name || t("someone"))}),
+const COM_N = {tour_champ: d => tf("nChamp", {x: esc(d.title || ""), c: esc(d.c || d.cat || "")}), friend_add: d => tf("nFriend", {n: esc(d.name || t("someone"))}), post_tag: d => tf("nTag", {n: esc(d.name || t("someone"))}), post_like: d => tf("nLike", {n: esc(d.name || t("someone"))}),
   post_comment: d => tf("nCmt", {n: esc(d.name || t("someone"))}), group_add: d => tf("nGAdd", {n: esc(d.name || t("someone")), x: esc(d.x || "")}), group_ask: d => tf("nGAsk", {n: esc(d.name || t("someone")), x: esc(d.x || "")})};
 const nTextBase = nText; nText = n => COM_N[n.kind] ? COM_N[n.kind](n.data || {}) : nTextBase(n);
 const comLink = n => /^group_/.test(n.kind) && n.data && n.data.g ? `data-grp="${esc(n.data.g)}"` : n.kind === "friend_add" && n.data && n.data.uid ? `data-profile="${esc(n.data.uid)}"` : `data-go="community"`;
 
+/* ---------- back = one page back, wherever you came from ---------- */
+function goBack(fallback){ const st = S.navStack || []; let v;
+  while (st.length){ v = st.pop(); if (v && v !== S.view && V[v] && v !== "auth") break; v = null; }
+  S.sheet = null; S._back = true; go(v || fallback || "home"); }
 /* ---------- taps ---------- */
 function npReady(){ if (!S.np) S.np = npNew(); return S.np; }
 async function loadShare(){ if (S.share) return; try { const r = await sb.rpc("my_share_matches"); S.share = r.error ? {scores: [], hosted: []} : r.data; } catch (e) { S.share = {scores: [], hosted: []}; } }
 function sheetKeep(){ const sh = document.querySelector(".sheet"), top = sh ? sh.scrollTop : 0; render(); const s2 = document.querySelector(".sheet"); if (s2) s2.scrollTop = top; }
 app.addEventListener("click", async e => {
-  const el = e.target.closest("[data-hbook],[data-hpass],[data-fadd],[data-sugx],[data-pmpick],[data-comtab],[data-comfab],[data-npnew],[data-ngnew],[data-grp],[data-gjoin],[data-plike],[data-pcm],[data-pdel],[data-pshare],[data-fmore],[data-ctallow],[data-ctinv],[data-ctx],[data-npatt],[data-npphoto],[data-npscore],[data-npneed],[data-npclub],[data-npaud],[data-nptag],[data-nprm],[data-npgo],[data-ngstep],[data-ngclub],[data-ngmode],[data-nglv],[data-ngpick],[data-nggo],[data-gpost],[data-ginv],[data-gaddu],[data-gleave],[data-gacc]");
+  const el = e.target.closest("[data-back],[data-hbook],[data-frfind],[data-hpass],[data-fadd],[data-sugx],[data-pmpick],[data-comtab],[data-comfab],[data-npnew],[data-ngnew],[data-grp],[data-gjoin],[data-plike],[data-pcm],[data-pdel],[data-pshare],[data-fmore],[data-ctallow],[data-ctinv],[data-ctx],[data-npatt],[data-npphoto],[data-npscore],[data-npneed],[data-npclub],[data-npaud],[data-nptag],[data-nprm],[data-npgo],[data-ngstep],[data-ngclub],[data-ngmode],[data-nglv],[data-ngpick],[data-nggo],[data-gpost],[data-ginv],[data-gaddu],[data-gleave],[data-gacc]");
   if (!el) return; const d = el.dataset; e.preventDefault(); e.stopPropagation();
   const needUser = () => { if (S.user) return true; go("auth"); toast(t("needSign")); return false; };
+  if (d.back !== undefined){ goBack(d.back); return; }
+  if ("frfind" in d){ if (!needUser()) return; S.pplQ = ""; S.pplRes = null; if (!S.sug) await homeSug(); S.sheet = "frfind"; render(); return; }
   if ("hbook" in d){ S.pMode = "book"; go("clubs"); return; }
   if (d.hpass){ S.ptTab = d.hpass; go("rewards"); return; }
-  if (d.fadd){ if (!needUser()) return; S.frIds = (S.frIds || []).concat(d.fadd); render(); try { const r = await sb.rpc("friend_add", {p_user: d.fadd}); if (r.error) throw r.error; if (S.com) S.com.friends = null; } catch (x) { S.frIds = S.frIds.filter(i => i !== d.fadd); render(); toast(errMsg(x)); } return; }
+  if (d.fadd){ if (!needUser()) return; S.frIds = (S.frIds || []).concat(d.fadd); S.sheet ? sheetKeep() : render(); try { const r = await sb.rpc("friend_add", {p_user: d.fadd}); if (r.error) throw r.error; if (S.com) S.com.friends = null; } catch (x) { S.frIds = S.frIds.filter(i => i !== d.fadd); render(); toast(errMsg(x)); } return; }
   if (d.sugx){ let h = []; try { h = JSON.parse(ls.get("pl-sugx") || "[]"); } catch (x) {} h.push(d.sugx); ls.set("pl-sugx", JSON.stringify(h.slice(-200))); render(); return; }
   if ("pmpick" in d){ if (!needUser()) return; S.pmGroup = null; if (!(S.profile && S.profile.level_set)){ toast(t("pmLvFirst")); go("level"); return; } S.sheet = "pmpick"; render(); return; }
   if (d.comtab){ S.com.tab = d.comtab; render(); await comLoad("community"); if (S.view === "community") render(); return; }
@@ -7677,11 +7695,11 @@ app.addEventListener("click", async e => {
   if (d.pshare){ const p = ((S.com && S.com.feed) || []).find(x => x.id === d.pshare) || {}, txt = [p.author && p.author.name, p.body, p.score ? (p.score.sets || []).map(s => s.join("-")).join(" ") : ""].filter(Boolean).join(" · ") + " · " + comShareLink();
     try { if (navigator.share){ await navigator.share({title: "PlayPal", text: txt}); return; } } catch (x) { if (x && x.name === "AbortError") return; } window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); return; }
   if ("fmore" in d){ await comFeed(true); render(); return; }
-  if ("ctx" in d){ ls.set("pl-ctdone", "1"); render(); return; }
-  if ("ctinv" in d){ comInvite(); return; }
+  if ("ctx" in d){ ls.set("pl-ctx", String(Date.now())); render(); return; }
+  if ("ctinv" in d){ ls.set("pl-ctinv", "1"); comInvite(); setTimeout(render, 800); return; }
   if ("ctallow" in d){ try { const got = await navigator.contacts.select(["tel"], {multiple: true}), ph = [].concat(...got.map(c => c.tel || [])).slice(0, 300);
       if (!ph.length) return; const r = await sb.rpc("match_contacts", {p_phones: ph}); if (r.error) throw r.error; S.ctList = r.data || [];
-      ls.set("pl-cids", JSON.stringify(S.ctList.map(p => p.id))); ls.set("pl-ctdone", "1"); S.sheet = "contacts"; render(); } catch (x) { if (x && x.name !== "AbortError" && x.name !== "InvalidStateError") toast(errMsg(x)); } return; }
+      ls.set("pl-cids", JSON.stringify(S.ctList.map(p => p.id))); ls.set("pl-ctok", "1"); S.sheet = "contacts"; render(); } catch (x) { if (x && x.name !== "AbortError" && x.name !== "InvalidStateError") toast(errMsg(x)); } return; }
   /* new post */
   if (d.npatt){ const N = npReady(); if (d.npatt === "score" || d.npatt === "need"){ S.sheet = "np" + d.npatt; render(); await loadShare(); sheetKeep(); return; }
     if (d.npatt === "tag"){ S.pplQ = ""; S.pplRes = null; } S.sheet = "np" + d.npatt; render(); return; }
@@ -7771,7 +7789,9 @@ Object.assign(W.ar, {ppTab:"الباس", ppLeft:"باقي {d} يوم {h} ساع�
   ptBoxS:"اربح 1,000 أو 1,500 نقطة، أغراض PlayPal، ساعة ملعب مجانية أو مضرب بادل.", ppOrdPass:"مكافأة الباس", ppEmo:"إيموجيات", admPassT:"باس PlayPal", ppEPostS:"نتيجة مباراة منشورة", ppX2On:"🔥 XP مضاعف اليوم · كل مباراة ونتيجة بتنحسب ٢×", ppX2Off:"🔥 XP مضاعف كل جمعة وسبت", ppX2Note:"المباريات يلي بتنلعب يوم الجمعة والسبت بتعطي XP مضاعف هالموسم.", ppHow4P:"المباريات المنشورة بتنحسب لما لاعب موثوق من الفريق التاني يأكد النتيجة، وبتنفتح بعد ٤٨ ساعة.", wBuyT:"اشتري نقاط", wLow2:"ما بيكفي، اشتري نقاط كمان", wBuyS:"اختار باقة", wPtsOnly:"نقاط PlayPal", ptOddsShow:"شوف الاحتمالات", ptOddsHide:"خبّي الاحتمالات", tr_common:"عادي", tr_rare:"نادر", tr_epic:"ملحمي", tr_legend:"أسطوري", tr_jackpot:"الجائزة الكبرى",
   kPTop:"شراء نقاط", nWTopupP:"وصلت {x} بـ{c}: {p} نقطة.", nPtsPaid:"دفعت {p} نقطة بـ{c}.", ptFeeHalfP:"ادفع حصتك بالنقاط", ptFeeTeamP:"ادفع رسوم الفريق بالنقاط", ptHow3s:"المتجر، صندوق PlayPal، رسوم المشاركة أو استقبال النادي", lbTopPrize:"🎁 أول ٣ هالأسبوع بياخدوا 500 · 300 · 200 XP"});
 
-async function loadPass(){ if (!S.user) return; try { const [r, i] = await Promise.all([sb.rpc("my_pass"), S.passInfo ? null : Promise.resolve(sb.rpc("pass_season_info")).catch(() => null)]); if (!r.error && r.data) S.pass = r.data; if (i && !i.error) S.passInfo = i.data || {}; } catch (e) {} }
+async function loadPass(){ if (!S.user) return;
+  if (!S.ppWel){ S.ppWel = 1; try { const w = await sb.rpc("pass_welcome"); if (w && !w.error && w.data && w.data.got){ toast(tf("ppWelcome", {p: w.data.pts})); try { await loadPoints(); } catch (e) {} } } catch (e) {} }
+  try { const [r, i] = await Promise.all([sb.rpc("my_pass"), S.passInfo ? null : Promise.resolve(sb.rpc("pass_season_info")).catch(() => null)]); if (!r.error && r.data) S.pass = r.data; if (i && !i.error) S.passInfo = i.data || {}; } catch (e) {} }
 const ppCurve = P => { const L = (P && P.levels) || [], n = k => (L.find(l => l.lvl === k) || {}).need || 0; return {s: (n(3) - n(2)) - (n(2) - n(1)) || 20, x: ptFmt(n(20))}; };
 const ppX2Day = () => { const d = new Date().getDay(); return d === 5 || d === 6; };
 const ppX2 = () => S.passInfo && S.passInfo.double_weekend ? `<div class="pp-x2${ppX2Day() ? " on" : ""}">${t(ppX2Day() ? "ppX2On" : "ppX2Off")}</div>` : "";
