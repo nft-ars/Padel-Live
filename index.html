@@ -2795,6 +2795,14 @@ html[dir=rtl] .pc-cat i{letter-spacing:0;font-size:12px}
 .ptt-e{font-style:normal;font-size:20px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
 .pttabs.popA button[aria-pressed=true] .ptt-e{animation:pttBob 1.6s ease-in-out infinite}
 @keyframes pttBob{50%{transform:translateY(-3px) rotate(-8deg)}}
+/* ===== Find a game: cards pop out ===== */
+.g4-list{gap:22px!important;padding:2px 2px 8px}
+.g4-list .g4{border:2.5px solid #10201A;box-shadow:0 7px 0 #10201A,0 14px 24px rgba(16,32,26,.16);transform:rotate(-.6deg);transition:transform .12s,box-shadow .12s}
+.g4-list .g4:nth-child(even){transform:rotate(.6deg)}
+.g4-list .g4:active{transform:translateY(4px);box-shadow:0 3px 0 #10201A}
+:root[data-theme=dark] .g4-list .g4{background:#1B2621;border-color:#000;box-shadow:0 7px 0 #000,0 0 0 1px rgba(227,238,58,.18),0 14px 28px rgba(0,0,0,.5)}
+:root[data-theme=dark] .g4-list .g4:active{box-shadow:0 3px 0 #000}
+@media (prefers-reduced-motion:reduce){.g4-list .g4,.g4-list .g4:nth-child(even){transform:none}}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3007,7 +3015,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v166";
+const VERSION = "v167";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
