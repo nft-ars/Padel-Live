@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10201A">
 <link rel="manifest" id="pl-manifest">
-<script>try { document.documentElement.dataset.theme = localStorage.getItem("pl-theme") || "light"; } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
+<script>try { const q = new URLSearchParams(location.search).get("theme"); document.documentElement.dataset.theme = (q === "dark" || q === "light") ? q : (localStorage.getItem("pl-theme") || "light"); } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
 <script>function plBar(){ try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = document.documentElement.dataset.theme === "dark" ? "#10201A" : "#F3F5F4"; } catch (e) {} } document.addEventListener("DOMContentLoaded", plBar);</script>
 <script>(function(){ var b = location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, ""), m = {name: "PlayPal", short_name: "PlayPal", description: "Padel tournaments, ranks and court booking in Syria.",
   start_url: b + "#home", scope: b, display: "standalone", orientation: "portrait", background_color: "#05080F", theme_color: "#10201A",
@@ -2771,6 +2771,30 @@ html.scrolling .chatfab.cf-led{opacity:0;transform:translateY(12px);pointer-even
 .adm-push{display:flex;flex-direction:column;gap:10px}.adm-push textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);padding:10px;font:inherit;background:var(--card);color:var(--ink)}
 .ph-row{display:flex;gap:10px;align-items:flex-start}.ph-row>div{display:flex;flex-direction:column;gap:2px}.ph-row small{color:var(--ink-2);font-size:12.5px;line-height:1.4}
 .ph-big{display:flex;flex-direction:column;gap:2px;background:var(--bg-2,rgba(0,0,0,.04));border-radius:12px;padding:10px}.ph-big b{font:900 22px var(--disp);font-style:italic}.ph-big span{font-size:12.5px;color:var(--ink-2)}
+/* ===== 3D sheet buttons ===== */
+.b3d{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:4px;padding-bottom:5px}
+.b3{width:100%;border:2.5px solid #10201A;border-radius:16px;padding:14px;background:#fff;color:#10201A;font:800 16px var(--body);box-shadow:0 5px 0 #10201A;transform:translateY(0);transition:transform .1s,box-shadow .1s}
+.b3:active{transform:translateY(4px);box-shadow:0 1px 0 #10201A}
+.b3.wa{background:#25D366;color:#fff;font-size:17px;font-weight:900}
+:root[data-theme=dark] .b3{background:#1B2621;color:#E9F0EC;border-color:#000;box-shadow:0 5px 0 #000}
+:root[data-theme=dark] .b3.wa{background:#25D366;color:#062B14}
+:root[data-theme=dark] .b3:active{box-shadow:0 1px 0 #000}
+/* ===== 3D pixel page titles ===== */
+.play-h .px3{height:42px;width:auto;max-width:100%;display:block;image-rendering:pixelated}
+html[dir=rtl] .play-h .px3{height:46px;margin-inline-start:auto}
+/* ===== Me card + Pass/Spend ===== */
+.g3d-e{display:none!important}
+.g3d-sh{background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent)!important}
+.pcard.gc .pc-name small.pc-cat{display:flex;width:fit-content;align-items:stretch;margin:8px auto 0;border-radius:10px;overflow:hidden;letter-spacing:0;border:2px solid rgba(0,0,0,.55);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.pc-cat i{font:800 11px/1 var(--body);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#10201A;background:var(--tc,#E8C96A);padding:7px 8px 6px;display:flex;align-items:center}
+.pc-cat b{font:italic 900 22px/1 var(--disp);color:#fff;background:#10201A;padding:3px 12px 2px;display:flex;align-items:center}
+.pc-cat em{font-style:normal;background:#10201A;padding:0 8px 0 0;display:flex;align-items:center;font-size:14px}
+html[dir=rtl] .pc-cat i{letter-spacing:0;font-size:12px}
+.pttabs.popA{margin:2px 0 6px}
+.pttabs.popA button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px!important;height:52px!important}
+.ptt-e{font-style:normal;font-size:20px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.pttabs.popA button[aria-pressed=true] .ptt-e{animation:pttBob 1.6s ease-in-out infinite}
+@keyframes pttBob{50%{transform:translateY(-3px) rotate(-8deg)}}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -2983,7 +3007,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v162";
+const VERSION = "v166";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3107,7 +3131,7 @@ function ledText(txt, rows){ rows = rows || 19; const key = txt + "|" + rows; if
 const ledImg = (txt, cls) => { const u = ledText(txt); return u ? `<img class="ledt ${cls || ""}" src="${u}" alt="${esc(txt)}" data-ledt="${esc(txt)}">` : `<span class="ledt-fb ${cls || ""}">${esc(txt)}</span>`; };
 try { document.fonts && document.fonts.ready.then(() => { for (const k in LEDTX) delete LEDTX[k]; document.querySelectorAll("img[data-ledt]").forEach(i => { const u = ledText(i.dataset.ledt); if (u) i.src = u; }); }); } catch (e) {}
 /* Play page = Create a game (book a court) + Find a game (open matches) */
-const playHead = on => `<div class="top"><h1 class="play-h">${ledImg(t("tMatches"))}</h1></div><div class="mpA" role="tablist"><button data-go="clubs" role="tab" aria-selected="${on === "c"}"${on === "c" ? ' class="on"' : ""}>${t("pCreate")}</button><button data-go="matches" role="tab" aria-selected="${on === "f"}"${on === "f" ? ' class="on"' : ""}>${t("pFind")}</button></div>`;
+const playHead = on => `<div class="top"><h1 class="play-h">${px3Img(t("tMatches"))}</h1></div><div class="mpA" role="tablist"><button data-go="clubs" role="tab" aria-selected="${on === "c"}"${on === "c" ? ' class="on"' : ""}>${t("pCreate")}</button><button data-go="matches" role="tab" aria-selected="${on === "f"}"${on === "f" ? ' class="on"' : ""}>${t("pFind")}</button></div>`;
 /* Create a game: Book a court (PlayPal books it) or Post a match (court booked by phone) — LED pixel icons */
 const pxIcon = (rows, cols, un) => { const p = 4; let h = ""; rows.forEach((r, y) => [...r].forEach((ch, x) => { const c = ch === "." ? un : cols[ch]; if (c) h += `<circle cx="${x * p + 2}" cy="${y * p + 2}" r="1.7" fill="${c}"/>`; })); return `<svg viewBox="0 0 ${rows[0].length * 4} ${rows.length * 4}" width="${rows[0].length * 4}" height="${rows.length * 4}" aria-hidden="true">${h}</svg>`; };
 const PX_BOOK = (dk) => pxIcon(["wwwwwwwwwwwww","w.....w.....w","w.....w.....w","wwwwwwwwwwwww","w.....w.....w","w..yyyyyyy..w","w..y.....y..w","wwwyy...yywww","...y.y.y.y...","...y..y..y...","...yyyyyyy..."], {w: dk ? "#E9EFEB" : "#10201A", y: "#F2B800"}, dk ? "rgba(255,255,255,.08)" : "rgba(16,32,26,.08)");
@@ -3533,7 +3557,7 @@ V.events = () => { const tours = S.tours || [], leagues = S.leagues || [], admin
   const upT = tours.filter(x => !evPast(x)), oldT = tours.filter(evPast), upL = leagues.filter(l => l.status !== "done"), oldL = leagues.filter(l => l.status === "done");
   const fm = d => d ? new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", {timeZone: TZ, day: "numeric", month: "short", year: "numeric"}).format(new Date(d + "T12:00:00+03:00")) : "";
   const seg = S.cmpSeg === "league" ? "league" : "tour", showL = seg === "league", showT = seg === "tour";
-  return `<main><div class="top"><h1 class="play-h">${ledImg(t("tEvents"))}</h1></div>
+  return `<main><div class="top"><h1 class="play-h">${px3Img(t("tEvents"))}</h1></div>
   <div class="mpA" role="tablist">${[["tour", "cmpTours"], ["league", "cmpLgs"]].map(([k, l]) => `<button data-cmpseg="${k}" role="tab" aria-selected="${seg === k}"${seg === k ? ' class="on"' : ""}>${t(l)}</button>`).join("")}</div>
   ${myEntriesSec(seg)}
 
@@ -3883,7 +3907,7 @@ function playerCard(c){
     ${c.streak >= 2 ? `<span class="pc-streak">🔥 ${c.streak} ${t("weeks")}</span>` : ""}
     <div class="pc-top"><div class="pc-ovr"><b>${pl ? "?" : (+c.level).toFixed(2)}</b><small>${t("lvlU")} <i class="of7">${t("of7")}</i></small></div><div class="pc-rank">${emblem(col, 50)}<span class="gc-rib">${pl ? (bookLive() ? tf("plTag", {n: pr.done}) : t("plTagE")) : pr.series ? tf(pr.down ? "dmTag" : "serTag", {w: pr.w, l: pr.l}) : `${esc(tierName(c.category))} ${st}`}</span></div></div>
     <div class="gc-avw"><span class="gc-ring"></span><div class="pc-av">${esc(initials(c.name))}</div></div>
-    <div class="pc-name"><span class="gc-plate"><b>${esc(c.name || "")}</b></span><small>${pl ? (bookLive() ? t("plSub") : t("plSubE")) : `${t("catU")} ${esc(c.category || "–")}${c.shield ? " · 🛡️" : ""}`}</small></div>
+    <div class="pc-name"><span class="gc-plate"><b>${esc(c.name || "")}</b></span>${pl ? `<small>${bookLive() ? t("plSub") : t("plSubE")}</small>` : `<small class="pc-cat"><i>${t("catU")}</i><b>${esc(c.category || "–")}</b>${c.shield ? "<em>🛡️</em>" : ""}</small>`}</div>
     <div class="pc-stats"><div><i>⚔️</i><b>${wr}</b><span>${t("winRate")}</span></div><div><i>🎾</i><b>${played}</b><span>${t("matchesU")}</span></div><div><i>👑</i><b>${c.season && c.season.rank ? "#" + c.season.rank : "–"}</b><span>${c.season ? esc(c.season.club) : t("seasonU")}</span></div></div>
    </div></div></div></div></div>
    <div class="pc-prog${pr.danger ? " danger" : ""}${pl ? " plc" : ""}${pr.series ? " plc ser" : ""}${pr.down ? " dn" : ""}">${pr.series ? `<div class="pips">${[0, 1, 2].map(i => `<i class="${i < pr.w ? "on" : i < pr.w + pr.l ? "x" : ""}"></i>`).join("")}</div>` : pl ? (bookLive() ? `<div class="pips">${[0, 1, 2, 3, 4].map(i => `<i class="${i < pr.done ? "on" : ""}"></i>`).join("")}</div>` : "") : `<div class="bar"><i style="width:${pr.pct}%"></i>${(pr.marks || []).map(m => `<b style="left:${m}%"></b>`).join("")}</div>`}<div class="lbl"><span>${pl ? (bookLive() ? tf("plTag", {n: pr.done}) : t("plTagE")) : pr.series ? (pr.down ? `${t("dmT")} · ${esc(tierName(c.category))}` : `${t("serT")} → ${esc(tierName(pr.to))}`) : `${esc(tierName(c.category))} ${st} · ${esc(c.category || "")}`}</span><em>${esc(pr.txt)}</em></div></div>
@@ -4720,7 +4744,7 @@ function liteCalm(){ if (!LITE || !document.getAnimations) return;
     const ks = ef.getKeyframes ? ef.getKeyframes() : [], props = new Set(); ks.forEach(k => Object.keys(k).forEach(x => { if (!["offset", "computedOffset", "easing", "composite"].includes(x)) props.add(x); }));
     if (props.size && [...props].every(x => x === "transform" || x === "opacity")) continue; /* cheap for the phone: keep */
     a.pause(); } } catch (e) {} }
-let lastHtml = "";
+let lastHtml = "", lastView = "";
 function render(soft){
   if (S.ptOpen && S.ptOpen.rolling && document.getElementById("ptstrip")) return;
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -4733,7 +4757,8 @@ function render(soft){
     <p class="note" style="font-size:11px;opacity:.7">${esc(S.step || "start")}${S.lastErr ? " · " + esc(S.lastErr) : ""}</p></main>`; return; }
   try { const html = (V[S.view] || V.home)() + ((S.view === "home" || S.view === "welcome" || !V[S.view]) ? tourBanner() : "") + sheetHtml(), key = html.replace('<nav class="tabs pop"', '<nav class="tabs"');
     if (soft === true && key === lastHtml) return; /* background refresh with nothing new: keep the page as it is (no flash, no work) */
-    lastHtml = key; app.innerHTML = html; liteCalm(); if (LITE) setTimeout(liteCalm, 400); runIdle(); if (lang === "ar") rtlArrows(app); try { const tc = S.card && TIER[S.card.category]; document.documentElement.style.setProperty("--tierc", tc ? tc[1] : "#2C5FAE"); } catch (e) {} const ra = app.querySelector(".rk2[data-rkauto]"); if (ra) rk2Burst(ra, ra.dataset.rkauto); }
+    const vk = S.view + "|" + lang, same = !MORPH_OFF && lastHtml && lastView === vk && app.firstElementChild && !app.querySelector(".splash");
+    lastHtml = key; lastView = vk; if (same) morphInto(app, html); else { app.innerHTML = html; if (lang === "ar") rtlArrows(app); } liteCalm(); if (LITE) setTimeout(liteCalm, 400); runIdle(); try { const tc = S.card && TIER[S.card.category]; document.documentElement.style.setProperty("--tierc", tc ? tc[1] : "#2C5FAE"); } catch (e) {} const ra = app.querySelector(".rk2[data-rkauto]"); if (ra) rk2Burst(ra, ra.dataset.rkauto); }
   catch (e) { console.error(e); lastHtml = ""; if (S.view !== "home"){ S.view = "home"; history.replaceState(null, "", "#home"); app.innerHTML = V.home(); } }
 }
 const QUICK = ["home", "matches", "me", "clubs", "events", "feed", "season", "inbox", "wallet", "manager", "rewards"];
@@ -4891,9 +4916,9 @@ app.addEventListener("click", async e => {
       let r; try { r = await sb.rpc("post_match", {p_court: P.court, p_start: P.at, p_minutes: P.dur, p_open: P.open, p_lmin: lo, p_lmax: hi, p_friendly: P.fr}); } catch (e) { r = {error: e}; }
       P.busy = false; if (r.error){ toast(errMsg(r.error)); render(); return; }
       const c = S.clubs.find(x => x.id === P.club) || {}, ct = S.courts.find(x => x.id === P.court) || {};
-      S.pmOk = {id: r.data, msg: tf("pmMsg", {c: c.name || "", ct: ct.name || "", w: fmtDay(new Date(P.at)) + " " + fmtTime(new Date(P.at)), n: P.open})};
+      S.pmOk = {id: r.data, msg: tf("pmMsg", {c: c.name || "", ct: ct.name || "", w: fmtDay(new Date(P.at)) + " " + fmtTime(new Date(P.at)), n: P.open}), club: c.name || "", court: ct.name || "", when: fmtDay(new Date(P.at)) + " · " + fmtTime(new Date(P.at)), n: P.open, at: P.at, cover: clubCover(c) || ""};
       try { const m = await sb.rpc("open_matches"); if (!m.error) S.matches = noHid(m.data || []); const mine = await sb.rpc("my_bookings"); if (!mine.error) S.mine = noHid(mine.data || []); } catch (e) {}
-      S.pm = null; S.sheet = "postok"; render(); return; }
+      S.pm = null; S.sheet = "postok"; render(); const shk = document.querySelector(".sheet"); if (shk) shk.scrollTop = 0; return; }
   }
   if ("pmshare" in d){ const P = S.pmOk || {}; ptShare(P.id); const txt = (P.msg || "") + " · " + location.origin + location.pathname + "#matches";
     try { if (navigator.share){ await navigator.share({title: "PlayPal", text: txt}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
@@ -6354,9 +6379,8 @@ function pmSheet(){ const P = S.pm, c = S.clubs.find(x => x.id === P.club); if (
 /* update the Post a match sheet in place: no re-opening animation, scroll positions kept */
 function pmPaint(){ const sh = document.querySelector(".sheet"); if (!sh || !sh.querySelector(".pmx")){ render(); return; }
   const top = sh.scrollTop, rows = [...sh.querySelectorAll(".pm-row")].map(r => r.scrollLeft);
-  sh.innerHTML = pmSheet(); sh.scrollTop = top; sh.querySelectorAll(".pm-row").forEach((r, i) => { if (rows[i] != null) r.scrollLeft = rows[i]; }); }
-function pmOkSheet(){ const P = S.pmOk || {}; return `<span class="sh-ic">🎾</span><b>${t("pmOkT")}</b><p class="note">${t("pmOkS")}</p>
-  <button class="cta wide" data-pmshare style="background:#25D366;color:#fff">${t("pmShare")}</button>${P.id ? `<button class="ghost" data-pmview="${P.id}">${t("pmView")}</button>` : ""}<button class="ghost" data-shx>${t("okBtn2")}</button>`; }
+  morphInto(sh, pmSheet()); sh.scrollTop = top; sh.querySelectorAll(".pm-row").forEach((r, i) => { if (rows[i] != null) r.scrollLeft = rows[i]; }); }
+/* pmOkSheet: see "Match posted" module */
 /* bottom sheets: push and install asked at the right moment, manager quick actions */
 function sheetHtml(){
   if (!S.sheet) return "";
@@ -6925,7 +6949,7 @@ function ptSpend(){ const sh = S.shop, bal = ptBal(); if (!sh) return `<div clas
   const code = S.ptCode && new Date(S.ptCode.expires_at) > new Date() ? S.ptCode : null;
   const disc = +sh.disc || 0, price = box ? Math.round(box.pts * (100 - disc) / 100) : 0;
   return `${box ? `<div class="ptbox pp-cosmic"><span class="pp-sticker">${t("ppOpenIt")}</span>${ppBoxArt()}<div class="pp-bxh"><b class="nm">${esc(itName(box))}</b><div class="sub">${t("ptBoxS")}</div>${disc ? `<div class="pp-price"><span class="pp-dtag">${esc(tf("ppDisc", {n: disc}))}</span><s>${ptFmt(box.pts)}</s><b>${ptFmt(price)} ${t("ptPts")}</b></div>` : ""}</div>
-      <div class="ptodds"><small style="color:#cbbff5;font-weight:700">${t("ptBoxOdds")}</small>${prizes.map(p => `<div><span class="tr t-${p.tier}"></span><span style="display:flex;align-items:center">${icP(p)}${esc(przName(p))}</span><b class="pp-tier pt-${p.tier}">${S.ptOdds ? p.chance + "%" : t("tr_" + p.tier)}</b></div>`).join("")}<button class="pp-oddsb" data-ptodds>${t(S.ptOdds ? "ptOddsHide" : "ptOddsShow")}</button></div>
+      <div class="ptodds"><small style="color:#cbbff5;font-weight:700">${t("ptBoxOdds")}</small>${prizes.map(p => `<div><span class="tr t-${p.tier}"></span><span style="display:flex;align-items:center">${icP(p)}${esc(przName(p))}</span><b class="pp-tier pt-${p.tier}">${S.ptOdds ? p.chance + "%" : t("tr_" + p.tier)}</b></div>`).join("")}</div>
       <button class="ptcta" data-ptbox="${box.id}"${bal < price || usedBox ? " disabled" : ""}>${coin()}${usedBox ? t("ptBoxDay") : bal < price ? esc(tf("ptNeed", {p: ptFmt(price - bal)})) : esc(tf("ptBoxOpen", {p: ptFmt(price)}))}</button>
       <span class="sub" style="text-align:center">${t("ptBoxDay")}</span></div>` : ""}
    <h2>${t("ptShopT")}</h2><span class="note" style="margin-top:-8px">${t("ptShopS")}</span>
@@ -7083,6 +7107,54 @@ app.addEventListener("click", async e => {
   if ("bcno" in d){ S.bcSure = false; render(); return; }
   if ("bcgo" in d){ el.disabled = true; const r = await sb.rpc("admin_broadcast", {p_en: S.bcEn || "", p_ar: S.bcAr || ""}); el.disabled = false; S.bcSure = false; if (r.error){ toast(errMsg(r.error)); render(); return; } S.bcEn = S.bcAr = ""; toast(`Sent to ${r.data} players 📣`); S.admPH = undefined; render(); return; }
 });
+/* ---------- smooth taps: update only what changed on the page instead of rebuilding it ---------- */
+const MORPH_OFF = (() => { try { return localStorage.getItem("pl-nomorph") === "1"; } catch (e) { return false; } })();
+function mSame(a, b){ if (a.nodeType !== b.nodeType) return false; if (a.nodeType !== 1) return true;
+  if (a.tagName !== b.tagName) return false; const ia = a.getAttribute("id"), ib = b.getAttribute("id"); return !(ia || ib) || ia === ib; }
+function mAttrs(a, b){ const bn = b.attributes, an = a.attributes;
+  for (let i = an.length - 1; i >= 0; i--){ const x = an[i]; if (!b.hasAttributeNS(x.namespaceURI, x.localName)) a.removeAttributeNS(x.namespaceURI, x.localName); }
+  for (let i = 0; i < bn.length; i++){ const x = bn[i]; if (a.getAttributeNS(x.namespaceURI, x.localName) !== x.value) a.setAttributeNS(x.namespaceURI, x.name, x.value); } }
+function mNode(a, b){
+  if (a.nodeType !== 1){ if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+  mAttrs(a, b); const tg = a.tagName;
+  if (tg === "TEXTAREA"){ const v = b.textContent; if (a.value !== v) a.value = v; return; }
+  mKids(a, b);
+  if (tg === "INPUT"){ const ty = (a.type || "").toLowerCase(); if (ty === "checkbox" || ty === "radio") a.checked = b.hasAttribute("checked"); else if (ty !== "file"){ const v = b.getAttribute("value") || ""; if (a.value !== v) a.value = v; } }
+  else if (tg === "SELECT"){ const os = [...a.options]; let k = os.findIndex(o => o.hasAttribute("selected")); if (k < 0) k = 0; if (a.selectedIndex !== k) a.selectedIndex = k; }
+  else if (tg === "DETAILS"){ a.open = b.hasAttribute("open"); } }
+function mKids(a, b){ let x = a.firstChild, y = b.firstChild;
+  while (y){ const ny = y.nextSibling;
+    if (!x){ a.appendChild(y); }
+    else if (mSame(x, y)){ mNode(x, y); x = x.nextSibling; }
+    else { const nx = x.nextSibling; a.replaceChild(y, x); x = nx; }
+    y = ny; }
+  while (x){ const nx = x.nextSibling; a.removeChild(x); x = nx; } }
+/* put new HTML into an element: only changed parts are touched, so pictures, sheets and animations don't restart */
+function morphInto(el, html){ if (MORPH_OFF){ el.innerHTML = html; return; }
+  const tp = document.createElement("template"); tp.innerHTML = html; if (lang === "ar") rtlArrows(tp.content);
+  try { mKids(el, tp.content); } catch (e) { console.error(e); el.innerHTML = html; if (lang === "ar") rtlArrows(el); } }
+/* ---------- "Match posted": simple sheet with 3D buttons ---------- */
+function pmOkSheet(){ const P = S.pmOk || {}; return `<span class="sh-ic">🎾</span><b>${t("pmOkT")}</b><p class="note">${t("pmOkS")}</p>
+  <div class="b3d"><button class="b3 wa" data-pmshare>${t("pmShare")}</button>${P.id ? `<button class="b3" data-pmview="${P.id}">${t("pmView")}</button>` : ""}<button class="b3" data-shx>${t("okBtn2")}</button></div>`; }
+/* ---------- page titles: 3D pixel letters (lime face, orange pixel side) ---------- */
+const PX3 = {};
+function px3dText(txt, rows){ rows = rows || 15; const key = txt + "|" + rows; if (PX3[key]) return PX3[key];
+  try { const ar = /[؀-ۿ]/.test(txt), T = ar ? txt : txt.toUpperCase(), o = document.createElement("canvas"), g = o.getContext("2d");
+    const F = ar ? `900 ${Math.round(rows * 1.05)}px Cairo, "IBM Plex Sans Arabic", Tahoma, sans-serif` : `italic 900 ${rows * 1.25}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+    g.font = F; g.letterSpacing = ar ? "0px" : "2px"; const w = Math.ceil(g.measureText(T).width) + 6, H = ar ? rows + 8 : rows;
+    o.width = w; o.height = H; g.font = F; g.letterSpacing = ar ? "0px" : "2px"; g.fillStyle = "#fff";
+    if (ar){ g.direction = "rtl"; g.textAlign = "right"; g.fillText(T, w - 3, rows + 2); } else g.fillText(T, 2, rows - 1);
+    const d = g.getImageData(0, 0, w, H).data; let y0 = 0, y1 = H - 1;
+    if (ar){ y0 = H; y1 = 0; for (let y = 0; y < H; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 110){ if (y < y0) y0 = y; if (y > y1) y1 = y; } if (y1 < y0) return ""; }
+    let x0 = w, x1 = 0; for (let y = y0; y <= y1; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 110){ if (x < x0) x0 = x; if (x > x1) x1 = x; } if (x1 < x0) return "";
+    const R = y1 - y0 + 1, C = x1 - x0 + 1, on = (x, y) => d[((y + y0) * w + x + x0) * 4 + 3] > 110, st = 9, D = 3, c = document.createElement("canvas");
+    c.width = (C + D) * st; c.height = (R + D) * st; const x = c.getContext("2d"), sq = (cx, cy, col, gap) => { x.fillStyle = col; x.fillRect(cx * st, cy * st, st, st); if (gap){ x.fillStyle = "rgba(16,32,26,.18)"; x.fillRect(cx * st + st - 1, cy * st, 1, st); x.fillRect(cx * st, cy * st + st - 1, st, 1); } };
+    const side = ["#FF8A2A", "#E0701A", "#B5530C"];
+    for (let k = D; k >= 1; k--) for (let y = 0; y < R; y++) for (let xx = 0; xx < C; xx++) if (on(xx, y)) sq(xx + k, y + k, side[k - 1], 1);
+    for (let y = 0; y < R; y++) for (let xx = 0; xx < C; xx++) if (on(xx, y)) sq(xx, y, "#E3EE3A", 1);
+    return (PX3[key] = c.toDataURL()); } catch (e) { return ""; } }
+const px3Img = txt => { const u = px3dText(txt); return u ? `<img class="px3" src="${u}" alt="${esc(txt)}" data-px3="${esc(txt)}">` : `<span class="ledt-fb">${esc(txt)}</span>`; };
+try { document.fonts && document.fonts.ready.then(() => { for (const k in PX3) delete PX3[k]; document.querySelectorAll("img[data-px3]").forEach(i => { const u = px3dText(i.dataset.px3); if (u) i.src = u; }); }); } catch (e) {}
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
@@ -7250,7 +7322,7 @@ function ppGotHtml(){ const g = S.ppGot; if (!g) return ""; const got = g.got ||
 
 /* rewards page: Pass + Spend */
 V.rewards = () => { if (!S.user) return V.auth(); const bal = ptBal(), tab = S.ptTab === "spend" ? "spend" : "pass";
-  const tabs = `<div class="pttabs">${[["pass", "ppTab"], ["spend", "ptSpendT"]].map(([k, l]) => `<button data-pttab="${k}" aria-pressed="${tab === k}">${t(l)}</button>`).join("")}</div>`;
+  const tabs = `<div class="pttabs popA">${[["pass", "ppTab", "🎟️"], ["spend", "ptSpendT", "🛍️"]].map(([k, l, e]) => `<button data-pttab="${k}" aria-pressed="${tab === k}"><i class="ptt-e">${e}</i>${t(l)}</button>`).join("")}</div>`;
   if (tab === "spend") return `<main>${backBar(t("rwT"), "me")}
    <div class="pthero">${coin("big")}<div class="n">${ptFmt(bal)}<small>${t("ptPts").toUpperCase()}</small></div></div>
    ${tabs}${ptSpend()}</main>${nav("me")}${ptOpenHtml()}`;
