@@ -1,7 +1,7 @@
 // PlayPal service worker: opens fast from what's saved on the phone, refreshes in the background, plus phone notifications
-const CACHE = "pl-v13";
+const CACHE = "pl-v14";
 const CDN = /^(https:\/\/(cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com))\//;
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "playpal-word.png", "led-trophy.png", "icon-192.png"]).catch(() => {}))); });
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "playpal-word.png", "led-trophy.png", "icon-192.png", "icon-192-v3.png", "badge-96.png"]).catch(() => {}))); });
 self.addEventListener("activate", e => e.waitUntil((async () => {
   const keys = await caches.keys(); await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))); await self.clients.claim();
 })()));
@@ -24,7 +24,7 @@ self.addEventListener("fetch", e => {
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
   e.waitUntil(self.registration.showNotification((!d.title || d.title === "Padel Live" ? "PlayPal" : d.title), {
-    body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: d.tag || undefined, renotify: !!d.tag, silent: false,
+    body: d.body || "", icon: "icon-192-v3.png", badge: "badge-96.png", tag: d.tag || undefined, renotify: !!d.tag, silent: false,
     vibrate: [180, 80, 180, 80, 320], timestamp: Date.now(), data: { url: d.url || "/#inbox" } }));
 });
 self.addEventListener("notificationclick", e => {
