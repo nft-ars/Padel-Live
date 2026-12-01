@@ -2768,6 +2768,9 @@ html.scrolling .chatfab.cf-led{opacity:0;transform:translateY(12px);pointer-even
 :root[data-theme=dark] .pm-b.on{box-shadow:0 10px 0 #000,0 0 24px rgba(227,238,58,.35)!important}
 .city-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.city-chips::-webkit-scrollbar{display:none}.city-chips .chip{flex:none}
 .city-soon{display:flex;flex-direction:column;gap:4px}.city-soon b{font-size:15px}.city-soon span{font-size:13.5px;color:var(--ink-2);line-height:1.45}.city-soon a{font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.adm-push{display:flex;flex-direction:column;gap:10px}.adm-push textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);padding:10px;font:inherit;background:var(--card);color:var(--ink)}
+.ph-row{display:flex;gap:10px;align-items:flex-start}.ph-row>div{display:flex;flex-direction:column;gap:2px}.ph-row small{color:var(--ink-2);font-size:12.5px;line-height:1.4}
+.ph-big{display:flex;flex-direction:column;gap:2px;background:var(--bg-2,rgba(0,0,0,.04));border-radius:12px;padding:10px}.ph-big b{font:900 22px var(--disp);font-style:italic}.ph-big span{font-size:12.5px;color:var(--ink-2)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -2980,7 +2983,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v161";
+const VERSION = "v162";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4289,7 +4292,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_round: tf("nLgRound", {r: d.round, x, b: d.box, d: esc(d.until || "")}), league_result: tf("nLgResult", {n: nm}),
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
-    tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
+    tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
 const nLink = n => n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
@@ -4480,7 +4483,8 @@ Object.assign(S, {pushOn:false});
 const pushOK = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 const b64u = s => { const p = "=".repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 async function loadPush(){ S.pushOn = false; if (!S.user || !pushOK() || Notification.permission !== "granted") return;
-  try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); if (!sub) return; const r = await sb.rpc("has_push"); S.pushOn = !!r.data; } catch (e) {} }
+  try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); if (!sub) return; const r = await sb.rpc("has_push"); S.pushOn = !!r.data;
+    if (!S.pushOn){ const j = sub.toJSON(); const w = await sb.rpc("save_push", {p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_lang: lang}); if (!w.error) S.pushOn = true; } } catch (e) {} }
 async function pushEnable(){
   if (!pushOK()){ toast(isIOS() && !standalone() ? t("psIOS") : t("psUnsup")); return; }
   const perm = await Notification.requestPermission(); if (perm !== "granted"){ toast(t("psDenied")); return; }
@@ -4496,7 +4500,8 @@ async function pushEnable(){
 async function pushDisable(){ try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription();
   if (sub){ await sb.rpc("drop_push", {p_endpoint: sub.endpoint}); await sub.unsubscribe(); } } catch (e) {} S.pushOn = false; render(); }
 function pushCard(home){ if (!S.user) return "";
-  if (home){ let later = false; try { later = localStorage.getItem("pl-push-later") === "1"; } catch (e) {} if (S.pushOn || later || !pushOK()) return ""; }
+  if (!home && pushOK() && Notification.permission === "denied") return `<div class="card pushc"><span class="pbell">🔕</span><div style="flex:1;min-width:0"><b>${t("psT")}</b><span class="note">${t("psBlocked")}</span></div></div>`;
+  if (home){ let later = false; try { later = Date.now() - (+localStorage.getItem("pl-push-later2") || 0) < 3 * 864e5; } catch (e) {} if (S.pushOn || later || !pushOK()) return ""; }
   return `<div class="card pushc"><span class="pbell">🔔</span><div style="flex:1;min-width:0"><b>${t("psT")}</b><span class="note">${!pushOK() && isIOS() && !standalone() ? t("psIOS") : t("psS")}</span></div>
    <div class="act">${S.pushOn ? `<span class="tag g">${t("psIsOn")}</span>${home ? "" : `<button class="linkbtn" data-pushoff>${t("psOff")}</button>`}` : `<button class="cta blue sm" data-pushon>${t("psOn")}</button>${home ? `<button class="linkbtn" data-pushlater>${t("psLater")}</button>` : ""}`}</div></div>`; }
 
@@ -4770,6 +4775,7 @@ function goAfter(v){
   if ((v === "home" || v === "me") && S.card && S.card.celebrate) setTimeout(celebrate, 400);
   else if (v === "home" && S.user && S.profile && S.profile.level_set && !ls.get("pl-tips")) setTimeout(showTips, 700);
   else if (v === "done" || (v === "match" && S.match && S.match.in && new Date(S.match.starts_at) > new Date())) setTimeout(() => maybeAsk("push"), 900);
+  if (v === "home" && S.user && ls.get("pl-tips") && !(S.card && S.card.celebrate)) setTimeout(() => { if (S.view === "home") maybeAsk("push"); }, 3000);
   if (v === "checkin") setTimeout(ciStart, 120);
   if (v === "match"){ const mb = document.getElementById("msgs"); if (mb) mb.scrollTop = mb.scrollHeight; }
 }
@@ -4860,7 +4866,7 @@ app.addEventListener("click", async e => {
   if ("lang" in d){ lang = lang === "en" ? "ar" : "en"; try { localStorage.setItem("pl-lang", lang); } catch (x) {} render(); return; }
   if ("pushon" in d){ b.disabled = true; await pushEnable(); b.disabled = false; return; }
   if ("pushoff" in d){ await pushDisable(); return; }
-  if ("pushlater" in d){ try { localStorage.setItem("pl-push-later", "1"); } catch (x) {} render(); return; }
+  if ("pushlater" in d){ try { localStorage.setItem("pl-push-later2", String(Date.now())); } catch (x) {} render(); return; }
   if (d.profile){ S.pfId = d.profile === "me" ? null : d.profile; S.pf = null; go("profile"); return; }
   if (d.dealclub){ S.club = S.clubs.find(c => c.id === d.dealclub); S.day = nextDays(1)[0]; S.slot = null; S.coach = null; S.dur = 60; go("club"); return; }
   if (d.dpct !== undefined && "dpct" in d){ S.dPct = +d.dpct; render(); return; }
@@ -6286,12 +6292,12 @@ function admClubs(d){ return d.clubs.map(c => `<div class="card adm-c"><div clas
    <div class="adm-st">${[[c.courts, "courts"], [c.staff, "staff"], [c.bookings_7d, "bookings / wk"], [c.bookings_30d, "bookings / 30d"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
    <div class="adm-st">${[[c.members, "members"], [c.tours, "tournaments"], [c.owed, "unpaid no-shows"], [esc(c.city || "–"), "city"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div></div>`).join("") || `<div class="card note">No clubs yet.</div>`; }
 V.admin = () => { if (!S.profile || !S.profile.is_admin) return V.me();
-  const d = S.adm, tab = S.admTab || "over", tabs = [["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["points", "Points"], ["clubs", "Clubs"]];
+  const d = S.adm, tab = S.admTab || "over", tabs = [["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["points", "Points"], ["push", "🔔 Notify"], ["clubs", "Clubs"]];
   const head = backBar("Admin", "me", `<button class="ib" data-admre aria-label="Refresh">${IC.refresh || "↻"}</button>`);
   const nav2 = `<div class="adm-tabs">${tabs.map(([k, l]) => `<button data-admtab="${k}" aria-pressed="${tab === k}">${l}</button>`).join("")}</div>`;
   let body;
   if (!d) body = S.admErr ? `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Couldn't load the dashboard</b><span class="note">${esc(S.admErr)}</span><span class="note">If it says a function is missing, run Step 70 on the SQL page.</span><button class="cta blue" data-admre>Try again</button></div>` : `<div class="card note">…</div>`;
-  else body = tab === "players" ? admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? admClubs(d) : tab === "points" ? admPoints() : admOver(d);
+  else body = tab === "players" ? admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? admClubs(d) : tab === "points" ? admPoints() : tab === "push" ? admPush() : admOver(d);
   return `<main class="adm">${head}${nav2}${d ? `<p class="note adm-upd">Updated ${new Intl.DateTimeFormat("en-GB", {hour: "numeric", minute: "2-digit"}).format(new Date())} · only you see this</p>` : ""}${body}</main>${nav("me")}`; };
 V.me = () => { if (!S.user) return V.auth();
  const p = S.profile || {}, tab = S.meTab || "card", todo = pendingScores().length;
@@ -6355,7 +6361,7 @@ function pmOkSheet(){ const P = S.pmOk || {}; return `<span class="sh-ic">🎾</
 function sheetHtml(){
   if (!S.sheet) return "";
   let inner = "";
-  if (S.sheet === "push") inner = `<span class="sh-ic">🔔</span><b>${t("shPushT")}</b><p class="note">${t("shPushS")}</p><button class="cta blue wide" data-pushon data-shx>${t("psOn")}</button><button class="ghost" data-shx>${t("shLater")}</button>`;
+  if (S.sheet === "push") inner = !pushOK() && isIOS() && !standalone() ? `<span class="sh-ic">🔔</span><b>${t("shPushT")}</b><p class="note">${t("psIOS2")}</p><button class="cta blue wide" data-shx>${t("psGotIt")}</button>` : `<span class="sh-ic">🔔</span><b>${t("shPushT")}</b><p class="note">${t("shPushS")}</p><button class="cta blue wide" data-pushon data-shx>${t("psOn")}</button><button class="ghost" data-shx>${t("shLater")}</button>`;
   else if (S.sheet === "runlb") inner = runLbSheet();
   else if (S.sheet === "admpl") inner = admPlSheet(S.admPlId);
   else if (S.sheet === "admpage") inner = admPageSheet();
@@ -6372,7 +6378,8 @@ function sheetHtml(){
 }
 function maybeAsk(kind){
   if (S.sheet) return;
-  if (kind === "push"){ if (!S.user || S.pushOn || !pushOK() || ls.get("pl-ask-push")) return; ls.set("pl-ask-push", "1"); }
+  if (kind === "push"){ if (!S.user || S.pushOn) return; const ios = isIOS() && !standalone(); if (!pushOK() && !ios) return; if (pushOK() && Notification.permission === "denied") return;
+    const last = +(ls.get("pl-ask-push2") || 0), n = +(ls.get("pl-ask-pushn") || 0); if (Date.now() - last < 3 * 864e5 || n >= 6) return; ls.set("pl-ask-push2", String(Date.now())); ls.set("pl-ask-pushn", String(n + 1)); }
   if (kind === "install"){ if (standalone() || ls.get("pl-ask-inst") || +(ls.get("pl-visits") || 0) < 3) return; ls.set("pl-ask-inst", "1"); }
   S.sheet = kind; render();
 }
@@ -7037,6 +7044,45 @@ Object.assign(W.ar, {cityAll:"كل المدن", citySoonT:"{c} الجاية عا
 const citySoon = k => { const c = (CITIES.find(x => x[0] === k) || [k, k])[lang === "ar" ? 1 : 0];
   return `<div class="card city-soon"><b>${esc(tf("citySoonT", {c}))}</b><span>${esc(tf("citySoonS", {c}))} <a href="https://ig.me/m/playpal_app" target="_blank" rel="noopener" dir="ltr">@playpal_app</a></span></div>`; };
 app.addEventListener("click", e => { const el = e.target.closest("[data-city]"); if (!el) return; S.city = el.dataset.city || ""; render(); const on = document.querySelector(".city-chips [aria-pressed=true]"); if (on) on.scrollIntoView({inline: "center", block: "nearest"}); });
+/* ---------- phone notifications: admin check-up + your own messages ---------- */
+Object.assign(W.en, {shPushT:"Let your phone buzz", shPushS:"Get a buzz when someone joins your match, a score needs confirming, you level up on your PlayPal Pass, or PlayPal has news.",
+  psIOS2:"On iPhone, notifications work once PlayPal is on your Home Screen: tap Share ⬆️ in Safari → Add to Home Screen, open PlayPal from there and turn notifications on.", psGotIt:"Got it",
+  psBlocked:"Notifications are blocked for PlayPal on this phone. Open your phone's Settings → Notifications (or your browser's site settings) and allow PlayPal, then come back here."});
+Object.assign(W.ar, {shPushT:"خلي تلفونك يرنّ", shPushS:"بيرنّ تلفونك لما حدا ينضم لمباراتك، أو لازم تأكد نتيجة، أو بتطلع مستوى بالباس، أو عند PlayPal خبر جديد.",
+  psIOS2:"عالآيفون الإشعارات بتشتغل لما يكون PlayPal عالشاشة الرئيسية: اضغط مشاركة ⬆️ بسفاري ← إضافة إلى الشاشة الرئيسية، افتح PlayPal من هنيك وشغّل الإشعارات.", psGotIt:"تمام",
+  psBlocked:"الإشعارات مسكّرة لـPlayPal عهالتلفون. افتح الإعدادات ← الإشعارات (أو إعدادات الموقع بالمتصفح) واسمح لـPlayPal، وارجع لهون."});
+function admPush(){ if (S.admPH === undefined){ S.admPH = null; sb.rpc("admin_push_health").then(r => { S.admPH = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  const H = S.admPH; if (!H) return `<div class="card note">…</div>`; if (H.err) return `<div class="card"><b>🔔 Notifications</b><span class="note">${esc(H.err)} · Run Step 98 on the SQL page.</span></div>`;
+  const sends = H.sends || {}, ok = +sends["200"] || +sends["201"] || 0, bad = Object.keys(sends).filter(k => !/^20\d$/.test(k)).reduce((a, k) => a + +sends[k], 0);
+  const row = (good, title, fix) => `<div class="ph-row"><span>${good ? "✅" : "❌"}</span><div><b>${title}</b>${good ? "" : `<small>${fix}</small>`}</div></div>`;
+  let why = "";
+  if (sends["401"]) why = "The sender says “unauthorized”: the PUSH_SECRET saved in the push function doesn't match the one in the database. Redo Steps 3 and 4 of the notifications setup with the same keys.";
+  else if (sends["404"]) why = "The push function wasn't found: deploy it in Supabase → Edge Functions with the name exactly push.";
+  else if (Object.keys(sends).some(k => /^5/.test(k))) why = "The push function crashed: its VAPID_PUBLIC / VAPID_PRIVATE secrets are missing or wrong. Add them in Supabase → Edge Functions → Secrets.";
+  else if (sends.none) why = "Sends aren't reaching the function (no answer). Check the function URL and that Verify JWT is OFF.";
+  const checks = [
+    row(H.config && H.key_ok && H.secret_ok, "Keys saved", "The notification keys aren't saved. Do the notifications setup (create keys, deploy the push function, run its SQL)."),
+    row(H.pg_net, "Database can send (pg_net)", "Supabase → Database → Extensions → search pg_net → turn it on."),
+    row(H.trigger, "Every notification goes to the phone", "The sending trigger is missing: run the notifications setup SQL again."),
+    row(ok > 0 && !bad, `Sender working${ok || bad ? ` · last 3 days: ${ok} sent${bad ? `, ${bad} failed` : ""}` : ""}`, why || (H.pg_net ? "Nothing sent in the last 3 days yet. Tap “Send me a test” below." : "Fix the steps above first.")),
+    row(+H.my_phones > 0, "Your phone is signed up", "Me → Settings → Phone notifications → Turn on (on iPhone, open PlayPal from the Home Screen first).")].join("");
+  const pct = +H.players ? Math.round(100 * (+H.phone_players || 0) / +H.players) : 0;
+  return `<div class="card adm-push"><h2 style="font-size:17px">🔔 Phone notifications check-up</h2>${checks}
+    ${H.last_error ? `<small class="note">Last error: ${esc(H.last_error)}</small>` : ""}
+    <div class="ph-big"><b>${+H.phone_players || 0} of ${+H.players || 0} players</b><span>(${pct}%) have notifications on. Only they will feel the buzz. The app now asks everyone every few days until they turn it on.</span></div>
+    <button class="cta blue" data-phtest>🔔 Send me a test</button></div>
+   <div class="card adm-push"><h2 style="font-size:17px">📣 Send a notification to all players</h2>
+    <span class="note">Lands in everyone's inbox and buzzes every phone with notifications on. Up to 3 a day so nobody mutes PlayPal.</span>
+    <textarea id="bc-en" maxlength="200" rows="2" placeholder="English · e.g. Season 1 is live! Double XP this Friday 🔥"></textarea>
+    <textarea id="bc-ar" maxlength="200" rows="2" dir="rtl" placeholder="عربي · مثلاً: الموسم ١ بلّش! XP مضاعف هالجمعة 🔥"></textarea>
+    ${S.bcSure ? `<button class="cta" data-bcgo>Yes, send to ${+H.players || 0} players</button><button class="ghost" data-bcno>Cancel</button>` : `<button class="cta blue" data-bcask>Send to all players</button>`}</div>`; }
+app.addEventListener("click", async e => {
+  const el = e.target.closest("[data-phtest],[data-bcask],[data-bcgo],[data-bcno]"); if (!el) return; const d = el.dataset;
+  if ("phtest" in d){ el.disabled = true; const r = await sb.rpc("admin_push_test"); el.disabled = false; toast(r.error ? errMsg(r.error) : "Sent. Your phone should buzz within a few seconds."); setTimeout(() => { S.admPH = undefined; if (S.view === "admin") render(); }, 6000); return; }
+  if ("bcask" in d){ S.bcEn = (document.getElementById("bc-en") || {}).value || ""; S.bcAr = (document.getElementById("bc-ar") || {}).value || ""; if (!S.bcEn.trim() && !S.bcAr.trim()){ toast("Write a message first."); return; } S.bcSure = true; render(); const a = document.getElementById("bc-en"), b = document.getElementById("bc-ar"); if (a) a.value = S.bcEn; if (b) b.value = S.bcAr; return; }
+  if ("bcno" in d){ S.bcSure = false; render(); return; }
+  if ("bcgo" in d){ el.disabled = true; const r = await sb.rpc("admin_broadcast", {p_en: S.bcEn || "", p_ar: S.bcAr || ""}); el.disabled = false; S.bcSure = false; if (r.error){ toast(errMsg(r.error)); render(); return; } S.bcEn = S.bcAr = ""; toast(`Sent to ${r.data} players 📣`); S.admPH = undefined; render(); return; }
+});
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
