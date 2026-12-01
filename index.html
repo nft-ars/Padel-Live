@@ -3263,6 +3263,50 @@ b:has(.pp-fn)>.plink{background:linear-gradient(90deg,#FF2D1A,#FF9A1A,#FFD34D,#F
 @keyframes ppX2{to{box-shadow:0 0 18px rgba(255,140,30,.7)}}
 .pp-x2t{font-style:normal;font-weight:900;font-size:10px;background:#FF7A1A;color:#fff;border-radius:5px;padding:1px 4px;margin-inline-end:4px}
 .ptfee .bigic .icn{width:40px;height:40px}
+/* ===== v186 Matchmaker ===== */
+.mm-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.mm-hd{display:flex;gap:12px;align-items:center}.mm-hd b{display:block;font:700 17px var(--body);color:var(--ink)}.mm-hd small{display:block;font:500 13px/18px var(--body);color:var(--ink-2)}
+.mm-ic{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:#0A7389}.mm-ic svg{width:24px;height:24px}
+:root[data-theme="dark"] .mm-ic{color:#5FE3FA}
+.mm-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mm-sl{height:54px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px var(--body);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.mm-sl small{font:600 11.5px var(--body);color:var(--ink-3)}
+.mm-sl.on{background:#2B6EE8;border-color:#173F8F;color:#fff;box-shadow:0 3px 0 #173F8F}.mm-sl.on small{color:#E8EEF7}
+.mm-meta{display:flex;align-items:center;gap:8px;font:600 12.5px var(--body);color:var(--ink-2)}
+.mm-cat{display:inline-block;color:#fff;background:#2C5FAE;font:800 11.5px var(--body);padding:3px 9px;border-radius:99px;flex:none}
+.mm-cD{background:#3FA34D}.mm-cB{background:#FFD23F;color:#3A2E00}.mm-cE{background:#7C5CD6}.mm-cA{background:#0A7389}
+.mm-ok{margin:0;font:600 13px/18px var(--body);color:#0E7A38}:root[data-theme="dark"] .mm-ok{color:#4BE38A}
+.mm-no{border:0;background:none;color:var(--ink-3);font:700 14px var(--body);height:40px;cursor:pointer}
+.mm-dl{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;font:700 12px var(--body);color:#C22D33}.mm-dl i{width:7px;height:7px;border-radius:50%;background:#D3363C}
+:root[data-theme="dark"] .mm-dl{color:#FF6B6F}
+.mm-dl.r{margin-inline-start:auto}
+.mm-x2{margin-inline-start:auto;background:#FFD23F;color:#3A2E00;font:800 11.5px var(--body);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.mm-row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mm-row1 b{font:700 15px var(--body);color:var(--ink)}
+.mm-big{font:italic 900 24px/26px var(--disp);text-transform:uppercase;color:var(--ink)}
+.mm-s{margin:0;font:500 13px/18px var(--body);color:var(--ink-2)}.mm-s.c{text-align:center;font-size:12px;color:var(--ink-3)}
+.mm-cnt{margin-inline-start:auto;font:700 12px var(--body);color:#0E7A38}
+.mm-pls{gap:0;padding:4px 16px}.mm-pl{display:flex;align-items:center;gap:10px;padding:10px 0}
+.mm-av{width:40px;height:40px;flex:none;border-radius:99px;background:rgba(43,110,232,.12);color:#1F5BC9;font:800 14px var(--body);display:grid;place-items:center}
+:root[data-theme="dark"] .mm-av{color:#7AAEFF}
+.mm-nm{min-width:0}.mm-nm b{display:block;font:700 15px var(--body);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mm-nm small{font:500 12.5px var(--body);color:var(--ink-3)}
+.mm-st{margin-inline-start:auto;font:800 11.5px var(--body);padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--ink-3);white-space:nowrap}
+.mm-st.in{background:rgba(46,219,114,.16);border-color:transparent;color:#0E7A38}:root[data-theme="dark"] .mm-st.in{color:#4BE38A}
+.mm-vs{text-align:center;font:italic 900 16px var(--disp);color:var(--ink-3);padding:4px 0;border-block:1px solid var(--line)}
+.mm-tip,.mm-warn{border:1px solid var(--line);border-radius:16px;padding:12px;font:500 13px/18px var(--body);color:var(--ink-2);margin-bottom:12px}
+.mm-warn{border-color:rgba(255,138,69,.45);color:var(--ink)}
+.mm-steps{gap:0;padding:4px 16px}.mm-step{display:flex;gap:12px;padding:12px 0;align-items:flex-start}.mm-step+.mm-step{border-top:1px solid var(--line)}
+.mm-step i{width:28px;height:28px;flex:none;border-radius:99px;background:#2B6EE8;color:#fff;font:800 13px/28px var(--body);text-align:center;font-style:normal}
+.mm-step i.d{background:var(--bg);color:var(--ink-3);border:1px solid var(--line)}
+.mm-step b{display:block;font:700 15px var(--body);color:var(--ink)}.mm-step small{display:block;font:500 12.5px/17px var(--body);color:var(--ink-3)}
+.mm-bar{display:flex;flex-direction:column;gap:8px;margin:8px 0 24px}
+.mm-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mm-kpis div{border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.mm-kpis b{display:block;font:italic 900 24px/24px var(--disp);color:var(--ink)}.mm-kpis small{font:600 11.5px var(--body);color:var(--ink-3)}
+.mm-lg{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font:600 13px var(--body);color:var(--ink)}
+.mm-lg span{min-width:0}.mm-lg small{display:block;color:var(--ink-3);font:500 12px var(--body)}.mm-lg em{margin-inline-start:auto;font:800 11px var(--body);font-style:normal;color:var(--ink-3);white-space:nowrap}
+.mm-lg em.s-posted{color:#0E7A38}.mm-lg em.s-ready{color:#B0480F}.mm-lg em.s-cancelled{color:#C22D33}
+.mm-sw{margin-inline-start:auto;display:flex;align-items:center;gap:6px;border:0;background:none;font:800 12px var(--body);color:var(--ink-3);cursor:pointer;min-height:44px}
+.mm-sw i{width:40px;height:24px;border-radius:99px;background:var(--line);position:relative}.mm-sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.mm-sw.on{color:#0E7A38}.mm-sw.on i{background:#2EDB72}.mm-sw.on i::after{inset-inline-start:19px}
 </style>
 </head>
 <body>
@@ -3375,7 +3419,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v185";
+const VERSION = "v186";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4692,7 +4736,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
     tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => /^(friend_add|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+const nLink = n => n.kind === "admin_msg" && n.data && /^(mm|matches|level|rewards|home)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -7288,6 +7332,7 @@ function ptRowText(r){ const d = r.data || {}, at = d.at ? new Date(d.at) : null
     case "share": return ["share", t("rkShare"), ""];
     case "lb": return ["crown", tf("rkLb", {r: d.rank || ""}), tf("rkLbS", {w: d.wins || 0})];
     case "streak": return ["flame", t("rkStreak"), t("rkStreakS")];
+    case "alerts": return ["coins1", lang === "ar" ? "فعّلت الإشعارات" : "Alerts on", lang === "ar" ? "مرة وحدة" : "One-time reward"];
     default: return ["coins1", r.kind, ""]; } }
 function ptRow(r, old){ const [ic, a, b] = ptRowText(r), hd = !old && ptHeld(r), L = old ? null : ptLeft(hd ? r.available_at : r.expires_at);
   return `<div class="ptrw${old ? " old" : ""}"><span class="ic">${icK(ic)}</span><span class="tx"><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span><span class="pts">+${ptFmt(r.pts)}<small class="${old ? "" : hd ? "pt-warn" : L.cls}">${old ? t("ptExpired") : hd ? "⏳ " + esc(tf("ptHeld", {x: L.x})) : esc(tf("ptLeft", {x: L.x}))}</small></span></div>`; }
@@ -8598,6 +8643,132 @@ Object.assign(W.en, {lvIntro:"Answer a few quick questions. You start near the b
 Object.assign(W.ar, {lvIntro:"جاوب على كم سؤال سريع. بتبلش قريب من أول فئتك، وبعدها كل مباراة تنافسية بتطلعك أو بتنزلك.",
   provNote:"بتبلش قريب من أول فئتك. الطلوع للذهبي أو الماسي بدو سلسلة ترقية، والنزول فئة بدو سلسلة هبوط.", provNoteE:"بتبلش قريب من أول فئتك. الطلوع للذهبي أو الماسي بدو سلسلة ترقية، والنزول فئة بدو سلسلة هبوط.",
   lvNote:"المستويات من ٠ لـ ٧. الفئة E (حديدي) تحت ١.٥، D (برونزي) ١.٥–٢.٥، C (فضي) ٢.٥–٣.٥، B (ذهبي) ٣.٥–٤.٥، A (ماسي) ٤.٥ وفوق."});
+/* ===== v186 · Matchmaker (Agent 2) + agent cards in Admin ===== */
+Object.assign(W.en, {mmT:"Matchmaker", mmAsk:"Free this weekend?", mmAskS:"Pick when you can play. We'll put you in a match with 3 players at your level.",
+  mmF1:"Fri", mmF2:"Fri", mmS1:"Sat", mmS2:"Sat", mmE:"6–9 PM", mmL:"9 PM–late", mmIn:"I'm in · {n}", mmIn1:"1 time", mmInN:"{n} times", mmPick:"Pick at least one time",
+  mmNo:"Not this weekend", mmFree:"{n} {c} players free so far", mmClose:"Matches are made Thursday 6 PM", mmSaved:"Saved ✓ You can change it until Thursday 6 PM.",
+  mmNoSaved:"Got it, not this weekend. Changed your mind? Pick a time.", mmReady:"Your match is ready", mmConfirm:"Confirm my spot", mmCant:"Can't make it",
+  mmBy:"Confirm by {t}", mmCantS:"Can't make it? Your spot goes to the next {c} player.", mmPlayers:"Players · 2 vs 2", mmOf:"{n} of 4 confirmed",
+  mmBal:"Balanced teams: {a} vs {b} average. Competitive match, it counts for your level.", mmWait:"Waiting", mmOk:"✓ In", mmHostTag:"host", mmYou:"you",
+  mmInS:"You're in ✓ Waiting for the others to confirm.", mmAllIn:"All in ✓ {h} is booking the court.", mmHostT:"You're the host", mmHostS:"{n} players are in",
+  mmSteps:"2 steps for you", mmSt1:"Book a court", mmSt1S:"{d}, {w}. Call or WhatsApp the club desk.", mmSt2:"Post it in PlayPal", mmSt2S:"Pick the court and time. The others get an invite automatically.",
+  mmSt3:"Players get the details", mmSt3S:"PlayPal invites the other players to your match.", mmPost:"Post the match", mmPass:"Pass hosting to someone else",
+  mmHostBy:"Post by {t}. If no court is posted, the next player is asked to host.", mmPosted:"Match posted ✓", mmOpenM:"Open the match", mmNone:"No group at your level this weekend.",
+  mmSee:"See open matches", mmOpenH:"Open", mmCancel:"This match was cancelled.", mmClubAny:"Club: the host picks", mmHostXP:"+20 XP host", mmYour:"Your match"});
+Object.assign(W.ar, {mmT:"ماتش مضبوط", mmAsk:"فاضي هالويكند؟", mmAskS:"اختار إيمتى فيك تلعب، ومنحطك بماتش مع 3 لاعبين على قد مستواك.",
+  mmF1:"الجمعة", mmF2:"الجمعة", mmS1:"السبت", mmS2:"السبت", mmE:"6–9 مساءً", mmL:"9 مساءً وبعد", mmIn:"أنا جاهز · {n}", mmIn1:"وقت واحد", mmInN:"{n} أوقات", mmPick:"اختار وقت واحد عالأقل",
+  mmNo:"مو هالويكند", mmFree:"{n} لاعب {c} فاضيين لهلق", mmClose:"منظبط الماتشات الخميس 6 المسا", mmSaved:"انحفظ ✓ فيك تغيّر لحد الخميس 6 المسا.",
+  mmNoSaved:"تمام، مو هالويكند. غيّرت رأيك؟ اختار وقت.", mmReady:"ماتشك جاهز", mmConfirm:"أكّد مكاني", mmCant:"ما بقدر",
+  mmBy:"أكّد قبل {t}", mmCantS:"ما بتقدر؟ مكانك بيروح لأول لاعب {c} بعدك.", mmPlayers:"اللاعبين · 2 ضد 2", mmOf:"{n} من 4 أكّدوا",
+  mmBal:"فرق متوازنة: {a} ضد {b} بالمعدل. ماتش تنافسي وبينحسب لمستواك.", mmWait:"ناطرين", mmOk:"✓ جاهز", mmHostTag:"المضيف", mmYou:"إنت",
+  mmInS:"إنت جوّا ✓ ناطرين الباقيين يأكّدوا.", mmAllIn:"الكل جاهز ✓ {h} عم يحجز الملعب.", mmHostT:"إنت المضيف", mmHostS:"{n} لاعبين جاهزين",
+  mmSteps:"خطوتين عليك", mmSt1:"احجز ملعب", mmSt1S:"{d}، {w}. اتصل أو ابعت واتساب لمكتب النادي.", mmSt2:"انشره بـ PlayPal", mmSt2S:"اختار الملعب والوقت. الباقيين بتوصلهم دعوة لحالها.",
+  mmSt3:"اللاعبين بيوصلهم كل شي", mmSt3S:"PlayPal بيعزم الباقيين على ماتشك.", mmPost:"انشر الماتش", mmPass:"خلّي حدا تاني يستضيف",
+  mmHostBy:"انشره قبل {t}. إذا ما انتشر ملعب، منطلب من اللاعب اللي بعدك يستضيف.", mmPosted:"انتشر الماتش ✓", mmOpenM:"افتح الماتش", mmNone:"ما اكتمل فريق على قد مستواك هالويكند.",
+  mmSee:"شوف الماتشات المفتوحة", mmOpenH:"افتح", mmCancel:"انلغى هالماتش.", mmClubAny:"النادي: المضيف بيختار", mmHostXP:"+20 XP للمضيف", mmYour:"ماتشك"});
+KICKV.mm = "MATCHMAKER";
+const MM_SLOTS = [["f1", "mmF1", "mmE"], ["f2", "mmF2", "mmL"], ["s1", "mmS1", "mmE"], ["s2", "mmS2", "mmL"]];
+const mmSlot = k => { const x = MM_SLOTS.find(s => s[0] === k); return x ? t(x[1]) + " " + t(x[2]) : ""; };
+const mmTime = iso => { try { return fmtDay(new Date(iso)) + " " + fmtTime(new Date(iso)); } catch (e) { return ""; } };
+async function mmLoad(){ if (!S.user) return; try { const r = await sb.rpc("mm_state"); if (!r.error){ S.mm = r.data; if (S.mm && !S.mmPick) S.mmPick = (S.mm.slots || []).slice(); } } catch (e) {} }
+const _goLoadMM = goLoad;
+goLoad = async function(v){ if (S.user && (v === "home" || v === "mm")){ const p = mmLoad(); if (v === "mm") await p; else p.then(() => { if (S.view === "home") softRender(); }); } return _goLoadMM(v); };
+function mmCatPill(c){ return `<span class="mm-cat mm-c${esc(c || "")}">${esc(c || "")}</span>`; }
+function mmAskCard(M){ const pick = S.mmPick || [], n = pick.length, saved = M.answered && JSON.stringify((M.slots || []).slice().sort()) === JSON.stringify(pick.slice().sort());
+  return `<div class="mm-card"><div class="mm-hd"><span class="mm-ic">${svg('<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="17" r="3"/><circle cx="16" cy="17" r="3"/>')}</span><div><b>${t("mmAsk")}</b><small>${t("mmAskS")}</small></div></div>
+   <div class="mm-slots">${MM_SLOTS.map(([k, d, w]) => `<button class="mm-sl${pick.includes(k) ? " on" : ""}" data-mmslot="${k}" aria-pressed="${pick.includes(k)}">${t(d)}<small>${t(w)}</small></button>`).join("")}</div>
+   <div class="mm-meta">${M.cat ? mmCatPill(M.cat) : ""}<span>${esc(tf("mmFree", {n: +M.free || 0, c: M.cat || ""}))}</span></div>
+   ${saved && n ? `<p class="mm-ok">${t("mmSaved")}</p>` : M.answered && !(M.slots || []).length && !n ? `<p class="mm-ok">${t("mmNoSaved")}</p>` : `<button class="cta blue" data-mmsave ${n ? "" : "disabled"}>${n ? esc(tf("mmIn", {n: n === 1 ? t("mmIn1") : tf("mmInN", {n})})) : t("mmPick")}</button>`}
+   ${M.answered && !(M.slots || []).length ? "" : `<button class="mm-no" data-mmno>${t("mmNo")}</button>`}
+   <p class="mm-dl"><i></i>${t("mmClose")}</p></div>`; }
+function mmMatchCard(M){ const m = M.match, me = m.me, ps = m.players || [], host = ps.find(p => p.host) || {}, others = ps.filter(p => !p.me).map(p => first(p.name)).join(", ");
+  const head = `<div class="mm-row1">${mmCatPill(m.cat)}<b>${esc(mmSlot(m.slot))}</b></div>`;
+  if (m.status === "posted") return `<div class="mm-card">${head}<b class="mm-big">${t("mmPosted")}</b><small class="mm-s">${esc(others)}</small>${m.booking ? `<button class="cta blue" data-match="${m.booking}">${t("mmOpenM")}</button>` : ""}</div>`;
+  if (me === "invited") return `<div class="mm-card">${head}<b class="mm-big">${t("mmReady")}</b><small class="mm-s">${esc(others)}</small>
+     <p class="mm-dl"><i></i>${esc(tf("mmBy", {t: mmTime(m.confirm_by)}))}</p>
+     <button class="cta blue" data-mmrep="1">${t("mmConfirm")}</button><button class="mm-no" data-go="mm">${t("mmOpenH")} · ${t("mmCant")}</button></div>`;
+  if (m.host && m.status === "ready") return `<div class="mm-card" data-go="mm" role="button" tabindex="0">${head}<b class="mm-big">${t("mmHostT")}</b><small class="mm-s">${esc(tf("mmHostS", {n: ps.filter(p => p.state === "in").length}))}</small><button class="cta blue" data-go="mm">${t("mmPost")}</button></div>`;
+  return `<div class="mm-card" data-go="mm" role="button" tabindex="0">${head}<small class="mm-s">${esc(m.status === "ready" ? tf("mmAllIn", {h: first(host.name || "")}) : t("mmInS"))}</small></div>`; }
+function hMM(){ const M = S.mm; if (!S.user || !M || !M.on || !M.level_set) return "";
+  let body = "";
+  if (M.match) body = mmMatchCard(M);
+  else if (M.open) body = mmAskCard(M);
+  else if (M.answered && (M.slots || []).length) body = `<div class="mm-card"><small class="mm-s">${t("mmNone")}</small><button class="ghost" data-go="matches">${t("mmSee")}</button></div>`;
+  if (!body) return "";
+  return `<div class="hd2"><h2>${t("mmT")}</h2>${S.passInfo && S.passInfo.double_weekend ? `<span class="mm-x2">2× XP</span>` : ""}</div>${body}`; }
+V.mm = () => { if (!S.user) return V.auth(); const M = S.mm;
+  if (!M || !M.match) return `<main>${backBar(t("mmT"), "home")}${hMM() || `<div class="card note">${M && M.match === null && !M.open ? t("mmNone") : "…"}</div>`}</main>${nav("home")}`;
+  const m = M.match, ps = m.players || [], A = ps.filter(p => p.team === "A"), B = ps.filter(p => p.team === "B"), nIn = ps.filter(p => p.state === "in").length;
+  const avg = L => L.length ? (L.reduce((s, p) => s + (+p.level || 0), 0) / L.length).toFixed(2) : "–";
+  const row = p => `<div class="mm-pl"><span class="mm-av">${esc(initials(p.name))}</span><span class="mm-nm"><b>${esc(p.name)}${p.me ? ` · ${t("mmYou")}` : ""}</b><small>${lvl2(p.level)}${p.host ? ` · ${t("mmHostTag")}` : ""}</small></span><span class="mm-st ${p.state === "in" ? "in" : ""}">${p.state === "in" ? t("mmOk") : t("mmWait")}</span></div>`;
+  const when = `<div class="mm-card">${`<div class="mm-row1">${mmCatPill(m.cat)}${S.passInfo && S.passInfo.double_weekend ? `<span class="mm-x2">2× XP</span>` : ""}${m.me === "invited" ? `<span class="mm-dl r"><i></i>${esc(tf("mmBy", {t: mmTime(m.confirm_by)}))}</span>` : ""}</div>`}
+    <b class="mm-big">${esc(mmSlot(m.slot))}</b><small class="mm-s">${esc(m.club ? m.club.name : t("mmClubAny"))} · 90 min</small></div>`;
+  const players = `<div class="hd2"><h2>${t("mmPlayers")}</h2><span class="mm-cnt">${esc(tf("mmOf", {n: nIn}))}</span></div>
+    <div class="mm-card mm-pls">${A.map(row).join("")}<div class="mm-vs">VS</div>${B.map(row).join("")}</div>
+    <div class="mm-tip">${esc(tf("mmBal", {a: avg(A), b: avg(B)}))}</div>`;
+  let bottom = "", hostBox = "";
+  if (m.status === "cancelled") bottom = `<p class="mm-s">${t("mmCancel")}</p>`;
+  else if (m.status === "posted") bottom = m.booking ? `<button class="cta blue" data-match="${m.booking}">${t("mmOpenM")}</button>` : "";
+  else if (m.me === "invited") bottom = `<button class="cta blue" data-mmrep="1">${t("mmConfirm")}</button><button class="ghost" data-mmrep="0">${t("mmCant")}</button><p class="mm-s c">${esc(tf("mmCantS", {c: m.cat}))}</p>`;
+  else if (m.host && m.status === "ready"){
+    const day = fmtDay(new Date(m.starts)), w = mmSlot(m.slot);
+    hostBox = `<div class="hd2"><h2>${t("mmSteps")}</h2><span class="mm-x2">${t("mmHostXP")}</span></div><div class="mm-card mm-steps">
+      <div class="mm-step"><i>1</i><span><b>${t("mmSt1")}</b><small>${esc(tf("mmSt1S", {d: day, w}))}</small></span></div>
+      <div class="mm-step"><i>2</i><span><b>${t("mmSt2")}</b><small>${t("mmSt2S")}</small></span></div>
+      <div class="mm-step"><i class="d">✓</i><span><b>${t("mmSt3")}</b><small>${t("mmSt3S")}</small></span></div></div>
+      <div class="mm-warn">${esc(tf("mmHostBy", {t: mmTime(m.host_by)}))}</div>`;
+    bottom = `<button class="cta blue" data-mmpost>${t("mmPost")}</button><button class="ghost" data-mmpass>${t("mmPass")}</button>`; }
+  else bottom = `<p class="mm-s c">${esc(m.status === "ready" ? tf("mmAllIn", {h: first((ps.find(p => p.host) || {}).name || "")}) : t("mmInS"))}</p><button class="ghost" data-mmrep="0">${t("mmCant")}</button>`;
+  return `<main class="mm-pg">${backBar(t("mmYour"), "home")}${when}${hostBox}${players}<div class="mm-bar">${bottom}</div></main>`; };
+app.addEventListener("click", e => { if (e.target.closest("[data-admre]")){ S.admAg = undefined; S.admMM = undefined; } }, true);
+app.addEventListener("click", async e => { const b = e.target.closest("[data-mmslot],[data-mmsave],[data-mmno],[data-mmrep],[data-mmpost],[data-mmpass],[data-admmm],[data-admag]"); if (!b) return; const d = b.dataset;
+  e.preventDefault(); e.stopPropagation();
+  if (d.mmslot){ const P = S.mmPick = S.mmPick || []; const i = P.indexOf(d.mmslot); if (i >= 0) P.splice(i, 1); else P.push(d.mmslot); render(); return; }
+  const call = async (fn, args, ok) => { if (S.mmBusy) return; S.mmBusy = true; let r; try { r = await sb.rpc(fn, args); } catch (x) { r = {error: x}; } S.mmBusy = false;
+    if (r.error){ toast(errMsg(r.error)); return; } if (fn.startsWith("mm_")){ S.mm = r.data; S.mmPick = (S.mm && S.mm.slots || []).slice(); } if (ok) toast(ok); render(); return r; };
+  if ("mmsave" in d) return call("mm_answer", {p_slots: S.mmPick || []}, "✓");
+  if ("mmno" in d){ S.mmPick = []; return call("mm_answer", {p_slots: []}); }
+  if (d.mmrep){ const m = S.mm && S.mm.match; if (!m) return; return call("mm_reply", {p_match: m.id, p_in: d.mmrep === "1"}, d.mmrep === "1" ? "✓" : ""); }
+  if ("mmpass" in d){ const m = S.mm && S.mm.match; if (m) return call("mm_pass_host", {p_match: m.id}, "✓"); return; }
+  if ("mmpost" in d){ const m = S.mm && S.mm.match; if (!m) return; S.fDay = String(m.day).slice(0, 10); S.fDur = 90; S.fTime = hm(new Date(m.starts));
+    if (m.club && m.club.id){ const cts = S.courts.filter(x => x.club_id === m.club.id); S.pm = {club: m.club.id, court: cts.length ? cts[0].id : null, day: S.fDay, dur: 90, at: new Date(m.starts).toISOString(), open: Math.max(1, Math.min(3, (m.players || []).filter(p => !p.me).length)), fr: false, any: true}; S.sheet = "postm"; }
+    else { S.pmGroup = null; S.sheet = "pmpick"; }
+    render(); return; }
+  if (d.admmm){ const r = await call("admin_mm", d.admmm === "run" ? {p_run: true} : d.admmm === "on" ? {p_on: true} : {p_on: false}); if (r && !r.error){ S.admMM = r.data; if (r.data.run) toast(r.data.run.ok ? `✓ ${r.data.run.matches} matches made` : r.data.run.why); render(); } return; }
+  if (d.admag){ const r = await call("admin_agent", d.admag === "run" ? {p_run: true} : d.admag === "on" ? {p_on: true} : {p_on: false}); if (r && !r.error){ S.admAg = r.data; if (r.data.run) toast(r.data.run.ok ? `✓ ${r.data.run.total} messages sent` : r.data.run.why); render(); } return; }
+}, true);
+/* Admin → Engagement: Agent 1 + Matchmaker cards */
+function admAgents(){
+  if (S.admAg === undefined){ S.admAg = null; sb.rpc("admin_agent").then(r => { S.admAg = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  if (S.admMM === undefined){ S.admMM = null; sb.rpc("admin_mm").then(r => { S.admMM = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  const sw = (on, k) => `<button class="mm-sw${on ? " on" : ""}" data-${k}="${on ? "off" : "on"}" aria-pressed="${!!on}">${on ? "On" : "Paused"}<i></i></button>`;
+  const A = S.admAg, Mm = S.admMM, st = A && A.stats || {};
+  const ag = !A ? `<div class="card note">…</div>` : A.err ? `<div class="card note">${esc(A.err)} · Run Step 107 on the SQL page.</div>` : `<div class="mm-card">
+    <div class="mm-kpis"><div><b>${+st.sent_24h || 0}</b><small>sent 24 h</small></div><div><b>${+st.back_7d || 0}/${+st.sent_7d || 0}</b><small>came back</small></div><div><b>${+st.alerts || 0}</b><small>alerts on</small></div></div>
+    <p class="mm-s">Last run ${st.last_run ? esc(mmTime(st.last_run)) : "never"} · runs daily 6 PM${st.d7 != null ? ` · Day 7: ${st.d7}%` : ""}</p>
+    ${(A.log || []).slice(0, 8).map(l => `<div class="mm-lg"><span>${esc(l.name)}</span><small>${esc(l.rule)} · ${esc(mmTime(l.at))}</small>${l.back ? `<em>came back</em>` : ""}</div>`).join("")}
+    <button class="ghost" data-admag="run">Run now</button></div>`;
+  const mm = !Mm ? `<div class="card note">…</div>` : Mm.err ? `<div class="card note">${esc(Mm.err)} · Run Step 108 on the SQL page.</div>` : `<div class="mm-card">
+    <div class="mm-kpis"><div><b>${+Mm.free || 0}</b><small>said free</small></div><div><b>${+Mm.made || 0}</b><small>matches made</small></div><div><b>${+Mm.playing || 0}</b><small>confirmed</small></div></div>
+    <p class="mm-s">${Mm.open ? `Answers open until ${esc(mmTime(Mm.closes))}` : "Answers closed"} · ${+Mm.no || 0} said not this weekend · ${MM_SLOTS.map(([k]) => `${esc(mmSlot(k))}: ${(Mm.by_slot || {})[k] || 0}`).join(" · ")}</p>
+    ${(Mm.matches || []).map(x => `<div class="mm-lg">${mmCatPill(x.cat)}<span><b>${esc(mmSlot(x.slot))}${x.club ? " · " + esc(x.club) : ""}</b><small>${esc((x.a || []).join(", "))} · ${esc((x.b || []).join(", "))} · host ${esc(x.host || "–")}</small></span><em class="s-${esc(x.status)}">${x.status === "posted" ? "Posted" : x.status === "cancelled" ? "Cancelled" : x.status === "ready" ? "Host booking" : `${+x.in} of 4`}</em></div>`).join("")}
+    <button class="ghost" data-admmm="run">Make matches now</button></div>`;
+  return `<div class="hd2"><h2>Agent 1 · Engagement</h2>${A && !A.err ? sw(st.on, "admag") : ""}</div>${ag}<div class="hd2"><h2>Matchmaker · this weekend</h2>${Mm && !Mm.err ? sw(Mm.on, "admmm") : ""}</div>${mm}`; }
+const _admEngMM = admEng;
+admEng = d => admAgents() + _admEngMM(d);
+/* Home with the Matchmaker card */
+V.home = () => { const name = S.profile && S.profile.full_name ? first(S.profile.full_name) : "";
+ return `<main class="h3">
+  ${hmBar()}
+  ${homeInstall()}
+  ${(HOME_TOP.html = smartCard())}
+  ${hMM()}
+  ${ptClaimBar()}
+  ${hNeon()}
+  ${hPass()}
+  ${hSug()}
+  ${hNews()}
+ </main>${nav("home")}`; };
 render();
 boot();
 
