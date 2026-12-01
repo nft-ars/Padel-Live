@@ -3163,6 +3163,21 @@ nav.tabs button[aria-current="page"] svg{background:#2B6EE8;color:#fff;border:2p
 .card.stl{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.card.stl>*{background:var(--chip);border-radius:12px;padding:10px;margin:0!important;border:0!important}.card.stl>*:first-child{grid-column:1/-1}
 /* spend: points pill in the header */
 .top .ptpill{flex:none}
+/* ===== Admin → Agents ===== */
+.ag{display:flex;flex-direction:column;gap:12px}
+.ag-c{display:flex;flex-direction:column;gap:10px}
+.ag-h{display:flex;align-items:center;gap:12px}.ag-h .t{flex:1;min-width:0}.ag-h b{display:block;font:italic 900 19px var(--disp);text-transform:uppercase}.ag-h small{font:500 12.5px var(--body);color:var(--ink-3)}
+.ag-ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-size:21px}
+.ag-n{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ag-n div{background:var(--chip);border-radius:12px;padding:8px 4px;text-align:center}.ag-n b{display:block;font:italic 900 20px var(--disp)}.ag-n small{font:700 10.5px var(--body);color:var(--ink-3)}
+.ag-s{display:flex;flex-direction:column;gap:6px}.ag-k{font:700 11px var(--body);letter-spacing:.16em;color:var(--ink-3);margin:2px 4px 0}.ag-k b{display:inline-block;min-width:20px;text-align:center;letter-spacing:0;background:#D3363C;color:#fff;border-radius:99px;padding:1px 6px;margin-inline-start:4px}
+.ag-l{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.ag-r{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-bottom:1px solid var(--line)}.ag-r:last-child{border-bottom:0}
+.ag-r .t{flex:1;min-width:0}.ag-r b{display:block;font:700 14px/1.3 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ag-r small{font:500 12.5px var(--body);color:var(--ink-3)}
+.ag-b{flex:none;min-height:36px;padding:0 14px;border-radius:12px;background:#2B6EE8;color:#fff;border:2px solid #173F8F;box-shadow:0 3px 0 #173F8F;font:800 13px var(--body);cursor:pointer}.ag-b:active{transform:translateY(2px);box-shadow:0 1px 0 #173F8F}
+.ag-d summary{cursor:pointer;font:700 13.5px var(--body);padding:4px 2px}.ag-d .ag-r{padding:8px 2px}
+.ag-ok{flex:none;font:800 12px var(--body);color:var(--green-t,#0E7A38)}:root[data-theme="dark"] .ag-ok{color:#4BE38A}
+.ag-zero{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:22px 14px;border-radius:22px;border:2px dashed var(--line)}.ag-zero span{font-size:30px}.ag-zero small{font:500 12.5px/1.4 var(--body);color:var(--ink-3)}
+.ag-miss{display:flex;flex-direction:column;gap:6px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3419,7 +3434,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v186";
+const VERSION = "v187";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -6740,12 +6755,12 @@ function admClubs(d){ return d.clubs.map(c => `<div class="card adm-c"><div clas
    <div class="adm-st">${[[c.courts, "courts"], [c.staff, "staff"], [c.bookings_7d, "bookings / wk"], [c.bookings_30d, "bookings / 30d"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
    <div class="adm-st">${[[c.members, "members"], [c.tours, "tournaments"], [c.owed, "unpaid no-shows"], [esc(c.city || "–"), "city"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div></div>`).join("") || `<div class="card note">No clubs yet.</div>`; }
 V.admin = () => { if (!S.profile || !S.profile.is_admin) return V.me();
-  const d = S.adm, tab = S.admTab || "over", tabs = [["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["points", "Points"], ["push", "🔔 Notify"], ["health", "🩺 Health"], ["clubs", "Clubs"]];
+  const d = S.adm, tab = S.admTab || "over", tabs = [["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["points", "Points"], ["ops", "📋 Today"], ["push", "🔔 Notify"], ["health", "🩺 Health"], ["clubs", "Clubs"]];
   const head = backBar("Admin", "me", `<button class="ib" data-admre aria-label="Refresh">${IC.refresh || "↻"}</button>`);
   const nav2 = `<div class="adm-tabs">${tabs.map(([k, l]) => `<button data-admtab="${k}" aria-pressed="${tab === k}">${l}</button>`).join("")}</div>`;
   let body;
   if (!d) body = S.admErr ? `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Couldn't load the dashboard</b><span class="note">${esc(S.admErr)}</span><span class="note">If it says a function is missing, run Step 70 on the SQL page.</span><button class="cta blue" data-admre>Try again</button></div>` : `<div class="card note">…</div>`;
-  else body = tab === "players" ? admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? admClubs(d) : tab === "points" ? admPoints() : tab === "push" ? admPush() : tab === "health" ? admHealth() : admOver(d);
+  else body = tab === "players" ? admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? admClubs(d) : tab === "points" ? admPoints() : tab === "push" ? admPush() : tab === "health" ? admHealth() : tab === "ops" ? admOps() : admOver(d);
   return `<main class="adm">${head}${nav2}${d ? `<p class="note adm-upd">Updated ${new Intl.DateTimeFormat("en-GB", {hour: "numeric", minute: "2-digit"}).format(new Date())} · only you see this</p>` : ""}${body}</main>${nav("me")}`; };
 V.me = () => { if (!S.user) return V.auth();
  const p = S.profile || {}, tab = S.meTab || "card", todo = pendingScores().length;
@@ -8100,6 +8115,42 @@ V.inbox = () => { if (!S.user) return V.auth(); const f = S.nxF || "all", all = 
 app.addEventListener("click", e => { const el = e.target.closest("[data-nxf],[data-passqr]"); if (!el) return; const d = el.dataset; e.preventDefault(); e.stopPropagation();
   if (d.nxf){ S.nxF = d.nxf; softRender(); return; }
   if (d.passqr){ S.passOpen = S.passOpen === d.passqr ? null : d.passqr; softRender(); } }, true);
+/* ---------- Admin → 📋 Today: the Ops watcher (Agent 3) ---------- */
+function agLoad(){ S.agBusy = true; sb.rpc("admin_ops").then(o => { S.agOps = o.error ? {err: errMsg(o.error)} : o.data; S.agBusy = false; if (S.view === "admin") softRender(); }).catch(e => { S.agOps = {err: String(e && e.message || e)}; S.agBusy = false; if (S.view === "admin") softRender(); }); }
+const agAgo = at => { if (!at) return "never"; const s = (Date.now() - new Date(at)) / 1000; return s < 60 ? "just now" : s < 3600 ? Math.floor(s / 60) + "m ago" : s < 86400 ? Math.floor(s / 3600) + "h ago" : Math.floor(s / 86400) + "d ago"; };
+const agWhen = at => new Intl.DateTimeFormat("en-GB", {weekday: "short", hour: "numeric", minute: "2-digit"}).format(new Date(at));
+function admOps(){ if (S.agOps === undefined){ S.agOps = null; agLoad(); }
+  const O = S.agOps; if (!O) return `<div class="card note">…</div>`;
+  if (O.err) return `<div class="card ag-miss"><b>🤖 The Ops watcher isn't set up yet</b><span class="note">Run <b>Step 109</b> on the SQL page (it needs Step 107), then tap ↻.</span><span class="note">${esc(O.err)}</span></div>`;
+  const T = O.today || {}, L = k => T[k] || [];
+  const sec = (title, items, row) => items.length ? `<div class="ag-s"><div class="ag-k">${title} <b>${items.length}</b></div><div class="ag-l">${items.map(row).join("")}</div></div>` : "";
+  const r = (main, sub, btn, attr) => `<div class="ag-r"><span class="t"><b>${main}</b>${sub ? `<small>${sub}</small>` : ""}</span>${btn ? `<button class="ag-b" ${attr}>${btn}</button>` : ""}</div>`;
+  const teams = L("teams").map(x => ({...x, lg: 0})).concat(L("lg_teams").map(x => ({...x, lg: 1})));
+  const body = [
+    sec("TEAMS TO CONFIRM", teams, x => r(esc(x.team), `${esc(x.tour)} · ${esc(x.cat || "")} · waiting ${agAgo(x.at)}`, "Confirm", `data-admtab="tours"`)),
+    sec("A-LEVEL CLAIMS", L("a_claims"), x => r(esc(x.name), x.raw ? `Quiz level ${esc(x.raw)}` : "", "Review", `data-admtab="players"`)),
+    sec("COACH LEVELLING REQUESTS", L("coach"), x => r(esc(x.name || "Player"), `asked ${agAgo(x.at)}`, "Open", `data-profile="${x.id}"`)),
+    sec("APP PROBLEMS (24 H)", L("app"), x => r(esc(x.msg), `${esc(x.view || "start")} · ${x.n}× · ${x.people} player${x.people == 1 ? "" : "s"}`, "Health", `data-admtab="health"`)),
+    sec("MATCHES MISSING PLAYERS", L("need"), x => r(`${esc(x.club)} · ${agWhen(x.starts_at)}`, `${x.open_spots} open spot${x.open_spots > 1 ? "s" : ""} · host reminded`, "Open", `data-match="${x.id}"`)),
+    sec("SCORES NOT ENTERED", L("scores"), x => r(`${esc(x.club)} · ${agWhen(x.starts_at)}`, "players get a reminder at 10:00", "Open", `data-match="${x.id}"`)),
+    sec("NEW NO-SHOW BANS", L("bans_new"), x => r(esc(x.name), `until ${agWhen(x.until)}`, "Open", `data-profile="${x.id}"`)),
+    sec("BANS ENDING TODAY", L("bans_end"), x => r(esc(x.name), `ends ${agWhen(x.until)} · player told`, "Open", `data-profile="${x.id}"`)),
+    sec("EVENTS IN THE NEXT 10 DAYS", L("events"), x => r(esc(x.name), `${esc(x.starts_on)} · ${x.cats ? Object.entries(x.cats).map(([c, n]) => `${c}: ${n}`).join(" · ") : "no teams yet"}`, "Open", `data-admtab="tours"`)),
+    sec("ACCOUNTS TO CLEAN UP · SAME NAME", L("dupes"), x => r(`${esc(x.name)} ×${x.n}`, "possible duplicate accounts", "Open", `data-profile="${(x.ids || [])[0]}"`)),
+    sec("NAMES NOT IN ENGLISH LETTERS", L("names"), x => r(esc(x.name), "", "Open", `data-profile="${x.id}"`))].join("");
+  const done = L("done");
+  return `<div class="ag">
+   <div class="card ag-c"><div class="ag-h"><span class="ag-ic">📋</span><span class="t"><b>Ops watcher</b><small>Checks the app every morning · reminders at 10:00 · last run ${agAgo(T.last)}</small></span><button class="tg" data-agon="ops" aria-pressed="${T.on !== false}" aria-label="On or off"></button></div>
+    <button class="ghost wide" data-agrun="ops">${S.agBusy ? "…" : "Run reminders now"}</button></div>
+   <h2>Today</h2>${body || `<div class="ag-zero"><span>✅</span><b>Nothing waiting for you</b><small>Teams, level claims, app problems and matches all look fine.</small></div>`}
+   ${done.length ? `<details class="card ag-d"><summary>Done by the agent · last ${done.length}</summary>${done.map(x => `<div class="ag-r"><span class="t"><b>${esc(x.name || "Player")}</b><small>${esc({score: "Score reminder", ban_end: "Ban ending", need: "Needs players"}[x.kind] || x.kind)} · ${agAgo(x.at)}</small></span></div>`).join("")}</details>` : ""}
+   <button class="ghost wide" data-admtab="eng">Engagement agent &amp; Matchmaker →</button></div>`; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-agon],[data-agrun],[data-admre]"); if (!el) return; const d = el.dataset;
+  if ("admre" in d){ S.agOps = undefined; return; }
+  e.preventDefault(); e.stopPropagation();
+  if (d.agon){ const on = el.getAttribute("aria-pressed") !== "true"; const r = await sb.rpc("admin_ops", {p_on: on}); if (r.error){ toast(errMsg(r.error)); return; } toast(on ? "Agent on ✓" : "Agent paused"); agLoad(); return; }
+  if (d.agrun){ S.agBusy = true; softRender(); const r = await sb.rpc("admin_ops", {p_run: true}); if (r.error){ toast(errMsg(r.error)); S.agBusy = false; softRender(); return; }
+    const x = (r.data || {}).run || {}; toast(`Sent: ${x.scores || 0} score · ${x.ban_end || 0} ban · ${x.need || 0} host reminders`); agLoad(); } }, true);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
