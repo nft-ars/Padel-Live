@@ -2803,6 +2803,19 @@ html[dir=rtl] .pc-cat i{letter-spacing:0;font-size:12px}
 :root[data-theme=dark] .g4-list .g4{background:#1B2621;border-color:#000;box-shadow:0 7px 0 #000,0 0 0 1px rgba(227,238,58,.18),0 14px 28px rgba(0,0,0,.5)}
 :root[data-theme=dark] .g4-list .g4:active{box-shadow:0 3px 0 #000}
 @media (prefers-reduced-motion:reduce){.g4-list .g4,.g4-list .g4:nth-child(even){transform:none}}
+/* ===== clubs opening soon ===== */
+.cp-soonr{position:absolute;top:10px;inset-inline-start:10px;background:#E5484D;color:#fff;font:800 11px var(--body);letter-spacing:.1em;padding:5px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.cp-soonr::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pkBlink 1.2s infinite}
+@keyframes pkBlink{50%{opacity:.3}}
+html[dir=rtl] .cp-soonr{letter-spacing:0;font-size:12px}
+.cp-win{position:relative}
+.cp-t .cp-soon{cursor:default;background:#2A1A10!important;color:#F3D08A!important;border-color:#E2B35E!important}
+.csoon{display:flex;flex-direction:column;gap:6px;border:2px solid #E2B35E;background:linear-gradient(160deg,#2A1A10,#120C07);color:#F3E9D6}
+.csoon .note{color:#D8C9AE}
+.csoon b{font:italic 900 24px/1.05 var(--disp);text-transform:uppercase;color:#FFE6A8}
+html[dir=rtl] .csoon b{font-style:normal;font-size:21px;line-height:1.3}
+.csoon-k{align-self:flex-start;font:800 11px var(--body);letter-spacing:.12em;background:#E5484D;color:#fff;border-radius:99px;padding:4px 10px}
+html[dir=rtl] .csoon-k{letter-spacing:0;font-size:12px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3015,7 +3028,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v167";
+const VERSION = "v168";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3084,10 +3097,11 @@ async function boot(){
 }
 async function loadClubs(){
   let [c, ct, p, cl] = await Promise.all([
-    sb.from("clubs").select("id,slug,name,city,about,opens,closes,peak_from,late_from,usd_syp_rate,cancel_hours,area,photo,maps_url,phone,weekend_days,book_days,deal_pct,deal_hours,booking_on").order("name"),
+    sb.from("clubs").select("id,slug,name,city,about,opens,closes,peak_from,late_from,usd_syp_rate,cancel_hours,area,photo,maps_url,phone,weekend_days,book_days,deal_pct,deal_hours,booking_on,soon").order("name"),
     sb.from("courts").select("*").order("sort"),
     sb.from("prices").select("*"),
     sb.from("closures").select("*")]);
+  if (c.error){ c = await sb.from("clubs").select("id,slug,name,city,about,opens,closes,peak_from,late_from,usd_syp_rate,cancel_hours,area,photo,maps_url,phone,weekend_days,book_days,deal_pct,deal_hours,booking_on").order("name"); }
   if (c.error){ // a database step not run yet: load clubs without the newest fields
     c = await sb.from("clubs").select("id,slug,name,city,about,opens,closes,peak_from,late_from,usd_syp_rate,cancel_hours,area,photo,maps_url,phone,weekend_days,book_days,deal_pct,deal_hours").order("name");
     if (!c.error && c.data) c.data.forEach(x => { x.booking_on = true; }); }
@@ -3269,10 +3283,10 @@ V.clubs = () => { const list = S.clubs.filter(c => !S.city || cityOf(c) === S.ci
    const r = clubFree(c, S.fDay, S.fDur), open = (r.list || []).filter(x => x.courts.length), from = S.fTime ? after(c, S.fTime) : -1;
    const pool = S.fTime ? open.filter(x => x.m >= from).concat(open.filter(x => x.m < from)) : open, chips = pool.slice(0, 3), more = pool.length - chips.length;
    return `<div class="cpop${st.rank === 0 ? " fhit" : ""}${k.flip ? " flip" : ""}" style="--a:${k.a};--b:${k.b};--d:${k.d}${k.flip ? `;--fl1:${k.flip.l1};--fl2:${k.flip.l2};--fl3:${k.flip.l3}` : ""}">
-    <button class="cp-win" data-club="${c.id}" aria-label="${esc(c.name)}">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<span class="cp-fb">${k.logo ? `<img src="${esc(k.logo)}" alt="" onerror="this.remove()">` : `<b>${esc(initials(c.name))}</b>`}</span>`}${+c.deal_pct ? `<span class="cp-deal">🔥 -${+c.deal_pct}%</span>` : ""}</button>
+    <button class="cp-win" data-club="${c.id}" aria-label="${esc(c.name)}">${clubSoon(c) ? `<span class="cp-soonr">${t("rxSoonK")}</span>` : ""}${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<span class="cp-fb">${k.logo ? `<img src="${esc(k.logo)}" alt="" onerror="this.remove()">` : `<b>${esc(initials(c.name))}</b>`}</span>`}${+c.deal_pct ? `<span class="cp-deal">🔥 -${+c.deal_pct}%</span>` : ""}</button>
     <button class="cp-bd" data-club="${c.id}">${ph && k.logo ? `<img class="cp-lg" src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}<span class="cp-h"><b>${esc(c.name)}</b>${isFinite(min) ? `<small>$${min}<i>/${t("hr").replace(/^\/\s*/, "")}</i></small>` : ""}</span>
      <span class="cp-m">${esc([c.area, c.city].filter(Boolean).join(", "))} · ${n} ${n === 1 ? "court" : "courts"} · ${esc(c.opens.slice(0,5))}–${esc(c.closes.slice(0,5))}</span>${+c.deal_pct ? `<span class="cp-m cp-dl">🔥 ${tf("dealTxt", {p: c.deal_pct, h: c.deal_hours})}</span>` : ""}</button>
-    <div class="cp-t">${pmMode() === "post" ? `<button class="mo pm-go" data-postm="${c.id}">${t("pmHere")} →</button>` : !bookOpen(c) ? `<button class="mo soon" data-club="${c.id}">📞 ${t("bkSoonTag")}</button>` : chips.length ? chips.map((x, i) => `<button class="${(S.fTime ? hm(x.d) === S.fTime : i === 0) ? "on" : ""}" data-fgo="${c.id}|${x.courts[0]}|${x.iso}">${esc(fmtTime(x.d).replace(/:00/, ""))}${x.deal ? " 🔥" : ""}</button>`).join("") + (more > 0 ? `<button class="mo" data-club="${c.id}">+${more}</button>` : "") : st.html}</div>
+    <div class="cp-t">${clubSoon(c) ? `<button class="mo cp-soon" data-club="${c.id}">🚧 ${t("rxSoon")}</button>` : pmMode() === "post" ? `<button class="mo pm-go" data-postm="${c.id}">${t("pmHere")} →</button>` : !bookOpen(c) ? `<button class="mo soon" data-club="${c.id}">📞 ${t("bkSoonTag")}</button>` : chips.length ? chips.map((x, i) => `<button class="${(S.fTime ? hm(x.d) === S.fTime : i === 0) ? "on" : ""}" data-fgo="${c.id}|${x.courts[0]}|${x.iso}">${esc(fmtTime(x.d).replace(/:00/, ""))}${x.deal ? " 🔥" : ""}</button>`).join("") + (more > 0 ? `<button class="mo" data-club="${c.id}">+${more}</button>` : "") : st.html}</div>
     ${pmMode() !== "post" && S.fTime && chips.length && st.rank !== 0 ? `<div class="cp-why">${st.html}</div>` : ""}</div>`; }).join("") || (S.city ? citySoon(S.city) : `<div class="card note">No clubs yet.</div>`)}
   <div class="card note" style="text-align:center">More clubs coming. Club owners can list their courts for free.</div>
  </main>${nav("clubs")}`; };
@@ -3438,7 +3452,7 @@ V.club = () => { const c = S.club; if (!c) return V.clubs();
  return `<main>${backBar(c.name, "clubs")}
   ${clubCover(c) ? `<div class="cpic">${clubPic(c)}</div>` : ""}
   <span class="note" style="margin-top:-8px">${esc([c.area, c.city].filter(Boolean).join(", "))} · ${esc(c.opens.slice(0,5))}–${esc(c.closes.slice(0,5))} · ${courts.length} ${courts.length === 1 ? "court" : "courts"}</span>
-  ${!c.booking_on && !(S.bkAny || {})[c.id] ? clubOpenHtml(c) : `${bookOpen(c) ? clubCtrls(c, courts, days) : ""}
+  ${clubSoon(c) ? clubSoonHtml(c) : !c.booking_on && !(S.bkAny || {})[c.id] ? clubOpenHtml(c) : `${bookOpen(c) ? clubCtrls(c, courts, days) : ""}
 ${!bookOpen(c) ? `<div class="card bksoon"><b>🗓️ ${t("bkSoonT")}</b><span class="note">${t("bkSoonS")}</span><div class="row" style="gap:8px;flex-wrap:wrap">${c.phone ? `<a class="cta blue" href="tel:${esc(c.phone)}">${t("bkCall")}</a><a class="ghost" href="${esc(waLink(c.phone, "Hi, I'd like to book a court. I found you on PlayPal."))}" target="_blank" rel="noopener">${t("bkWa")}</a>` : ""}</div></div>`
   : (!c.booking_on ? `<div class="notice">${t("bkOffAdm")}</div>` : "") + (sl.closed ? `<div class="notice">${t("closedDay")}</div>` : `<div class="slots">${sl.list.map(x => `<button class="slot" data-slot="${x.iso}" aria-pressed="${S.slot === x.iso && !x.off}"${x.off ? " disabled" : ""}><b>${esc(fmtTime(x.d).replace(/\s?(am|pm)$/i,""))}</b>${x.off || x.price == null ? "" : `<small>${x.deal ? "🔥" : ""}$${x.price}</small>`}</button>`).join("")}</div>`)}
 `}
@@ -3836,15 +3850,16 @@ const waLink = (p, msg) => `https://wa.me/${waNum(p)}?text=${encodeURIComponent(
 function shrinkPhoto(file){ return new Promise((ok, no) => { const fr = new FileReader(); fr.onerror = no; fr.onload = () => { const im = new Image(); im.onerror = no; im.onload = () => {
   const s = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
   c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", 0.72)); }; im.src = fr.result; }; fr.readAsDataURL(file); }); }
-const clubCover = c => /let.?s.?\s*padel/i.test(c.name || "") ? "lets-cover.jpg" : /ace\s*padel/i.test(c.name || "") ? "ace-cover.jpg" : /trio/i.test(c.name || "") ? "trio-cover.jpg" : /core/i.test(c.name || "") ? "core-cover.jpg" : (c.photo || "");
+const clubCover = c => /rox/i.test(c.name || "") ? "rox-cover.jpg" : /let.?s.?\s*padel/i.test(c.name || "") ? "lets-cover.jpg" : /ace\s*padel/i.test(c.name || "") ? "ace-cover.jpg" : /trio/i.test(c.name || "") ? "trio-cover.jpg" : /core/i.test(c.name || "") ? "core-cover.jpg" : (c.photo || "");
 /* clubs order on Book and everywhere: Core, Trio, Let's Padel, Ace, then the rest by name */
-const CLUB_ORDER = [/core/i, /trio/i, /let.?s.?\s*padel/i, /ace\s*padel/i];
+const CLUB_ORDER = [/core/i, /trio/i, /let.?s.?\s*padel/i, /ace\s*padel/i, /rox/i];
 const clubSort = a => a.slice().sort((x, y) => { const r = n => { const i = CLUB_ORDER.findIndex(re => re.test(n || "")); return i < 0 ? 99 : i; }; return r(x.name) - r(y.name) || String(x.name).localeCompare(String(y.name)); });
 /* clubs hidden from the app for now (kept in the database, shown again by removing the name here) */
 const HIDDEN_CLUBS = /^$a/; /* none hidden right now (Ace Padel Club is back) */
 const hidClub = x => { if (!x || typeof x !== "object") return false; for (const k of ["club_name", "club", "venue", "name", "club_title"]) if (typeof x[k] === "string" && HIDDEN_CLUBS.test(x[k])) return true; return false; };
 const noHid = a => Array.isArray(a) ? a.filter(x => !hidClub(x)) : a;
 function clubSkin(c){ const n = c.name || "";
+  if (/rox/i.test(n)) return {a: "#6B4227", b: "#E2B35E", d: "#120C07", logo: "rox-logo.png"};
   if (/trio/i.test(n)) return {a: "#2457E0", b: "#C6DB2F", d: "#061033", logo: "trio-logo.png"};
   if (/ace\s*padel/i.test(n)) return {a: "#24304A", b: "#CFDC8E", d: "#070A14", logo: "ace-logo.png"};
   if (/let.?s.?\s*padel/i.test(n)) return {a: "#1E44E0", b: "#C9F23E", d: "#03140C", logo: "lets-logo.png", flip: {l1: "#D8F25A", l2: "#B9E52C", l3: "#8FBF16"}};
@@ -4909,6 +4924,7 @@ app.addEventListener("click", async e => {
   if (d.fclub !== undefined && "fclub" in d){ S.fClub = d.fclub; render(); requestAnimationFrame(() => { const st = document.getElementById("fc-strip"), b = st && st.querySelector(".fc-c.on"); if (b) b.scrollIntoView({inline: "center", block: "nearest", behavior: "smooth"}); }); return; }
   if ("fcpost" in d){ S.pMode = "post"; if (d.fcpost){ if (!S.user){ go("auth"); toast(t("needSign")); return; } if (!(S.profile && S.profile.level_set)){ toast(t("pmLvFirst")); go("level"); return; } const cts = S.courts.filter(x => x.club_id === d.fcpost); S.pm = {club: d.fcpost, court: cts.length ? cts[0].id : null, day: S.fDay || nextDays(1)[0], dur: S.fDur || 90, at: null, open: 2, fr: false, any: false}; S.sheet = "postm"; render(); return; } go("clubs"); return; }
   if (d.pmode){ S.pMode = d.pmode; render(); return; }
+  if (d.postm && clubSoon(S.clubs.find(x => x.id === d.postm))){ toast(t("rxSoonToast")); return; }
   if (d.postm){ if (!S.user){ go("auth"); toast(t("needSign")); return; } if (!(S.profile && S.profile.level_set)){ toast(t("pmLvFirst")); go("level"); return; }
     const cts = S.courts.filter(x => x.club_id === d.postm); S.pm = {club: d.postm, court: cts.length ? cts[0].id : null, day: S.fDay || nextDays(1)[0], dur: S.fDur || 90, at: null, open: 2, fr: false, any: false}; S.sheet = "postm"; render(); return; }
   if (S.pm && S.sheet === "postm"){
@@ -5965,7 +5981,7 @@ function welcomeHome(){
 }
 
 /* welcome screen (first visit, signed out): one clear job: know your rank. The tournament card wears its club's own look */
-const WEL_COVER = n => /core/i.test(n) ? "core-cover.jpg" : /trio/i.test(n) ? "trio-cover.jpg" : /ace\s*padel/i.test(n) ? "ace-cover.jpg" : /let.?s.?\s*padel/i.test(n) ? "lets-cover.jpg" : "";
+const WEL_COVER = n => /rox/i.test(n) ? "rox-cover.jpg" : /core/i.test(n) ? "core-cover.jpg" : /trio/i.test(n) ? "trio-cover.jpg" : /ace\s*padel/i.test(n) ? "ace-cover.jpg" : /let.?s.?\s*padel/i.test(n) ? "lets-cover.jpg" : "";
 function welTour(){ const x = (S.wi && S.wi.tours || [])[0]; if (!x) return "";
   const k = clubSkin({name: x.club || x.name || ""}), cov = WEL_COVER(x.club || x.name || ""), d1 = new Date(x.starts_on + "T12:00:00+03:00"), d2 = x.ends_on ? new Date(x.ends_on + "T12:00:00+03:00") : null;
   const dates = fmtDay(d1) + (d2 && x.ends_on !== x.starts_on ? " – " + fmtDay(d2) : ""), cats = (x.cats || []).map(c => c === "X" ? t("wMix") : c).join(" · ");
@@ -6463,7 +6479,7 @@ function twRR(z){ const a = Array.from({length: z % 2 ? z + 1 : z}, (_, i) => i 
 /* always from the lowest category to the highest: E, D, Mixed, C, B, A */
 const TW_LV = ["E", "D", "X", "C", "B", "A"];
 const twOrd = tw => TW_LV.filter(c => tw.cats[c] > 0);
-const TW_THEME = c => /trio/i.test(c.name) ? ["trio", "trio-logo.png"] : /ace/i.test(c.name) ? ["ace", "ace-logo.png"] : /let.?s/i.test(c.name) ? ["lets", "lets-logo.png"] : /core/i.test(c.name) ? ["night", "core-logo.png"] : ["night", ""];
+const TW_THEME = c => /rox/i.test(c.name) ? ["night", "rox-logo.png"] : /trio/i.test(c.name) ? ["trio", "trio-logo.png"] : /ace/i.test(c.name) ? ["ace", "ace-logo.png"] : /let.?s/i.test(c.name) ? ["lets", "lets-logo.png"] : /core/i.test(c.name) ? ["night", "core-logo.png"] : ["night", ""];
 const twClubs = () => S.clubs;
 const canMakeTour = () => !!(S.user && S.profile && S.profile.is_admin);
 function twInit(){
@@ -7163,6 +7179,12 @@ function px3dText(txt, rows){ rows = rows || 15; const key = txt + "|" + rows; i
     return (PX3[key] = c.toDataURL()); } catch (e) { return ""; } }
 const px3Img = txt => { const u = px3dText(txt); return u ? `<img class="px3" src="${u}" alt="${esc(txt)}" data-px3="${esc(txt)}">` : `<span class="ledt-fb">${esc(txt)}</span>`; };
 try { document.fonts && document.fonts.ready.then(() => { for (const k in PX3) delete PX3[k]; document.querySelectorAll("img[data-px3]").forEach(i => { const u = px3dText(i.dataset.px3); if (u) i.src = u; }); }); } catch (e) {}
+/* ---------- clubs opening soon (ROXPARK91 first) ---------- */
+const clubSoon = c => !!(c && c.soon);
+function clubSoonHtml(c){ const n = S.courts.filter(x => x.club_id === c.id).length;
+  return `<div class="card csoon"><span class="csoon-k">🚧 ${t("rxSoonK")}</span><b>${esc(tf("rxSoonT", {c: c.name}))}</b><span class="note">${esc(tf(n ? "rxSoonS" : "rxSoonS0", {n, a: c.area || c.city || ""}))}</span></div>`; }
+Object.assign(W.en, {rxSoon:"Opening soon", rxSoonK:"OPENING SOON", rxSoonT:"{c} is almost ready", rxSoonS:"{n} new courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonS0:"New courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonToast:"This club opens soon. You can post matches there once it opens."});
+Object.assign(W.ar, {rxSoon:"قريباً", rxSoonK:"بيفتح قريباً", rxSoonT:"{c} قرّب يفتح", rxSoonS:"{n} ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonS0:"ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonToast:"هالنادي بيفتح قريباً. فيك تنشر ماتشات فيه أول ما يفتح."});
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
