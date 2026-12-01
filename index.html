@@ -2816,6 +2816,183 @@ html[dir=rtl] .cp-soonr{letter-spacing:0;font-size:12px}
 html[dir=rtl] .csoon b{font-style:normal;font-size:21px;line-height:1.3}
 .csoon-k{align-self:flex-start;font:800 11px var(--body);letter-spacing:.12em;background:#E5484D;color:#fff;border-radius:99px;padding:4px 10px}
 html[dir=rtl] .csoon-k{letter-spacing:0;font-size:12px}
+/* ===== New layout: tabs, page headers, Home, Find a Match, Community ===== */
+.tabs.tabs3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tabs3 button{position:relative}.nav-dot{position:absolute;top:6px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#E5484D;border:2px solid var(--card)}
+/* page header: kicker + title + LED counter */
+.top.kh{display:flex;align-items:flex-end;gap:10px;justify-content:space-between}
+.kh-bk{flex:none;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);align-self:center}.kh-bk svg{width:20px;height:20px}
+html[dir=rtl] .kh-bk svg{transform:scaleX(-1)}
+.kh-t{flex:1;min-width:0}.kh-t small{display:block;font:800 10.5px var(--body);letter-spacing:.2em;color:var(--ink-3)}
+html[dir=rtl] .kh-t small{letter-spacing:0;font-size:12px}
+.kh-t h1{margin:3px 0 0;font:900 34px/1 var(--disp);text-transform:uppercase;letter-spacing:.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir=rtl] .kh-t h1{font-size:30px;line-height:1.2}
+.kh-ctr{flex:none;font:700 12.5px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#FFB020;background:#05070A;border:1px solid #2a2f35;border-radius:8px;padding:6px 9px;text-shadow:0 0 6px rgba(255,176,32,.8);white-space:nowrap;max-width:52%;overflow:hidden;text-overflow:ellipsis}
+.hd2{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 -4px}.hd2 h2{margin:0;font:italic 900 19px var(--disp);text-transform:uppercase}
+html[dir=rtl] .hd2 h2{font-style:normal;font-size:18px}
+.lnk{background:none;border:0;font:700 13px var(--body);color:var(--blue);padding:0}
+.b3s{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:14px;border:2.5px solid #10201A;background:#E3EE3A;color:#10201A;font:italic 900 18px var(--disp);text-transform:uppercase;box-shadow:0 5px 0 #10201A;margin-top:6px}
+.b3s.wide{width:100%}.b3s:active{transform:translateY(4px);box-shadow:0 1px 0 #10201A}
+:root[data-theme=dark] .b3s{border-color:#000;box-shadow:0 5px 0 #000}
+/* Home */
+main.h3{gap:16px}
+.hneon{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:6px}
+.hn{border-radius:18px;background:#0B0F0D;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center;background-image:radial-gradient(#141c14 1px,transparent 1.3px);background-size:7px 7px;border:3px solid #10201A;box-shadow:0 6px 0 #10201A;transition:transform .1s,box-shadow .1s}
+.hn svg{width:64px;height:64px}.hn span{font:italic 900 16px/1.02 var(--disp);text-transform:uppercase}
+html[dir=rtl] .hn span{font-style:normal;font-size:15px;line-height:1.25}
+.hn.mid{transform:translateY(-6px);border-color:#E3EE3A;box-shadow:0 6px 0 #10201A,0 0 18px rgba(227,238,58,.25)}
+.hn:active{transform:translateY(4px);box-shadow:0 2px 0 #10201A}.hn.mid:active{transform:translateY(-2px)}
+:root[data-theme=dark] .hn{border-color:#000;box-shadow:0 6px 0 #000}:root[data-theme=dark] .hn.mid{border-color:#E3EE3A;box-shadow:0 6px 0 #000,0 0 18px rgba(227,238,58,.25)}
+.hpass{border-radius:20px;padding:14px;background:#050807;border:1px solid #1F2A24;background-image:radial-gradient(#141c14 1px,transparent 1.3px);background-size:7px 7px;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;color:#E9EFEB}
+.hp-lv{display:flex;flex-direction:column;align-items:center;gap:2px}.hp-lv small{font:800 9px var(--body);letter-spacing:.2em;color:#8A9690}.hp-lv b{width:58px;height:50px;border-radius:10px;border:2px solid #E3EE3A;display:grid;place-items:center;font:italic 900 36px var(--disp);color:#E3EE3A;text-shadow:0 0 10px rgba(227,238,58,.8)}
+.hp-in{display:flex;flex-direction:column;gap:6px;min-width:0}.hp-k{font:800 10px var(--body);letter-spacing:.12em;color:#8A9690}html[dir=rtl] .hp-k{letter-spacing:0;font-size:11px}
+.hp-n{display:flex;justify-content:space-between;gap:8px;font:800 13px var(--body)}.hp-n span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hp-n b{color:#E3EE3A;flex:none}
+.hp-bar{height:12px;border-radius:3px;background:#1A2420;border:1px solid #2A3B34;overflow:hidden}.hp-bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#E3EE3A 0 9px,#C6D100 9px 11px);box-shadow:0 0 10px rgba(227,238,58,.6)}
+html[dir=rtl] .hp-bar i{margin-inline-start:auto}
+.hp-bt{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-bt button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:12px;border:2.5px solid #000;box-shadow:0 4px 0 #000;font:italic 900 16px var(--disp);text-transform:uppercase}
+.hp-bt .a{background:#E3EE3A;color:#10201A}.hp-bt .b{background:#1B2621;color:#E9EFEB}.hp-bt button:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.cav{position:relative;display:inline-grid;place-items:center;border-radius:50%;box-shadow:0 0 0 2px var(--tr),0 0 0 4px var(--bg);flex:none}
+.hsug{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:6px 16px 6px;scrollbar-width:none}.hsug::-webkit-scrollbar{display:none}
+.hs{position:relative;flex:none;width:130px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.hs-p>.cav{margin-top:2px}.hs-p{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:inherit;position:relative}
+.hs-lv{position:absolute;top:44px;left:50%;transform:translateX(-50%);font:italic 900 10.5px var(--disp);background:var(--ink);color:var(--card);border-radius:6px;padding:1px 6px}
+.hs-p b{font:800 13.5px var(--body);margin-top:8px}.hs-p small{font:600 11px/1.3 var(--body);color:var(--ink-3);min-height:28px}
+.hs-add{width:100%;font:800 12.5px var(--body);color:#10201A;background:#E3EE3A;border:2px solid #10201A;border-radius:10px;padding:6px 0}
+:root[data-theme=dark] .hs-add{background:none;color:#E3EE3A;border-color:rgba(227,238,58,.5)}
+.hs-ok{font:800 12px var(--body);color:var(--green);padding:7px 0}
+.hs-x{position:absolute;top:4px;right:8px;background:none;border:0;font:700 17px var(--body);color:var(--ink-3);padding:2px 4px}html[dir=rtl] .hs-x{right:auto;left:8px}
+.hnews{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 12px}
+.hn-r{display:flex;gap:12px;align-items:center;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:start;color:var(--ink);text-decoration:none}.hn-r:last-child{border-bottom:0}
+.hn-th{flex:none;width:64px;height:48px;border-radius:10px;object-fit:cover;background:#0F1A16}
+.hn-th.led{display:grid;place-items:center;background:#050807;border:1px solid #3A2A12;font:italic 900 20px var(--disp);color:#FF8A45;text-shadow:0 0 8px rgba(255,138,69,.7);background-image:radial-gradient(#1c160c 1px,transparent 1.3px);background-size:6px 6px}
+.hn-tx{flex:1;min-width:0;display:flex;flex-direction:column}.hn-k{font:800 9.5px var(--body);letter-spacing:.14em;color:var(--c)}
+:root:not([data-theme=dark]) .hn-k{filter:brightness(.62) saturate(1.4)}
+html[dir=rtl] .hn-k{letter-spacing:0;font-size:11px}
+.hn-tx b{font:700 14px/1.25 var(--body);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hn-tx small{font:600 11.5px var(--body);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Find a Match */
+.fm-post{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;width:100%;border-radius:16px;border:3px solid #10201A;background:#E3EE3A;color:#10201A;font:italic 900 22px var(--disp);text-transform:uppercase;box-shadow:0 6px 0 #10201A}
+.fm-post svg{width:24px;height:24px}.fm-post:active{transform:translateY(4px);box-shadow:0 2px 0 #10201A}
+:root[data-theme=dark] .fm-post{border-color:#000;box-shadow:0 6px 0 #000}
+.fm-note{margin-top:-4px;font:600 13px/1.4 var(--body);color:var(--ink-2);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:9px 12px}
+main.fm .g4-list{flex-direction:row!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px!important;margin:0 -16px;padding:6px 16px 14px!important;scrollbar-width:none}
+main.fm .g4-list::-webkit-scrollbar{display:none}
+main.fm .g4-list>.g4{flex:0 0 86%;scroll-snap-align:center}main.fm .g4-list>.card{flex:1 0 100%}
+.fm-sw{text-align:end;font:800 11.5px var(--body);letter-spacing:.06em;color:var(--ink-3);margin-bottom:-8px}
+.fm-dots{display:flex;gap:6px;justify-content:center;margin-top:-6px}.fm-dots i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:width .2s}.fm-dots i.on{width:20px;background:var(--ink)}
+:root[data-theme=dark] .fm-dots i.on{background:#E3EE3A}
+/* post-a-match club picker */
+.sheet:has(.pk-list){align-items:stretch;text-align:start;max-height:88vh;overflow-y:auto;gap:12px}
+.pk-hd{display:flex;flex-direction:column;gap:2px;align-self:stretch;text-align:start}.pk-hd b{font:italic 900 26px var(--disp);text-transform:uppercase}.pk-hd span{font:600 13px var(--body);color:var(--ink-2)}
+html[dir=rtl] .pk-hd b{font-style:normal;font-size:22px}
+.pk-list{display:flex;flex-direction:column;gap:14px;align-self:stretch}
+/* Community */
+main.cm{gap:14px;padding-bottom:120px}
+.cm-seg{margin-top:2px}
+.cm-fab{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));right:max(18px,calc(50% - 202px));width:58px;height:58px;border-radius:18px;background:#E3EE3A;border:3px solid #10201A;box-shadow:0 6px 0 #10201A;display:grid;place-items:center;color:#10201A;z-index:6}
+.cm-fab svg{width:26px;height:26px}.cm-fab:active{transform:translateY(4px);box-shadow:0 2px 0 #10201A}
+:root[data-theme=dark] .cm-fab{border-color:#000;box-shadow:0 6px 0 #000}
+html[dir=rtl] .cm-fab{right:auto;left:max(18px,calc(50% - 202px))}
+.cm-ct{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:3px solid #6CC8FF;border-radius:14px;padding:10px 12px;position:relative}
+.cm-ct .faces{display:flex;flex:none}.cm-ct .faces i{width:28px;height:28px;border-radius:50%;background:var(--bg);border:2px solid var(--card);margin-inline-start:-9px;display:grid;place-items:center;font:italic 900 10px var(--disp);font-style:normal;color:var(--ink-2);box-shadow:0 0 0 1.5px #6CC8FF}.cm-ct .faces i:first-child{margin-inline-start:0}
+.cm-ct .tx{flex:1;min-width:0}.cm-ct b{display:block;font:800 13.5px var(--body)}.cm-ct small{font:600 11.5px var(--body);color:var(--ink-3)}
+.cm-ct .go{flex:none;font:800 12.5px var(--body);color:#071830;background:#6CC8FF;border:2px solid #10201A;border-radius:10px;padding:7px 10px}
+.cm-ct .x{position:absolute;top:2px;right:6px;background:none;border:0;color:var(--ink-3);font:700 15px var(--body)}html[dir=rtl] .cm-ct .x{right:auto;left:6px}
+.cm-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.cm-post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.cm-u{display:flex;align-items:center;gap:8px}.cm-who{flex:1;min-width:0;display:flex;gap:10px;align-items:center;background:none;border:0;padding:0;color:inherit;text-align:start}
+.cm-who>span:not(.cav){min-width:0}.cm-who b{display:block;font:800 14px var(--body)}.cm-who small{display:block;font:600 11.5px var(--body);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-more{background:none;border:0;color:var(--ink-3);font:900 20px var(--body);padding:0 6px}
+.cm-txt{margin:0;font:500 14.5px/1.45 var(--body);white-space:pre-wrap;word-break:break-word}
+.cm-ph{width:100%;max-height:420px;object-fit:cover;border-radius:14px;display:block}
+.cm-sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#050807;border:1px solid #1F2A24;border-radius:14px;padding:10px 12px;background-image:radial-gradient(#141c14 1px,transparent 1.3px);background-size:7px 7px;color:#A7B5AE}
+.cm-sb .tm{display:flex;flex-direction:column;gap:3px;font:700 12px var(--body);min-width:0}.cm-sb .tm.w{color:#fff}.cm-sb .tm.r{text-align:end}.cm-sb .tm em{font:800 10px var(--body);letter-spacing:.1em;color:#E3EE3A;font-style:normal}
+.cm-sb .sets{display:flex;flex-direction:row;flex-wrap:nowrap;gap:5px}.cm-sb .sets span{font:italic 900 22px/1 var(--disp);color:#E3EE3A;text-shadow:0 0 8px rgba(227,238,58,.7);background:#0B0F0D;border:1px solid #2A3B34;border-radius:6px;padding:2px 6px}
+.cm-need{display:flex;align-items:center;gap:10px;width:100%;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:9px 12px;font:700 12.5px var(--body);color:var(--ink-2);text-align:start}
+.cm-need span{flex:1}.cm-need em{font-style:normal;font-weight:800;color:#10201A;background:#E3EE3A;border-radius:7px;padding:3px 9px}
+.cm-tags{font:600 12.5px var(--body);color:var(--ink-3)}.cm-tags button{background:none;border:0;padding:0;font:700 12.5px var(--body);color:var(--blue)}
+.cm-ac{display:flex;gap:18px}.cm-ac button{background:none;border:0;padding:4px 0;font:700 13px var(--body);color:var(--ink-3)}.cm-ac button.on{color:#E5484D}
+.cm-fr{display:flex;gap:14px;overflow-x:auto;margin:0 -16px;padding:6px 16px 8px;scrollbar-width:none}.cm-fr::-webkit-scrollbar{display:none}
+.cm-fr button{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:inherit;padding:0}.cm-fr b{font:700 12px var(--body);overflow:hidden;text-overflow:ellipsis;max-width:66px;white-space:nowrap}
+.cm-gr{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;width:100%;text-align:start;color:inherit}
+.cm-gr img,.cm-gr .noimg{flex:none;width:78px;height:58px;border-radius:12px;object-fit:cover;overflow:hidden;display:block}.cm-gr .noimg svg{width:100%;height:100%}
+.cm-grb{flex:1;min-width:0;display:flex;gap:12px;align-items:center;background:none;border:0;padding:0;color:inherit;text-align:start}
+.cm-gr .m{flex:1;min-width:0;display:flex;flex-direction:column}.cm-gr b{font:italic 900 18px/1.05 var(--disp);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[dir=rtl] .cm-gr b{font-style:normal;font-size:17px;line-height:1.3}
+.cm-gr small{font:600 11.5px var(--body);color:var(--ink-3);margin-top:3px}.cm-gr small.wait{color:#FF8A45}
+.cm-gr .fc{display:flex;margin-top:6px}.cm-gr .fc i{width:18px;height:18px;border-radius:50%;background:var(--bg);border:1.5px solid var(--card);margin-inline-start:-5px;box-shadow:0 0 0 1px var(--t)}.cm-gr .fc i:first-child{margin-inline-start:0}
+.cm-gr .n{flex:none;font:italic 900 14px var(--disp);color:#10201A;background:#E3EE3A;border-radius:8px;padding:2px 7px;margin-inline-end:4px}
+.cm-join{flex:none;font:800 12.5px var(--body);color:#10201A;background:#E3EE3A;border:2px solid #10201A;border-radius:10px;padding:7px 10px}
+.cm-menu{display:flex;flex-direction:column;align-self:stretch}.cm-menu button{display:flex;align-items:center;gap:14px;padding:12px 4px;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;text-align:start}.cm-menu button:last-child{border:0}
+.cm-menu i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#0B0F0D;border:1px solid #2A3B34}.cm-menu i svg{width:30px;height:30px}
+.cm-menu b{display:block;font:italic 900 20px/1 var(--disp);text-transform:uppercase}.cm-menu small{font:600 12px var(--body);color:var(--ink-3)}
+html[dir=rtl] .cm-menu b{font-style:normal;font-size:18px;line-height:1.3}
+.cm-cl{max-height:46vh;overflow-y:auto}.cm-c{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.cm-c b{font:800 13px var(--body)}.cm-c small{font:600 11px var(--body);color:var(--ink-3)}.cm-c p{margin:2px 0 0;font:500 14px/1.4 var(--body);white-space:pre-wrap}
+/* new post / new group */
+main.np{gap:14px;padding-bottom:40px}
+.np-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.np-h>b{font:italic 900 22px var(--disp);text-transform:uppercase}
+html[dir=rtl] .np-h>b{font-style:normal;font-size:20px}
+.np-x{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:700 17px var(--body);color:var(--ink)}.np-x svg{width:20px;height:20px}html[dir=rtl] .np-x svg{transform:scaleX(-1)}
+.np-go{font:italic 900 18px var(--disp);text-transform:uppercase;background:#E3EE3A;color:#10201A;border:2.5px solid #10201A;box-shadow:0 4px 0 #10201A;border-radius:12px;padding:8px 18px}
+:root[data-theme=dark] .np-go{border-color:#000;box-shadow:0 4px 0 #000}.np-go:disabled{opacity:.5}
+.np-me{display:flex;gap:10px;align-items:center}.np-me b{display:block;font:800 14px var(--body)}
+.np-aud{display:inline-flex;gap:6px;align-items:center;font:700 12px var(--body);color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin-top:4px}
+.np-t{width:100%;border:0;background:none;resize:none;font:500 17px/1.45 var(--body);color:var(--ink);padding:0;outline:none;min-height:80px}
+.np-k{font:800 10.5px var(--body);letter-spacing:.16em;color:var(--ink-3);margin-bottom:-6px}html[dir=rtl] .np-k{letter-spacing:0;font-size:12px}
+.np-att{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.np-att button{display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;font:700 11.5px/1.2 var(--body);color:var(--ink-2)}
+.np-att button.on{border:2px solid #E3EE3A;color:var(--ink);box-shadow:0 0 14px rgba(227,238,58,.2)}
+.np-att i{width:40px;height:40px;border-radius:12px;background:#0B0F0D;border:1px solid #2A3B34;display:grid;place-items:center}.np-att i svg{width:26px;height:26px}
+.np-prev{border:1px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.np-meta{display:flex;justify-content:space-between;font:600 11.5px var(--body);color:var(--ink-3)}
+.np-rm{background:none;border:0;font:700 12px var(--body);color:var(--ink-3);padding:0;align-self:flex-end}
+.np-club{flex-direction:row;align-items:center}.np-club img{width:64px;height:44px;border-radius:9px;object-fit:cover}.np-club b{flex:1;font:italic 900 17px var(--disp);text-transform:uppercase}
+.np-tags,.np-chips{display:flex;gap:8px;flex-wrap:wrap}.np-tags button,.np-chips button{font:700 12.5px var(--body);border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--ink-2);background:var(--card)}
+.np-tags button.on,.np-chips button.on{background:#E3EE3A;color:#10201A;border-color:#E3EE3A}
+.np-ml{display:flex;flex-direction:column;gap:8px;align-self:stretch;text-align:start}
+.np-m,.np-o,.np-p{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:start;color:inherit}
+.np-m.on{border:2px solid #E3EE3A}.np-m img,.np-o img{flex:none;width:54px;height:40px;border-radius:8px;object-fit:cover}
+.np-m>span:not(.cav),.np-o>span:not(.cav),.np-p>span:not(.cav){flex:1;min-width:0;display:flex;flex-direction:column}.np-m b,.np-o b,.np-p b{font:800 13.5px var(--body)}.np-m small,.np-o small,.np-p small{font:600 11.5px var(--body);color:var(--ink-3)}
+.np-m .ck,.np-p .ck{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font:900 13px var(--body);font-style:normal;color:#10201A}
+.np-m.on .ck,.np-p .ck.on{background:#E3EE3A;border-color:#E3EE3A}
+.np-o .gi{flex:none;width:40px;height:40px;border-radius:12px;background:#0B0F0D;display:grid;place-items:center}.np-o .gi svg{width:24px;height:24px}
+.np-o .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}.np-o .rd.on{border:7px solid #E3EE3A}
+.np-srch{display:flex;gap:8px;align-self:stretch}.np-srch input{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font:600 14px var(--body);color:var(--ink)}.np-srch button{width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 18px var(--body)}
+.ng-cov{position:relative;height:130px;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:block;cursor:pointer}.ng-cov img,.ng-cov svg{width:100%;height:100%;object-fit:cover;display:block}
+.ng-cov span{position:absolute;right:10px;bottom:10px;font:800 12px var(--body);background:rgba(5,8,7,.8);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 11px}html[dir=rtl] .ng-cov span{right:auto;left:10px}
+.ng-fld{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.ng-fld small{display:block;font:800 10px var(--body);letter-spacing:.14em;color:var(--ink-3)}
+.ng-fld input{width:100%;border:0;background:none;outline:none;font:italic 900 24px var(--disp);text-transform:uppercase;color:var(--ink);padding:2px 0 0}
+.ng-clubs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}.ng-clubs::-webkit-scrollbar{display:none}
+.ng-clubs button{flex:none;width:92px;height:60px;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--line);padding:0;background:#0F1A16}.ng-clubs button.on{border:3px solid #E3EE3A}
+.ng-clubs img{width:100%;height:100%;object-fit:cover}.ng-clubs span{position:absolute;left:6px;right:6px;bottom:4px;font:italic 900 12px var(--disp);color:#fff;text-transform:uppercase;text-shadow:0 1px 4px #000;text-align:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ng-ch{display:flex;gap:12px;overflow-x:auto;padding:4px 2px}.ng-ch button{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:inherit;font:700 11px var(--body)}
+.ng-ch em{position:absolute;top:-3px;right:-3px;width:18px;height:18px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:800 10px var(--body);font-style:normal;color:var(--ink-2)}
+/* group page */
+main.grp{gap:12px;padding-bottom:150px}
+.g-head{position:relative;height:170px;margin:calc(-1 * var(--pt,16px)) -16px 0;overflow:hidden;background:#0B0F0D}.g-head>img,.g-head>svg{width:100%;height:100%;object-fit:cover;display:block}
+.g-head .f{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,10,.15),rgba(7,12,10,.35) 50%,var(--bg))}
+.g-bk{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px}html[dir=rtl] .g-bk{left:auto;right:14px}
+.g-leave{position:absolute;top:max(18px,env(safe-area-inset-top));right:14px;font:700 12px var(--body);color:#fff;background:rgba(5,8,7,.6);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 11px}html[dir=rtl] .g-leave{right:auto;left:14px}
+.g-head .t{position:absolute;left:16px;right:16px;bottom:10px}.g-head small{font:800 10px var(--body);letter-spacing:.16em;color:var(--ink-2)}.g-head b{display:block;font:900 30px/1 var(--disp);text-transform:uppercase;color:var(--ink)}
+html[dir=rtl] .g-head small{letter-spacing:0;font-size:11.5px}
+.g-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g-act button{height:44px;border-radius:12px;font:italic 900 15px var(--disp);text-transform:uppercase;border:2.5px solid #10201A;box-shadow:0 4px 0 #10201A;background:var(--card);color:var(--ink)}.g-act .a{background:#E3EE3A;color:#10201A}
+:root[data-theme=dark] .g-act button{border-color:#000;box-shadow:0 4px 0 #000}
+.g-pend{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid #FF8A45;border-radius:12px;padding:8px 10px;font:700 13px var(--body)}.g-pend span{flex:1}.g-pend button{font:800 12px var(--body);color:#10201A;background:#E3EE3A;border:0;border-radius:8px;padding:6px 10px}
+.g-msgs{display:flex;flex-direction:column;gap:10px}
+.g-sys{align-self:center;font:700 11px var(--body);color:var(--ink-3);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+.g-m{display:flex;gap:8px;align-items:flex-end}.g-m .bb{max-width:76%;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 11px;font:500 14px/1.38 var(--body);white-space:pre-wrap;word-break:break-word}
+.g-m .bb small{display:block;font:700 10.5px var(--body);color:var(--ink-3);margin-bottom:2px}
+.g-m.me{justify-content:flex-end}.g-m.me .bb{background:#E3EE3A;color:#10201A;border-color:#E3EE3A;border-radius:14px 14px 4px 14px}
+html[dir=rtl] .g-m .bb{border-radius:14px 14px 4px 14px}html[dir=rtl] .g-m.me .bb{border-radius:14px 14px 14px 4px}
+.g-mc{display:flex;gap:10px;align-items:center;width:100%;background:var(--card);border:1.5px solid #E3EE3A;border-radius:14px;padding:10px;text-align:start;color:inherit}.g-mc img{flex:none;width:58px;height:44px;border-radius:9px;object-fit:cover}
+.g-mc span{flex:1;min-width:0;display:flex;flex-direction:column}.g-mc b{font:italic 900 16px var(--disp);text-transform:uppercase}.g-mc small{font:600 11.5px var(--body);color:var(--ink-3)}
+.g-mc em{flex:none;font-style:normal;font:italic 900 13px var(--disp);background:#E3EE3A;color:#10201A;border-radius:8px;padding:6px 10px}
+.g-post .cm-post{border-color:#6CC8FF}
+.g-faces{display:flex;gap:8px;flex-wrap:wrap}
+.g-bar{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:440px;bottom:calc(74px + env(safe-area-inset-bottom,0px));padding:10px 16px;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:8px;z-index:4}
+.sheet .g-bar{position:static;transform:none;padding:8px 0 0;border:0;background:none;align-self:stretch}
+.g-bar input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:11px 14px;font:600 14px var(--body);color:var(--ink)}
+.g-bar button{flex:none;width:44px;height:44px;border-radius:50%;background:#E3EE3A;border:0;font:900 17px var(--body);color:#10201A}html[dir=rtl] .g-bar button{transform:scaleX(-1)}
+.sheet:has(.np-ml),.sheet:has(.cm-menu){align-items:stretch;text-align:start;max-height:86vh;overflow-y:auto}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#E3EE3A;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3028,7 +3205,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const r = await fetch(u, o); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v168";
+const VERSION = "v169";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3134,7 +3311,7 @@ const installCard = () => standalone() ? "" : `<div class="card inst"><img src="
 const av = (s, o) => `<span class="av${o ? " o" : ""}">${esc(o ? "+" : initials(s))}</span>`;
 const initials = n => (String(n || "?").trim().split(/\s+/).map(x => x[0]).join("").slice(0,2) || "?").toUpperCase();
 const anyLive = () => { const d = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Damascus"}).format(new Date()); return (S.tours || S.feedT || []).some(x => x && x.starts_on && x.starts_on <= d && (x.ends_on || x.starts_on) >= d); };
-const nav = cur => { if (cur === "matches") cur = "clubs"; const pop = S._navLast !== cur; S._navLast = cur; return `<nav class="tabs${pop ? " pop" : ""}" aria-label="Main">${[["home",IC.home,"home"],["clubs",IC.ppl,"tMatches"],["events",IC.cup,"tEvents"],["me",IC.me,"tProfile"]].map(([v,i,k]) => `<button data-go="${v}"${cur === v ? ' aria-current="page"' : ""}>${i}${t(k)}${v === "events" && anyLive() ? `<span class="nav-live">${t("liveB")}</span>` : ""}</button>`).join("")}</nav>`; };
+const nav = cur => nav3(cur);
 /* LED pixel text for page titles (white bulbs, like the PLAYPAL logo) */
 const LEDTX = {};
 function ledText(txt, rows){ rows = rows || 19; const key = txt + "|" + rows; if (LEDTX[key]) return LEDTX[key];
@@ -3159,7 +3336,7 @@ const pxIcon = (rows, cols, un) => { const p = 4; let h = ""; rows.forEach((r, y
 const PX_BOOK = (dk) => pxIcon(["wwwwwwwwwwwww","w.....w.....w","w.....w.....w","wwwwwwwwwwwww","w.....w.....w","w..yyyyyyy..w","w..y.....y..w","wwwyy...yywww","...y.y.y.y...","...y..y..y...","...yyyyyyy..."], {w: dk ? "#E9EFEB" : "#10201A", y: "#F2B800"}, dk ? "rgba(255,255,255,.08)" : "rgba(16,32,26,.08)");
 const PX_POST = () => pxIcon(["..kkkkk....g.",".kkkkkkk...g.","kk.kk.kk.ggggg","kkkkkkkkk..g.","kk.kk.kkk..g.","kkkkkkkkk....",".kk.kk.k.....","..kkkkk......","....kk.......","....kk.......","....kk......."], {k: "#0B1510", g: "#0B1510"}, "rgba(11,21,16,.1)");
 const PM_NEON = {book: `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="2" y="2" width="64" height="64" rx="14" fill="#0B0F0D" stroke="#10201A" stroke-width="2"/><g fill="none" stroke="#5CB8FF" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #5CB8FF)"><rect x="12" y="14" width="40" height="36" rx="3"/><path d="M12 32h40M32 14v6M32 44v6"/></g><circle cx="44" cy="22" r="9" fill="#0B0F0D" stroke="#E3EE3A" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #E3EE3A)"/><path d="M44 17v5l3 2" fill="none" stroke="#E3EE3A" stroke-width="2.4" stroke-linecap="round"/></svg>`, post: `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="2" y="2" width="64" height="64" rx="14" fill="#0B0F0D" stroke="#10201A" stroke-width="2"/><rect x="20" y="10" width="22" height="42" rx="5" fill="none" stroke="#FF5FA2" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #FF5FA2)"/><circle cx="31" cy="31" r="6" fill="none" stroke="#E3EE3A" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #E3EE3A)"/><g fill="none" stroke="#5CB8FF" stroke-width="2.4" stroke-linecap="round" style="filter:drop-shadow(0 0 3px #5CB8FF)"><path d="M47 22c3 3 3 9 0 12M51 18c5 5 5 15 0 20"/></g></svg>`};
-const pmMode = () => S.pMode || (bookLive() ? "book" : "post");
+const pmMode = () => S.pmPick ? "post" : "book";
 const pmSwitch = () => { const m = pmMode(), dk = document.documentElement.dataset.theme === "dark";
   return `<div class="pm-sw">${[["book", PX_BOOK(dk && m !== "book"), "pmBook", "pmBookS"], ["post", PX_POST(), "pmPost", "pmPostS"]].map(([k, ic, a, b]) => `<button class="pm-b${m === k ? " on" : ""}" data-pmode="${k}" aria-pressed="${m === k}"><span class="pm-ic">${PM_NEON[k]}</span><b>${t(a)}</b><small>${t(b)}</small></button>`).join("")}</div>`; };
 const backBar = (title, to, extra) => `<div class="top"><div class="back"><button class="ib" data-go="${to}" aria-label="Back">${IC.back}</button><h1>${esc(title)}</h1></div>${extra || ""}</div>`;
@@ -3273,8 +3450,7 @@ V.home = () => { const next = S.mine.find(b => b.status !== "cancelled" && new D
 V.clubs = () => { const list = S.clubs.filter(c => !S.city || cityOf(c) === S.city).map(c => ({c, st: findStatus(c)}));
  if (S.fTime) list.sort((a, b) => a.st.rank - b.st.rank);
  const anyFree = list.some(x => x.st.rank === 0);
- return `<main>${playHead("c")}
-  ${pmSwitch()}
+ return `<main>${kHead(t("khBook"), t("bkT"), tf("ctClubs", {n: S.clubs.filter(c => !c.soon).length}), "home")}
   ${findBar()}
   <div class="chips city-chips">${[["", t("cityAll")]].concat(CITIES.map(([k, a]) => [k, lang === "ar" ? a : k])).map(([k, l]) => `<button class="chip" data-city="${esc(k)}" aria-pressed="${(S.city || "") === k}">${esc(l)}</button>`).join("")}</div>
   ${S.fTime && !anyFree && list.length ? `<div class="notice">${tf("fNoneAll", {t: esc(fmtTime(findTimes().find(([k]) => k === S.fTime)?.[1] || new Date()).replace(/:00/, ""))})}</div>` : ""}
@@ -3547,13 +3723,15 @@ V.matches = () => {
   if (S.fClub && !cl) S.fClub = "";
   const ch = (k, v, l) => `<button class="chip${k === "lvl" && f.lvl ? " on2" : ""}" data-mf="${k}|${v}" aria-pressed="${k === "lvl" ? f.lvl : f[k] === v}">${l}</button>`;
   const clubs = [...new Map(S.matches.map(m => [m.club_id, m.club_name])).entries()];
-  return `<main>${playHead("f")}
+  return `<main class="fm">${kHead(t("khPlay"), t("fmT"), tf("ctOpen", {n: base.length}), "home")}
+  <button class="fm-post" data-pmpick>${NEON.plus}${t("fmPost")}</button><div class="fm-note">${t("fmNote")}</div>
   ${clubStrip(base)}
   <div class="mfbar"><div class="mfrow">${ch("when", "today", t("mfToday"))}${ch("when", "tonight", t("mfTonight"))}${ch("when", "tomorrow", t("mfTom"))}${ch("when", "week", t("mfWeek"))}</div>
    <div class="mfrow">${myLevel() != null ? ch("lvl", "x", (f.lvl ? "✓ " : "") + t("mfLvl")) : ""}${ch("side", "L", t("mfSideL"))}${ch("side", "R", t("mfSideR"))}${ch("spots", "one", t("mfOne"))}${ch("spots", "two", t("mfTwo"))}</div>
    <div class="mfcount"><span>${f.side === "L" ? tf("mfNL", {n: list.length}) : f.side === "R" ? tf("mfNR", {n: list.length}) : list.length === 1 ? t("mfN1") : tf("mfN", {n: list.length})}</span>${on ? `<button data-mfclear>${t("mfClear")}</button>` : ""}</div></div>
   ${cl ? `<button class="fc-ban" data-club="${cl.id}">${clubSkin(cl).logo ? `<img src="${esc(clubSkin(cl).logo)}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(cl.name)}</b><small>${esc([cl.area, cl.city].filter(Boolean).join(", "))} · ${S.courts.filter(x => x.club_id === cl.id).length} courts · ${esc(cl.opens.slice(0,5))}–${esc(cl.closes.slice(0,5))}</small></span><em>${t("fcPage")} →</em></button>` : ""}
-  <div class="g4-list">${list.map(matchRow).join("") || `<div class="card note fc-empty"><span>${cl ? t("fcEmpty") : S.matches.length ? t("mfNone") : t("fcEmpty")}</span><button class="cta wide pm-cta" data-fcpost="${cl ? cl.id : ""}">${t("fcPost")}</button></div>`}</div>
+  ${list.length > 1 ? `<div class="fm-sw">${t("fmSwipe")}</div>` : ""}<div class="g4-list">${list.map(matchRow).join("") || `<div class="card note fc-empty"><span>${cl ? t("fcEmpty") : S.matches.length ? t("mfNone") : t("fcEmpty")}</span><button class="cta wide pm-cta" ${cl ? `data-fcpost="${cl.id}"` : "data-pmpick"}>${t("fcPost")}</button></div>`}</div>
+  ${list.length > 1 ? `<div class="fm-dots">${list.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
  </main>${nav("matches")}`; };
 
 function evCard(x){
@@ -3579,7 +3757,8 @@ V.events = () => { const tours = S.tours || [], leagues = S.leagues || [], admin
   const upT = tours.filter(x => !evPast(x)), oldT = tours.filter(evPast), upL = leagues.filter(l => l.status !== "done"), oldL = leagues.filter(l => l.status === "done");
   const fm = d => d ? new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", {timeZone: TZ, day: "numeric", month: "short", year: "numeric"}).format(new Date(d + "T12:00:00+03:00")) : "";
   const seg = S.cmpSeg === "league" ? "league" : "tour", showL = seg === "league", showT = seg === "tour";
-  return `<main><div class="top"><h1 class="play-h">${px3Img(t("tEvents"))}</h1></div>
+  const liveN = upT.filter(x => x.starts_on && new Date(x.starts_on + "T00:00:00+03:00") <= new Date()).length + upL.filter(l => l.status === "running" || l.status === "live").length;
+  return `<main>${kHead(t("khComp"), t("tEvents"), liveN ? tf("ctLive", {n: liveN}) : tf("ctSoon", {n: upT.length + upL.length}), "home")}
   <div class="mpA" role="tablist">${[["tour", "cmpTours"], ["league", "cmpLgs"]].map(([k, l]) => `<button data-cmpseg="${k}" role="tab" aria-selected="${seg === k}"${seg === k ? ' class="on"' : ""}>${t(l)}</button>`).join("")}</div>
   ${myEntriesSec(seg)}
 
@@ -4340,7 +4519,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
     tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+const nLink = n => /^(friend_add|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -4778,14 +4957,16 @@ function render(soft){
     app.innerHTML = `<main><div class="logo"><img class="lgword" src="${SPLASH}" alt="PlayPal"></div><div class="card note">… ${secs}s</div>
     <button class="cta" data-reload>${t("retry")}</button><button class="ghost" data-resetapp>Reset app (signs you out)</button>
     <p class="note" style="font-size:11px;opacity:.7">${esc(S.step || "start")}${S.lastErr ? " · " + esc(S.lastErr) : ""}</p></main>`; return; }
-  try { const html = (V[S.view] || V.home)() + ((S.view === "home" || S.view === "welcome" || !V[S.view]) ? tourBanner() : "") + sheetHtml(), key = html.replace('<nav class="tabs pop"', '<nav class="tabs"');
+  try { const html = (V[S.view] || V.home)() + (S.view === "welcome" ? tourBanner() : "") + sheetHtml(), key = html.replace('<nav class="tabs pop"', '<nav class="tabs"');
     if (soft === true && key === lastHtml) return; /* background refresh with nothing new: keep the page as it is (no flash, no work) */
     const vk = S.view + "|" + lang, same = !MORPH_OFF && lastHtml && lastView === vk && app.firstElementChild && !app.querySelector(".splash");
     lastHtml = key; lastView = vk; if (same) morphInto(app, html); else { app.innerHTML = html; if (lang === "ar") rtlArrows(app); } liteCalm(); if (LITE) setTimeout(liteCalm, 400); runIdle(); try { const tc = S.card && TIER[S.card.category]; document.documentElement.style.setProperty("--tierc", tc ? tc[1] : "#2C5FAE"); } catch (e) {} const ra = app.querySelector(".rk2[data-rkauto]"); if (ra) rk2Burst(ra, ra.dataset.rkauto); }
   catch (e) { console.error(e); lastHtml = ""; if (S.view !== "home"){ S.view = "home"; history.replaceState(null, "", "#home"); app.innerHTML = V.home(); } }
 }
-const QUICK = ["home", "matches", "me", "clubs", "events", "feed", "season", "inbox", "wallet", "manager", "rewards"];
+const QUICK = ["home", "matches", "me", "clubs", "events", "feed", "season", "inbox", "wallet", "manager", "rewards", "community"];
 async function goLoad(v){
+  if (COM_V.includes(v)) await comLoad(v);
+  if (v === "home" && S.user){ homeSug().then(() => { if (S.view === "home") softRender(); }); if (!S.pass) loadPass().then(() => { if (S.view === "home") softRender(); }); }
   if (v === "club" && S.club){ if (!S.day) S.day = nextDays(1)[0]; const cs = S.courts.filter(x => x.club_id === S.club.id); if (!cs.some(x => x.id === S.court) && cs[0]) S.court = cs[0].id; await Promise.all([loadBusy(), loadClubExtras(), loadClubPosts()]); }
   if (v === "clubs"){ await loadFindBusy(); }
   if (v === "admin"){ S.admW = null; S.admPt = null; await adminLoad(); }
@@ -4942,6 +5123,7 @@ app.addEventListener("click", async e => {
       const c = S.clubs.find(x => x.id === P.club) || {}, ct = S.courts.find(x => x.id === P.court) || {};
       S.pmOk = {id: r.data, msg: tf("pmMsg", {c: c.name || "", ct: ct.name || "", w: fmtDay(new Date(P.at)) + " " + fmtTime(new Date(P.at)), n: P.open}), club: c.name || "", court: ct.name || "", when: fmtDay(new Date(P.at)) + " · " + fmtTime(new Date(P.at)), n: P.open, at: P.at, cover: clubCover(c) || ""};
       try { const m = await sb.rpc("open_matches"); if (!m.error) S.matches = noHid(m.data || []); const mine = await sb.rpc("my_bookings"); if (!mine.error) S.mine = noHid(mine.data || []); } catch (e) {}
+      if (S.pmGroup){ try { await sb.rpc("group_send", {p_group: S.pmGroup, p_body: null, p_booking: r.data}); S.pmGroup = null; S.sheet = null; S.pm = null; await grpLoad(true); render(); grpBottom(); toast(t("npPosted")); return; } catch (e) {} }
       S.pm = null; S.sheet = "postok"; render(); const shk = document.querySelector(".sheet"); if (shk) shk.scrollTop = 0; return; }
   }
   if ("pmshare" in d){ const P = S.pmOk || {}; ptShare(P.id); const txt = (P.msg || "") + " · " + location.origin + location.pathname + "#matches";
@@ -6350,8 +6532,7 @@ V.admin = () => { if (!S.profile || !S.profile.is_admin) return V.me();
   return `<main class="adm">${head}${nav2}${d ? `<p class="note adm-upd">Updated ${new Intl.DateTimeFormat("en-GB", {hour: "numeric", minute: "2-digit"}).format(new Date())} · only you see this</p>` : ""}${body}</main>${nav("me")}`; };
 V.me = () => { if (!S.user) return V.auth();
  const p = S.profile || {}, tab = S.meTab || "card", todo = pendingScores().length;
- const head = `<div class="top"><div class="row" style="gap:12px;min-width:0">${avF(p.full_name, myLevel(), S.mySoc && S.mySoc.b, 'style="width:48px;height:48px;font-size:16px;margin:0"')}<div style="min-width:0"><h2 class="me-nm">${esc(p.full_name || "")}</h2><span class="note">${S.card && S.card.placement > 0 ? esc(bookLive() ? tf("plTag", {n: 5 - S.card.placement}) : t("plTagE")) : myLevel() != null ? `${t("lvlU")} ${lvl2(myLevel())} · ${esc(tierName((S.card && S.card.category) || lvCat(myLevel())))} ${S.card ? subTier(S.card) : ""}` : esc(S.user.email || "")}</span></div></div>
-   <div class="row">${S.staff.length ? `<button class="pill" data-go="manager">${t("meMgr")}</button>` : ""}${bell()}</div></div>
+ const head = `${kHead(t("khPro"), p.full_name || "", myLevel() != null ? tierName((S.card && S.card.category) || lvCat(myLevel())).toUpperCase() + (S.card ? " " + subTier(S.card) : "") + " · " + lvl2(myLevel()) : "")}
   <div class="seg popA">${[["card", "meCard"], ["games", "meGames"], ["set", "meSet"]].map(([k, l]) => `<button data-metab="${k}" aria-pressed="${tab === k}">${k === "set" ? "⚙️ " : ""}${t(l)}${k === "games" && todo ? `<i class="dot"></i>` : ""}</button>`).join("")}</div>`;
  let body = "";
   if (tab === "card") body = `${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard</span><b>→</b></button>` : ""}${ptMeCard()}${walletCard()}${playerCard(S.card && S.card.level_set ? Object.assign({}, S.card, {ppHolo: !!ppLooks().holo}) : S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}<button class="cta wide pfbtn" data-profile="me">📊 ${t("pfMine")} →</button>`;
@@ -6421,6 +6602,7 @@ function sheetHtml(){
   else if (S.sheet === "evdel"){ const [k, id, nm] = S.evDelArg; inner = `<span class="sh-ic">🗑</span><b>${esc(tf("evDelT", {n: nm}))}</b><p class="note">${t("evDelS")}</p><button class="cta wide" style="background:var(--red);color:#fff" data-evdelgo>${t("evDelGo")}</button><button class="ghost" data-shx>${t("cxKeep") === "Keep my booking" ? "Cancel" : "إلغاء"}</button>`; }
   else if (S.sheet === "postm") inner = pmSheet();
   else if (S.sheet === "postok") inner = pmOkSheet();
+  else if (COM_SHEETS[S.sheet]) inner = COM_SHEETS[S.sheet]();
   else if (S.sheet === "fab") inner = `<b style="align-self:flex-start">${t("fabT")}</b><button class="fab-it" data-ciopen><span>📷</span><div><b>${t("fabCi")}</b><small>${t("fabCiS")}</small></div></button><button class="fab-it" data-mwopen><span>💵</span><div><b>${t("fabW")}</b><small>${t("fabWS")}</small></div></button><button class="fab-it" data-mpopen><span>🪙</span><div><b>${t("fabP")}</b><small>${t("fabPS")}</small></div></button>${[["book", "📅", "fabBook", "fabBookS"], ...(S.profile && S.profile.is_admin ? [["post", "📣", "fabPost", "fabPostS"]] : []), ["deal", "🔥", "fabDeal", "fabDealS"]].map(([k, i, a, b]) => `<button class="fab-it" data-fabgo="${k}"><span>${i}</span><div><b>${t(a)}</b><small>${t(b)}</small></div></button>`).join("")}`;
   return `<div class="sheet-bg" data-shx></div><div class="sheet" role="dialog">${inner}</div>`;
 }
@@ -7185,6 +7367,372 @@ function clubSoonHtml(c){ const n = S.courts.filter(x => x.club_id === c.id).len
   return `<div class="card csoon"><span class="csoon-k">🚧 ${t("rxSoonK")}</span><b>${esc(tf("rxSoonT", {c: c.name}))}</b><span class="note">${esc(tf(n ? "rxSoonS" : "rxSoonS0", {n, a: c.area || c.city || ""}))}</span></div>`; }
 Object.assign(W.en, {rxSoon:"Opening soon", rxSoonK:"OPENING SOON", rxSoonT:"{c} is almost ready", rxSoonS:"{n} new courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonS0:"New courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonToast:"This club opens soon. You can post matches there once it opens."});
 Object.assign(W.ar, {rxSoon:"قريباً", rxSoonK:"بيفتح قريباً", rxSoonT:"{c} قرّب يفتح", rxSoonS:"{n} ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonS0:"ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonToast:"هالنادي بيفتح قريباً. فيك تنشر ماتشات فيه أول ما يفتح."});
+/* ---------- New layout: Home · Community · Profile, page headers, Find a Match, Community (feed, groups, chat) ---------- */
+Object.assign(W.en, {tCom:"Community", tProfile:"Profile", khPlay:"PLAYPAL · PLAY", khBook:"PLAYPAL · BOOK", khComp:"PLAYPAL · COMPETE", khPro:"PLAYPAL · PROFILE", khCom:"PLAYPAL · PLAYERS",
+  fmT:"Find a Match", bkT:"Book a Court", ctOpen:"{n} OPEN", ctClubs:"{n} CLUBS", ctLive:"{n} LIVE", ctSoon:"{n} COMING UP", ctToday:"{n} ACTIVE TODAY",
+  fmPost:"Post a match", fmNote:"📞 Already booked a court with the club? Post it here so it counts for your level and Pass XP.", fmSwipe:"SWIPE FOR MORE →",
+  pkWhere:"Where did you book?", pkWhereS:"Pick your club, then the court, day and time.",
+  hFind:"Find a<br>Match", hComp:"Compete in<br>an Event", hBook:"Book a<br>Court", hPassT:"PlayPal Pass", hOpen:"Open →", hPassK:"PLAYPAL PASS · SEASON {s} · {d} DAYS LEFT", hNext:"Next: {r}", hMax:"All rewards reached", hSpend:"Spend",
+  hSug:"Suggested for you", hNews:"News & what's new", hSeeAll:"See all →", whyPlayed:"Played with you", whyPlayedN:"Played {n}× with you", whyLevel:"Your level · {c}", whyLevel2:"Your level", whyContact:"In your contacts",
+  add:"Add", added:"Added ✓", nkSign:"SIGN-UP OPEN", nkLive:"LIVE NOW", nkTom:"TOMORROW", nkChamp:"CHAMPIONS", nkDeal:"DEAL", nkClub:"CLUB NEWS", nkUp:"LEVEL UP", nkHit:"BIG HIT", nkLeague:"LEAGUE", nkDraw:"LIVE DRAW",
+  nkNew:"NEW CLUB · OPENING SOON", nkX2:"THIS WEEKEND", nX2:"Double XP Friday & Saturday", nX2s:"Every match counts twice", nNewS:"{n} courts · {a}",
+  cmFeed:"Feed", cmGroups:"Groups", ctFind:"Find friends on PlayPal", ctFindS:"See who already plays", ctAllow:"Allow contacts", ctInv:"Invite friends", ctInvS:"Send your friends a link",
+  ctNone:"None of your contacts are on PlayPal yet. Invite them!", ctFound:"{n} friends on PlayPal", ctMsg:"Join me on PlayPal, the padel app for Damascus 🎾",
+  pEmpty:"No posts yet. Share your first score!", pMore:"Load more", pDel:"Delete post", pDelQ:"Post deleted", pWith:"with", pIn:"in {g}", pJoin:"Join →", pSpots:"{n} spot left", pSpotsN:"{n} spots left", pFull:"Full", pOver:"Match over", pLike:"Like", pCm:"Comment", pShare:"Share",
+  cmT:"Comments", cmNone:"No comments yet.", cmPh:"Write a comment…", send:"Send",
+  fabPost:"New post", fabPostS:"Share a score or a photo", fabGrp:"New group", fabGrpS:"Your crew, one chat",
+  npT:"New post", npGo:"Post", npPh:"What happened on court?", npAdd:"ADD TO YOUR POST", npPhoto:"Photo", npScore:"Match score", npNeed:"Need a player", npClub:"Club", npTags:"TAG PLAYERS", npTagAdd:"+ Add",
+  npAll:"Everyone", npAllS:"All PlayPal players", npFr:"Friends only", npFrS:"People you added", npAud:"Who can see this?", npGrpS:"Group · {n} players",
+  npPick:"Pick a match", npRecent:"YOUR RECENT MATCHES", npNoScore:"No confirmed scores yet. Play a match and enter the score first.", npHosted:"YOUR UPCOMING MATCHES", npNoHost:"Post a match first, then share it here.",
+  npAddBtn:"Add to post", npPrev:"PREVIEW", npRm:"✕ Remove", npTagT:"Tag players", npSearch:"Search name", npPosted:"Posted ✅", npBig:"That photo is too big. Try another one.", won:"WON",
+  ngT:"New group", ngNext:"Next", ngCreate:"Create", ngName:"GROUP NAME", ngNamePh:"Thursday Night Crew", ngClub:"HOME CLUB · SETS THE PICTURE", ngPic:"Change picture", ngJoin:"WHO CAN JOIN", ngInv:"Invite only", ngAsk:"Anyone can ask", ngOpen:"Open to all",
+  ngLv:"LEVEL (OPTIONAL)", ngAny:"Any level", ngAddT:"Add players", ngPlayed:"PLAYED WITH YOU", ngFriends:"YOUR FRIENDS", ngContacts:"FROM YOUR CONTACTS", ngLink:"Invite with a link", ngLinkS:"Friends not on PlayPal yet · WhatsApp",
+  ngNeedName:"Give your group a name", ngTogether:"{n} matches together", ngTogether1:"1 match together",
+  gFriends:"Friends", gInvite:"Invite →", gMine:"My groups", gJoinT:"Groups to join", gNone:"No groups yet. Make one for your crew!", gPlayers:"{n} players", gWait:"Waiting for approval",
+  gJoinBtn:"Join", gAskBtn:"Ask to join", gAsked:"Request sent ✓", gPostM:"＋ Post a match", gInvBtn:"Invite", gMsg:"Message…", gLeave:"Leave group", gLeft:"You left the group",
+  gK:"GROUP · {c} · {n} PLAYERS", gK0:"GROUP · {n} PLAYERS", gCreated:"{n} created the group", gJoined:"{n} joined", gLeftS:"{n} left", gHost:"Posted by {n}", gWants:"{n} wants to join", gAccept:"Accept",
+  gNotIn:"Join this group to see the chat.", gAddT:"Add players", gAdded:"Added ✓", noFriends:"Add friends from Suggested for you on Home.",
+  nFriend:"{n} added you as a friend 👋", nTag:"{n} tagged you in a post", nLike:"{n} liked your post ❤️", nCmt:"{n} commented on your post 💬", nGAdd:"{n} added you to {x}", nGAsk:"{n} wants to join {x}"});
+Object.assign(W.ar, {tCom:"المجتمع", tProfile:"حسابي", khPlay:"PLAYPAL · العب", khBook:"PLAYPAL · احجز", khComp:"PLAYPAL · تنافس", khPro:"PLAYPAL · حسابي", khCom:"PLAYPAL · اللاعبين",
+  fmT:"لاقي ماتش", bkT:"احجز ملعب", ctOpen:"{n} مفتوح", ctClubs:"{n} نوادي", ctLive:"{n} مباشر", ctSoon:"{n} جاي", ctToday:"{n} نشط اليوم",
+  fmPost:"انشر ماتش", fmNote:"📞 حجزت ملعب من النادي؟ انشره هون ليتحسب لمستواك وXP الباس.", fmSwipe:"اسحب لتشوف أكتر ←",
+  pkWhere:"وين حجزت؟", pkWhereS:"اختار النادي، بعدين الملعب واليوم والوقت.",
+  hFind:"لاقي<br>ماتش", hComp:"شارك<br>ببطولة", hBook:"احجز<br>ملعب", hPassT:"باس PlayPal", hOpen:"افتح ←", hPassK:"باس PLAYPAL · الموسم {s} · باقي {d} يوم", hNext:"الجاي: {r}", hMax:"وصلت لكل الجوايز", hSpend:"اصرف",
+  hSug:"مقترحين إلك", hNews:"الأخبار والجديد", hSeeAll:"شوف الكل ←", whyPlayed:"لعبت معه", whyPlayedN:"لعبت معه {n} مرات", whyLevel:"بمستواك · {c}", whyLevel2:"بمستواك", whyContact:"من جهات اتصالك",
+  add:"ضيف", added:"انضاف ✓", nkSign:"التسجيل مفتوح", nkLive:"مباشر هلق", nkTom:"بكرا", nkChamp:"الأبطال", nkDeal:"عرض", nkClub:"أخبار النادي", nkUp:"طلع مستوى", nkHit:"ضربة قوية", nkLeague:"دوري", nkDraw:"قرعة مباشرة",
+  nkNew:"نادي جديد · قريباً", nkX2:"هالويكند", nX2:"XP مضاعف الجمعة والسبت", nX2s:"كل ماتش بينحسب مرتين", nNewS:"{n} ملاعب · {a}",
+  cmFeed:"المنشورات", cmGroups:"المجموعات", ctFind:"لاقي رفقاتك عـPlayPal", ctFindS:"شوف مين عم يلعب", ctAllow:"اسمح بجهات الاتصال", ctInv:"ادعي رفقاتك", ctInvS:"ابعتلهم رابط",
+  ctNone:"ولا حدا من جهات اتصالك عـPlayPal لسا. ادعيهم!", ctFound:"{n} رفقات عـPlayPal", ctMsg:"تعا العب معي عـPlayPal، تطبيق البادل بالشام 🎾",
+  pEmpty:"ما في منشورات لسا. شارك أول نتيجة إلك!", pMore:"حمّل أكتر", pDel:"احذف المنشور", pDelQ:"انحذف المنشور", pWith:"مع", pIn:"بـ{g}", pJoin:"انضم ←", pSpots:"باقي مكان", pSpotsN:"باقي {n} أماكن", pFull:"كامل", pOver:"خلص الماتش", pLike:"عجبني", pCm:"علّق", pShare:"شارك",
+  cmT:"التعليقات", cmNone:"ما في تعليقات لسا.", cmPh:"اكتب تعليق…", send:"ابعت",
+  fabPost:"منشور جديد", fabPostS:"شارك نتيجة أو صورة", fabGrp:"مجموعة جديدة", fabGrpS:"شلّتك، بشات واحد",
+  npT:"منشور جديد", npGo:"انشر", npPh:"شو صار عالملعب؟", npAdd:"ضيف لمنشورك", npPhoto:"صورة", npScore:"نتيجة ماتش", npNeed:"ناقصني لاعب", npClub:"نادي", npTags:"تاغ لاعبين", npTagAdd:"+ ضيف",
+  npAll:"الكل", npAllS:"كل لاعبين PlayPal", npFr:"الرفقات بس", npFrS:"يلي ضفتهم", npAud:"مين بيشوفه؟", npGrpS:"مجموعة · {n} لاعبين",
+  npPick:"اختار ماتش", npRecent:"ماتشاتك الأخيرة", npNoScore:"ما في نتائج مأكدة لسا. العب ماتش وسجّل النتيجة أول.", npHosted:"ماتشاتك الجاية", npNoHost:"انشر ماتش أول، بعدين شاركه هون.",
+  npAddBtn:"ضيف للمنشور", npPrev:"معاينة", npRm:"✕ شيل", npTagT:"تاغ لاعبين", npSearch:"دوّر بالاسم", npPosted:"انتشر ✅", npBig:"الصورة كبيرة كتير. جرّب غيرها.", won:"ربح",
+  ngT:"مجموعة جديدة", ngNext:"التالي", ngCreate:"اعمل", ngName:"اسم المجموعة", ngNamePh:"شلّة الخميس", ngClub:"النادي · بيحدد الصورة", ngPic:"غيّر الصورة", ngJoin:"مين بيقدر ينضم", ngInv:"بدعوة بس", ngAsk:"أي حدا بيطلب", ngOpen:"مفتوحة للكل",
+  ngLv:"المستوى (اختياري)", ngAny:"أي مستوى", ngAddT:"ضيف لاعبين", ngPlayed:"لعبت معهم", ngFriends:"رفقاتك", ngContacts:"من جهات اتصالك", ngLink:"ادعي برابط", ngLinkS:"رفقات مو عـPlayPal لسا · واتساب",
+  ngNeedName:"حط اسم للمجموعة", ngTogether:"{n} ماتشات سوا", ngTogether1:"ماتش واحد سوا",
+  gFriends:"الرفقات", gInvite:"ادعي ←", gMine:"مجموعاتي", gJoinT:"مجموعات فيك تنضملها", gNone:"ما عندك مجموعات لسا. اعمل وحدة لشلّتك!", gPlayers:"{n} لاعبين", gWait:"ناطر الموافقة",
+  gJoinBtn:"انضم", gAskBtn:"اطلب انضمام", gAsked:"انبعت الطلب ✓", gPostM:"＋ انشر ماتش", gInvBtn:"ادعي", gMsg:"رسالة…", gLeave:"اطلع من المجموعة", gLeft:"طلعت من المجموعة",
+  gK:"مجموعة · {c} · {n} لاعبين", gK0:"مجموعة · {n} لاعبين", gCreated:"{n} عمل المجموعة", gJoined:"{n} انضم", gLeftS:"{n} طلع", gHost:"نشره {n}", gWants:"{n} بدو ينضم", gAccept:"اقبل",
+  gNotIn:"انضم للمجموعة لتشوف الشات.", gAddT:"ضيف لاعبين", gAdded:"انضاف ✓", noFriends:"ضيف رفقات من «مقترحين إلك» بالرئيسية.",
+  nFriend:"{n} ضافك كصديق 👋", nTag:"{n} عملك تاغ بمنشور", nLike:"{n} عجبه منشورك ❤️", nCmt:"{n} علّق على منشورك 💬", nGAdd:"{n} ضافك لـ{x}", nGAsk:"{n} بدو ينضم لـ{x}"});
+
+/* neon art, drawn for PlayPal */
+const NEON = {
+ match: `<svg viewBox="0 0 64 64" fill="none" stroke-width="2.6" aria-hidden="true"><rect x="14" y="6" width="36" height="52" rx="4" stroke="#5CB8FF" style="filter:drop-shadow(0 0 3px #5CB8FF)"/><path d="M14 32h36" stroke="#5CB8FF"/><circle cx="24" cy="20" r="4" stroke="#fff"/><circle cx="40" cy="20" r="4" stroke="#fff"/><circle cx="24" cy="44" r="4" stroke="#fff"/><circle cx="40" cy="44" r="5" stroke="#E3EE3A" stroke-dasharray="3 2" style="filter:drop-shadow(0 0 3px #E3EE3A)"/><path d="M40 41v6M37 44h6" stroke="#E3EE3A"/></svg>`,
+ trophy: `<svg viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 10h24v12a12 12 0 0 1-24 0z" stroke="#FFD21F" style="filter:drop-shadow(0 0 4px #FFD21F)"/><path d="M20 14h-8c0 7 4 11 9 11M44 14h8c0 7-4 11-9 11" stroke="#FFD21F"/><path d="M32 34v8M24 52h16l-2-8H26z" stroke="#FF5FA2" style="filter:drop-shadow(0 0 3px #FF5FA2)"/><circle cx="32" cy="20" r="3" fill="#E3EE3A" stroke="none"/></svg>`,
+ book: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><g stroke="#5CB8FF" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #5CB8FF)"><rect x="10" y="14" width="40" height="36" rx="3"/><path d="M10 32h40M30 14v6M30 44v6"/></g><circle cx="44" cy="20" r="9" fill="#0B0F0D" stroke="#E3EE3A" stroke-width="2.6" style="filter:drop-shadow(0 0 3px #E3EE3A)"/><path d="M44 15v5l3 2" stroke="#E3EE3A" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ post: `<svg viewBox="0 0 64 64" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="12" width="44" height="40" rx="6" stroke="#5CB8FF" style="filter:drop-shadow(0 0 3px #5CB8FF)"/><path d="M20 26h24M20 36h14" stroke="#fff"/><path d="M46 40l6 6" stroke="#E3EE3A"/></svg>`,
+ group: `<svg viewBox="0 0 64 64" fill="none" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="8" stroke="#FFD21F" style="filter:drop-shadow(0 0 3px #FFD21F)"/><circle cx="42" cy="26" r="6" stroke="#5CB8FF"/><path d="M10 50c0-8 6-14 14-14s14 6 14 14M38 38c8 0 14 5 14 12" stroke="#fff"/></svg>`,
+ photo: `<svg viewBox="0 0 64 64" fill="none" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="14" width="48" height="38" rx="6" stroke="#5CB8FF" style="filter:drop-shadow(0 0 3px #5CB8FF)"/><circle cx="24" cy="28" r="5" stroke="#E3EE3A"/><path d="M8 46l14-12 10 8 8-6 16 12" stroke="#fff"/></svg>`,
+ score: `<svg viewBox="0 0 64 64" fill="none" stroke-width="3" aria-hidden="true"><rect x="6" y="16" width="52" height="32" rx="5" stroke="#E3EE3A" style="filter:drop-shadow(0 0 3px #E3EE3A)"/><path d="M32 16v32" stroke="#E3EE3A"/><path d="M17 26h6l-6 12h6M41 26h6v12" stroke="#fff"/></svg>`,
+ pin: `<svg viewBox="0 0 64 64" fill="none" stroke-width="3" aria-hidden="true"><path d="M32 56s-16-15-16-28a16 16 0 0 1 32 0c0 13-16 28-16 28z" stroke="#FF5FA2" style="filter:drop-shadow(0 0 3px #FF5FA2)"/><circle cx="32" cy="28" r="6" stroke="#fff"/></svg>`,
+ plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`};
+IC.com = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.6c3 .2 6.5 1.7 6.5 5.4"/></svg>`;
+
+/* ---------- shared bits ---------- */
+const COM_V = ["community", "npost", "ngroup", "group"];
+const kHead = (kick, title, ctr, back) => `<div class="top kh">${back ? `<button class="kh-bk" data-go="${back}" aria-label="Back">${IC.back}</button>` : ""}<div class="kh-t"><small>${esc(kick)}</small><h1>${esc(title)}</h1></div>${ctr ? `<span class="kh-ctr" dir="auto">● ${esc(ctr)}</span>` : ""}</div>`;
+const tierCol = lv => (TIER[lvCat(lv)] || [])[1] || "#3A4741";
+const cAv = (p, sz) => `<span class="cav" style="--tr:${tierCol(p && p.level)};--sz:${sz || 44}px">${avF(p && p.name, p && p.level, p && p.b, `style="width:${sz || 44}px;height:${sz || 44}px;font-size:${Math.round((sz || 44) * .34)}px;margin:0"`)}</span>`;
+const first = n => String(n || "").trim().split(/\s+/)[0] || "";
+const coverOf = name => { const c = (S.clubs || []).find(x => x.name === name); return c ? clubCover(c) : ""; };
+const comShareLink = () => location.origin + location.pathname.replace(/[^/]*$/, "") + (S.user ? "?ref=" + S.user.id : "") + "#community";
+async function comInvite(){ const txt = t("ctMsg") + " " + comShareLink();
+  try { if (navigator.share){ await navigator.share({title: "PlayPal", text: txt}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); }
+const canContacts = () => { try { return "contacts" in navigator && "ContactsManager" in window; } catch (e) { return false; } };
+const contactIds = () => { try { return JSON.parse(ls.get("pl-cids") || "[]"); } catch (e) { return []; } };
+function shrinkPhoto(file, max){ return new Promise((ok, bad) => { const fr = new FileReader(); fr.onerror = bad;
+  fr.onload = () => { const im = new Image(); im.onerror = bad; im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    let q = .8, u = c.toDataURL("image/jpeg", q); while (u.length > 420000 && q > .4){ q -= .1; u = c.toDataURL("image/jpeg", q); } u.length > 590000 ? bad(new Error("big")) : ok(u); }; im.src = fr.result; };
+  fr.readAsDataURL(file); }); }
+
+/* ---------- tabs ---------- */
+const NAV_OF = v => COM_V.includes(v) ? "community" : ["me", "profile", "rewards", "wallet", "inbox", "settings", "level"].includes(v) ? "me" : "home";
+function nav3(cur){ cur = NAV_OF(cur === "clubs" || cur === "matches" || cur === "events" ? "home" : cur); const pop = S._navLast !== cur; S._navLast = cur;
+  return `<nav class="tabs tabs3${pop ? " pop" : ""}" aria-label="Main">${[["home", IC.home, "home"], ["community", IC.com, "tCom"], ["me", IC.me, "tProfile"]].map(([v, i, k]) => `<button data-go="${v}"${cur === v ? ' aria-current="page"' : ""}>${i}${t(k)}${v === "community" && S.comUnread ? `<span class="nav-dot"></span>` : ""}</button>`).join("")}</nav>`; }
+
+/* ---------- Home ---------- */
+function hNeon(){ return `<div class="hneon"><button class="hn" data-go="matches">${NEON.match}<span>${t("hFind")}</span></button><button class="hn mid" data-go="events">${NEON.trophy}<span>${t("hComp")}</span></button><button class="hn" data-hbook>${NEON.book}<span>${t("hBook")}</span></button></div>`; }
+function hPass(){ const P = S.pass; if (!S.user || !P || !P.season) return "";
+  const L = P.levels || [], lv = +P.lvl || 0, nxt = L.find(l => l.lvl === lv + 1), span = P.next ? P.next - P.cur : 1, inLv = P.next ? +P.xp - P.cur : span, pct = Math.max(0, Math.min(100, inLv / span * 100));
+  const dd = Math.max(0, Math.floor((new Date(P.season.ends_at) - Date.now()) / 864e5));
+  return `<div class="hd2"><h2>${t("hPassT")}</h2><button class="lnk" data-hpass="pass">${t("hOpen")}</button></div>
+  <div class="hpass"><div class="hp-lv"><small>${t("ppLevel")}</small><b>${String(lv).padStart(2, "0")}</b></div>
+   <div class="hp-in"><span class="hp-k">${esc(tf("hPassK", {s: P.season.id, d: dd}))}</span><div class="hp-n"><span>${nxt ? esc(tf("hNext", {r: ppLbl(nxt)})) : t("hMax")}</span><b dir="ltr">${P.next ? `${ptFmt(inLv)} / ${ptFmt(span)} XP` : ptFmt(P.xp) + " XP"}</b></div><div class="hp-bar"><i style="width:${pct}%"></i></div></div>
+   <div class="hp-bt"><button class="a" data-hpass="pass">🎟️ ${t("ppTab")}</button><button class="b" data-hpass="spend">${coin()} ${t("hSpend")} · ${ptFmt(ptBal())}</button></div></div>`; }
+function hSug(){ if (!S.user) return ""; const hid = (() => { try { return JSON.parse(ls.get("pl-sugx") || "[]"); } catch (e) { return []; } })(), cids = contactIds();
+  const list = (S.sug || []).filter(p => !hid.includes(p.id)).slice(0, 10); if (!list.length) return "";
+  const why = p => cids.includes(p.id) ? t("whyContact") : p.why === "played" ? (+p.n > 1 ? tf("whyPlayedN", {n: p.n}) : t("whyPlayed")) : (() => { const c = (S.clubs || []).find(x => S.profile && x.id === S.profile.home_club); return c ? tf("whyLevel", {c: c.name}) : t("whyLevel2"); })();
+  return `<div class="hd2"><h2>${t("hSug")}</h2></div><div class="hsug">${list.map(p => `<div class="hs"><button class="hs-x" data-sugx="${p.id}" aria-label="Hide">×</button><button class="hs-p" data-profile="${p.id}">${cAv(p, 52)}${p.level != null ? `<span class="hs-lv">${lvl2(p.level)}</span>` : ""}<b>${esc(first(p.name))} ${esc((String(p.name || "").split(/\s+/)[1] || "").slice(0, 1))}${String(p.name || "").split(/\s+/)[1] ? "." : ""}</b><small>${esc(why(p))}</small></button>${(S.frIds || []).includes(p.id) ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>`; }
+function hNews(){ let all = []; try { all = wnItems(); const big = wnBig(); if (big) all.unshift({at: Date.now(), bd: big.st === "live" ? "🔴" : "📝", t: esc(big.name.split(" · ").slice(-1)[0]) + (big.prize ? " · " + esc(big.prize.replace(/^prize pool\s*/i, "")) : ""), sub: esc(big.club || ""), href: `t.html?${encodeURIComponent(big.slug)}${big.st === "open" ? "#signup" : ""}`, club: null, cname: big.club}); } catch (e) {}
+  (S.clubs || []).filter(c => c.soon).forEach(c => all.splice(1, 0, {at: Date.now(), k: "nkNew", t: esc(c.name), sub: tf("nNewS", {n: S.courts.filter(x => x.club_id === c.id).length, a: c.area || c.city || ""}), clubId: c.id, cover: clubCover(c)}));
+  if (S.passInfo && S.passInfo.double_weekend) all.splice(2, 0, {at: Date.now(), k: "nkX2", t: t("nX2"), sub: t("nX2s"), x2: 1, go: "rewards"});
+  const K = {"📝": "nkSign", "🔴": "nkLive", "🏆": "nkTom", "🎲": "nkDraw", "🔥": "nkDeal", "📣": "nkClub", "🏅": "nkUp"}, KC = {nkSign: "#E3EE3A", nkLive: "#FF6B6B", nkTom: "#6CC8FF", nkDraw: "#FF6B6B", nkDeal: "#FF8A45", nkClub: "#6CC8FF", nkUp: "#E8C96A", nkChamp: "#B28EFF", nkHit: "#FF8A45", nkLeague: "#B28EFF", nkNew: "#E2B35E", nkX2: "#FF8A45"};
+  const list = all.slice(0, 5); if (!list.length) return "";
+  const cov = x => x.cover || (x.cname && coverOf(x.cname)) || (() => { const lg = x.logo || x.logoA; const c = lg && (S.clubs || []).find(c => clubSkin(c).logo === lg); return c ? clubCover(c) : ""; })();
+  const row = x => { const k = x.k || (x.ic === "👑" ? "nkChamp" : x.ic === "💥" ? "nkHit" : x.go === "season" || x.ic === "🏆" && x.bd === "📝" ? "nkLeague" : K[x.bd] || "nkClub");
+    const attr = x.href ? `href="${x.href}"` : x.deal ? `data-dealclub="${x.deal}"` : x.clubId ? `data-club="${x.clubId}"` : x.club ? `data-club="${x.club}"` : x.prof ? `data-profile="${x.prof}"` : x.go ? `data-go="${x.go}"` : "", tag = x.href ? "a" : "button", c = cov(x);
+    return `<${tag} class="hn-r" ${attr}>${x.x2 ? `<span class="hn-th led">2× XP</span>` : c ? `<img class="hn-th" src="${esc(c)}" alt="" loading="lazy">` : `<span class="hn-th led">${x.ic || x.bd || "•"}</span>`}<span class="hn-tx"><span class="hn-k" style="--c:${KC[k] || "#A7B5AE"}">${t(k)}</span><b>${x.t}</b><small>${x.sub || ""}</small></span></${tag}>`; };
+  return `<div class="hd2"><h2>${t("hNews")}</h2>${all.length > 5 ? `<button class="lnk" data-go="feed">${t("hSeeAll")}</button>` : ""}</div><div class="hnews">${list.map(row).join("")}</div>`; }
+V.home = () => { const name = S.profile && S.profile.full_name ? first(S.profile.full_name) : "";
+ return `<main class="h3">
+  <div class="top hm-top"><div class="hm-id"><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><div class="hello">${S.user ? `${t("hi")} ${esc(name)}` : t("guest")}</div></div>
+   <div class="row">${ptPill()}${bell()}${S.user ? "" : `<button class="pill" data-lang>${lang === "en" ? "عربي" : "EN"}</button><button class="pill" data-go="auth">${t("signin")}</button>`}</div></div>
+  ${homeInstall()}
+  ${(HOME_TOP.html = smartCard())}
+  ${ptClaimBar()}
+  ${hNeon()}
+  ${hPass()}
+  ${hSug()}
+  ${hNews()}
+ </main>${nav("home")}`; };
+
+/* ---------- Find a Match: post-a-match club picker ---------- */
+function pmPickSheet(){ const keep = [S.pmPick, S.city]; S.pmPick = true; S.city = ""; let html = "";
+  try { const tp = document.createElement("template"); tp.innerHTML = V.clubs(); html = [...tp.content.querySelectorAll(".cpop")].map(e => e.outerHTML).join(""); } catch (e) {}
+  [S.pmPick, S.city] = keep;
+  return `<div class="pk-hd"><b>${t("pkWhere")}</b><span>${t("pkWhereS")}</span></div><div class="pk-list">${html}</div>`; }
+function fmDots(){ const l = document.querySelector("main.fm .g4-list"), d = document.querySelector("main.fm .fm-dots"); if (!l || !d) return;
+  const w = (l.firstElementChild && l.firstElementChild.getBoundingClientRect().width + 16) || 1, i = Math.round(Math.abs(l.scrollLeft) / w);
+  [...d.children].forEach((x, k) => x.classList.toggle("on", k === i)); }
+document.addEventListener("scroll", e => { if (e.target && e.target.classList && e.target.classList.contains("g4-list")) fmDots(); }, true);
+
+/* ---------- Community data ---------- */
+async function comLoad(v){ if (!S.user) return; S.com = S.com || {tab: "feed"};
+  const jobs = [];
+  if (v === "community"){ jobs.push(sb.rpc("community_stats").then(r => { if (!r.error) S.com.stats = r.data; }).catch(() => {}));
+    if (S.com.tab === "groups") jobs.push(comGroups()); else jobs.push(comFeed());
+    jobs.push(sb.rpc("my_friends").then(r => { if (!r.error){ S.com.friends = r.data || []; S.frIds = S.com.friends.map(x => x.id); } }).catch(() => {})); }
+  if (v === "npost" || v === "ngroup"){ if (S.partners == null) jobs.push(sb.rpc("my_partners").then(r => { S.partners = r.error ? [] : r.data || []; }).catch(() => { S.partners = []; }));
+    if (!S.com.friends) jobs.push(sb.rpc("my_friends").then(r => { if (!r.error){ S.com.friends = r.data || []; S.frIds = S.com.friends.map(x => x.id); } }).catch(() => {}));
+    if (v === "npost" && !S.com.groups) jobs.push(comGroups()); }
+  if (v === "group" && S.grpId) jobs.push(grpLoad(true));
+  await Promise.all(jobs); }
+async function comFeed(more){ const before = more && S.com.feed && S.com.feed.length ? S.com.feed[S.com.feed.length - 1].at : null;
+  try { const r = await sb.rpc("feed_list", {p_before: before}); if (r.error) throw r.error; const list = r.data || [];
+    S.com.feed = more ? (S.com.feed || []).concat(list) : list; S.com.more = list.length === 20; S.com.err = null; } catch (e) { S.com.err = errMsg(e); if (!more) S.com.feed = S.com.feed || []; } }
+async function comGroups(){ try { const r = await sb.rpc("group_list"); if (!r.error){ S.com.groups = r.data; S.comUnread = (r.data.mine || []).some(g => +g.unread > 0); } } catch (e) {} }
+async function homeSug(){ if (!S.user) return;
+  try { let r = await sb.rpc("suggest_players"); if (r.error){ const p = await sb.rpc("my_partners"); S.sug = (p.data || []).map(x => Object.assign({why: "played"}, x)); } else S.sug = r.data || []; } catch (e) {}
+  try { const f = await sb.rpc("my_friends"); if (!f.error) S.frIds = (f.data || []).map(x => x.id); } catch (e) {} }
+
+/* ---------- Community: feed ---------- */
+function sbHtml(sc){ if (!sc) return ""; const A = (sc.a || []).map(p => esc(first(p.name))).join(" · "), B = (sc.b || []).map(p => esc(first(p.name))).join(" · "), w = +sc.winner;
+  return `<div class="cm-sb"><div class="tm${w === 0 ? " w" : ""}">${A}${w === 0 ? `<em>${t("won")}</em>` : ""}</div><div class="sets" dir="ltr">${(sc.sets || []).map(s => `<span>${s[0]}-${s[1]}</span>`).join("")}</div><div class="tm r${w === 1 ? " w" : ""}">${B}${w === 1 ? `<em>${t("won")}</em>` : ""}</div></div>`; }
+function needHtml(n){ if (!n) return ""; const lv = n.lmin != null ? ` · ${lvl2(n.lmin)}–${lvl2(n.lmax)}` : "";
+  return `<button class="cm-need" data-match="${n.id}"><span>${esc(n.club || "")} · ${esc(fmtDay(new Date(n.at)))} ${esc(fmtTime(new Date(n.at)))}${lv} · ${n.over ? t("pOver") : +n.open ? (+n.open === 1 ? t("pSpots") : tf("pSpotsN", {n: n.open})) : t("pFull")}</span>${!n.over && +n.open ? `<em>${t("pJoin")}</em>` : ""}</button>`; }
+function postCard(p){ const a = p.author || {}, tags = (p.tags || []);
+  return `<article class="cm-post" data-pid="${p.id}"><div class="cm-u"><button class="cm-who" data-profile="${a.id}">${cAv(a, 40)}<span><b>${esc(a.name || "")}</b><small>${[p.club, p.group ? tf("pIn", {g: p.group}) : "", ago(p.at)].filter(Boolean).map(esc).join(" · ")}</small></span></button>${p.mine ? `<button class="cm-more" data-pdel="${p.id}" aria-label="${t("pDel")}">⋯</button>` : ""}</div>
+   ${p.body ? `<p class="cm-txt" dir="auto">${esc(p.body)}</p>` : ""}${p.photo ? `<img class="cm-ph" src="${p.photo}" alt="" loading="lazy">` : ""}${sbHtml(p.score)}${needHtml(p.need)}
+   ${tags.length ? `<div class="cm-tags">${t("pWith")} ${tags.map(x => `<button data-profile="${x.id}">@${esc(first(x.name))}</button>`).join(" ")}</div>` : ""}
+   <div class="cm-ac"><button data-plike="${p.id}" class="${p.liked ? "on" : ""}">${p.liked ? "♥" : "♡"} ${+p.likes || ""}</button><button data-pcm="${p.id}">${t("pCm")} ${+p.comments || ""}</button><button data-pshare="${p.id}">${t("pShare")}</button></div></article>`; }
+function ctBar(){ if (ls.get("pl-ctdone") === "1") return ""; const ok = canContacts();
+  const f = (S.com && S.com.friends || []).slice(0, 3);
+  return `<div class="cm-ct"><span class="faces">${f.length ? f.map(p => `<i>${esc(initials(p.name))}</i>`).join("") : "<i>+</i><i>+</i><i>+</i>"}</span><span class="tx"><b>${t(ok ? "ctFind" : "ctInv")}</b><small>${t(ok ? "ctFindS" : "ctInvS")}</small></span><button class="go" ${ok ? "data-ctallow" : "data-ctinv"}>${t(ok ? "ctAllow" : "ctInv")}</button><button class="x" data-ctx aria-label="Hide">×</button></div>`; }
+function cmFeedTab(){ const C = S.com || {}, list = C.feed;
+  if (list == null) return `<div class="card note">…</div>`;
+  return `${ctBar()}${list.length ? list.map(postCard).join("") : `<div class="card note cm-empty">${C.err ? esc(C.err) : t("pEmpty")}<button class="b3s" data-npnew>${t("npT")}</button></div>`}${C.more ? `<button class="ghost wide" data-fmore>${t("pMore")}</button>` : ""}`; }
+function grpCover(g){ return g.photo || coverOf(g.club) || ""; }
+function cmGroupsTab(){ const C = S.com || {}, G = C.groups || {}, fr = C.friends || [];
+  const gRow = g => `<button class="cm-gr" data-grp="${g.id}">${grpCover(g) ? `<img src="${esc(grpCover(g))}" alt="" loading="lazy">` : `<span class="noimg">${courtsArt()}</span>`}<span class="m"><b>${esc(g.name)}</b><small>${esc([tf("gPlayers", {n: g.n}), g.club].filter(Boolean).join(" · "))}</small>${g.pending ? `<small class="wait">${t("gWait")}</small>` : g.faces ? `<span class="fc">${g.faces.map(p => `<i style="--t:${tierCol(p.level)}"></i>`).join("")}</span>` : ""}</span>${+g.unread ? `<span class="n">${g.unread}</span>` : ""}</button>`;
+  return `<div class="hd2"><h2>${t("gFriends")}</h2><button class="lnk" data-ctinv>${t("gInvite")}</button></div>
+   ${fr.length ? `<div class="cm-fr">${fr.map(p => `<button data-profile="${p.id}">${cAv(p, 54)}<b>${esc(first(p.name))}</b></button>`).join("")}</div>` : `<div class="card note">${t("noFriends")}</div>`}
+   ${ctBar()}
+   <div class="hd2"><h2>${t("gMine")}</h2></div>
+   ${(G.mine || []).length ? G.mine.map(gRow).join("") : `<div class="card note cm-empty">${t("gNone")}<button class="b3s" data-ngnew>${t("ngT")}</button></div>`}
+   ${(G.open || []).length ? `<div class="hd2"><h2>${t("gJoinT")}</h2></div>${G.open.map(g => `<div class="cm-gr"><button class="cm-grb" data-grp="${g.id}">${grpCover(g) ? `<img src="${esc(grpCover(g))}" alt="" loading="lazy">` : `<span class="noimg">${courtsArt()}</span>`}<span class="m"><b>${esc(g.name)}</b><small>${esc([tf("gPlayers", {n: g.n}), g.club].filter(Boolean).join(" · "))}</small></span></button><button class="cm-join" data-gjoin="${g.id}">${t(g.mode === "open" ? "gJoinBtn" : "gAskBtn")}</button></div>`).join("")}` : ""}`; }
+V.community = () => { if (!S.user) return V.auth(); S.com = S.com || {tab: "feed"}; const tab = S.com.tab || "feed", st = S.com.stats;
+ return `<main class="cm">${kHead(t("khCom"), t("tCom"), st ? tf("ctToday", {n: st.today}) : "")}
+  <div class="seg popA cm-seg"><button data-comtab="feed" aria-pressed="${tab === "feed"}">${t("cmFeed")}</button><button data-comtab="groups" aria-pressed="${tab === "groups"}">${t("cmGroups")}</button></div>
+  ${tab === "groups" ? cmGroupsTab() : cmFeedTab()}
+ </main><button class="cm-fab" data-comfab aria-label="${t("fabPost")}">${NEON.plus}</button>${nav("community")}`; };
+
+/* ---------- New post ---------- */
+const npNew = () => ({body: "", photo: null, score: null, need: null, club: null, aud: "all", group: null, tags: []});
+V.npost = () => { if (!S.user) return V.auth(); const N = S.np || (S.np = npNew()), me = {name: S.profile && S.profile.full_name, level: myLevel(), b: S.mySoc && S.mySoc.b};
+ const g = N.group && ((S.com.groups || {}).mine || []).find(x => x.id === N.group), aud = N.aud === "friends" ? "👥 " + t("npFr") : g ? "🔒 " + esc(g.name) : "🌍 " + t("npAll"), cl = N.club && S.clubs.find(c => c.id === N.club);
+ const att = (k, ic, l) => `<button class="${N[k] ? "on" : ""}" ${k === "photo" ? `data-npphoto` : `data-npatt="${k}"`}><i>${ic}</i>${l}</button>`;
+ return `<main class="np"><div class="np-h"><button class="np-x" data-go="community" aria-label="Close">✕</button><b>${t("npT")}</b><button class="np-go" data-npgo${N.busy ? " disabled" : ""}>${t("npGo")}</button></div>
+  <div class="np-me">${cAv(me, 44)}<div><b>${esc(me.name || "")}</b><button class="np-aud" data-npatt="aud">${aud} ▾</button></div></div>
+  <textarea id="np-body" class="np-t" rows="3" maxlength="1000" placeholder="${t("npPh")}" dir="auto">${esc(N.body)}</textarea>
+  ${N.photo ? `<div class="np-prev"><img class="cm-ph" src="${N.photo}" alt=""><button class="np-rm" data-nprm="photo">${t("npRm")}</button></div>` : ""}
+  ${N.score ? `<div class="np-prev">${sbHtml(N.score.score)}<div class="np-meta"><span>${esc([N.score.club, fmtDay(new Date(N.score.at))].filter(Boolean).join(" · "))}</span><button class="np-rm" data-nprm="score">${t("npRm")}</button></div></div>` : ""}
+  ${N.need ? `<div class="np-prev">${needHtml(N.need)}<div class="np-meta"><span></span><button class="np-rm" data-nprm="need">${t("npRm")}</button></div></div>` : ""}
+  ${cl ? `<div class="np-prev np-club"><img src="${esc(clubCover(cl))}" alt=""><b>${esc(cl.name)}</b><button class="np-rm" data-nprm="club">${t("npRm")}</button></div>` : ""}
+  <span class="np-k">${t("npAdd")}</span>
+  <div class="np-att">${att("photo", NEON.photo, t("npPhoto"))}${att("score", NEON.score, t("npScore"))}${att("need", NEON.match, t("npNeed"))}${att("club", NEON.pin, t("npClub"))}</div>
+  <input id="np-file" type="file" accept="image/*" hidden>
+  <span class="np-k">${t("npTags")}</span>
+  <div class="np-tags">${N.tags.map(p => `<button class="on" data-nptag="${p.id}">@${esc(first(p.name))} ✕</button>`).join("")}<button data-npatt="tag">${t("npTagAdd")}</button></div>
+ </main>`; };
+function npSheet(kind){ const N = S.np || {}, sh = S.share || {};
+  if (kind === "score"){ const L = sh.scores; return `<div class="pk-hd"><b>${t("npPick")}</b><span>${t("npRecent")}</span></div>${L == null ? `<div class="note">…</div>` : L.length ? `<div class="np-ml">${L.map(m => `<button class="np-m${N.score && N.score.id === m.id ? " on" : ""}" data-npscore="${m.id}">${coverOf(m.club) ? `<img src="${esc(coverOf(m.club))}" alt="">` : ""}<span><b>${esc(m.club || "")} · ${esc(fmtDay(new Date(m.at)))}</b><small dir="ltr">${(m.score && m.score.sets || []).map(s => s.join("-")).join(" · ")} · ${m.won ? t("won") : "–"}</small></span><i class="ck">${N.score && N.score.id === m.id ? "✓" : ""}</i></button>`).join("")}</div>` : `<div class="card note">${t("npNoScore")}</div>`}`; }
+  if (kind === "need"){ const L = sh.hosted; return `<div class="pk-hd"><b>${t("npNeed")}</b><span>${t("npHosted")}</span></div>${L == null ? `<div class="note">…</div>` : L.length ? `<div class="np-ml">${L.map(m => `<button class="np-m" data-npneed="${m.id}">${coverOf(m.club) ? `<img src="${esc(coverOf(m.club))}" alt="">` : ""}<span><b>${esc(m.club || "")} · ${esc(fmtDay(new Date(m.at)))} ${esc(fmtTime(new Date(m.at)))}</b><small>${+m.open === 1 ? t("pSpots") : tf("pSpotsN", {n: m.open})}</small></span></button>`).join("")}</div>` : `<div class="card note">${t("npNoHost")}</div><button class="b3s" data-pmpick>${t("fmPost")}</button>`}`; }
+  if (kind === "club") return `<div class="pk-hd"><b>${t("npClub")}</b></div><div class="np-ml">${S.clubs.map(c => `<button class="np-m${N.club === c.id ? " on" : ""}" data-npclub="${c.id}">${clubCover(c) ? `<img src="${esc(clubCover(c))}" alt="">` : ""}<span><b>${esc(c.name)}</b><small>${esc([c.area, c.city].filter(Boolean).join(", "))}</small></span></button>`).join("")}</div>`;
+  if (kind === "aud"){ const gs = ((S.com.groups || {}).mine || []).filter(g => !g.pending), r = on => `<i class="rd${on ? " on" : ""}"></i>`;
+    return `<div class="pk-hd"><b>${t("npAud")}</b></div><div class="np-ml">
+     <button class="np-o" data-npaud="all"><i class="gi">${NEON.group}</i><span><b>${t("npAll")}</b><small>${t("npAllS")}</small></span>${r(N.aud === "all")}</button>
+     <button class="np-o" data-npaud="friends"><i class="gi">${NEON.pin}</i><span><b>${t("npFr")}</b><small>${t("npFrS")}</small></span>${r(N.aud === "friends")}</button>
+     ${gs.map(g => `<button class="np-o" data-npaud="g:${g.id}">${grpCover(g) ? `<img src="${esc(grpCover(g))}" alt="">` : `<i class="gi">${NEON.group}</i>`}<span><b>${esc(g.name)}</b><small>${tf("npGrpS", {n: g.n})}</small></span>${r(N.group === g.id)}</button>`).join("")}</div>`; }
+  if (kind === "tag") return pplSheet(t("npTagT"), (N.tags || []).map(x => x.id), "data-nptag");
+  return ""; }
+function pplSheet(title, chosen, attr){ const seen = new Set(), rows = [], add = (p, why) => { if (!p || !p.id || seen.has(p.id) || (S.user && p.id === S.user.id)) return; seen.add(p.id); rows.push({p, why}); };
+  (S.pplRes || []).forEach(p => add({id: p.id, name: p.name, level: p.level}, ""));
+  (S.partners || []).forEach(p => add(p, +p.n === 1 ? t("ngTogether1") : tf("ngTogether", {n: p.n})));
+  ((S.com && S.com.friends) || []).forEach(p => add(p, t("gFriends")));
+  (S.ctList || []).forEach(p => add(p, t("whyContact")));
+  return `<div class="pk-hd"><b>${title}</b></div><form id="ppl-f" class="np-srch"><input id="ppl-q" placeholder="${t("npSearch")}" value="${esc(S.pplQ || "")}" autocomplete="off"><button>⌕</button></form>
+   <div class="np-ml">${rows.map(({p, why}) => `<button class="np-p" ${attr}="${p.id}" data-pname="${esc(p.name || "")}">${cAv(p, 40)}<span><b>${esc(p.name || "")}</b><small>${esc([p.level != null ? lvl2(p.level) : "", why].filter(Boolean).join(" · "))}</small></span><i class="ck${chosen.includes(p.id) ? " on" : ""}">${chosen.includes(p.id) ? "✓" : ""}</i></button>`).join("") || `<div class="note">${t("noFriends")}</div>`}</div>`; }
+
+/* ---------- New group ---------- */
+V.ngroup = () => { if (!S.user) return V.auth(); const G = S.ng || (S.ng = {step: 1, name: "", club: (S.profile && S.profile.home_club) || null, photo: null, mode: "invite", lv: "any", members: []});
+ const cl = G.club && S.clubs.find(c => c.id === G.club), L = myLevel(), r = x => Math.round(x * 2) / 2, lvs = L != null ? [["any", t("ngAny")], [`${r(L - .5)}-${r(L + .5)}`, `${r(L - .5).toFixed(1)} – ${r(L + .5).toFixed(1)}`], [`${r(L)}-${r(L + 1)}`, `${r(L).toFixed(1)} – ${r(L + 1).toFixed(1)}`]] : [["any", t("ngAny")]];
+ if (G.step === 2) return `<main class="np"><div class="np-h"><button class="np-x" data-ngstep="1" aria-label="Back">${IC.back}</button><b>${t("ngAddT")}</b><button class="np-go" data-nggo${G.busy ? " disabled" : ""}>${t("ngCreate")}</button></div>
+   ${G.members.length ? `<div class="ng-ch">${G.members.map(p => `<button data-ngpick="${p.id}">${cAv(p, 44)}<em>✕</em><span>${esc(first(p.name))}</span></button>`).join("")}</div>` : ""}
+   ${pplSheet("", G.members.map(x => x.id), "data-ngpick").replace(/<div class="pk-hd">.*?<\/div>/, "")}
+   <button class="np-p ng-link" data-ctinv>${cAv({name: "+"}, 40)}<span><b>${t("ngLink")}</b><small>${t("ngLinkS")}</small></span></button>
+  </main>`;
+ return `<main class="np"><div class="np-h"><button class="np-x" data-go="community" aria-label="Close">✕</button><b>${t("ngT")}</b><button class="np-go" data-ngstep="2">${t("ngNext")}</button></div>
+  <label class="ng-cov">${G.photo || (cl && clubCover(cl)) ? `<img src="${esc(G.photo || clubCover(cl))}" alt="">` : courtsArt()}<span>${t("ngPic")}</span><input id="ng-file" type="file" accept="image/*" hidden></label>
+  <label class="ng-fld"><small>${t("ngName")}</small><input id="ng-name" maxlength="40" value="${esc(G.name)}" placeholder="${t("ngNamePh")}" autocomplete="off" dir="auto"></label>
+  <span class="np-k">${t("ngClub")}</span>
+  <div class="ng-clubs">${S.clubs.map(c => `<button class="${G.club === c.id ? "on" : ""}" data-ngclub="${c.id}">${clubCover(c) ? `<img src="${esc(clubCover(c))}" alt="">` : ""}<span>${esc(c.name)}</span></button>`).join("")}</div>
+  <span class="np-k">${t("ngJoin")}</span>
+  <div class="np-chips">${[["invite", "ngInv"], ["ask", "ngAsk"], ["open", "ngOpen"]].map(([k, l]) => `<button class="${G.mode === k ? "on" : ""}" data-ngmode="${k}">${t(l)}</button>`).join("")}</div>
+  <span class="np-k">${t("ngLv")}</span>
+  <div class="np-chips">${lvs.map(([k, l]) => `<button class="${G.lv === k ? "on" : ""}" data-nglv="${k}" dir="ltr">${l}</button>`).join("")}</div>
+ </main>`; };
+
+/* ---------- Group page ---------- */
+async function grpLoad(full){ const id = S.grpId; if (!id) return;
+  const after = !full && S.grp && S.grp.id === id && S.grp.msgs && S.grp.msgs.length ? S.grp.msgs[S.grp.msgs.length - 1].id : 0;
+  try { const r = await sb.rpc("group_get", {p_group: id, p_after: after}); if (r.error) throw r.error;
+    if (after){ const add = (r.data.msgs || []).filter(m => !S.grp.msgs.some(x => x.id === m.id)); Object.assign(S.grp, r.data, {msgs: S.grp.msgs.concat(add)}); return add.length; }
+    S.grp = r.data; return 1; } catch (e) { if (full) toast(errMsg(e)); return 0; } }
+function grpMsg(m){ const u = m.user || {}, nm = esc(first(u.name));
+  if (m.sys) return `<span class="g-sys">${tf(m.sys === "created" ? "gCreated" : m.sys === "joined" ? "gJoined" : "gLeftS", {n: nm})}</span>`;
+  if (m.match){ const x = m.match; return `<button class="g-mc" data-match="${x.id}">${coverOf(x.club) ? `<img src="${esc(coverOf(x.club))}" alt="">` : ""}<span><b>${esc(x.club || "")} · ${esc(fmtDay(new Date(x.at)))} ${esc(fmtTime(new Date(x.at)))}</b><small>${tf("gHost", {n: esc(first(x.host))})} · ${x.over ? t("pOver") : +x.open ? (+x.open === 1 ? t("pSpots") : tf("pSpotsN", {n: x.open})) : t("pFull")}</small></span>${!x.over && +x.open && !x.in ? `<em>${t("pJoin")}</em>` : ""}</button>`; }
+  if (m.post) return `<div class="g-post">${postCard(m.post)}</div>`;
+  return `<div class="g-m${m.mine ? " me" : ""}">${m.mine ? "" : cAv(u, 30)}<div class="bb">${m.mine ? "" : `<small>${esc(u.name || "")}</small>`}<span dir="auto">${esc(m.body || "")}</span></div></div>`; }
+V.group = () => { if (!S.user) return V.auth(); const g = S.grp; if (!g || g.id !== S.grpId) return `<main class="grp"><div class="card note">…</div></main>${nav("community")}`;
+ const cov = g.photo || coverOf(g.club), n = (g.members || []).filter(m => m.role !== "pending").length, pend = g.owner ? (g.members || []).filter(m => m.role === "pending") : [];
+ return `<main class="grp"><div class="g-head">${cov ? `<img src="${esc(cov)}" alt="">` : courtsArt()}<span class="f"></span><button class="kh-bk g-bk" data-go="community" aria-label="Back">${IC.back}</button>${g.member ? `<button class="g-leave" data-gleave>${t("gLeave")}</button>` : ""}<div class="t"><small>${esc(g.club ? tf("gK", {c: g.club, n}) : tf("gK0", {n}))}</small><b>${esc(g.name)}</b></div></div>
+  ${g.member ? `<div class="g-act"><button class="a" data-gpost>${t("gPostM")}</button><button data-ginv>${t("gInvBtn")}</button></div>
+   ${pend.map(p => `<div class="g-pend">${cAv(p, 30)}<span>${esc(tf("gWants", {n: first(p.name)}))}</span><button data-gacc="${p.id}">${t("gAccept")}</button></div>`).join("")}
+   <div class="g-msgs" id="g-msgs">${(g.msgs || []).map(grpMsg).join("")}</div>
+   <form id="gm-f" class="g-bar"><input id="gm-in" placeholder="${t("gMsg")}" autocomplete="off" maxlength="1000" dir="auto"><button aria-label="${t("send")}">➤</button></form>`
+  : `<div class="g-faces">${(g.members || []).slice(0, 8).map(p => cAv(p, 40)).join("")}</div><div class="card note">${t("gNotIn")}</div>${g.pending ? `<div class="card note">${t("gAsked")}</div>` : g.mode !== "invite" ? `<button class="b3s wide" data-gjoin="${g.id}">${t(g.mode === "open" ? "gJoinBtn" : "gAskBtn")}</button>` : ""}`}
+ </main>${nav("community")}`; };
+let grpTimer = 0;
+function grpPoll(){ clearInterval(grpTimer); grpTimer = setInterval(async () => { if (S.view !== "group" || document.hidden || !S.grp || !S.grp.member) return;
+  const n = await grpLoad(false); if (n){ const box = document.getElementById("g-msgs"), near = box ? (window.innerHeight + window.scrollY >= document.body.scrollHeight - 160) : true; render(); if (near) grpBottom(); } }, 4000); }
+const grpBottom = () => requestAnimationFrame(() => window.scrollTo(0, document.body.scrollHeight));
+
+/* ---------- sheets ---------- */
+const COM_SHEETS = {
+ pmpick: pmPickSheet,
+ comfab: () => `<div class="cm-menu"><button data-npnew><i>${NEON.post}</i><span><b>${t("fabPost")}</b><small>${t("fabPostS")}</small></span></button><button data-ngnew><i>${NEON.group}</i><span><b>${t("fabGrp")}</b><small>${t("fabGrpS")}</small></span></button></div>`,
+ npscore: () => npSheet("score") + (S.np && S.np.score ? `<button class="b3s wide" data-shx>${t("npAddBtn")}</button>` : ""), npneed: () => npSheet("need"), npclub: () => npSheet("club"), npaud: () => npSheet("aud"),
+ nptag: () => npSheet("tag") + `<button class="b3s wide" data-shx>${t("okBtn2")}</button>`,
+ gadd: () => pplSheet(t("gAddT"), ((S.grp && S.grp.members) || []).map(m => m.id).concat(S.gAdded || []), "data-gaddu"),
+ cmts: () => { const L = S.cmts; return `<div class="pk-hd"><b>${t("cmT")}</b></div><div class="np-ml cm-cl">${L == null ? `<div class="note">…</div>` : L.length ? L.map(c => `<div class="cm-c">${cAv(c.user, 32)}<div><b>${esc((c.user || {}).name || "")}</b> <small>${esc(ago(c.at))}</small><p dir="auto">${esc(c.body)}</p></div></div>`).join("") : `<div class="note">${t("cmNone")}</div>`}</div>
+   <form id="cm-f" class="g-bar"><input id="cm-in" placeholder="${t("cmPh")}" autocomplete="off" maxlength="500" dir="auto"><button aria-label="${t("send")}">➤</button></form>`; },
+ contacts: () => { const L = S.ctList || []; return `<div class="pk-hd"><b>${L.length ? tf("ctFound", {n: L.length}) : t("ctFind")}</b></div>${L.length ? `<div class="np-ml">${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name)}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span>${(S.frIds || []).includes(p.id) || p.friend ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>` : `<div class="card note">${t("ctNone")}</div>`}<button class="b3s wide" data-ctinv>${t("ctInv")}</button>`; }};
+
+/* ---------- notifications ---------- */
+const COM_N = {friend_add: d => tf("nFriend", {n: esc(d.name || t("someone"))}), post_tag: d => tf("nTag", {n: esc(d.name || t("someone"))}), post_like: d => tf("nLike", {n: esc(d.name || t("someone"))}),
+  post_comment: d => tf("nCmt", {n: esc(d.name || t("someone"))}), group_add: d => tf("nGAdd", {n: esc(d.name || t("someone")), x: esc(d.x || "")}), group_ask: d => tf("nGAsk", {n: esc(d.name || t("someone")), x: esc(d.x || "")})};
+const nTextBase = nText; nText = n => COM_N[n.kind] ? COM_N[n.kind](n.data || {}) : nTextBase(n);
+const comLink = n => /^group_/.test(n.kind) && n.data && n.data.g ? `data-grp="${esc(n.data.g)}"` : n.kind === "friend_add" && n.data && n.data.uid ? `data-profile="${esc(n.data.uid)}"` : `data-go="community"`;
+
+/* ---------- taps ---------- */
+function npReady(){ if (!S.np) S.np = npNew(); return S.np; }
+async function loadShare(){ if (S.share) return; try { const r = await sb.rpc("my_share_matches"); S.share = r.error ? {scores: [], hosted: []} : r.data; } catch (e) { S.share = {scores: [], hosted: []}; } }
+function sheetKeep(){ const sh = document.querySelector(".sheet"), top = sh ? sh.scrollTop : 0; render(); const s2 = document.querySelector(".sheet"); if (s2) s2.scrollTop = top; }
+app.addEventListener("click", async e => {
+  const el = e.target.closest("[data-hbook],[data-hpass],[data-fadd],[data-sugx],[data-pmpick],[data-comtab],[data-comfab],[data-npnew],[data-ngnew],[data-grp],[data-gjoin],[data-plike],[data-pcm],[data-pdel],[data-pshare],[data-fmore],[data-ctallow],[data-ctinv],[data-ctx],[data-npatt],[data-npphoto],[data-npscore],[data-npneed],[data-npclub],[data-npaud],[data-nptag],[data-nprm],[data-npgo],[data-ngstep],[data-ngclub],[data-ngmode],[data-nglv],[data-ngpick],[data-nggo],[data-gpost],[data-ginv],[data-gaddu],[data-gleave],[data-gacc]");
+  if (!el) return; const d = el.dataset; e.preventDefault(); e.stopPropagation();
+  const needUser = () => { if (S.user) return true; go("auth"); toast(t("needSign")); return false; };
+  if ("hbook" in d){ S.pMode = "book"; go("clubs"); return; }
+  if (d.hpass){ S.ptTab = d.hpass; go("rewards"); return; }
+  if (d.fadd){ if (!needUser()) return; S.frIds = (S.frIds || []).concat(d.fadd); render(); try { const r = await sb.rpc("friend_add", {p_user: d.fadd}); if (r.error) throw r.error; if (S.com) S.com.friends = null; } catch (x) { S.frIds = S.frIds.filter(i => i !== d.fadd); render(); toast(errMsg(x)); } return; }
+  if (d.sugx){ let h = []; try { h = JSON.parse(ls.get("pl-sugx") || "[]"); } catch (x) {} h.push(d.sugx); ls.set("pl-sugx", JSON.stringify(h.slice(-200))); render(); return; }
+  if ("pmpick" in d){ if (!needUser()) return; S.pmGroup = null; if (!(S.profile && S.profile.level_set)){ toast(t("pmLvFirst")); go("level"); return; } S.sheet = "pmpick"; render(); return; }
+  if (d.comtab){ S.com.tab = d.comtab; render(); await comLoad("community"); if (S.view === "community") render(); return; }
+  if ("comfab" in d){ S.sheet = "comfab"; render(); return; }
+  if ("npnew" in d){ if (!needUser()) return; S.np = npNew(); S.sheet = null; go("npost"); return; }
+  if ("ngnew" in d){ if (!needUser()) return; S.ng = null; S.sheet = null; go("ngroup"); return; }
+  if (d.grp){ S.grpId = d.grp; S.sheet = null; if (S.view === "group") { await grpLoad(true); render(); grpBottom(); } else { S.grp = null; await go("group"); } return; }
+  if (d.gjoin){ if (!needUser()) return; try { const r = await sb.rpc("group_join", {p_group: d.gjoin}); if (r.error) throw r.error; toast(r.data === "pending" ? t("gAsked") : "✅"); if (r.data === "member"){ S.grpId = d.gjoin; S.grp = null; await go("group"); } else { await comGroups(); if (S.view === "group") await grpLoad(true); render(); } } catch (x) { toast(errMsg(x)); } return; }
+  if (d.plike){ const all = [].concat((S.com && S.com.feed) || [], ((S.grp && S.grp.msgs) || []).map(m => m.post).filter(Boolean)), ps = all.filter(p => p.id === d.plike);
+    ps.forEach(p => { p.liked = !p.liked; p.likes = +p.likes + (p.liked ? 1 : -1); }); render();
+    try { const r = await sb.rpc("post_like", {p_post: d.plike}); if (r.error) throw r.error; ps.forEach(p => { p.liked = r.data.liked; p.likes = r.data.likes; }); render(); } catch (x) { toast(errMsg(x)); } return; }
+  if (d.pcm){ S.cmPost = d.pcm; S.cmts = null; S.sheet = "cmts"; render(); try { const r = await sb.rpc("post_comments", {p_post: d.pcm}); S.cmts = r.error ? [] : r.data; } catch (x) { S.cmts = []; } sheetKeep(); return; }
+  if (d.pdel){ if (!confirm(t("pDel") + "?")) return; try { const r = await sb.rpc("post_delete", {p_post: d.pdel}); if (r.error) throw r.error; if (S.com && S.com.feed) S.com.feed = S.com.feed.filter(p => p.id !== d.pdel); toast(t("pDelQ")); render(); } catch (x) { toast(errMsg(x)); } return; }
+  if (d.pshare){ const p = ((S.com && S.com.feed) || []).find(x => x.id === d.pshare) || {}, txt = [p.author && p.author.name, p.body, p.score ? (p.score.sets || []).map(s => s.join("-")).join(" ") : ""].filter(Boolean).join(" · ") + " · " + comShareLink();
+    try { if (navigator.share){ await navigator.share({title: "PlayPal", text: txt}); return; } } catch (x) { if (x && x.name === "AbortError") return; } window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); return; }
+  if ("fmore" in d){ await comFeed(true); render(); return; }
+  if ("ctx" in d){ ls.set("pl-ctdone", "1"); render(); return; }
+  if ("ctinv" in d){ comInvite(); return; }
+  if ("ctallow" in d){ try { const got = await navigator.contacts.select(["tel"], {multiple: true}), ph = [].concat(...got.map(c => c.tel || [])).slice(0, 300);
+      if (!ph.length) return; const r = await sb.rpc("match_contacts", {p_phones: ph}); if (r.error) throw r.error; S.ctList = r.data || [];
+      ls.set("pl-cids", JSON.stringify(S.ctList.map(p => p.id))); ls.set("pl-ctdone", "1"); S.sheet = "contacts"; render(); } catch (x) { if (x && x.name !== "AbortError" && x.name !== "InvalidStateError") toast(errMsg(x)); } return; }
+  /* new post */
+  if (d.npatt){ const N = npReady(); if (d.npatt === "score" || d.npatt === "need"){ S.sheet = "np" + d.npatt; render(); await loadShare(); sheetKeep(); return; }
+    if (d.npatt === "tag"){ S.pplQ = ""; S.pplRes = null; } S.sheet = "np" + d.npatt; render(); return; }
+  if ("npphoto" in d){ const f = document.getElementById("np-file"); if (f) f.click(); return; }
+  if (d.npscore){ const N = npReady(); N.score = ((S.share || {}).scores || []).find(m => m.id === d.npscore) || null; if (N.score && N.score.score){ const ppl = [].concat(N.score.score.a || [], N.score.score.b || []).filter(p => S.user && p.id !== S.user.id); ppl.forEach(p => { if (!N.tags.some(x => x.id === p.id)) N.tags.push({id: p.id, name: p.name}); }); }
+    sheetKeep(); return; }
+  if (d.npneed){ const N = npReady(), m = ((S.share || {}).hosted || []).find(x => x.id === d.npneed); N.need = m ? Object.assign({}, m, {over: false}) : null; S.sheet = null; render(); return; }
+  if (d.npclub){ const N = npReady(); N.club = N.club === d.npclub ? null : d.npclub; S.sheet = null; render(); return; }
+  if (d.npaud){ const N = npReady(); if (d.npaud.startsWith("g:")){ N.aud = "group"; N.group = d.npaud.slice(2); } else { N.aud = d.npaud; N.group = null; } S.sheet = null; render(); return; }
+  if (d.nptag){ const N = npReady(); if (N.tags.some(x => x.id === d.nptag)) N.tags = N.tags.filter(x => x.id !== d.nptag); else if (N.tags.length < 10) N.tags.push({id: d.nptag, name: d.pname || ""}); S.sheet ? sheetKeep() : render(); return; }
+  if (d.nprm){ const N = npReady(); N[d.nprm] = null; render(); return; }
+  if ("npgo" in d){ const N = npReady(); if (N.busy) return; const b = document.getElementById("np-body"); if (b) N.body = b.value;
+    N.busy = true; render();
+    try { const r = await sb.rpc("post_create", {p_body: N.body || "", p_photo: N.photo, p_booking: N.score ? N.score.id : null, p_need: N.need ? N.need.id : null, p_club: N.club, p_audience: N.aud, p_group: N.group, p_tags: N.tags.map(x => x.id)});
+      if (r.error) throw r.error; const grp = N.aud === "group" ? N.group : null; S.np = null; S.share = null; toast(t("npPosted"));
+      if (grp){ S.grpId = grp; S.grp = null; go("group"); } else { S.com = S.com || {}; S.com.tab = "feed"; S.com.feed = null; go("community"); } }
+    catch (x) { N.busy = false; render(); toast(errMsg(x)); } return; }
+  /* new group */
+  if (d.ngstep){ const G = S.ng; const nm = document.getElementById("ng-name"); if (nm) G.name = nm.value.trim();
+    if (d.ngstep === "2" && G.name.length < 2){ toast(t("ngNeedName")); const i = document.getElementById("ng-name"); if (i) i.focus(); return; }
+    G.step = +d.ngstep; S.pplQ = ""; S.pplRes = null; render(); window.scrollTo(0, 0); return; }
+  if (d.ngclub){ const nm = document.getElementById("ng-name"); if (nm) S.ng.name = nm.value; S.ng.club = S.ng.club === d.ngclub ? null : d.ngclub; render(); return; }
+  if (d.ngmode){ const nm = document.getElementById("ng-name"); if (nm) S.ng.name = nm.value; S.ng.mode = d.ngmode; render(); return; }
+  if (d.nglv){ const nm = document.getElementById("ng-name"); if (nm) S.ng.name = nm.value; S.ng.lv = d.nglv; render(); return; }
+  if (d.ngpick){ const G = S.ng; if (G.members.some(x => x.id === d.ngpick)) G.members = G.members.filter(x => x.id !== d.ngpick); else { const all = [].concat(S.pplRes || [], S.partners || [], (S.com && S.com.friends) || [], S.ctList || []); const p = all.find(x => x.id === d.ngpick) || {id: d.ngpick, name: d.pname}; G.members.push({id: p.id, name: p.name, level: p.level, b: p.b}); } render(); return; }
+  if ("nggo" in d){ const G = S.ng; if (G.busy) return; G.busy = true; render(); const [lo, hi] = G.lv === "any" ? [null, null] : G.lv.split("-").map(Number);
+    try { const r = await sb.rpc("group_create", {p_name: G.name, p_club: G.club, p_photo: G.photo, p_mode: G.mode, p_lmin: lo, p_lmax: hi, p_members: G.members.map(x => x.id)}); if (r.error) throw r.error;
+      S.ng = null; S.com = S.com || {}; S.com.groups = null; S.grpId = r.data; S.grp = null; go("group"); } catch (x) { G.busy = false; render(); toast(errMsg(x)); } return; }
+  /* group */
+  if ("gpost" in d){ if (!(S.profile && S.profile.level_set)){ toast(t("pmLvFirst")); go("level"); return; } S.pmGroup = S.grpId; S.sheet = "pmpick"; render(); return; }
+  if ("ginv" in d){ S.pplQ = ""; S.pplRes = null; S.gAdded = []; if (!(S.com && S.com.friends)) await comLoad("ngroup"); S.sheet = "gadd"; render(); return; }
+  if (d.gaddu){ if (((S.grp && S.grp.members) || []).some(m => m.id === d.gaddu) || (S.gAdded || []).includes(d.gaddu)) return;
+    try { const r = await sb.rpc("group_add", {p_group: S.grpId, p_users: [d.gaddu]}); if (r.error) throw r.error; S.gAdded = (S.gAdded || []).concat(d.gaddu); sheetKeep(); grpLoad(true).then(() => sheetKeep()); } catch (x) { toast(errMsg(x)); } return; }
+  if (d.gacc){ try { const r = await sb.rpc("group_add", {p_group: S.grpId, p_users: [d.gacc]}); if (r.error) throw r.error; await grpLoad(true); render(); } catch (x) { toast(errMsg(x)); } return; }
+  if ("gleave" in d){ if (!confirm(t("gLeave") + "?")) return; try { const r = await sb.rpc("group_leave", {p_group: S.grpId}); if (r.error) throw r.error; toast(t("gLeft")); S.grp = null; S.grpId = null; if (S.com) S.com.groups = null; S.com.tab = "groups"; go("community"); } catch (x) { toast(errMsg(x)); } return; }
+}, true);
+app.addEventListener("input", e => { if (e.target.id === "np-body" && S.np) S.np.body = e.target.value; if (e.target.id === "ng-name" && S.ng) S.ng.name = e.target.value; });
+app.addEventListener("change", async e => {
+  if (e.target.id === "np-file" || e.target.id === "ng-file"){ const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { const u = await shrinkPhoto(f, e.target.id === "ng-file" ? 900 : 1080); if (e.target.id === "np-file") npReady().photo = u; else { const nm = document.getElementById("ng-name"); if (nm) S.ng.name = nm.value; S.ng.photo = u; } render(); } catch (x) { toast(t("npBig")); } } });
+app.addEventListener("submit", async e => {
+  if (e.target.id === "ppl-f"){ e.preventDefault(); const q = (document.getElementById("ppl-q") || {}).value || ""; S.pplQ = q;
+    try { const r = await sb.rpc("search_players", {p_q: q}); S.pplRes = r.error ? [] : r.data || []; } catch (x) { S.pplRes = []; } S.sheet ? sheetKeep() : render(); return; }
+  if (e.target.id === "gm-f"){ e.preventDefault(); const i = document.getElementById("gm-in"), v = (i && i.value || "").trim(); if (!v) return; i.value = "";
+    try { const r = await sb.rpc("group_send", {p_group: S.grpId, p_body: v}); if (r.error) throw r.error; await grpLoad(false); render(); grpBottom(); const j = document.getElementById("gm-in"); if (j) j.focus(); } catch (x) { i.value = v; toast(errMsg(x)); } return; }
+  if (e.target.id === "cm-f"){ e.preventDefault(); const i = document.getElementById("cm-in"), v = (i && i.value || "").trim(); if (!v) return;
+    try { const r = await sb.rpc("post_comment", {p_post: S.cmPost, p_body: v}); if (r.error) throw r.error; const c = await sb.rpc("post_comments", {p_post: S.cmPost}); S.cmts = c.data || [];
+      const p = [].concat((S.com && S.com.feed) || [], ((S.grp && S.grp.msgs) || []).map(m => m.post).filter(Boolean)).filter(x => x.id === S.cmPost); p.forEach(x => x.comments = S.cmts.length); sheetKeep(); const s = document.querySelector(".sheet"); if (s) s.scrollTop = s.scrollHeight; } catch (x) { toast(errMsg(x)); } return; }
+}, true);
+
+grpPoll();
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
