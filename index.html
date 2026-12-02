@@ -3431,6 +3431,14 @@ html[data-theme=dark] .pn-pill.ios{color:#FF8A45}html[data-theme=dark] .pn-pill.
 .tl-nx{font:600 13px var(--body);color:rgba(255,255,255,.85)}.tl-nx.bad{color:#FF8A8F}
 .tl-cat{display:flex;align-items:center;gap:6px}.tl-cat small{font:800 9px var(--body);letter-spacing:.14em;color:rgba(255,255,255,.55)}
 .tl-cat b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tc);color:#0B1220;font:italic 900 24px var(--disp)}
+
+/* slimmer, calmer (v208) */
+.tlad{gap:8px;padding:12px 14px;border-radius:20px;box-shadow:0 4px 0 #070B14,0 10px 22px -16px var(--tc)}
+.tl-k{font-size:10px}.tl-k b{font-size:21px;margin-top:2px}
+.tl-lv{font-size:34px}.tl-lv small{font-size:13px}
+.tl-lad{margin-top:2px;gap:3px}.tl-r{height:24px;border-radius:7px;font-size:9px}
+.tl-r.me{box-shadow:0 0 0 1.5px #fff,0 0 10px var(--c)}.tl-r em{top:-13px;font-size:8px}
+.tl-nx{font-size:12px}.tl-cat b{width:30px;height:30px;border-radius:9px;font-size:18px}.tl-cat small{font-size:8px}
 /* Home tiles stand out in light mode */
 :root:not([data-theme=dark]) .hneon{gap:12px;padding-top:10px;padding-bottom:6px}
 :root:not([data-theme=dark]) .hn{--hc:#2B6EE8;--he:#173F8F;background-color:#0B1220;
@@ -3441,6 +3449,15 @@ html[data-theme=dark] .pn-pill.ios{color:#FF8A45}html[data-theme=dark] .pn-pill.
 :root:not([data-theme=dark]) .hn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--he),0 6px 12px -6px color-mix(in srgb,var(--hc) 60%,transparent)}
 :root:not([data-theme=dark]) .hn.off{--hc:#9AA4B5;--he:#6B7486;opacity:.6;filter:grayscale(.9);box-shadow:0 5px 0 var(--he)}
 :root:not([data-theme=dark]) .hn span{text-shadow:0 2px 0 rgba(0,0,0,.35)}
+/* My entries ticket: next match + steps */
+.tk2-nx{display:flex;align-items:center;gap:10px;margin:6px 0 7px;padding:8px 10px;border-radius:14px;background:rgba(43,110,232,.10);border:1px solid rgba(43,110,232,.28)}
+.tk2-nx .tm{text-align:center;min-width:54px}.tk2-nx .tm b{display:block;font:italic 900 22px/1 var(--disp);color:#2B6EE8}[data-theme=dark] .tk2-nx .tm b{color:#7AAEFF}
+.tk2-nx .tm small{font:800 9px var(--body);letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.tk2-nx .w{flex:1;min-width:0;display:flex;flex-direction:column;font:600 12.5px/1.35 var(--body);color:var(--ink-2)}.tk2-nx .w b{color:var(--ink);font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk2-steps{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
+.tk2-steps span{font:700 10.5px var(--body);padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--ink-2);white-space:nowrap}
+.tk2-steps span.d{background:rgba(46,219,114,.16);color:#14A651}[data-theme=dark] .tk2-steps span.d{color:#2EDB72}
+.tk2-steps span.n{background:rgba(255,210,63,.32);color:#7a5c00}[data-theme=dark] .tk2-steps span.n{color:#FFD23F;background:rgba(255,210,63,.16)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3697,7 +3714,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v207";
+const VERSION = "v209";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -6398,7 +6415,7 @@ Object.assign(W.en, {phOrMail:"Your number or email", needLevel:"Find your level
   tnT:"Tonight in Damascus", tnWeek:"This week", tnOpen:"{n} open matches", tnLvl:"{n} at your level", tnNb:"{n} for newcomers", tnNone:"No open matches tonight yet. Be the first: book a court and open it.",
   rvKick:"YOUR PLAYER CARD", rvYou:"You're a {t} player", rvSub:"Level {l} · Category {c}. It goes up and down with every confirmed match.",
   rvKeep:"Create my account to keep it", rvNext:"Continue", rvRedo:"Answer again", rvMe:"You", rvReveal:"Reveal my card",
-  pcT:"Pick your home club", pcS:"Your home page will show its open matches, news and deals first. You can still play anywhere.", pcSkip:"Skip for now", pcHome:"Home club",
+  pcT:"Choose the club closest to your home", pcS:"Your home page will show its open matches, news and deals first. You can still play anywhere.", pcSkip:"Skip for now", pcHome:"Home club",
   qT:"Rookie Quest", qS:"Finish all 4 to unlock the Rookie badge 🌱 on your card.", q1s:"Set your level", q2s:"Join an open match or book a court", q3s:"Play and confirm the score", q4s:"Invite your partner",
   q4n:"{n} joined", qDoneT:"Quest complete!", qDoneS:"The Rookie badge 🌱 is on your card. Welcome to PlayPal.", qSeeCard:"See my card",
   invTxt:"I'm on PlayPal, the padel app for Syria. Join me so we can play together:", invTxtL:"I'm on PlayPal (level {l}). Join me so we can play together:",
@@ -6413,7 +6430,7 @@ Object.assign(W.ar, {phOrMail:"رقمك أو إيميلك", needLevel:"اعرف 
   tnT:"الليلة بدمشق", tnWeek:"هالأسبوع", tnOpen:"{n} مباريات مفتوحة", tnLvl:"{n} بمستواك", tnNb:"{n} للجداد", tnNone:"ما في مباريات مفتوحة الليلة لسا. كون الأول: احجز ملعب وافتحه.",
   rvKick:"بطاقة اللاعب تبعك", rvYou:"أنت لاعب {t}", rvSub:"المستوى {l} · الفئة {c}. بيطلع وبينزل مع كل مباراة مؤكدة.",
   rvKeep:"اعمل حساب لتحتفظ فيها", rvNext:"متابعة", rvRedo:"جاوب من جديد", rvMe:"أنت", rvReveal:"اكشف بطاقتي",
-  pcT:"اختار ناديك", pcS:"الصفحة الرئيسية رح تفرجيك مبارياته المفتوحة وأخباره وعروضه أول شي. فيك تلعب بأي مكان.", pcSkip:"بعدين", pcHome:"ناديي",
+  pcT:"اختار أقرب نادي لبيتك", pcS:"الصفحة الرئيسية رح تفرجيك مبارياته المفتوحة وأخباره وعروضه أول شي. فيك تلعب بأي مكان.", pcSkip:"بعدين", pcHome:"ناديي",
   qT:"مهمة اللاعب الجديد", qS:"خلّص الأربعة لتفتح شارة المبتدئ 🌱 على بطاقتك.", q1s:"حدد مستواك", q2s:"انضم لمباراة مفتوحة أو احجز ملعب", q3s:"العب وأكّد النتيجة", q4s:"ادعي شريكك",
   q4n:"انضم {n}", qDoneT:"خلصت المهمة!", qDoneS:"شارة المبتدئ 🌱 صارت على بطاقتك. أهلا فيك بـPlayPal.", qSeeCard:"شوف بطاقتي",
   invTxt:"أنا على PlayPal، تطبيق البادل بسوريا. انضم لعندي لنلعب سوا:", invTxtL:"أنا على PlayPal (مستواي {l}). انضم لعندي لنلعب سوا:",
@@ -6601,9 +6618,9 @@ function myEntriesSec(seg){ if (!S.user) return "";
     return `<div class="tk2" style="--tc:${tc0}">
       <a class="tk2-stub mt-${esc(cat)}" href="${href}"><b>${esc(cat)}</b><small>${esc(tierName(cat))}</small></a><span class="tk2-perf"></span>
       <div class="tk2-b"><div class="tk2-h"><a class="tk2-nm" href="${href}">${esc(e.name)}</a><span class="tk2-st ${cl}"><i></i>${t(k)}</span></div>
-        <div class="tk2-p"><span class="tk2-av"><span style="background:#7DF2FF">${esc(initials(me))}</span><span style="background:#FFD21F">${esc(initials(e.partner))}</span></span><span>${e.partner ? `${t("meWith")} <b>${esc(e.partner)}</b>` : esc(e.catn || "")}</span></div>
-        ${at && n.vs ? `<div class="tk2-vs">${t("vsL")} ${esc(n.vs)}</div>` : ""}
-        <div class="tk2-f"><span>${when} · <em>${esc(inDays(at || dd(e.starts_on)))}</em></span><span class="tk2-ic"><button class="tk2-i" data-cal="t|${esc(e.slug)}" aria-label="${t("calAdd")}">${CALI}</button><a class="tk2-i go" href="${href}" aria-label="${t("meOpen")}">${lang === "ar" ? "‹" : "›"}</a></span></div></div></div>`; });
+        ${at ? "" : `<div class="tk2-p"><span class="tk2-av"><span style="background:#7DF2FF">${esc(initials(me))}</span><span style="background:#FFD21F">${esc(initials(e.partner))}</span></span><span>${e.partner ? `${t("meWith")} <b>${esc(e.partner)}</b>` : esc(e.catn || "")}</span></div>`}
+        ${at ? tk2Nx(e, n, at) : ""}
+        <div class="tk2-f">${at ? tk2Steps(e) : `<span>${when} · <em>${esc(inDays(at || dd(e.starts_on)))}</em></span>`}<span class="tk2-ic"><button class="tk2-i" data-cal="t|${esc(e.slug)}" aria-label="${t("calAdd")}">${CALI}</button><a class="tk2-i go" href="${href}" aria-label="${t("meOpen")}">${lang === "ar" ? "‹" : "›"}</a></span></div></div></div>`; });
   const lc = ls2.map(l => { const n = l.next, at = n && n.at ? new Date(n.at) : null;
     return `<div class="tk2" style="--tc:#B47CFF">
       <button class="tk2-stub" data-league="${l.id}"><small>${t("lgBox")}</small><b>${esc(l.box || "–")}</b>${l.pos ? `<small>#${l.pos}</small>` : ""}</button><span class="tk2-perf"></span>
@@ -9276,6 +9293,19 @@ document.addEventListener("click", e => { const el = e.target.closest && e.targe
      <span class="tl-lad">${rungs}</span>
      <span class="tl-bot"><span class="tl-nx${pr.danger ? " bad" : ""}">${esc(pr.txt || "")}</span><span class="tl-cat"><small>${t("catU")}</small><b>${esc(cat)}</b></span></span></button>`; }; }
 Object.assign(W.en, {tlYou: "YOU"}); Object.assign(W.ar, {tlYou: "إنت"});
+/* ---------- Compete → My entries: next match row + steps on the ticket (option C) ---------- */
+Object.assign(W.en, {nxGrp: "Group {g}", nxOk: "Confirmed", nxPay: "Pay at desk", nxPaid: "Paid", nxCi: "Check-in", nxCiD: "Checked in"});
+Object.assign(W.ar, {nxGrp: "المجموعة {g}", nxOk: "مؤكد", nxPay: "ادفع عالمكتب", nxPaid: "مدفوع", nxCi: "تسجيل الحضور", nxCiD: "سجّلت حضورك"});
+function tk2Nx(e, n, at){
+  const parts = new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true}).formatToParts(at);
+  const hm = parts.filter(p => p.type === "hour" || p.type === "minute" || p.type === "literal" && /[:٫]/.test(p.value)).map(p => p.value).join(""), ap = (parts.find(p => p.type === "dayPeriod") || {}).value || "";
+  const wd = new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", {timeZone: TZ, weekday: "short"}).format(at);
+  const g = e.slot ? String(e.slot).replace(/\d+$/, "") : "";
+  return `<div class="tk2-nx"><div class="tm"><b dir="ltr">${esc(hm)}</b><small>${esc(wd)} · ${esc(ap)}</small></div><div class="w"><b>${t("vsL")} ${esc(n.vs || "")}</b><span>${[n.court, g ? tf("nxGrp", {g}) : "", inDays(at)].filter(Boolean).map(esc).join(" · ")}</span></div></div>`; }
+function tk2Steps(e){
+  const paid = e.paid === true, ci = e.checked_in === true;
+  const s = [["d", "✓ " + t("nxOk")], [paid ? "d" : "n", paid ? "✓ " + t("nxPaid") : t("nxPay")], [ci ? "d" : paid ? "n" : "", ci ? "✓ " + t("nxCiD") : t("nxCi")]];
+  return `<span class="tk2-steps">${s.map(([c, l]) => `<span class="${c}">${l}</span>`).join("")}</span>`; }
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
