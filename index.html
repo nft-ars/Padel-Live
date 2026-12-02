@@ -3250,6 +3250,26 @@ nav.tabs button[aria-current="page"] svg{background:#2B6EE8;color:#fff;border:2p
 .mo-ch{display:flex;align-items:flex-end;gap:10px;height:76px}.mo-ch div{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}.mo-ch i{flex:1;border-radius:3px 3px 0 0;min-height:2px}
 .mo-note{font:600 13px/1.4 var(--body);padding:8px 10px;border-radius:12px;background:rgba(255,210,63,.18);border:1.5px solid rgba(255,210,63,.6)}
 .ci-dp{margin-top:-4px}
+.cos{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.cos-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}.cos-nums div{background:#111A2B;border:1px solid #1F2B40;border-radius:14px;padding:10px 12px}.cos-nums b{display:block;font:italic 900 28px var(--disp);color:#FFD23F}.cos-nums small{font:600 12px var(--body);color:#A5B1C4}
+.cos .up{color:#2EDB72}.cos .dn{color:#FF6B70}
+.cos-sec{padding:14px 16px 0;display:flex;flex-direction:column;gap:8px}.cos-h{font:700 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:#5FE3FA}
+.cos-d{display:flex;gap:10px;align-items:flex-start;background:#111A2B!important;border:1px solid #1F2B40!important;color:#E8EEF7;margin:0}.cos-d>div{display:flex;flex-direction:column;gap:4px;flex:1}.cos-d b{font:700 14px/1.3 var(--body)}.cos-d small{font:500 12.5px/1.4 var(--body);color:#A5B1C4}.cos-d .ghost{align-self:flex-start;margin-top:4px;color:#E8EEF7!important;background:transparent!important;border:1.5px solid #2B3A55!important;box-shadow:none!important}.cos-sheet{text-align:left}
+.cos-n{flex:none;width:26px;height:26px;border-radius:50%;background:#2B6EE8;color:#fff;font:800 13px var(--body);display:flex;align-items:center;justify-content:center}
+.cos-ag{display:flex;flex-direction:column;background:#111A2B;border:1px solid #1F2B40;border-radius:14px;padding:4px 12px}.cos-ag div{display:flex;gap:8px;padding:7px 0;font:500 13px/1.35 var(--body);color:#C9D3E2}.cos-ag div+div{border-top:1px solid #1F2B40}.cos-ag i{font-style:normal;width:20px;flex:none}.cos-ag b{color:#fff;font-weight:700}
+.cos-bw{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 0}.cos-bw div{border-radius:14px;padding:10px;font:600 13px/1.35 var(--body);background:#111A2B}.cos-bw small{display:block;font:800 11px var(--body);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}.cos-bw .g{border:1.5px solid #2EDB72}.cos-bw .g small{color:#2EDB72}.cos-bw .r{border:1.5px solid #D3363C}.cos-bw .r small{color:#FF6B70}
+.cos-ft{margin:0;padding:12px 16px 16px;font:500 11.5px var(--body);color:#8592A6}
+@media print{body.cos-printing *{visibility:hidden!important}body.cos-printing #cos-sheet,body.cos-printing #cos-sheet *{visibility:visible!important}body.cos-printing #cos-sheet{position:fixed;left:0;top:0;width:100%;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}body.cos-printing #cos-sheet .ghost{display:none!important}}
+.hp{display:flex;flex-direction:column;gap:12px}.hp-k{font:700 11px var(--body);letter-spacing:.16em;color:var(--blue-t,#1F5BC9)}.hp-h{margin:0;font:italic 900 30px/1 var(--disp);text-transform:uppercase}
+.hp-f{display:flex;flex-direction:column;gap:10px}.hp-f>b{font:700 14px var(--body)}.hp-ch{display:flex;flex-wrap:wrap;gap:6px}.hp-ch .chip{white-space:nowrap}
+.hp-f textarea,.su-ta{width:100%;box-sizing:border-box;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px/1.45 var(--body);padding:10px;resize:vertical}
+.hp-t{display:flex;flex-direction:column;gap:8px}.hp-th{display:flex;justify-content:space-between;align-items:center;gap:8px}.hp-th b{font:700 14px var(--body)}
+.hp-m{font:500 13.5px/1.45 var(--body);padding:8px 10px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}.hp-m small{display:block;font:700 11px var(--body);color:var(--ink-3);margin-bottom:2px}.hp-m.a{background:rgba(43,110,232,.12);border-color:rgba(43,110,232,.35)}
+.hp-more{display:flex;gap:8px}.hp-more input{flex:1;min-width:0;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 13.5px var(--body);padding:8px 10px}
+.su-q{font:500 13.5px/1.45 var(--body);padding:8px 10px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}.su-q small{display:block;font:700 11px var(--body);color:var(--ink-3);margin-top:3px}
+.su-f{font:600 12.5px/1.45 var(--body);padding:8px 10px;border-radius:12px;background:rgba(43,110,232,.1);border:1.5px solid rgba(43,110,232,.35)}
+.su-dl{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--body);color:var(--ink-3)}
+.st-help{width:100%}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3506,7 +3526,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v193";
+const VERSION = "v195";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4824,7 +4844,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
     tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|matches|level|rewards|home|events|admin|manager)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+const nLink = n => n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|matches|level|rewards|home|events|admin|manager|help)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -6829,12 +6849,12 @@ function admClubs(d){ return d.clubs.map(c => `<div class="card adm-c"><div clas
    <div class="adm-st">${[[c.courts, "courts"], [c.staff, "staff"], [c.bookings_7d, "bookings / wk"], [c.bookings_30d, "bookings / 30d"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
    <div class="adm-st">${[[c.members, "members"], [c.tours, "tournaments"], [c.owed, "unpaid no-shows"], [esc(c.city || "–"), "city"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div></div>`).join("") || `<div class="card note">No clubs yet.</div>`; }
 V.admin = () => { if (!S.profile || !S.profile.is_admin) return V.me();
-  const d = S.adm, tab = S.admTab || "over", tabs = [["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["points", "Points"], ["ops", "📋 Today"], ["fp", "🛡️ Fair play"], ["mo", "💰 Money"], ["sp", "🤝 Sponsors"], ["push", "🔔 Notify"], ["health", "🩺 Health"], ["clubs", "Clubs"]];
+  const d = S.adm, tab = S.admTab || "over", tabs = [["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["points", "Points"], ["ops", "📋 Today"], ["fp", "🛡️ Fair play"], ["mo", "💰 Money"], ["su", "🆘 Support"], ["sp", "🤝 Sponsors"], ["push", "🔔 Notify"], ["health", "🩺 Health"], ["clubs", "Clubs"]];
   const head = backBar("Admin", "me", `<button class="ib" data-admre aria-label="Refresh">${IC.refresh || "↻"}</button>`);
   const nav2 = `<div class="adm-tabs">${tabs.map(([k, l]) => `<button data-admtab="${k}" aria-pressed="${tab === k}">${l}</button>`).join("")}</div>`;
   let body;
   if (!d) body = S.admErr ? `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Couldn't load the dashboard</b><span class="note">${esc(S.admErr)}</span><span class="note">If it says a function is missing, run Step 70 on the SQL page.</span><button class="cta blue" data-admre>Try again</button></div>` : `<div class="card note">…</div>`;
-  else body = tab === "players" ? admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? (S.clRep && Array.isArray(S.clMo) && S.clMo.find(x => x.id === S.clRep) ? clReport(S.clMo.find(x => x.id === S.clRep)) : clMonth() + admClubs(d)) : tab === "points" ? admPoints() : tab === "push" ? admPush() : tab === "health" ? admHealth() : tab === "ops" ? admOps() : tab === "fp" ? admFair() : tab === "mo" ? admMoney() : tab === "sp" ? admSponsors() : admOver(d);
+  else body = tab === "players" ? admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? (S.clRep && Array.isArray(S.clMo) && S.clMo.find(x => x.id === S.clRep) ? clReport(S.clMo.find(x => x.id === S.clRep)) : clMonth() + admClubs(d)) : tab === "points" ? admPoints() : tab === "push" ? admPush() : tab === "health" ? admHealth() : tab === "ops" ? cosCard() + admOps() : tab === "fp" ? admFair() : tab === "mo" ? admMoney() : tab === "su" ? admSupport() : tab === "sp" ? admSponsors() : admOver(d);
   return `<main class="adm">${head}${nav2}${d ? `<p class="note adm-upd">Updated ${new Intl.DateTimeFormat("en-GB", {hour: "numeric", minute: "2-digit"}).format(new Date())} · only you see this</p>` : ""}${body}</main>${nav("me")}`; };
 V.me = () => { if (!S.user) return V.auth();
  const p = S.profile || {}, tab = S.meTab || "card", todo = pendingScores().length;
@@ -6856,6 +6876,7 @@ V.me = () => { if (!S.user) return V.auth();
   <div class="st-k">${t("stkApp")}</div><div class="card"><div class="set"><span>${t("dark")}</span><button class="tg" data-dark aria-pressed="${document.documentElement.dataset.theme === "dark"}" aria-label="${t("dark")}"></button></div><div class="set"><span>🔊 ${t("sndT")}</span><button class="tg" data-snd aria-pressed="${ls.get("pl-snd") !== "0"}" aria-label="${t("sndT")}"></button></div><div class="set"><span>Language · اللغة</span><button class="pill" data-lang>${lang === "en" ? "عربي" : "English"}</button></div></div>
   ${S.staff.length ? `<button class="cta wide" data-go="manager">${t("mgr")} · ${esc(S.staff.map(c => c.name).join(", "))} →</button>`
    : `<form id="staffF" class="card" style="display:flex;flex-direction:column;gap:10px"><b>${t("staffQ")}</b><label class="fld"><span>${t("staffCode")}</span><input id="s-code" autocomplete="off" dir="ltr"></label><button class="ghost" type="submit">${t("staffJoin")}</button></form>`}
+  <button class="cta wide st-help" data-go="help">${t("hpBtn")}</button>
   <div class="st-k">${t("stkMore")}</div>${adminCard()}${adminPlayers()}${installCard()}
   <button class="ghost st-out" data-signout>${t("signout")}</button>
   <button class="linkbtn" data-delacc style="color:var(--ink-3)">${t("delAcc")}</button>
@@ -8516,6 +8537,156 @@ app.addEventListener("click", async e => { const el = e.target.closest("[data-mo
       : await sb.rpc("staff_member_set", {p_id: id, p_status: yes ? "active" : "cancelled"});
     if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; }
     toast(yes ? "Approved ✓ Player told" : "Rejected ✓ Player told"); moLoad(); } }, true);
+/* ---------- Admin → 📋 Today: Chief of staff Sunday brief (Agent 10) ---------- */
+function cosLoad(o){ sb.rpc("admin_brief", o || {}).then(r => { S.cosData = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") softRender(); }).catch(e => { S.cosData = {err: String(e && e.message || e)}; softRender(); }); }
+const cosD = (d, o) => new Date(d).toLocaleDateString("en-GB", Object.assign({day: "numeric", month: "short", timeZone: "Asia/Damascus"}, o || {}));
+function cosCard(){ if (S.cosData === undefined){ S.cosData = null; cosLoad(); }
+  const C = S.cosData; if (!C) return "";
+  if (C.err) return `<div class="card ag-miss"><b>🗂️ The Sunday brief isn't set up yet</b><span class="note">Run <b>Step 116</b> on the SQL page, then tap ↻.</span><span class="note">${esc(C.err)}</span></div>`;
+  const B = C.brief;
+  const head = `<div class="card ag-c"><div class="ag-h"><span class="ag-ic">🗂️</span><span class="t"><b>Chief of staff</b><small>Your week in one page · every Sunday 20:00</small></span><button class="tg" data-coson aria-pressed="${C.on !== false}" aria-label="On or off"></button></div></div>`;
+  if (!B) return `<div class="cos">${head}<div class="ag-zero"><span>🗂️</span><b>Your first brief comes on Sunday</b><small>Or make one now from the last 7 days.</small><button class="ag-b" data-cosmake style="margin-top:6px">Make it now</button></div></div>`;
+  const N = B.now || {}, P = B.prev || {};
+  const pc = (a, b) => b ? Math.round(100 * ((a || 0) - b) / b) : null;
+  const num = (k, lab, m) => { const p = pc(N[k], P[k]); return `<div><b dir="ltr">${N[k] == null ? "–" : m ? money(N[k]) : N[k]}</b><small>${lab}${p != null ? ` · <span class="${p >= 0 ? "up" : "dn"}" dir="ltr">${p >= 0 ? "+" : ""}${p}%</span>` : ""}</small></div>`; };
+  const dec = (x, i) => `<div class="card cos-d"><span class="cos-n">${i + 1}</span><div><b>${esc(x.t)}</b><small>${esc(x.s)}</small>
+    <button class="ghost" ${x.slug ? `data-turl="t.html?${esc(encodeURIComponent(x.slug))}"` : `data-admtab="${esc(x.tab || "ops")}"`}>${esc(x.b || "Open")}</button></div></div>`;
+  const days = C.days || [];
+  return `<div class="cos">${head}
+   <div class="rp cos-sheet" id="cos-sheet" dir="ltr"><div class="rp-top"><small>SUNDAY BRIEF · ${esc(cosD(B.from).toUpperCase())} – ${esc(cosD(B.to).toUpperCase())}</small><h3>Your <em>week</em></h3></div>
+    <div class="cos-nums">${num("active", "active players")}${num("matches", "matches")}${num("money", "money in", 1)}${num("signups", "new players")}</div>
+    <div class="cos-sec"><b class="cos-h">${(B.decisions || []).length ? `${B.decisions.length} decision${B.decisions.length > 1 ? "s" : ""} only you can make` : "Nothing waiting for you"}</b>
+     ${(B.decisions || []).map(dec).join("") || `<p class="note" style="margin:0">Every agent handled its part this week. ✅</p>`}</div>
+    <div class="cos-sec"><b class="cos-h">What your agents did</b><div class="cos-ag">${(B.agents || []).map(a => `<div><i>${esc(a.i)}</i><span><b>${esc(a.a)}</b> · ${esc(a.t)}</span></div>`).join("")}</div></div>
+    ${B.better || B.worse ? `<div class="cos-bw">${B.better ? `<div class="g"><small>Went better</small>${esc(B.better)}</div>` : ""}${B.worse ? `<div class="r"><small>Went worse</small>${esc(B.worse)}</div>` : ""}</div>` : ""}
+    <p class="cos-ft">Made ${esc(cosD(B.to, {weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false}))} · it only reads what the other agents found. It decides nothing.</p></div>
+   <div class="sp-bt"><button class="ag-b" data-cosprint>⬇ Save as PDF</button><button class="ghost" data-cosmake>↻ Remake now</button></div>
+   ${days.length > 1 ? `<div class="chips">${days.map(d => `<button class="chip" data-cosday="${d}" aria-pressed="${d === B.day}">${esc(cosD(d + "T12:00:00"))}</button>`).join("")}</div>` : ""}</div>`; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-coson],[data-cosmake],[data-cosday],[data-cosprint],[data-admre]"); if (!el) return; const d = el.dataset;
+  if ("admre" in d){ S.cosData = undefined; return; }
+  e.preventDefault(); e.stopPropagation();
+  if ("coson" in d){ const on = el.getAttribute("aria-pressed") !== "true"; cosLoad({p_on: on}); toast(on ? "Sunday brief on ✓" : "Sunday brief paused"); return; }
+  if ("cosmake" in d){ el.disabled = true; toast("Making your brief…"); cosLoad({p_make: true}); return; }
+  if (d.cosday){ cosLoad({p_day: d.cosday}); return; }
+  if ("cosprint" in d){ document.body.classList.add("cos-printing"); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove("cos-printing"), 500); }, 50); } }, true);
+document.addEventListener("click", e => { if (e.target.closest("[data-cosgo]")){ S.admTab = "ops"; S.cosData = undefined; } }, true);
+/* ---------- 🆘 Help for players + Admin → 🆘 Support inbox (Agent 11) ---------- */
+Object.assign(W.en, {hpT:"Help", hpK:"PLAYPAL · HELP", hpH:"Something wrong?", hpS:"Tell us. A real person answers, usually the same day.", hpQ:"What's it about?", hpPh:"What happened?", hpSend:"Send", hpSent:"Sent ✓ We'll answer soon.", hpMine:"Your messages", hpOpen:"Waiting", hpAns:"Answered", hpClosed:"Closed", hpYou:"You", hpPP:"PlayPal", hpMore:"Add more", hpBtn:"🆘 Help · Something wrong?",
+  hp_pay:"💰 Payment or top-up", hp_score:"🎾 Score or level", hp_booking:"📅 Booking", hp_tour:"🏆 Tournament", hp_shop:"🎁 Shop or points", hp_login:"🔑 Login or account", hp_app:"🐞 App problem", hp_other:"💬 Something else",
+  hpa_pay:"📎 Your last payment is attached automatically.", hpa_score:"📎 Your last match result is attached automatically.", hpa_booking:"📎 Your booking is attached automatically.", hpa_tour:"📎 Your tournament entry is attached automatically.", hpa_shop:"📎 Your last shop order is attached automatically.", hpa_app:"📎 The last error the app saw on your phone is attached automatically.", hpa_login:"", hpa_other:""});
+Object.assign(W.ar, {hpT:"المساعدة", hpK:"PLAYPAL · مساعدة", hpH:"في شي غلط؟", hpS:"خبّرنا. شخص حقيقي بيرد عليك، عادةً بنفس اليوم.", hpQ:"عن شو الموضوع؟", hpPh:"شو صار؟", hpSend:"إرسال", hpSent:"انبعتت ✓ رح نرد عليك قريباً.", hpMine:"رسائلك", hpOpen:"ناطرة رد", hpAns:"انرد عليها", hpClosed:"مسكّرة", hpYou:"إنت", hpPP:"PlayPal", hpMore:"ضيف شي", hpBtn:"🆘 مساعدة · في شي غلط؟",
+  hp_pay:"💰 دفع أو شحن رصيد", hp_score:"🎾 نتيجة أو مستوى", hp_booking:"📅 حجز", hp_tour:"🏆 بطولة", hp_shop:"🎁 المتجر أو النقاط", hp_login:"🔑 تسجيل الدخول أو الحساب", hp_app:"🐞 مشكلة بالتطبيق", hp_other:"💬 شي تاني",
+  hpa_pay:"📎 آخر دفعة إلك بتنضاف لحالها.", hpa_score:"📎 آخر نتيجة مباراة إلك بتنضاف لحالها.", hpa_booking:"📎 حجزك بينضاف لحاله.", hpa_tour:"📎 تسجيلك بالبطولة بينضاف لحاله.", hpa_shop:"📎 آخر طلب من المتجر بينضاف لحاله.", hpa_app:"📎 آخر خطأ شافه التطبيق على تلفونك بينضاف لحاله.", hpa_login:"", hpa_other:""});
+const HP_TOPICS = ["pay", "score", "booking", "tour", "shop", "login", "app", "other"];
+function hpLoad(){ sb.rpc("my_help").then(r => { S.hpData = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "help") softRender(); }).catch(() => {}); }
+const hpWhen = at => new Date(at).toLocaleString(S.lang === "ar" ? "ar-SY" : "en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Damascus"});
+V.help = () => { if (!S.user) return V.auth(); if (S.hpData === undefined){ S.hpData = null; hpLoad(); }
+  const tp = S.hpTopic || "", H = Array.isArray(S.hpData) ? S.hpData : [];
+  return `<main>${backBar(t("hpT"), "me")}
+   <div class="hp"><div class="hp-k">${t("hpK")}</div><h1 class="hp-h">${t("hpH")}</h1><p class="note" style="margin:0">${t("hpS")}</p>
+   <div class="card hp-f"><b>${t("hpQ")}</b><div class="hp-ch">${HP_TOPICS.map(k => `<button class="chip" data-hptopic="${k}" aria-pressed="${tp === k}">${t("hp_" + k)}</button>`).join("")}</div>
+    <textarea id="hp-body" rows="4" maxlength="1000" placeholder="${esc(t("hpPh"))}">${esc(S.hpDraft || "")}</textarea>
+    ${tp && t("hpa_" + tp) ? `<span class="note">${t("hpa_" + tp)}</span>` : ""}
+    <button class="cta blue wide" data-hpsend>${t("hpSend")}</button></div>
+   ${H.length ? `<h2>${t("hpMine")}</h2>${H.map(x => `<div class="card hp-t"><div class="hp-th"><b>${t("hp_" + x.topic)}</b><span class="tag ${x.status === "answered" ? "g" : x.status === "open" ? "pend" : ""}">${t(x.status === "answered" ? "hpAns" : x.status === "open" ? "hpOpen" : "hpClosed")}</span></div>
+     ${(x.msgs || []).map(m => `<div class="hp-m${m.a ? " a" : ""}"><small>${m.a ? t("hpPP") : t("hpYou")} · ${esc(hpWhen(m.at))}</small><span dir="auto" style="display:block">${esc(m.b)}</span></div>`).join("")}
+     ${x.status !== "closed" ? `<div class="hp-more"><input data-hpin="${x.id}" placeholder="${esc(t("hpMore"))}…"><button class="sbtn ok" data-hpmore="${x.id}">${t("hpSend")}</button></div>` : ""}</div>`).join("")}` : ""}
+   </div></main>`; };
+app.addEventListener("input", e => { if (e.target && e.target.id === "hp-body") S.hpDraft = e.target.value; });
+app.addEventListener("click", async e => { const el = e.target.closest("[data-hptopic],[data-hpsend],[data-hpmore]"); if (!el) return; const d = el.dataset; e.preventDefault();
+  if (d.hptopic){ S.hpTopic = d.hptopic; const ta = document.getElementById("hp-body"); if (ta) S.hpDraft = ta.value; render(); return; }
+  if ("hpsend" in d){ const ta = document.getElementById("hp-body"), body = ta ? ta.value.trim() : "";
+    if (!S.hpTopic){ toast(t("hpQ")); return; } if (body.length < 3){ toast(t("hpPh")); ta && ta.focus(); return; }
+    el.disabled = true; const r = await sb.rpc("help_send", {p_topic: S.hpTopic, p_body: body}); el.disabled = false;
+    if (r.error){ toast(errMsg(r.error)); return; } S.hpDraft = ""; S.hpTopic = ""; toast(t("hpSent")); hpLoad(); render(); return; }
+  if (d.hpmore){ const inp = document.querySelector(`[data-hpin="${d.hpmore}"]`), body = inp ? inp.value.trim() : ""; if (body.length < 2) return;
+    el.disabled = true; const r = await sb.rpc("help_more", {p_ticket: +d.hpmore, p_body: body}); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; } toast(t("hpSent")); hpLoad(); } });
+
+/* Admin → 🆘 Support */
+function suLoad(on){ sb.rpc("admin_support", on == null ? {} : {p_on: on}).then(r => { S.suData = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") softRender(); }).catch(e => { S.suData = {err: String(e && e.message || e)}; softRender(); }); }
+const SU_IC = {pay: "💰", score: "🎾", booking: "📅", tour: "🏆", shop: "🎁", login: "🔑", app: "🐞", other: "💬"};
+const SU_NAME = {pay: "payment", score: "score or level", booking: "booking", tour: "tournament", shop: "shop or points", login: "login", app: "app problem", other: "other"};
+const suAr = s => /[؀-ۿ]/.test(s || "");
+const suDay = at => new Date(at).toLocaleString("en-GB", {weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Damascus"});
+const suWait = p => p && (p.status === "pending" || p.status === "deposit_pending");
+function suPick(x){ const c = x.ctx || {}, all = [c.wallet, c.deposit, c.member].filter(Boolean); if (!all.length) return null;
+  const nums = ((x.body || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).match(/\d+(\.\d+)?/g) || []).map(Number);
+  return all.find(p => nums.includes(Number(p.amount))) || all.find(suWait) || all[0]; }
+function suDraft(x, ar){ const c = x.ctx || {}, w = c.wallet, dp = c.deposit, mb = c.member, m = c.match, o = c.order, en = c.entry, bk = c.booking;
+  const A = (e, a) => ar ? a : e;
+  if (x.topic === "pay"){ const p = suPick(x); const amt = p ? money(p.amount) : "";
+    if (!p) return A("Please send us the transfer reference number and the amount, and we'll check it right away.", "ابعتلنا رقم الحوالة والمبلغ، ومنتحقق فوراً.");
+    if (p.status === "ok" || p.status === "confirmed" || p.status === "active") return A(`Your ${amt} payment is approved and done. Sorry for the wait!`, `دفعتك ${amt} انقبلت وتمام. آسفين عالتأخير!`);
+    if (p.status === "rejected" || p.status === "cancelled") return A(`We couldn't match your ${amt} payment to a transfer. Please send a photo of the receipt so we can check again.`, `ما قدرنا نلاقي حوالة لدفعتك ${amt}. ابعتلنا صورة الإيصال لنتحقق مرة تانية.`);
+    return A(`We got your message. Your ${amt} payment at ${p.club} is being checked now, you'll see it very soon.`, `وصلتنا رسالتك. دفعتك ${amt} بـ${p.club} عم تنراجع هلق، رح تشوفها قريباً كتير.`); }
+  if (x.topic === "score"){ if (!m) return A("Tell us which match (day and club) and the right score, and we'll fix it.", "خبّرنا أي مباراة (اليوم والنادي) وشو النتيجة الصح، ومنصلّحها.");
+    if (m.status === "held") return A("Your match result is being checked by PlayPal. It usually takes less than a day, and your level updates right after.", "نتيجة مباراتك عم يراجعها PlayPal. عادةً أقل من يوم، وبعدها مستواك بيتحدّث.");
+    if (m.status === "disputed") return A("The other team said the score isn't right. We're looking at it and will fix it within a day.", "الفريق التاني قال النتيجة مو صح. عم نشوفها ومنصلّحها خلال يوم.");
+    if (m.status === "pending") return A("Your result is waiting for the other team to confirm. It confirms by itself after 24 hours.", "نتيجتك ناطرة تأكيد الفريق التاني. بتتأكد لحالها بعد ٢٤ ساعة.");
+    if (m.status === "void") return A("This result wasn't counted after a check. If you think that's a mistake, tell us what happened.", "هالنتيجة ما انحسبت بعد المراجعة. إذا شايف في غلط، خبّرنا شو صار.");
+    return A("Your result is confirmed and your level is updated. If something still looks wrong, tell us the right score.", "نتيجتك تأكدت ومستواك تحدّث. إذا لسا في شي غلط، خبّرنا شو النتيجة الصح."); }
+  if (x.topic === "booking") return bk ? A(`We checked your booking at ${bk.club} on ${suDay(bk.starts_at)}. Tell us what you need changed and we'll sort it with the club.`, `شفنا حجزك بـ${bk.club} يوم ${suDay(bk.starts_at)}. خبّرنا شو بدك تغيّر ومنرتّبها مع النادي.`)
+    : A("Tell us the club, day and time of the booking and we'll check it with the club.", "خبّرنا النادي واليوم والساعة للحجز ومنتحقق مع النادي.");
+  if (x.topic === "tour") return en ? (en.paid ? A(`You're registered for ${en.name} (category ${en.cat}) and all set. See you there!`, `إنت مسجّل بـ${en.name} (فئة ${en.cat}) وكل شي تمام. منشوفك هنيك!`)
+    : A(`You're registered for ${en.name} (category ${en.cat}). Your entry fee isn't marked paid yet: pay at the desk on the day, or send us the transfer reference.`, `إنت مسجّل بـ${en.name} (فئة ${en.cat}). رسم الاشتراك لسا مو مسجّل مدفوع: ادفع بالاستقبال يوم البطولة، أو ابعتلنا رقم الحوالة.`))
+    : A("Tell us which tournament and your partner's name, and we'll check your entry.", "خبّرنا أي بطولة واسم شريكك، ومنتحقق من تسجيلك.");
+  if (x.topic === "shop") return o ? (o.status === "waiting" ? A(`Your ${o.label} is ready. Pick it up at the club desk next time you play.`, `${o.label} جاهز. استلمه من استقبال النادي أول ما تجي تلعب.`)
+    : A(`Our records show your ${o.label} was handed to you. If that's not right, tell us which club and when.`, `عنا مسجّل إنك استلمت ${o.label}. إذا مو صح، خبّرنا بأي نادي وإيمتى.`))
+    : A("Tell us what you ordered and we'll check it.", "خبّرنا شو طلبت ومنتحقق.");
+  if (x.topic === "login") return A("Try \"Forgot password\" on the sign-in page with the email you signed up with. If it still doesn't work, tell us the name on your account and we'll help.", "جرّب \"نسيت كلمة السر\" بصفحة الدخول بالإيميل يلي سجّلت فيه. إذا ما زبطت، خبّرنا الاسم يلي عحسابك ومنساعدك.");
+  if (x.topic === "app") return A("Thanks for telling us! We found the problem and we're fixing it. Please pull down to refresh the app in a little while.", "شكراً إنك خبّرتنا! لقينا المشكلة وعم نصلّحها. اسحب لتحت لتحدّث التطبيق بعد شوي.");
+  return A("Thanks for your message! We'll look into it and get back to you today.", "شكراً على رسالتك! رح نشوف الموضوع ونرد عليك اليوم."); }
+function suFound(x){ const c = x.ctx || {}, out = [];
+  const pay = (p, k, lab) => { if (!p) return; const st = p.status === "pending" || p.status === "deposit_pending" ? "waiting" : p.status === "ok" || p.status === "confirmed" || p.status === "active" ? "approved" : p.status;
+    out.push(`<div class="su-f" dir="ltr">🔗 ${lab} · <b dir="ltr">${money(p.amount)}</b> · ${esc(moPmS(p.pm))}${p.ref ? ` · Ref <b dir="ltr">${esc(p.ref)}</b>` : ""} · ${esc(st)} at ${esc(p.club || "")}</div>
+      ${(p.status === "pending" || p.status === "deposit_pending") ? (p.can ? `<div class="fp-bt"><button class="fp-ok" data-suact="${k}|${p.id}|ok|${x.id}">✓ Approve</button><button class="fp-no" data-suact="${k}|${p.id}|no|${x.id}">✕ Reject</button></div>` : `<p class="note" style="margin:0">Only ${esc(p.club)} staff can approve this.</p>`) : ""}`); };
+  const pk = x.topic === "pay" ? suPick(x) : null;
+  [[c.wallet, "wallet", "Top-up"], [c.deposit, "deposit", "Court deposit"], [c.member, "member", "Membership"]].forEach(([p, k, lab]) => { if (p && (p === pk || suWait(p) && x.topic === "pay")) pay(p, k, lab); });
+  if (c.match){ const m = c.match; out.push(`<div class="su-f" dir="ltr">🔗 Match ${esc(suDay(m.starts_at))} · ${esc(m.club || "")} · <b dir="ltr">${(m.sets || []).map(s => s[0] + "-" + s[1]).join(" ")}</b> · ${esc(m.status === "held" ? "on hold by Fair play" : m.status)}</div>
+    <div class="fp-bt"><button class="ghost" data-match="${m.booking_id}">Open match</button>${m.status === "held" || m.status === "disputed" ? `<button class="ghost" data-admtab="fp">Open Fair play</button>` : ""}</div>`); }
+  if (c.booking){ const b = c.booking; out.push(`<div class="su-f" dir="ltr">🔗 Booking #${esc(String(b.no || ""))} · ${esc(b.club || "")} · ${esc(suDay(b.starts_at))} · ${esc(b.status)} · <span dir="ltr">${money(b.price)}</span></div>`); }
+  if (c.entry){ const n = c.entry; out.push(`<div class="su-f" dir="ltr">🔗 ${esc(n.name || "")} · category ${esc(n.cat || "")} · ${esc(n.status)} · ${n.paid ? "paid" : "not paid"}</div><div class="fp-bt"><button class="ghost" data-turl="t.html?${esc(encodeURIComponent(n.slug))}">Open entries</button></div>`); }
+  if (c.order){ const o = c.order; out.push(`<div class="su-f" dir="ltr">🔗 ${esc(o.label || "")} · ${esc(o.status)}</div>${o.status === "waiting" ? `<div class="fp-bt"><button class="ghost" data-suhand="${o.id}|${x.id}">Handed ✓</button></div>` : ""}`); }
+  if (c.error){ const r = c.error; out.push(`<div class="su-f" dir="ltr">🔗 App error on ${esc(r.view || "?")}: "${esc((r.msg || "").slice(0, 90))}"${r.n > 1 ? ` · seen ${r.n} times in 2 days` : ""}</div><div class="fp-bt"><button class="ghost" data-admtab="health">Open 🩺 Health</button></div>`); }
+  if (!out.length && x.topic !== "login" && x.topic !== "other") out.push(`<p class="note" style="margin:0">Nothing found in the app for this player yet.</p>`);
+  return out.join(""); }
+const moPmS = p => p === "shamcash" ? "ShamCash" : p === "syriatel" ? "Syriatel Cash" : p === "club" ? "at the club" : p === "wallet" ? "wallet" : p || "";
+function admSupport(){ if (S.suData === undefined){ S.suData = null; suLoad(); }
+  const D = S.suData; if (!D) return `<div class="card note">…</div>`;
+  if (D.err) return `<div class="card ag-miss"><b>🆘 The Support inbox isn't set up yet</b><span class="note">Run <b>Step 117</b> on the SQL page (it needs Steps 107, 109, 110 and 114), then tap ↻.</span><span class="note">${esc(D.err)}</span></div>`;
+  const O = D.open || [], old = O.filter(x => Date.now() - new Date(x.at) > 864e5).length; S.suLang = S.suLang || {};
+  const groups = {}; const list = [];
+  O.forEach(x => { const sig = x.topic === "app" && x.ctx && x.ctx.error && x.ctx.error.sig; if (sig){ if (groups[sig]) { groups[sig].push(x); return; } groups[sig] = [x]; } list.push(x); });
+  const card = x => { const g = x.topic === "app" && x.ctx && x.ctx.error && groups[x.ctx.error.sig] || [x], ids = g.map(y => y.id).join(","); const h = Math.round((Date.now() - new Date(x.at)) / 36e5);
+    const ar = S.suLang[x.id] != null ? S.suLang[x.id] : suAr(x.body);
+    return `<div class="card fp-c"><div class="fp-h"><span><b>${SU_IC[x.topic] || "💬"} ${g.length > 1 ? `${g.length} players` : esc(x.who)}</b><small>${esc(SU_NAME[x.topic] || x.topic)}${g.length > 1 ? " · same problem, grouped" : ""}</small></span><span class="fp-st${h >= 24 ? " r" : ""}">${h < 1 ? "NOW" : h + " H"}</span></div>
+      ${g.map(y => `<div class="su-q"><span dir="auto" style="display:block">${esc(y.body)}</span>${g.length > 1 ? `<small>${esc(y.who)}</small>` : ""}</div>`).join("")}
+      ${(x.msgs || []).filter(m => m.a).length ? `<p class="note" style="margin:0">You answered before; the player wrote again.</p>` : ""}
+      ${suFound(x)}
+      <div class="su-dl"><span>Draft reply · sent only when you tap Send</span><button class="linkbtn" data-sulang="${x.id}|${ar ? 0 : 1}">${ar ? "English" : "عربي"}</button></div>
+      <textarea class="su-ta" data-suta="${x.id}" rows="3" dir="${ar ? "rtl" : "ltr"}">${esc(S.suEdit && S.suEdit[x.id] != null ? S.suEdit[x.id] : suDraft(x, ar))}</textarea>
+      <div class="fp-bt"><button class="ag-b" data-susend="${ids}">Send reply${g.length > 1 ? ` to ${g.length}` : ""}</button><button class="ghost" data-suclose="${ids}">Close, no reply</button></div></div>`; };
+  return `<div class="sp">
+   <div class="card ag-c"><div class="ag-h"><span class="ag-ic">🆘</span><span class="t"><b>Support inbox</b><small>Players write from Profile → Settings → Help · line in the 08:45 push</small></span><button class="tg" data-suon aria-pressed="${D.on !== false}" aria-label="On or off"></button></div></div>
+   <div class="sp-sum"><div class="${O.length ? "w" : ""}"><b>${O.length}</b><small>open</small></div><div class="${old ? "w" : ""}"><b>${old}</b><small>over 24 h</small></div><div><b>${D.avg_h != null ? D.avg_h + " h" : "–"}</b><small>average answer</small></div></div>
+   ${list.length ? `<h2>Open · oldest first</h2>${list.map(card).join("")}` : `<div class="ag-zero"><span>✅</span><b>No player is waiting</b><small>New messages show here and in your notifications.</small></div>`}
+   ${(D.done || []).length ? `<h2>Recently answered</h2><div class="card fp-c">${D.done.map(x => `<div class="mo-row"><span>${SU_IC[x.topic] || "💬"} <b style="font:700 13px var(--body)">${esc(x.who)}</b> <small class="note">${esc((x.body || "").slice(0, 50))}</small></span><small class="note">${esc(x.status)} · ${esc(agAgo(x.at))}</small></div>`).join("")}</div>` : ""}
+   <div class="card"><span class="note">Nothing is sent to a player until you tap Send. Players never see who on the team answered.</span></div></div>`; }
+app.addEventListener("input", e => { const ta = e.target.closest && e.target.closest("[data-suta]"); if (ta){ S.suEdit = S.suEdit || {}; S.suEdit[ta.dataset.suta] = ta.value; } });
+app.addEventListener("click", async e => { const el = e.target.closest("[data-suact],[data-suhand],[data-susend],[data-suclose],[data-sulang],[data-suon],[data-admre]"); if (!el) return; const d = el.dataset;
+  if ("admre" in d){ S.suData = undefined; return; }
+  e.preventDefault(); e.stopPropagation();
+  if ("suon" in d){ const on = el.getAttribute("aria-pressed") !== "true"; suLoad(on); toast(on ? "Support inbox on ✓" : "Support pushes paused (Help still works)"); return; }
+  if (d.sulang){ const [id, v] = d.sulang.split("|"); S.suLang = S.suLang || {}; S.suLang[id] = v === "1"; if (S.suEdit) delete S.suEdit[id]; softRender(); return; }
+  if (d.suact){ const [kind, id, ok] = d.suact.split("|"), yes = ok === "ok"; if (!yes && !confirm("Reject this payment? The player will be told.")) return; el.disabled = true;
+    const r = kind === "wallet" ? await sb.rpc("staff_wallet_decide", {p_tx: +id, p_ok: yes}) : kind === "deposit" ? await sb.rpc("staff_set_status", {p_booking: id, p_status: yes ? "confirmed" : "cancelled"}) : await sb.rpc("staff_member_set", {p_id: id, p_status: yes ? "active" : "cancelled"});
+    if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } toast(yes ? "Approved ✓ Now send the reply" : "Rejected ✓"); if (S.suEdit) S.suEdit = {}; suLoad(); return; }
+  if (d.suhand){ const [oid] = d.suhand.split("|"); el.disabled = true; const r = await sb.rpc("admin_order_done", {p_order: +oid, p_cancel: false}); if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } toast("Handed ✓"); suLoad(); return; }
+  if (d.susend || d.suclose){ const ids = (d.susend || d.suclose).split(","), first = ids[0]; const ta = document.querySelector(`[data-suta="${first}"]`), body = d.susend ? (ta ? ta.value.trim() : "") : "";
+    if (d.susend && body.length < 2){ toast("Write a reply first"); return; } if (d.suclose && !confirm("Close without replying?")) return;
+    el.disabled = true; let r; for (const id of ids){ r = await sb.rpc("admin_support_reply", {p_ticket: +id, p_body: body, p_close: !!d.suclose}); if (r.error) break; }
+    if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } if (S.suEdit) ids.forEach(i => delete S.suEdit[i]); S.suData = r.data; toast(d.susend ? "Sent ✓ The player got a notification" : "Closed ✓"); softRender(); } }, true);
+document.addEventListener("click", e => { if (e.target.closest("[data-sugo]")){ S.admTab = "su"; S.suData = undefined; } }, true);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
