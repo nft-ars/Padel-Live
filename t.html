@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script>try { document.documentElement.dataset.theme = localStorage.getItem("pl-theme") || "dark"; } catch (e) { document.documentElement.dataset.theme = "dark"; }</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2F4A41"><title>PlayPal · Tournament</title><link rel="icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com">
+<!doctype html><html lang="en"><head><script>try { if (!localStorage.getItem("pl-theme-r1")){ localStorage.setItem("pl-theme", "light"); localStorage.setItem("pl-theme-r1", "1"); } document.documentElement.dataset.theme = localStorage.getItem("pl-theme") || "light"; } catch (e) { document.documentElement.dataset.theme = "light"; }</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2F4A41"><title>PlayPal · Tournament</title><link rel="icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Figtree:wght@400;500;600;700&display=swap"></noscript><style>#pcfab{position:fixed;z-index:900;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;display:flex;align-items:center;gap:10px;border:0;border-radius:32px;padding:7px 18px 7px 7px;text-align:left;background:#E3EE3A;color:#0A0D10;font:800 15px/1 system-ui,-apple-system,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 4px rgba(227,238,58,.25);cursor:pointer;animation:pchFab .5s ease-out}
 #pcfab img{width:40px;height:40px;border-radius:50%;background:#000;flex:none}#pcfab .pf-b{display:flex;flex-direction:column;gap:3px}#pcfab .pf-b b{font-size:15px}#pcfab .pf-b small{font-size:11.5px;font-weight:700;opacity:.7}#pcfab:after{content:"";position:absolute;top:4px;left:40px;width:12px;height:12px;border-radius:50%;background:#25D366;border:2px solid #E3EE3A;animation:pchPing 1.6s ease-out infinite}
 @keyframes pchFab{from{opacity:0;transform:translateY(20px) scale(.9)}}@keyframes pchPing{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}}
@@ -2980,6 +2980,7 @@ header.top .brand .emb{background:#fff;border-radius:50%}
 .su-next b{font-size:14.5px;color:var(--ink)}.su-next span{font-size:13px;color:var(--ink-2)}
 .pre-draw{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:8px 0;border-radius:16px;background:var(--surface);border:1.5px dashed var(--line)}
 .pre-draw>i{font-style:normal;font-size:26px}
+.pre-draw.pd2 span{display:block}.pd-go{display:block;width:100%;margin:6px 0 14px;padding:13px;border-radius:14px;border:2px solid #173F8F;background:#2B6EE8;color:#fff;font:800 15px inherit;font-family:inherit;cursor:pointer}
 .pre-draw>div{flex:1;min-width:0}.pre-draw b{display:block;font-size:15px;color:var(--ink)}.pre-draw span{font-size:13px;color:var(--ink-2)}
 
 /* ===== iPhone / Android fixes ===== */
@@ -3143,6 +3144,15 @@ function groupsHidden(){ return !canEdit && !(CFG && CFG.draw && CFG.draw.res) &
 function keepNames(f){ return function(){ NMK++; try { return f.apply(this, arguments); } finally { NMK--; } }; }
 const nm = id => (drawPend() && !canEdit ? "" : groupsHidden() ? "" : secretNow() ? "" : (cur().names[id] || "")).trim(); /* names stay hidden until the live draw */
 var SUOPEN = false;
+/* before the draw, players see only the list of signed-up teams; schedule, groups and knockouts open after the draw */
+function preDraw(){ return !canEdit && !!window.__PREDRAW; }
+function preDrawBox(){ const at = CFG && CFG.draw && CFG.draw.at ? new Date(CFG.draw.at) : null;
+  return `<div class="pre-draw pd2"><i>🎲</i><div><b>Schedule, groups and knockouts appear after the draw</b><span>${at ? "Live draw " + esc(at.toLocaleString("en-GB", {weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit"})) : "The organizer makes the draw when sign-up closes."}</span><span dir="rtl" lang="ar">الجدول والمجموعات والأدوار الإقصائية بتظهر بعد القرعة</span></div></div>
+   <button class="pd-go" data-tab="teams">See the teams signed up →</button>`; }
+function rosterView(){ const R = window.__ROSTER || {}; let h = `<p class="note">Groups are made at the draw. Teams are listed A to Z.</p>`, any = false;
+  for (const c of CATS){ const L = R[c] || []; any = any || L.length > 0;
+    h += `<section class="sec"><div class="cat-head" style="background:${cvar(c)}">${CATN[c]}<small>${L.length} team${L.length === 1 ? "" : "s"} signed up</small></div><div class="teams">${L.length ? L.map((n, i) => `<div class="team"><span class="badge" style="background:${cvar(c)}">${i + 1}</span><span class="tm">${esc(n)}</span></div>`).join("") : `<p class="note" style="margin:6px 2px">No teams yet.</p>`}</div></section>`; }
+  return h; }
 function preTeams(){ return !canEdit && (drawPend() || (SUOPEN && !(CFG.draw && CFG.draw.res))) && view.tab !== "teams"; }
 const label = id => preTeams() || secretNow() || groupsHidden() ? "TBD" : (nm(id) || ("Team " + id));
 const cvar = (c, soft) => `var(${CATV[c]}${soft ? "-soft" : ""})`;
@@ -3439,6 +3449,7 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   b.disabled = true; b.textContent = "Revealing…";
   Promise.resolve(sb.rpc("t_reveal", {p_slug: SLUG})).then(r => { if (r && r.error){ b.disabled = false; delete b.dataset.sure; b.textContent = "Couldn't reveal. Try again"; return; } CFG.hide_sched = false; render(); }).catch(() => { b.disabled = false; delete b.dataset.sure; b.textContent = "Couldn't reveal. Try again"; }); });
 function vSchedule(){
+  if (preDraw()) return preDrawBox();
   const all = allMatches();
   if (!view.day) view.day = todayGuess(all);
   let h = secretBox() + myCard() + ( /* "On court" strip removed from the page */(THEME === "night" || THEME === "trio" || THEME === "ace" || THEME === "lets") && SPONSORS.length && !editMode ? sponsorWall() : "") + filters();
@@ -3460,6 +3471,7 @@ function vSchedule(){
   return h;
 }
 function vStandings(){
+  if (preDraw()) return preDrawBox();
   let h = (groupsHidden() ? `<div class="sec-hide grp-hide"><b>🎱 Names appear after the live draw</b><span>The group leaders are placed and everyone else is drawn at random.</span><span dir="rtl" lang="ar">الأسماء بتظهر بعد القرعة المباشرة</span></div>` : "") + (canEdit && !(CFG.draw && CFG.draw.res) && ((CFG.draw && CFG.draw.at) || CFG.hide_sched) ? `<div class="sec-hide org"><b>🔒 Group names are hidden from players</b><span>They see TBD until the draw is done.</span></div>` : "") + `<div class="filters" role="group" aria-label="Category">${CATS.map(c => `<button class="chip" data-cat="${c}" aria-pressed="${view.cat === c || (view.cat === "all" && c === CATS[0])}">${CATL[c]}</button>`).join("")}</div>`;
   const c = view.cat === "all" ? CATS[0] : view.cat;
   const fx = KFIX && KFIX[c], qset = fx ? new Set(fx.flatMap(x => [x.a, x.b])) : null;
@@ -3508,6 +3520,7 @@ function bracket(c, r){
   return h + `</div></div>`;
 }
 function vKnockouts(){
+  if (preDraw()) return preDrawBox();
   let h = "";
   for (const c of CATS){ const r = resolve(c), done = catDone(c);
     h += `<section class="sec"><div class="cat-head" style="background:${cvar(c)}">${CATN[c]}<small>${done ? "Draw confirmed" : "Draw fills in when all group matches are played"}</small></div>`;
@@ -3524,6 +3537,7 @@ function vKnockouts(){
 }
 function namesNote(){ return ""; return window.__NAMESHID && !canEdit ? `<div class="nm-hid"><b>🔒 Team names are hidden while sign-up is open</b><span>Signed-up players can see them now. Everyone sees them once sign-up closes.</span></div>` : ""; }
 function vTeams(){
+  if (preDraw() && !editMode) return rosterView();
   let h = namesNote() + (editMode ? `<p class="note">Type each team's player names, then press Save &amp; publish.</p>` : "");
   for (const c of CATS){ const n = GROUPS[c] * SZ(c);
     h += `<section class="sec"><div class="cat-head" style="background:${cvar(c)}">${CATN[c]}<small>${n} teams · ${GROUPS[c]} groups of ${SZ(c)}</small></div><div class="teams">`;
@@ -4500,6 +4514,7 @@ async function pull(force){
   try {
     const r = await sb.rpc("t_state", {p_slug: SLUG, p_have: force ? -1 : VERSION});
     if (r.error || !r.data) return;
+    window.__PREDRAW = !!r.data.predraw; if (r.data.roster) window.__ROSTER = r.data.roster;
     const hid = !!r.data.names_hidden, flip = hid !== !!window.__NAMESHID; window.__NAMESHID = hid; if (flip && !r.data.state && !force){ pull(true); return; }
     if (r.data.edit_version) EDITV = r.data.edit_version;
     if (MODE === "ref" && !force && r.data.state && (REF.sending || REF.pending || Date.now() - (REF.tap || 0) < 4000 || r.data.version < VERSION)) return; /* keep the referee's own taps on screen */
@@ -5028,7 +5043,7 @@ async function tBoot(){
     clearTimeout(timer);
     if (r.error) throw r.error;
     if (!r.data){ tImport(slug, sb); return; }
-    document.title = r.data.name + " · PlayPal"; window.__NAMESHID = !!r.data.names_hidden;
+    document.title = r.data.name + " · PlayPal"; window.__NAMESHID = !!r.data.names_hidden; window.__PREDRAW = !!r.data.predraw; window.__ROSTER = r.data.roster || null;
     startT(r.data.config, r.data.state || {}, r.data.version, slug, r.data.name, sb, r.data.edit_version || 1);
   } catch (e) { clearTimeout(timer); tFail("Can't load the tournament right now."); }
 }

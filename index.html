@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#060B14">
 <link rel="manifest" id="pl-manifest">
-<script>try { const q = new URLSearchParams(location.search).get("theme"); document.documentElement.dataset.theme = (q === "dark" || q === "light") ? q : (localStorage.getItem("pl-theme") || "light"); } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
+<script>try { if (!localStorage.getItem("pl-theme-r1")){ localStorage.setItem("pl-theme", "light"); localStorage.setItem("pl-theme-r1", "1"); } const q = new URLSearchParams(location.search).get("theme"); document.documentElement.dataset.theme = (q === "dark" || q === "light") ? q : (localStorage.getItem("pl-theme") || "light"); } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
 <script>function plBar(){ try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = document.documentElement.dataset.theme === "dark" ? "#060B14" : "#EEF2F7"; } catch (e) {} } document.addEventListener("DOMContentLoaded", plBar);</script>
 <script>(function(){ var b = location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, ""), m = {name: "PlayPal", short_name: "PlayPal", description: "Padel tournaments, ranks and court booking in Syria.",
   start_url: b + "#home", scope: b, display: "standalone", orientation: "portrait", background_color: "#05080F", theme_color: "#10201A",
@@ -3270,6 +3270,49 @@ nav.tabs button[aria-current="page"] svg{background:#2B6EE8;color:#fff;border:2p
 .su-f{font:600 12.5px/1.45 var(--body);padding:8px 10px;border-radius:12px;background:rgba(43,110,232,.1);border:1.5px solid rgba(43,110,232,.35)}
 .su-dl{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--body);color:var(--ink-3)}
 .st-help{width:100%}
+/* First visit v2 (Court Blue) */
+.fv{display:flex;flex-direction:column;gap:14px}
+.fv-h{margin:4px 0 0;font:italic 900 40px/.95 var(--disp);text-transform:uppercase;letter-spacing:-.01em}.fv-h em{font-style:inherit;color:#2B6EE8}html[data-theme=dark] .fv-h em{color:#7AAEFF}
+.fv-s{margin:0;font:500 15px/1.45 var(--body);color:var(--ink-2)}
+.fv-k{font:700 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:#1F5BC9}html[data-theme=dark] .fv-k{color:#5FE3FA}
+.fv-you{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.fv-yh{display:flex;align-items:center;gap:10px}.fv-yh b{display:block;font:italic 900 20px var(--disp);text-transform:uppercase}.fv-yh small{font:600 12.5px var(--body);color:var(--ink-3)}
+.fv-av{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:italic 900 22px var(--disp);background:#2B6EE8;color:#fff;border:2px solid #173F8F}
+.fv-lvq{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:12px;border-radius:16px;border:2px dashed #FFD23F;background:rgba(255,210,63,.08)}.fv-lvq b{font:italic 900 44px/1 var(--disp);color:#E0A800}html[data-theme=dark] .fv-lvq b{color:#FFD23F}.fv-lvq small{font:800 11px var(--body);letter-spacing:.14em;color:var(--ink-3)}
+.fv-lad{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.fv-lad span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:10px;background:var(--chip);border:1.5px solid transparent}.fv-lad b{font:italic 900 16px var(--disp)}.fv-lad small{font:600 10.5px var(--body);color:var(--ink-3)}
+.fv-lad span.on{border-color:color-mix(in srgb,var(--tc) 55%,var(--ink-3));background:color-mix(in srgb,var(--tc) 30%,transparent)}.fv-lad span.on b{color:var(--ink)}
+.fv-cnt{display:flex;align-items:center;gap:10px;font:600 13.5px var(--body);color:var(--ink-2)}
+.fv-avs{display:flex}.fv-avs i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:italic 900 12px var(--disp);font-style:normal;color:#0B1220;background:var(--tc);border:2px solid var(--bg);margin-inline-start:-8px}.fv-avs i:first-child{margin-inline-start:0}
+.fv-go{min-height:56px;font-size:17px}.fv-go small{opacity:.8;font-weight:600;margin-inline-start:4px}
+.fv-look{align-self:center;font:700 15px var(--body);color:var(--ink)}
+.fv-have{align-self:center;font:600 13px var(--body);color:var(--ink-3)}
+.fv-tr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;color:inherit}.fv-tri{font-size:20px}.fv-trt{flex:1;min-width:0}.fv-trt b{display:block;font:700 13.5px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fv-trt small{font:500 12px var(--body);color:var(--ink-3)}
+.fv-pill{flex:none;font:800 11px var(--body);padding:4px 9px;border-radius:99px;background:#D3363C;color:#fff}
+/* quiz */
+.fv-q{padding-bottom:96px}.fv-qtop{display:flex;justify-content:space-between;align-items:center}.fv-skip{font:700 14px var(--body);color:var(--ink-3)}
+.fv-prog{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.fv-prog i{height:6px;border-radius:3px;background:var(--line)}.fv-prog i.on{background:#2B6EE8}
+.fv-left{margin-top:-6px}
+.fv-qs{display:flex;flex-direction:column;gap:10px}.fv-qh{margin:6px 0 0;font:italic 900 28px/1.05 var(--disp);text-transform:uppercase}.fv-qh small{font:700 12px var(--body);text-transform:none;color:var(--ink-3);font-style:normal}
+.fv-opts{display:flex;flex-direction:column;gap:8px}
+.fv-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.fv-opt i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink-3)}.fv-opt b{display:block;font:700 15px/1.3 var(--body)}.fv-opt small{font:500 12px var(--body);color:var(--ink-3)}
+.fv-opt[aria-pressed=true]{border-color:#2B6EE8;box-shadow:0 3px 0 #173F8F;background:color-mix(in srgb,#2B6EE8 10%,var(--card))}.fv-opt[aria-pressed=true] i{border-color:#2B6EE8;background:radial-gradient(circle,#2B6EE8 45%,transparent 50%)}
+.fv-in{height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:600 17px var(--body)}
+.fv-help{text-align:center}
+.fv-bar{display:flex;gap:10px;align-items:center}.fv-bk{flex:none;width:54px;height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 26px var(--body);cursor:pointer}.fv-nx{flex:1;min-height:54px;font-size:17px}
+/* reveal */
+.fv-rv{align-items:center;text-align:center;padding-top:20px}.fv-big{font:italic 900 96px/1 var(--disp);color:#E0A800;letter-spacing:-.02em}html[data-theme=dark] .fv-big{color:#FFD23F}
+.fv-rank{font:800 14px var(--body);padding:6px 14px;border-radius:99px;background:color-mix(in srgb,var(--tc) 35%,transparent);border:2px solid color-mix(in srgb,var(--tc) 55%,var(--ink-3));color:var(--ink)}
+.fv-rv .fv-lad{width:100%}.fv-rv .fv-cnt{justify-content:center}.fv-sn{margin-top:-6px}
+/* Save your card */
+.fv-kc{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--card);border:2px solid color-mix(in srgb,var(--tc) 55%,var(--ink-3))}.fv-kc .fv-av{background:var(--tc);color:#0B1220;border-color:rgba(0,0,0,.25)}.fv-kct{flex:1}.fv-kct b{display:block;font:italic 900 28px/1 var(--disp)}.fv-kct small{font:600 12.5px var(--body);color:var(--ink-3)}
+.fv-kept{flex:none;font:800 12px var(--body);padding:5px 10px;border-radius:99px;background:#2EDB72;color:#06210F}
+/* guest Home */
+.fv-lc{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:20px;background:var(--card);border:2px solid #FFD23F;box-shadow:0 3px 0 #C9A21C;color:var(--ink);cursor:pointer}
+.fv-lcb{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:italic 900 22px var(--disp);background:#FFD23F;color:#2A2000}
+.fv-lct{flex:1;min-width:0}.fv-lct b{display:block;font:italic 900 19px var(--disp);text-transform:uppercase}.fv-lct small{font:600 12.5px var(--body);color:var(--ink-3)}
+.fv-lcgo{flex:none;font:800 13px var(--body);padding:9px 14px;border-radius:12px;background:#2B6EE8;color:#fff;border:2px solid #173F8F}
+.fv .cta.blue,.fv-bar .cta.blue{background:#2B6EE8;color:#fff;box-shadow:0 3px 0 #173F8F}.fv-bar .cta.blue:disabled{opacity:.45}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3526,7 +3569,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v195";
+const VERSION = "v198";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -8687,6 +8730,134 @@ app.addEventListener("click", async e => { const el = e.target.closest("[data-su
     el.disabled = true; let r; for (const id of ids){ r = await sb.rpc("admin_support_reply", {p_ticket: +id, p_body: body, p_close: !!d.suclose}); if (r.error) break; }
     if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } if (S.suEdit) ids.forEach(i => delete S.suEdit[i]); S.suData = r.data; toast(d.susend ? "Sent ✓ The player got a notification" : "Closed ✓"); softRender(); } }, true);
 document.addEventListener("click", e => { if (e.target.closest("[data-sugo]")){ S.admTab = "su"; S.suData = undefined; } }, true);
+/* ---------- First visit v2: level first, account second (Welcome, 5-page quiz, reveal, Save your card, guest Home) ---------- */
+Object.assign(W.en, {fvH1:"Your padel card is", fvH2:"waiting.", fvSub:"Answer 5 quick questions and get your level, from Iron to Diamond. Then find players at your level.",
+  fvLvQ:"Level ? · Rank ?", fvPlayers:"{n} players in Damascus already", fvGo:"Find my level", fvLook:"Look around first", fvHave:"I already have an account",
+  fvKick:"Your level · {n} of 5", fvLeft:"~{n}s left", fvSkip:"Skip", fvHelp:"No wrong answers. Your level moves with every match you play.", fvNext:"Next", fvSee:"See my level", fvOpt:"Optional",
+  fvRvK:"Your level", fvRvLine:"Play rated matches to move up. Every match moves your level.", fvAtLv:"{n} players at your level", fvGames:"{m} open games this week", fvSave:"Save my card", fvSaveN:"Takes 20 seconds. Your level is kept.", fvRedo:"Take the quiz again",
+  fvAccK:"PlayPal · Account", fvAccT:"Save your card", fvKept:"Kept", fvNameH:"In English letters, as players know you", fvPassH:"At least 6 characters",
+  fvGetT:"Get your level", fvGetS:"60 seconds · then join games at your level", fvStart:"Start", fvSaveT:"Save your card", fvSaveS:"Your level {l} is waiting. Save it in 20 seconds.",
+  fvOG:"Open games this week", fvOGnone:"No open games this week yet. Get your level and you'll see games at your level here.", fvJoinWhy:"Sign up to join matches and keep your rank.",
+  fvTourIn:"Starts {d}", fvTourLeft:"{n} spots left", fvTourFull:"Full"});
+Object.assign(W.ar, {fvH1:"بطاقة البادل تبعك", fvH2:"عم تستناك.", fvSub:"جاوب ٥ أسئلة سريعة وخود مستواك، من الحديدي للماسي. بعدها لاقي لاعبين بمستواك.",
+  fvLvQ:"المستوى ؟ · التصنيف ؟", fvPlayers:"{n} لاعب بدمشق صاروا هون", fvGo:"اعرف مستواي", fvLook:"اتفرّج أول", fvHave:"عندي حساب",
+  fvKick:"مستواك · {n} من ٥", fvLeft:"باقي ~{n} ثانية", fvSkip:"تخطّي", fvHelp:"ما في جواب غلط. مستواك بيتغيّر مع كل مباراة بتلعبها.", fvNext:"التالي", fvSee:"شوف مستواي", fvOpt:"اختياري",
+  fvRvK:"مستواك", fvRvLine:"العب مباريات مصنّفة لتطلع. كل مباراة بتحرّك مستواك.", fvAtLv:"{n} لاعب بمستواك", fvGames:"{m} مباراة مفتوحة هالأسبوع", fvSave:"احفظ بطاقتي", fvSaveN:"بتاخد ٢٠ ثانية. مستواك محفوظ.", fvRedo:"عيد الاختبار",
+  fvAccK:"PlayPal · الحساب", fvAccT:"احفظ بطاقتك", fvKept:"محفوظ", fvNameH:"بالأحرف الإنكليزية، متل ما بيعرفوك اللاعبين", fvPassH:"٦ أحرف على الأقل",
+  fvGetT:"اعرف مستواك", fvGetS:"٦٠ ثانية · بعدها ادخل مباريات بمستواك", fvStart:"ابدأ", fvSaveT:"احفظ بطاقتك", fvSaveS:"مستواك {l} ناطرك. احفظه بـ٢٠ ثانية.",
+  fvOG:"مباريات مفتوحة هالأسبوع", fvOGnone:"لسا ما في مباريات مفتوحة هالأسبوع. اعرف مستواك وبتشوف هون المباريات يلي بمستواك.", fvJoinWhy:"سجّل لتدخل المباريات وتحافظ على تصنيفك.",
+  fvTourIn:"بتبلش {d}", fvTourLeft:"باقي {n} أماكن", fvTourFull:"مكتملة"});
+const FV_PAGES = [["q1", "q8"], ["q3"], ["q4", "q2"], ["q5", "q9"], ["q6", "q7"]];
+const fvNum = n => `<bdi dir="ltr">${n}</bdi>`;
+function fvGov(){ if (S.gov === undefined){ S.gov = null; sb.rpc("guest_overview").then(r => { S.gov = r.error ? {err: 1} : r.data; if (["welcome", "home", "reveal"].includes(S.view)) softRender(); }).catch(() => { S.gov = {err: 1}; }); } return S.gov || null; }
+const fvLadder = cur => `<div class="fv-lad" dir="ltr">${["E", "D", "C", "B", "A"].map(c => `<span class="${c === cur ? "on" : ""}" style="--tc:${TIER[c][1]}"><b>${c}</b><small>${esc(tierName(c))}</small></span>`).join("")}</div>`;
+function fvYouCard(){ return `<div class="fv-you"><div class="fv-yh"><span class="fv-av">?</span><span><b>${t("wgYou")}</b><small>${t("fvLvQ")}</small></span></div>
+   <div class="fv-lvq"><b>?</b><small>${t("lvlU")}</small></div>${fvLadder("")}</div>`; }
+function fvTourRow(){ const x = (S.wi && S.wi.tours || [])[0]; if (!x || !x.slug) return "";
+  const ft = (S.feedT || []).find(z => z.slug === x.slug) || {}, left = ft.max ? Math.max(0, ft.max - (+ft.teams || 0)) : null, d1 = new Date(x.starts_on + "T12:00:00+03:00");
+  const pill = left != null ? (left ? tf("fvTourLeft", {n: left}) : t("fvTourFull")) : tf("fvTourIn", {d: fmtDay(d1)});
+  return `<a class="fv-tr" href="t.html?${encodeURIComponent(x.slug)}#signup" data-wseen><span class="fv-tri">🏆</span><span class="fv-trt"><b>${esc(x.name)}</b><small>${esc(fmtDay(d1))}${x.club ? " · " + esc(x.club) : ""}</small></span><span class="fv-pill">${esc(pill)}</span></a>`; }
+function fvWelcome(){ const G = fvGov(), n = G && G.players;
+  return `<main class="wg fv">
+  <div class="wg-top"><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><div class="wg-lang">${[["en", "EN"], ["ar", "ع"]].map(([k, l]) => `<button data-wlang="${k}" aria-pressed="${lang === k}">${l}</button>`).join("")}</div></div>
+  <h1 class="fv-h">${t("fvH1")} <em>${t("fvH2")}</em></h1>
+  <p class="fv-s">${t("fvSub")}</p>
+  ${fvYouCard()}
+  ${n ? `<div class="fv-cnt"><span class="fv-avs">${["C", "B", "D"].map(c => `<i style="--tc:${TIER[c][1]}">${c}</i>`).join("")}</span><span>${tf("fvPlayers", {n: fvNum(n)})}</span></div>` : ""}
+  <button class="cta blue wide fv-go" data-fvgo>${t("fvGo")} <small dir="ltr">(60s)</small></button>
+  <button class="linkbtn fv-look" data-wgo="home">${t("fvLook")}</button>
+  ${fvTourRow()}
+  <button class="linkbtn fv-have" data-wgo="auth">${t("fvHave")}</button>
+ </main>`; }
+
+/* the quiz, one page at a time (same questions and same scoring as before) */
+const fvQDone = (a, p) => FV_PAGES[p].every(q => q === "q7" || a[q] != null);
+function fvOpts(q, a){ if (q === "q6") return `<div class="fv-opts">${["E", "D", "C", "B", "A"].map((c, i) => `<button class="fv-opt" data-quiz="q6|${i}" aria-pressed="${a.q6 === i}"><i></i><span><b>${t("catU")} ${c}</b><small>${esc(tierName(c))}</small></span></button>`).join("")}<button class="fv-opt" data-quiz="q6|5" aria-pressed="${a.q6 === 5}"><i></i><span><b>${t("q6x")}</b></span></button></div>`;
+  if (q === "q7") return `<span class="note">${t("q7s")}</span><input id="q-pt" class="fv-in" inputmode="decimal" placeholder="${t("q7ph")}" value="${a.pt != null ? esc(a.pt) : ""}" dir="ltr">`;
+  const Q = LV_Q.find(x => x[0] === q); return `<div class="fv-opts">${Q[1].map(([k], i) => `<button class="fv-opt" data-quiz="${q}|${i}" aria-pressed="${a[q] === i}"><i></i><span><b>${t(k)}</b></span></button>`).join("")}</div>`; }
+function fvQuiz(){ S.quiz = S.quiz || {}; const a = S.quiz, p = Math.max(0, Math.min(4, S.fvPage || 0)), last = p === 4, R = quizResult(a);
+  S.quizClaim = R.claim; S.quizAReq = R.aReq && a.q6 != null; const ok = fvQDone(a, p), score = R.start;
+  const next = !last ? `<button class="cta blue fv-nx" data-fvnext${ok ? "" : " disabled"}>${t("fvNext")}</button>`
+    : S.user ? `<button class="cta blue fv-nx" data-setlevel="${ok ? score.toFixed(2) : ""}"${ok ? "" : " disabled"}>${t("fvSee")}</button>`
+    : `<button class="cta blue fv-nx" data-guestlv="${ok ? score.toFixed(2) : ""}"${ok ? "" : " disabled"}>${t("fvSee")}</button>`;
+  return `<main class="fv fv-q">
+   <div class="fv-qtop"><span class="fv-k">${tf("fvKick", {n: fvNum(p + 1)})}</span><button class="linkbtn fv-skip" data-fvskip>${t("fvSkip")}</button></div>
+   <div class="fv-prog" dir="ltr">${[0, 1, 2, 3, 4].map(i => `<i class="${i <= p ? "on" : ""}"></i>`).join("")}</div>
+   <span class="note fv-left">${tf("fvLeft", {n: fvNum((5 - p) * 12)})}</span>
+   ${FV_PAGES[p].map(q => `<section class="fv-qs"><h2 class="fv-qh">${t(q)}${q === "q7" ? ` <small>${t("fvOpt")}</small>` : ""}</h2>${fvOpts(q, a)}${q === "q6" && R.aReq && a.q6 != null ? `<span class="note a-need">🔷 ${t("aNeed")}</span>` : ""}</section>`).join("")}
+   <p class="note fv-help">${t("fvHelp")}</p>
+  </main><div class="bar fv-bar"><button class="fv-bk" data-fvback aria-label="Back">${lang === "ar" ? "›" : "‹"}</button>${next}</div>`; }
+
+/* the reveal for guests */
+function fvReveal(){ const L = S.revealLevel; if (L == null) return fvQuiz();
+  const cat = lvCat(L), G = fvGov(), n = G && G.cats ? +(G.cats[cat] || 0) : 0, m = G && G.matches ? G.matches.filter(x => inRange(x, L)).length : 0;
+  const row = [n >= 3 ? tf("fvAtLv", {n: fvNum(n)}) : "", m ? tf("fvGames", {m: fvNum(m)}) : ""].filter(Boolean).join(" · ");
+  return `<main class="fv fv-rv" style="--tc:${TIER[cat][1]}">
+   <span class="fv-k">${t("fvRvK")}</span>
+   <b class="fv-big" dir="ltr">${lvl2(L)}</b>
+   <span class="fv-rank">${cat} · ${esc(tierName(cat))} ${divName(divIdx(L, cat))}</span>
+   ${fvLadder(cat)}
+   ${S.quizAReq ? `<div class="rk2-areq">🔷 ${t("aPend")}</div>` : ""}
+   <p class="fv-s">${t("fvRvLine")}</p>
+   ${row ? `<div class="fv-cnt">🎾 <span>${row}</span></div>` : ""}
+   <button class="cta blue wide fv-go" data-rvkeep>${t("fvSave")}</button>
+   <span class="note fv-sn">${t("fvSaveN")}</span>
+   <button class="linkbtn" data-fvredo>${t("fvRedo")}</button>
+  </main>`; }
+
+/* sign-up after the quiz: "Save your card" */
+function fvSaveCard(why){ const L = +ls.get("pl-plevel"), cat = lvCat(L);
+  return `<main class="fv">${backBar(t("fvAccT"), "home", `<button class="pill" data-lang>${lang === "en" ? "عربي" : "EN"}</button>`)}
+   ${why ? `<div class="card note">${esc(why)}</div>` : ""}
+   <div class="fv-kc" style="--tc:${TIER[cat][1]}"><span class="fv-av">${cat}</span><span class="fv-kct"><b dir="ltr">${lvl2(L)}</b><small>${esc(tierName(cat))} ${divName(divIdx(L, cat))} · ${t("catU")} ${cat}</small></span><span class="fv-kept">✓ ${t("fvKept")}</span></div>
+   <form id="authf" class="card" style="display:flex;flex-direction:column;gap:12px">
+    <label class="fld"><span>${t("name")}</span><input id="a-name" autocomplete="name" required dir="ltr" placeholder="Omar Haddad"><small class="note">${t("fvNameH")}</small></label>
+    <div class="fld"><span>${t("phone")}</span>${phField("a-phone", "963", "")}</div>
+    <label class="fld"><span>${t("pass")}</span><input id="a-pass" type="password" minlength="6" autocomplete="new-password" required dir="ltr"><small class="note">${t("fvPassH")}</small></label>
+    <button class="cta blue wide" type="submit"${S.busyOp ? " disabled" : ""}>${S.busyOp ? "…" : t("fvSave")}</button>
+    <button class="ghost" type="button" data-mode>${t("fvHave")}</button>
+   </form>
+  </main>${nav("me")}`; }
+
+/* guest Home */
+function fvLevelCard(){ const pl = ls.get("pl-plevel");
+  if (pl) return `<button class="fv-lc" data-fvsave><span class="fv-lcb" dir="ltr">${lvl2(+pl)}</span><span class="fv-lct"><b>${t("fvSaveT")}</b><small>${tf("fvSaveS", {l: fvNum(lvl2(+pl))})}</small></span><span class="fv-lcgo">${t("fvSave")}</span></button>`;
+  return `<button class="fv-lc" data-fvgo><span class="fv-lcb">?</span><span class="fv-lct"><b>${t("fvGetT")}</b><small>${t("fvGetS")}</small></span><span class="fv-lcgo">${t("fvStart")}</span></button>`; }
+function fvOpenGames(){ const G = fvGov(); if (!G) return "";
+  const ms = (G.matches || []).map(m => Object.assign({}, m, {players: (m.players || []).map(p => ({i: null, n: p.n, l: p.l, b: null})), joined: false, inv: false}));
+  return `<div class="hd2"><h2>${t("fvOG")}</h2>${(G.matches || []).length > 3 ? `<button class="lnk" data-go="matches">${t("all")} →</button>` : ""}</div>
+   ${ms.length ? `<div class="g4-list fv-og">${ms.slice(0, 3).map(matchRow).join("")}</div>` : `<div class="card note">${t("fvOGnone")}</div>`}`; }
+function fvGuestHome(){ return `<main class="h3">
+  ${hmBar()}
+  ${(HOME_TOP.html = fvLevelCard() + welTour())}
+  ${hNeon()}
+  ${homeInstall()}
+  ${hNews()}
+ </main>${nav("home")}`; }
+
+function fvHook(){
+  const W0 = V.welcome, R0 = V.reveal, L0 = V.level, A0 = V.auth, H0 = V.home;
+  V.welcome = () => S.user ? W0() : fvWelcome();
+  V.level = () => (S.user && S.profile && S.profile.level_set) ? L0() : fvQuiz();
+  V.reveal = () => S.user ? R0() : fvReveal();
+  V.auth = why => { const w = why || S.authWhy || ""; return !S.user && S.authMode === "up" && ls.get("pl-plevel") ? fvSaveCard(w) : A0(w); };
+  V.home = () => { if (S.user && ls.get("pl-quiz") && S.profile && S.profile.level_set) ls.del("pl-quiz"); return S.user ? H0() : fvGuestHome(); };
+}
+app.addEventListener("input", e => { if (e.target && e.target.id === "q-pt" && S.view === "level"){ const b = document.querySelector(".fv-nx"); if (!b) return; const R = quizResult(S.quiz || {}), v = R.start.toFixed(2);
+  if (b.hasAttribute("data-setlevel")) b.setAttribute("data-setlevel", v); else if (b.hasAttribute("data-guestlv")) b.setAttribute("data-guestlv", v); } });
+app.addEventListener("click", e => { const el = e.target.closest("[data-fvgo],[data-fvnext],[data-fvback],[data-fvskip],[data-fvredo],[data-fvsave],[data-guestlv],[data-join],[data-match],[data-quiz]"); if (!el) return; const d = el.dataset;
+  if ("quiz" in d && S.view === "level"){ const [q, i] = d.quiz.split("|"); S.quiz = S.quiz || {}; S.quiz[q] = +i; e.preventDefault(); e.stopPropagation(); render(); return; }
+  if ("fvgo" in d){ e.preventDefault(); ls.set("pl-seen", "1"); S.fvPage = 0; go("level"); return; }
+  if ("fvnext" in d){ e.preventDefault(); if (!fvQDone(S.quiz || {}, S.fvPage || 0)) return; S.fvPage = Math.min(4, (S.fvPage || 0) + 1); render(); window.scrollTo(0, 0); return; }
+  if ("fvback" in d){ e.preventDefault(); if ((S.fvPage || 0) > 0){ S.fvPage--; render(); window.scrollTo(0, 0); } else go(S.user ? "me" : ls.get("pl-seen") ? "home" : "welcome"); return; }
+  if ("fvskip" in d){ e.preventDefault(); ls.set("pl-seen", "1"); go(S.user ? "me" : "home"); return; }
+  if ("fvredo" in d){ e.preventDefault(); S.fvPage = 0; S.quiz = {}; S.revealLevel = null; go("level"); return; }
+  if ("fvsave" in d){ e.preventDefault(); ls.set("pl-seen", "1"); S.authMode = "up"; S.authWhy = ""; go("auth"); return; }
+  if ("guestlv" in d && d.guestlv && !S.user){ /* keep the level on this phone until they sign up */
+    const R = quizResult(S.quiz || {}); ls.set("pl-plevel", d.guestlv); try { ls.set("pl-pclaim", JSON.stringify(R.claim || null)); ls.set("pl-quiz", JSON.stringify({a: S.quiz, level: +d.guestlv, at: Date.now()})); } catch (x) {} ls.set("pl-seen", "1"); return; }
+  if (!S.user && (d.join || d.match) && el.closest(".fv-og")){ e.preventDefault(); e.stopPropagation(); ls.set("pl-seen", "1"); S.authMode = "up"; S.authWhy = t("fvJoinWhy"); go("auth"); return; }
+}, true);
+document.addEventListener("click", e => { const g = e.target.closest("[data-go],[data-back],nav.tabs button"); if (g && !(g.dataset && g.dataset.go === "auth")) S.authWhy = ""; }, true);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
@@ -9356,6 +9527,7 @@ V.home = () => { const name = S.profile && S.profile.full_name ? first(S.profile
   ${hSug()}
   ${hNews()}
  </main>${nav("home")}`; };
+fvHook();
 render();
 boot();
 
