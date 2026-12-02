@@ -3415,6 +3415,32 @@ nav.tabs button[aria-current="page"] svg{background:#2B6EE8;color:#fff;border:2p
 html[data-theme=dark] .pn-pill.ios{color:#FF8A45}html[data-theme=dark] .pn-pill.and{color:#2EDB72}html[data-theme=dark] .pn-pill.ok{color:#7AAEFF}
 .pn .cta.blue{background:#2B6EE8!important;color:#fff!important;box-shadow:0 4px 0 #173F8F;margin-top:6px}
 .pn .ghost.pn-more{background:transparent!important;border:1px solid var(--line);border-radius:999px;padding:8px}
+/* Home tier ladder */
+.tlad{width:100%;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:22px;border:0;text-align:start;color:#fff;cursor:pointer;font:inherit;
+ background:linear-gradient(150deg,#13213D,#0B1220);box-shadow:0 5px 0 #070B14,0 12px 26px -16px var(--tc)}
+.tl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tl-k{display:flex;flex-direction:column;font:800 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.tl-k b{font:italic 900 26px/1 var(--disp);letter-spacing:.01em;color:var(--tc);margin-top:4px;text-transform:uppercase}
+.tl-lv{font:italic 900 46px/0.9 var(--disp);color:#fff}.tl-lv small{font-size:16px;opacity:.55;margin-inline-start:3px}
+.tl-lad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+.tl-r{position:relative;height:34px;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;font:800 10px var(--body);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.5);white-space:nowrap;overflow:visible;min-width:0;padding:0 2px}
+.tl-r.done{background:color-mix(in srgb,var(--c) 30%,transparent);color:#fff}
+.tl-r.me{background:var(--c);color:#0B1220;box-shadow:0 0 0 2px #fff,0 0 18px var(--c)}
+.tl-r em{position:absolute;top:-16px;font:900 9px var(--body);font-style:normal;letter-spacing:.1em;color:#FFD23F}
+.tl-bot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tl-nx{font:600 13px var(--body);color:rgba(255,255,255,.85)}.tl-nx.bad{color:#FF8A8F}
+.tl-cat{display:flex;align-items:center;gap:6px}.tl-cat small{font:800 9px var(--body);letter-spacing:.14em;color:rgba(255,255,255,.55)}
+.tl-cat b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tc);color:#0B1220;font:italic 900 24px var(--disp)}
+/* Home tiles stand out in light mode */
+:root:not([data-theme=dark]) .hneon{gap:12px;padding-top:10px;padding-bottom:6px}
+:root:not([data-theme=dark]) .hn{--hc:#2B6EE8;--he:#173F8F;background-color:#0B1220;
+ background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 38%),radial-gradient(#16213A 1px,transparent 1.3px);background-size:100% 100%,7px 7px;
+ border:3px solid var(--hc);box-shadow:0 7px 0 var(--he),0 18px 26px -10px color-mix(in srgb,var(--hc) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+:root:not([data-theme=dark]) .hneon .hn:nth-child(2){--hc:#FFD23F;--he:#B38F00}
+:root:not([data-theme=dark]) .hneon .hn:nth-child(3){--hc:#2EDB72;--he:#178A45}
+:root:not([data-theme=dark]) .hn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--he),0 6px 12px -6px color-mix(in srgb,var(--hc) 60%,transparent)}
+:root:not([data-theme=dark]) .hn.off{--hc:#9AA4B5;--he:#6B7486;opacity:.6;filter:grayscale(.9);box-shadow:0 5px 0 var(--he)}
+:root:not([data-theme=dark]) .hn span{text-shadow:0 2px 0 rgba(0,0,0,.35)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3671,7 +3697,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v203";
+const VERSION = "v207";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4171,8 +4197,8 @@ V.done = () => { const b = S.last; if (!b) return V.home();
 function mfGet(){ if (!S.mf){ let x = null; try { x = JSON.parse(ls.get("pl-mf") || "null"); } catch (e) {} S.mf = Object.assign({when: "all", lvl: true, club: "all", spots: "all", side: "all"}, x || {}); S.mf.club = "all"; } return S.mf; }
 function mfPass(m, f){ const d = new Date(m.starts_at), dk = x => new Intl.DateTimeFormat("en-CA", {timeZone: TZ}).format(x), now = new Date();
   if (m.joined || m.inv) return true;
-  if (f.when === "today" && dk(d) !== dk(now)) return false;
-  if (f.when === "tonight" && (dk(d) !== dk(now) || +hhmmOf(d).slice(0, 2) < 17)) return false;
+  if (f.when === "tonight") f.when = "today";
+  if (f.when === "today" && (dk(d) !== dk(now) || d - now < 36e5)) return false;
   if (f.when === "tomorrow" && dk(d) !== dk(new Date(now.getTime() + 864e5))) return false;
   if (f.when === "week" && d - now > 7 * 864e5) return false;
   if (f.lvl && myLevel() != null && !(inRange(m, myLevel()) && !tooHigh(m))) return false;
@@ -4197,7 +4223,7 @@ V.matches = () => {
   return `<main class="fm">${kHead(t("khPlay"), t("fmT"), tf("ctOpen", {n: base.length}), "home")}
   <button class="fm-post" data-pmpick><span>${NEON.plus}${t("fmPost")}</span><small>${t("fmSub")}</small></button>
   <div class="fm-pills">${pills}</div>
-  <div class="fm-frow"><div class="mfrow">${ch("when", "today", t("mfToday"))}${ch("when", "tonight", t("mfTonight"))}${ch("when", "tomorrow", t("mfTom"))}${ch("when", "week", t("mfWeek"))}</div><button class="fm-fbtn" data-mffilt>⚙ ${t("fmFilt")}${fOn ? "<i></i>" : ""}</button></div>
+  <div class="fm-frow"><div class="mfrow">${ch("when", "today", t("mfToday"))}${ch("when", "tomorrow", t("mfTom"))}${ch("when", "week", t("mfWeek"))}</div><button class="fm-fbtn" data-mffilt>⚙ ${t("fmFilt")}${fOn ? "<i></i>" : ""}</button></div>
   ${fOn ? `<div class="fm-on"><span>${f.side === "L" ? tf("mfNL", {n: list.length}) : f.side === "R" ? tf("mfNR", {n: list.length}) : list.length === 1 ? t("mfN1") : tf("mfN", {n: list.length})}</span><button data-mfclear>${t("mfClear")}</button></div>` : ""}
   <div class="g4-list">${list.map(matchRow).join("") || `<div class="fm-empty">${NEON.match}<b>${t("fmNone")}</b><span>${t("fmNoneS")}</span></div>`}</div>
   ${list.length > 1 ? `<div class="fm-dots">${list.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
@@ -8000,7 +8026,7 @@ async function homeSug(){ if (!S.user) return;
   try { const f = await sb.rpc("my_friends"); if (!f.error) S.frIds = (f.data || []).map(x => x.id); } catch (e) {} }
 
 /* ---------- Community: feed ---------- */
-function sbHtml(sc){ if (!sc) return ""; const A = (sc.a || []).map(p => esc(first(p.name))).join(" · "), B = (sc.b || []).map(p => esc(first(p.name))).join(" · "), w = +sc.winner;
+function sbHtml(sc){ if (!sc) return ""; const A = (sc.a || []).filter(Boolean).map(p => esc(first(p.name))).join(" · "), B = (sc.b || []).filter(Boolean).map(p => esc(first(p.name))).join(" · "), w = +sc.winner;
   return `<div class="cm-sb"><div class="tm${w === 0 ? " w" : ""}">${A}${w === 0 ? `<em>${t("won")}</em>` : ""}</div><div class="sets" dir="ltr">${(sc.sets || []).map(s => `<span>${s[0]}-${s[1]}</span>`).join("")}</div><div class="tm r${w === 1 ? " w" : ""}">${B}${w === 1 ? `<em>${t("won")}</em>` : ""}</div></div>`; }
 function needHtml(n){ if (!n) return ""; const lv = n.lmin != null ? ` · ${lvl2(n.lmin)}–${lvl2(n.lmax)}` : "";
   return `<button class="cm-need" data-match="${n.id}"><span>${esc(n.club || "")} · ${esc(fmtDay(new Date(n.at)))} ${esc(fmtTime(new Date(n.at)))}${lv} · ${n.over ? t("pOver") : +n.open ? (+n.open === 1 ? t("pSpots") : tf("pSpotsN", {n: n.open})) : t("pFull")}</span>${!n.over && +n.open ? `<em>${t("pJoin")}</em>` : ""}</button>`; }
@@ -9231,6 +9257,25 @@ app.addEventListener("click", async e => { const el = e.target.closest("[data-pn
   if ("pnmore" in d){ S.pnMore = true; softRender(); return; }
   if (d.pnguide){ el.disabled = true; const r = await sb.rpc("admin_notif_guide", {p_users: d.pnguide.split(",")}); el.disabled = false;
     if (r.error){ toast(errMsg(r.error)); return; } toast(`Done ✓ ${r.data} players will see it next time they open PlayPal`); pnLoad(); } }, true);
+/* ---------- Taps from Home and the bottom bar open each page at its start (not the last tab used) ---------- */
+document.addEventListener("click", e => { const el = e.target.closest && e.target.closest("[data-go]"); if (!el) return;
+  const v = el.dataset.go, nav = !!el.closest("nav.tabs"), home = S.view === "home" && !nav && !!el.closest("main");
+  if (!nav && !home) return;
+  if (v === "me" && !("meset" in el.dataset)) S.meTab = "card";
+  else if (v === "community"){ S.com = S.com || {}; S.com.tab = "feed"; }
+  else if (v === "rewards" && home && !("pptab" in el.dataset)) S.ptTab = el.matches(".ppop,.ptpill") ? "spend" : "pass";
+  else if (v === "inbox" && home) S.nxF = "all";
+  }, true);
+/* ---------- Home: tier ladder instead of the mini rank card ---------- */
+{ const _rs = rankStrip;
+  rankStrip = function(){ const c = S.card, p = S.profile || {};
+    if (!p.level_set || !c || !c.level_set) return _rs();
+    const cat = c.category || lvCat(+c.level), order = ["E", "D", "C", "B", "A"], me = order.indexOf(cat), [, col] = TIER[cat] || TIER.D, pr = progressInfo(c), dv = divIdx(+c.level, cat);
+    const rungs = order.map((k, i) => `<span class="tl-r${i < me ? " done" : i === me ? " me" : ""}" style="--c:${(TIER[k] || TIER.D)[1]}">${i === me ? `<em>${t("tlYou")}</em>` : ""}${esc(tierName(k))}</span>`).join("");
+    return `<button class="tlad" data-go="me" style="--tc:${col}"><span class="tl-top"><span class="tl-k">${t("rsK")}<b>${esc(tierName(cat))} ${divName(dv)}</b></span><span class="tl-lv" dir="ltr">${(+c.level).toFixed(2)}<small>/7</small></span></span>
+     <span class="tl-lad">${rungs}</span>
+     <span class="tl-bot"><span class="tl-nx${pr.danger ? " bad" : ""}">${esc(pr.txt || "")}</span><span class="tl-cat"><small>${t("catU")}</small><b>${esc(cat)}</b></span></span></button>`; }; }
+Object.assign(W.en, {tlYou: "YOU"}); Object.assign(W.ar, {tlYou: "إنت"});
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
