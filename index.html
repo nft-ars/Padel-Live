@@ -3498,6 +3498,13 @@ html[dir=rtl] .wbx-h{font-style:normal;font-size:25px;line-height:1.2}
 .wbx-st .two{display:flex;gap:8px}.wbx-st .two .cta{flex:1;padding:13px 6px}
 .wbx-tap{display:flex;justify-content:space-between;font:700 11px var(--body);color:rgba(255,255,255,.4);margin-top:10px}
 @media (prefers-reduced-motion:reduce){.wbx-x::after,.wbx-st .em{animation:none}.wbx-sh{transition:none}}
+
+/* stories: tap and hold to pause */
+.wbx-sh.fp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wbx-sh.hold .wbx-bars i.now b,.wbx-sh.hold .wbx-st .em{animation-play-state:paused}
+.wbx-sh.fp .wbx-x,.wbx-sh.fp .wbx-tap,.wbx-sh.fp .wbx-st .cta,.wbx-sh.fp .wbx-bars{transition:opacity .2s}
+.wbx-sh.hold .wbx-x,.wbx-sh.hold .wbx-tap,.wbx-sh.hold .wbx-st .cta{opacity:0;pointer-events:none}
+.wbx-sh.hold .wbx-bars{opacity:.55}
 /* Speed: taps feel instant */
 html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,a,[data-go],.chip{-webkit-tap-highlight-color:transparent}
@@ -3769,7 +3776,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v214";
+const VERSION = "v217";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4026,7 +4033,7 @@ V.clubs = () => { const list = S.clubs.filter(c => !S.city || cityOf(c) === S.ci
    const pool = S.fTime ? open.filter(x => x.m >= from).concat(open.filter(x => x.m < from)) : open, chips = pool.slice(0, 3), more = pool.length - chips.length;
    return `<div class="cpop${st.rank === 0 ? " fhit" : ""}${k.flip ? " flip" : ""}" style="--a:${k.a};--b:${k.b};--d:${k.d}${k.flip ? `;--fl1:${k.flip.l1};--fl2:${k.flip.l2};--fl3:${k.flip.l3}` : ""}">
     <button class="cp-win" data-club="${c.id}" aria-label="${esc(c.name)}">${clubSoon(c) ? `<span class="cp-soonr">${t("rxSoonK")}</span>` : ""}${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<span class="cp-fb">${k.logo ? `<img src="${esc(k.logo)}" alt="" onerror="this.remove()">` : `<b>${esc(initials(c.name))}</b>`}</span>`}${+c.deal_pct ? `<span class="cp-deal">🔥 -${+c.deal_pct}%</span>` : ""}</button>
-    <button class="cp-bd" data-club="${c.id}">${ph && k.logo ? `<img class="cp-lg" src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}<span class="cp-h"><b>${esc(c.name)}</b>${isFinite(min) ? `<small>$${min}<i>/${t("hr").replace(/^\/\s*/, "")}</i></small>` : ""}</span>
+    <button class="cp-bd" data-club="${c.id}">${ph && k.logo ? `<img class="cp-lg" src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}<span class="cp-h"><b>${esc(c.name)}</b>${isFinite(min) && pmMode() !== "post" ? `<small>$${min}<i>/${t("hr").replace(/^\/\s*/, "")}</i></small>` : ""}</span>
      <span class="cp-m">${esc([c.area, c.city].filter(Boolean).join(", "))} · ${n} ${n === 1 ? "court" : "courts"} · ${esc(c.opens.slice(0,5))}–${esc(c.closes.slice(0,5))}</span>${+c.deal_pct ? `<span class="cp-m cp-dl">🔥 ${tf("dealTxt", {p: c.deal_pct, h: c.deal_hours})}</span>` : ""}</button>
     <div class="cp-t">${clubSoon(c) ? `<button class="mo cp-soon" data-club="${c.id}">🚧 ${t("rxSoon")}</button>` : pmMode() === "post" ? `<button class="mo pm-go" data-postm="${c.id}">${t("pmHere")} →</button>` : !bookOpen(c) ? `<button class="mo soon" data-club="${c.id}">📞 ${t("bkSoonTag")}</button>` : chips.length ? chips.map((x, i) => `<button class="${(S.fTime ? hm(x.d) === S.fTime : i === 0) ? "on" : ""}" data-fgo="${c.id}|${x.courts[0]}|${x.iso}">${esc(fmtTime(x.d).replace(/:00/, ""))}${x.deal ? " 🔥" : ""}</button>`).join("") + (more > 0 ? `<button class="mo" data-club="${c.id}">+${more}</button>` : "") : st.html}</div>
     ${pmMode() !== "post" && S.fTime && chips.length && st.rank !== 0 ? `<div class="cp-why">${st.html}</div>` : ""}</div>`; }).join("") || (S.city ? citySoon(S.city) : `<div class="card note">No clubs yet.</div>`)}
@@ -9424,10 +9431,20 @@ function wbOpen2(){ WB.fp = false; sb.rpc("popup_seen", {p_kind: "fp1"}).then(()
     st.innerHTML = `<div class="em" style="--c:${c}">${e}</div><div class="n">${esc(tf("fpN", {i: WB.i + 1}))}</div><h2 class="wbx-h">${t(h)}</h2><p>${t(s)}</p>
       ${last ? `<div class="two"><button class="cta y" data-fp="find">${t("fpFind")}</button><button class="cta" data-fp="post">${t("fpPost")}</button></div>` : `<button class="cta soft" data-fp="next">${t("wbNext").replace(" →", "")}</button>`}`;
     bars.forEach((b, k) => { b.className = k < WB.i ? "done" : k === WB.i ? "now" : ""; const x = b.querySelector("b"); x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; });
-    clearTimeout(WB.tm); if (!last) WB.tm = setTimeout(() => { WB.i++; show(); }, 3400); };
+    run(3400); };
+  /* tap and hold pauses the story, like Instagram */
+  const run = ms => { clearTimeout(WB.tm); WB.t0 = Date.now(); WB.left = ms; if (WB.i < FP.length - 1) WB.tm = setTimeout(() => { WB.i++; show(); }, ms); };
+  let hold = null, held = false; WB.paused = false;
+  const pause = () => { if (WB.paused) return; WB.paused = true; clearTimeout(WB.tm); WB.left = Math.max(0, WB.left - (Date.now() - WB.t0)); sh.classList.add("hold"); };
+  const resume = () => { if (!WB.paused) return; WB.paused = false; sh.classList.remove("hold"); run(WB.left); };
+  sh.addEventListener("pointerdown", e => { if (e.target.closest("[data-fp],.wbx-x")) return; held = false; clearTimeout(hold); hold = setTimeout(() => { held = true; pause(); }, 200); });
+  const up = () => { clearTimeout(hold); resume(); };
+  ["pointerup", "pointercancel", "pointerleave"].forEach(k => sh.addEventListener(k, up));
+  sh.addEventListener("contextmenu", e => e.preventDefault());
   sh.addEventListener("click", e => { const b = e.target.closest("[data-fp],.wbx-x"); if (b){ const k = b.dataset && b.dataset.fp;
       if (k === "next"){ WB.i = Math.min(FP.length - 1, WB.i + 1); show(); return; }
       wbClose(); if (k === "find") go("matches"); else if (k === "post"){ const p = document.createElement("button"); p.dataset.pmpick = ""; p.hidden = true; app.appendChild(p); p.click(); p.remove(); } else wbAfter(); return; }
+    if (held){ held = false; return; }
     const r = sh.getBoundingClientRect(), rtl = document.documentElement.dir === "rtl", left = e.clientX - r.left < r.width / 3, right = e.clientX - r.left > r.width * 2 / 3;
     if (left || right){ const back = rtl ? right : left; WB.i = back ? Math.max(0, WB.i - 1) : Math.min(FP.length - 1, WB.i + 1); show(); } });
   el.querySelector(".wbx-dim").onclick = () => { wbClose(); wbAfter(); };
@@ -9460,6 +9477,9 @@ function skelHtml(v){ const nv = typeof nav === "function" ? nav(v) : "";
 /* the phone keeps a copy of the app so it opens instantly; when a newer version arrives, offer it */
 if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (!e.data || e.data.type !== "pl-new" || document.getElementById("upnew")) return;
   const b = document.createElement("button"); b.id = "upnew"; b.className = "upnew"; b.innerHTML = `<span>✨ ${t("upNew")}</span><b>${t("upTap")}</b>`; b.onclick = () => location.reload(); document.body.appendChild(b); });
+/* ---------- Pass: limited grips / balls (step 127) ---------- */
+function ppCapSub(l){ const st = (S.pass && S.pass.stock) || {}, n = st[l.lvl] == null ? +l.cap : +st[l.lvl];
+  return n > 0 ? tf("ppCap", {c: l.cap, n}) : tf("ppCapGone", {c: l.cap, p: ptFmt(+l.alt || 0)}); }
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
@@ -9473,7 +9493,7 @@ Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppN
   ppGotT:"Collected!", ppGotPts:"+{p} points added to your wallet", ppGotItem:"Pick it up at the next PlayPal event", ppGotRacket:"YOU WON THE RACKET!", ppGotRacketS:"Babolat Viper Soft Juan Lebrón 3.0 · we'll contact you to hand it over", ppGotTrophy:"Season trophy added to your profile",
   ppColT:"Your colour", ppColS:"On your name and photo everywhere",
   ppSubPts:"Added to your wallet", ppSubEmo:"Big reactions in match chat", ppSubCol:"Pick a colour for your name and photo", ppSubBadge:"Next to your name, kept forever", ppSubHolo:"Your card on Me turns rainbow",
-  ppSubFire:"Your name burns red all season", ppSubLeg:"Flames around your photo all season", ppSubDisc:"On every box you buy this season", ppSubItem:"Pick up at a PlayPal event", ppSubShirt:"Black or white · logo on the left chest", ppSubRk:"First 3 players only",
+  ppSubFire:"Your name burns red all season", ppSubLeg:"Flames around your photo all season", ppSubDisc:"On every box you buy this season", ppSubItem:"Pick up at a PlayPal event", ppSubShirt:"Black or white · logo on the left chest", ppSubRk:"First 3 players only", ppCap:"First {c} players only · {n} left", ppCapGone:"All {c} given · +{p} points instead", ppCapPts:"+{p} points",
   ppBarT:"Level {n} reached!", ppBarS:"{n} rewards waiting on your PlayPal Pass", ppBarS1:"1 reward waiting on your PlayPal Pass", ppBarNo:"PlayPal Pass · level {n} · {x} XP",
   ppDisc:"-{n}% Pass discount", ppOpenIt:"OPEN IT!", rkQuest:"Weekly quest done", rkQuest1:"3 matches played", rkQuest2:"3 scores entered", ppUnlock:"unlocks in {x}",
   ptMeS:"Level {l} · {p} pts", ptMeGo:"{n} to collect", nPtsNew:"+{p} XP for your PlayPal Pass.", nPtsHeld:"+{p} XP for your PlayPal Pass. It counts in 48 hours.", ptShared:"+10 XP for sharing.",
@@ -9491,7 +9511,7 @@ Object.assign(W.ar, {ppTab:"الباس", ppLeft:"باقي {d} يوم {h} ساع�
   ppGotT:"استلمت!", ppGotPts:"انضافت {p} نقطة لمحفظتك", ppGotItem:"استلمها بأول فعالية لـPlayPal", ppGotRacket:"ربحت المضرب!", ppGotRacketS:"Babolat Viper Soft Juan Lebrón 3.0 · رح نتواصل معك لنسلمك ياه", ppGotTrophy:"انضاف كأس الموسم لبروفايلك",
   ppColT:"لونك", ppColS:"على اسمك وصورتك بكل مكان",
   ppSubPts:"بتنضاف لمحفظتك", ppSubEmo:"ردود فعل كبيرة بمحادثة المباراة", ppSubCol:"اختار لون لاسمك وصورتك", ppSubBadge:"جنب اسمك، إلك للأبد", ppSubHolo:"بطاقتك بصفحتي بتصير قوس قزح",
-  ppSubFire:"اسمك بيولّع أحمر كل الموسم", ppSubLeg:"نار حوالين صورتك كل الموسم", ppSubDisc:"على كل صندوق بتشتريه هالموسم", ppSubItem:"بتستلمها بفعالية لـPlayPal", ppSubShirt:"أسود أو أبيض · اللوغو عاليسار", ppSubRk:"لأول ٣ لاعبين بس",
+  ppSubFire:"اسمك بيولّع أحمر كل الموسم", ppSubLeg:"نار حوالين صورتك كل الموسم", ppSubDisc:"على كل صندوق بتشتريه هالموسم", ppSubItem:"بتستلمها بفعالية لـPlayPal", ppSubShirt:"أسود أو أبيض · اللوغو عاليسار", ppSubRk:"لأول ٣ لاعبين بس", ppCap:"لأول {c} لاعبين بس · باقي {n}", ppCapGone:"خلصوا الـ{c} · بدالهن +{p} نقطة", ppCapPts:"+{p} نقطة",
   ppBarT:"وصلت للمستوى {n}!", ppBarS:"في {n} مكافآت ناطرينك بالباس", ppBarS1:"في مكافأة ناطرتك بالباس", ppBarNo:"باس PlayPal · المستوى {n} · {x} XP",
   ppDisc:"خصم الباس -{n}%", ppOpenIt:"افتحه!", rkQuest:"خلّصت مهمة الأسبوع", rkQuest1:"لعبت ٣ مباريات", rkQuest2:"سجّلت ٣ نتائج", ppUnlock:"بتنحسب بعد {x}",
   ptMeS:"المستوى {l} · {p} نقطة", ptMeGo:"{n} للاستلام", nPtsNew:"+{p} XP لباس PlayPal.", nPtsHeld:"+{p} XP لباس PlayPal. بتنحسب بعد ٤٨ ساعة.", ptShared:"+10 XP عالمشاركة.",
@@ -9538,6 +9558,7 @@ function ppIc(l){
   }
   return ICN("box"); }
 function ppSub(l){ if (l.kind === "pts") return t("ppSubPts"); if (l.kind === "disc") return t("ppSubDisc"); if (l.kind === "racket") return t("ppSubRk");
+  if (l.kind === "item" && l.cap) return ppCapSub(l);
   if (l.kind === "item") return l.opts ? t("ppSubShirt") : t("ppSubItem");
   return t({emotes: "ppSubEmo", color: "ppSubCol", badge: "ppSubBadge", holo: "ppSubHolo", fire: "ppSubFire", legend: "ppSubLeg"}[l.look] || "ppSubItem"); }
 
@@ -9575,7 +9596,7 @@ function ppRoad(P){ const L = P.levels || [], lv = +P.lvl || 0, can = P.season &
     const st = got ? "done" : reached ? "ready" : l.lvl === lv + 1 ? "now" : "lock", size = st === "ready" || st === "now" ? 64 : 52, right = x <= 50;
     let act = "";
     if (st === "ready" && can) act = l.opts ? `<span class="pp-opts"><small>${t("ppPickC")}</small>${l.opts.map(o => `<button class="pp-go ${o}" data-ppc="${l.lvl}|${o}">${t(o === "black" ? "ppBlack" : "ppWhite")}</button>`).join("")}</span>` : `<button class="pp-go" data-ppc="${l.lvl}">${t("ppCollect")}</button>`;
-    else if (st === "done") act = `<small class="pp-ok">✓ ${t("ppDone")}${got.opt === "racket" ? " · 🏆" : got.opt && got.opt !== "trophy" ? " · " + t(got.opt === "black" ? "ppBlack" : "ppWhite") : ""}</small>`;
+    else if (st === "done") act = `<small class="pp-ok">✓ ${t("ppDone")}${got.opt === "pts" ? " · " + esc(tf("ppCapPts", {p: ptFmt(+l.alt || 0)})) : got.opt === "racket" ? " · 🏆" : got.opt && got.opt !== "trophy" ? " · " + t(got.opt === "black" ? "ppBlack" : "ppWhite") : ""}</small>`;
     else act = `<small>${esc(tf("ppLvlXp", {n: l.lvl, x: ptFmt(l.need)}))}</small>`;
     return `<div class="pp-node ${st}" style="left:${x}%;top:${y}px" data-lvl="${l.lvl}">${ppBall(st, st === "done" ? "✓" : String(l.lvl), size)}</div>
      <div class="pp-lab ${st}${right ? " r" : " l"}${l.kind === "racket" ? " rk" : ""}" style="${right ? `left:calc(${x}% + ${size / 2 + 8}px)` : `right:calc(${100 - x}% + ${size / 2 + 8}px)`};top:${y}px"><span class="pp-ic">${ppIc(l)}</span><span class="pp-lt"><b>${esc(ppLbl(l))}</b><span class="pp-sb">${esc(ppSub(l))}</span>${act}</span></div>`; }).join("");
@@ -9616,12 +9637,12 @@ function ppPassTab(){ const P = S.pass; if (!P) return `<div class="card note">�
   return `${head}${ppX2()}${P.banned ? `<div class="card pp-ban">⛔ ${t("ppBanned")}</div>` : ""}${over}${P.banned ? "" : coll}${fin}${ppRoad(P)}${coll}${col}${quests}${feed}${ways}${how}`; }
 
 function ppGotHtml(){ const g = S.ppGot; if (!g) return ""; const got = g.got || [], L = (S.pass && S.pass.levels) || [];
-  const pts = got.reduce((a, x) => a + (+x.pts || 0), 0), items = got.filter(x => x.kind === "item" || (x.kind === "racket" && x.opt === "racket")), rk = got.find(x => x.kind === "racket");
+  const pts = got.reduce((a, x) => a + (+x.pts || 0), 0), items = got.filter(x => (x.kind === "item" && x.opt !== "pts") || (x.kind === "racket" && x.opt === "racket")), rk = got.find(x => x.kind === "racket");
   return `<div class="ptdim" data-ppgotx><div class="ptdone pp-got" role="dialog" aria-modal="true">
     <div class="pp-got-ics">${got.slice(0, 8).map(x => { const l = L.find(y => y.lvl === x.lvl); return l ? `<span>${ppIc(l)}</span>` : ""; }).join("")}</div>
     <div class="plus">${rk && rk.opt === "racket" ? t("ppGotRacket") : t("ppGotT")}</div>
     ${rk && rk.opt === "racket" ? `<span class="note">${t("ppGotRacketS")}</span>` : ""}${rk ? `<span class="note">🏆 ${t("ppGotTrophy")}</span>` : ""}
-    ${got.length ? `<div class="pp-got-l">${got.map(x => { const l = L.find(y => y.lvl === x.lvl); return l ? `<span>✓ ${esc(ppLbl(l))}${x.opt && x.opt !== "racket" && x.opt !== "trophy" ? " · " + t(x.opt === "black" ? "ppBlack" : "ppWhite") : ""}</span>` : ""; }).join("")}</div>` : ""}
+    ${got.length ? `<div class="pp-got-l">${got.map(x => { const l = L.find(y => y.lvl === x.lvl); return l ? `<span>✓ ${esc(ppLbl(l))}${x.opt === "pts" ? " → " + esc(tf("ppCapPts", {p: ptFmt(+x.pts || 0)})) : x.opt && x.opt !== "racket" && x.opt !== "trophy" ? " · " + t(x.opt === "black" ? "ppBlack" : "ppWhite") : ""}</span>` : ""; }).join("")}</div>` : ""}
     ${pts ? `<span class="note"><b>${esc(tf("ppGotPts", {p: ptFmt(pts)}))}</b></span>` : ""}${items.length ? `<span class="note">${t("ppGotItem")}</span>` : ""}
     <button class="ptcta" data-ppgotx>${t("ptDoneB")}</button></div></div>`; }
 
