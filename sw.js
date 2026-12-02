@@ -1,5 +1,5 @@
 // PlayPal service worker: opens fast from what's saved on the phone, refreshes in the background, plus phone notifications
-const CACHE = "pl-v14";
+const CACHE = "pl-v15";
 const CDN = /^(https:\/\/(cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com))\//;
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "playpal-word.png", "led-trophy.png", "icon-192.png", "icon-192-v3.png", "badge-96.png"]).catch(() => {}))); });
 self.addEventListener("activate", e => e.waitUntil((async () => {
@@ -14,8 +14,21 @@ self.addEventListener("fetch", e => {
   if (u.origin !== location.origin) return;
   const page = r.mode === "navigate" || /\.html$/.test(u.pathname) || u.pathname.endsWith("/");
   if (page) {
-    // pages: always the newest version from the internet; the saved copy is only used when there is no internet at all
-    e.respondWith(fetch(r.url, {cache: "no-cache", credentials: "same-origin"}).then(res => put(r, res)).catch(async () => (await caches.match(r)) || (await caches.match("./")) || Response.error()));
+    // pages: open instantly from the copy saved on the phone, fetch the newest version in the background,
+    // and tell the app when a newer version arrived (it shows "New version ready · Update"). No saved copy yet: from the internet.
+    e.respondWith((async () => {
+      const cached = (await caches.match(r, {ignoreSearch: true})) || ((u.pathname === "/" || u.pathname.endsWith("/index.html")) ? await caches.match("./") : null);
+      const net = fetch(r.url, {cache: "no-cache", credentials: "same-origin"}).then(async res => {
+        if (res && res.ok){
+          const fresh = await res.clone().text(), ver = x => (x.match(/const VERSION = "([^"]+)"/) || [])[1] || x.length;
+          let old = null; if (cached){ try { old = await cached.clone().text(); } catch (x) {} }
+          await put(r, res.clone());
+          if (old && ver(old) !== ver(fresh)){ const all = await self.clients.matchAll({type: "window"}); all.forEach(c => c.postMessage({type: "pl-new"})); }
+        }
+        return res; });
+      if (cached){ e.waitUntil(net.catch(() => {})); return cached; }
+      return net.catch(async () => (await caches.match("./")) || Response.error());
+    })());
     return;
   }
   // images and sounds: from the internet (the phone's normal browser cache keeps it quick); saved copy only when offline
