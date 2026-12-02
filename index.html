@@ -3498,6 +3498,21 @@ html[dir=rtl] .wbx-h{font-style:normal;font-size:25px;line-height:1.2}
 .wbx-st .two{display:flex;gap:8px}.wbx-st .two .cta{flex:1;padding:13px 6px}
 .wbx-tap{display:flex;justify-content:space-between;font:700 11px var(--body);color:rgba(255,255,255,.4);margin-top:10px}
 @media (prefers-reduced-motion:reduce){.wbx-x::after,.wbx-st .em{animation:none}.wbx-sh{transition:none}}
+/* Speed: taps feel instant */
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,[data-go],.chip{-webkit-tap-highlight-color:transparent}
+.is-press{filter:brightness(.9) saturate(1.05);transition:filter .05s}
+[data-theme=dark] .is-press{filter:brightness(1.18)}
+/* page skeleton while a page loads for the first time */
+.skel{display:flex;flex-direction:column;gap:12px;padding-top:14px}
+.sk{border-radius:18px;background:linear-gradient(100deg,var(--chip,#eef2f7) 30%,color-mix(in srgb,var(--line,#dde3ec) 70%,#fff) 50%,var(--chip,#eef2f7) 70%);background-size:300% 100%;animation:skw 1.1s linear infinite}
+[data-theme=dark] .sk{background:linear-gradient(100deg,#111A2B 30%,#1a2740 50%,#111A2B 70%);background-size:300% 100%}
+.sk-h{height:54px;width:62%}.sk-s{height:44px}.sk-c{height:120px}.sk-c.short{height:80px}
+@keyframes skw{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.upnew{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:8px 8px 8px 14px;background:#0B1220;color:#fff;font:700 13px var(--body);box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;animation:upin .4s cubic-bezier(.2,1.4,.4,1)}
+.upnew b{background:#2B6EE8;border-radius:999px;padding:6px 12px;font-weight:800}
+@keyframes upin{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3754,7 +3769,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v211";
+const VERSION = "v214";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -6974,7 +6989,7 @@ function actFlush(page){ if (!S.user || !sb) { ACT.t = Date.now(); return; }
   const now = Date.now(), secs = Math.min(120, Math.round((now - ACT.t) / 1000)); ACT.t = now;
   if (secs < 3 && !ACT.open) return; const o = ACT.open; ACT.open = false;
   Promise.resolve(sb.rpc("ping_activity", {p_secs: secs, p_open: o, p_page: page || ACT.page || S.view || ""})).catch(() => {}); }
-const pageKey = () => (TF.el && TF.el.classList.contains("on")) ? "tournament" : S.view === "profile" ? (S.pfId && S.user && S.pfId !== S.user.id ? "profile:other" : "profile") : S.view === "me" && S.meTab && S.meTab !== "card" ? "me:" + S.meTab : (S.view || "");
+const pageKey = () => (TF.el && TF.el.classList.contains("on")) ? "tournament" : S.view === "admin" && !(S.profile && S.profile.is_admin) ? "me" : S.view === "profile" ? (S.pfId && S.user && S.pfId !== S.user.id ? "profile:other" : "profile") : S.view === "me" && S.meTab && S.meTab !== "card" ? "me:" + S.meTab : (S.view || "");
 setInterval(() => { if (document.visibilityState !== "visible") return; const pg = pageKey();
   if (ACT.page && pg !== ACT.page){ actFlush(ACT.page); } ACT.page = pg;
   if (ACT.open || Date.now() - ACT.t >= 60000) actFlush(pg); }, 5000);
@@ -7135,7 +7150,7 @@ function pmSheet(){ const P = S.pm, c = S.clubs.find(x => x.id === P.club); if (
    <div class="pm-l">${t("pmType")}</div>
    <div class="chips">${chip('data-pmfr="0"', !P.fr, t("pmComp"))}${chip('data-pmfr="1"', P.fr, t("pmFr"))}</div>
    ${L != null ? `<div class="chips">${chip('data-pmany="0"', !P.any, tf("pmLv", {a: lvl2(lo), b: lvl2(hi)}))}${chip('data-pmany="1"', P.any, t("pmAny"))}</div>` : ""}
-   <p class="note pm-note">${t("pmNote")} ${t("pmXp1h")}</p>${P.at && new Date(P.at) - Date.now() < 36e5 ? `<p class="note pm-warn">${t("pmSoon")}</p>` : ""}
+   <p class="note pm-note">${t("pmNote")} ${t("pmXp1h")}</p>${P.at && new Date(P.at) - Date.now() < 18e5 ? `<p class="note pm-warn">${t("pmSoon")}</p>` : ""}
    <button class="cta wide pm-cta" data-pmgo${P.at && P.court ? "" : " disabled"}>${P.busy ? "…" : P.open === 1 ? t("pmGo1") : tf("pmGo", {n: P.open})}</button></div>`; }
 /* update the Post a match sheet in place: no re-opening animation, scroll positions kept */
 function pmPaint(){ const sh = document.querySelector(".sheet"); if (!sh || !sh.querySelector(".pmx")){ render(); return; }
@@ -9424,6 +9439,27 @@ async function wbRun(){ if (WB.done || !S.user) return; WB.done = true; S.wbOpen
   if (!shown) wbAfter(); }
 setInterval(() => { if (WB.done || !S.user || S.view !== "home" || S.sheet || document.hidden || !ls.get("pl-tips")) return;
   if (!S.wbAt) S.wbAt = Date.now(); else if (Date.now() - S.wbAt > 1800) wbRun(); }, 600);
+/* ---------- Speed: instant page skeleton, wider prefetch, press feedback, "new version" pill ---------- */
+Object.assign(W.en, {upNew: "New version ready", upTap: "Update"}); Object.assign(W.ar, {upNew: "في نسخة جديدة", upTap: "حدّث"});
+function skelHtml(v){ const nv = typeof nav === "function" ? nav(v) : "";
+  return `<main class="skel" aria-busy="true"><div class="sk sk-h"></div><div class="sk sk-s"></div><div class="sk sk-c"></div><div class="sk sk-c"></div><div class="sk sk-c short"></div></main>${nv}`; }
+{ const _go = go;
+  go = async function(v){ if (v === "admin" && S.profile && !S.profile.is_admin) v = "me"; const known = V[v] ? v : "home", quick = QUICK.includes(known) && S.seen && S.seen[known];
+    let tm = 0; if (!quick && S.loaded && S.user !== undefined){ tm = setTimeout(() => { if (S.view === known && !S.sheet){ lastHtml = ""; lastView = ""; app.innerHTML = skelHtml(known); window.scrollTo(0, 0); } }, 90); }
+    try { return await _go(v); } finally { clearTimeout(tm); } }; }
+{ prefetchPages = function(){ if (S.prefetched || !S.user) return; S.prefetched = true;
+    const list = ["matches", "events", "me", "community", "rewards", "inbox", "clubs"].filter(v => V[v] && !(S.seen && S.seen[v]));
+    const one = async v => { if (S.seen && S.seen[v]) return; try { await goLoad(v); S.seen = S.seen || {}; S.seen[v] = 1; } catch (e) {} };
+    const run = async () => { while (list.length){ if (document.hidden) { await new Promise(r => setTimeout(r, 2000)); continue; } await Promise.all(list.splice(0, 2).map(one)); } };
+    (window.requestIdleCallback || (f => setTimeout(f, 1)))(() => setTimeout(run, 1200)); }; }
+/* instant press feedback on anything tappable */
+{ const SEL = "button,a,[data-go],[data-match],[data-league],[data-club],[data-profile],[role=tab],.chip"; let pe = null;
+  const off = () => { if (pe){ const x = pe; pe = null; setTimeout(() => x.classList.remove("is-press"), 90); } };
+  document.addEventListener("pointerdown", e => { const el = e.target.closest && e.target.closest(SEL); if (!el || el.disabled) return; off(); pe = el; el.classList.add("is-press"); }, {passive: true, capture: true});
+  ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(k => document.addEventListener(k, off, {passive: true, capture: true})); }
+/* the phone keeps a copy of the app so it opens instantly; when a newer version arrives, offer it */
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (!e.data || e.data.type !== "pl-new" || document.getElementById("upnew")) return;
+  const b = document.createElement("button"); b.id = "upnew"; b.className = "upnew"; b.innerHTML = `<span>✨ ${t("upNew")}</span><b>${t("upTap")}</b>`; b.onclick = () => location.reload(); document.body.appendChild(b); });
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
@@ -9643,13 +9679,13 @@ app.addEventListener("click", async e => {
 /* ---------- fake-match protection: location check, report, penalty ---------- */
 Object.assign(W.en, {geoOk:"📍 You're at the club · this match gives XP", geoFar:"📍 You're not at the club, so this match won't give XP. The score still counts for your level.", geoLate:"📍 Too long after the match to give XP. The score still counts for your level.",
   geoNo:"📍 Allow location to get XP for this match. The score still counts for your level.", geoNote:"📍 Enter or confirm the score at the club to get Pass XP. We check your location once.",
-  pmXp1h:"Post at least 1 hour before the start to earn Pass XP.", pmSoon:"⏳ Starts in under 1 hour: this match won't give Pass XP.",
+  pmXp1h:"Post at least 30 minutes before the start to earn Pass XP.", pmSoon:"⏳ Starts in under 30 minutes: this match won't give Pass XP.",
   repB:"🚩 Report: this match didn't happen", repPh:"What happened? (optional)", repSend:"Send report", repDone:"Thanks. We'll check this match.", repCancel:"Cancel",
   ppRule:"Fake matches: you lose all your season XP and Pass rewards.", ppBanned:"Your PlayPal Pass is locked this season because of fake matches.", nPassBan:"Your PlayPal Pass is locked for {s} because of fake matches.",
   nPtsRemoved:"{p} XP was removed: the activity couldn't be confirmed as real."});
 Object.assign(W.ar, {geoOk:"📍 إنت بالنادي · هالمباراة بتعطي XP", geoFar:"📍 إنت مو بالنادي، فهالمباراة ما رح تعطي XP. النتيجة بتنحسب لمستواك.", geoLate:"📍 صار وقت طويل بعد المباراة لتعطي XP. النتيجة بتنحسب لمستواك.",
   geoNo:"📍 اسمح بالموقع لتاخد XP عهالمباراة. النتيجة بتنحسب لمستواك.", geoNote:"📍 سجّل أو أكّد النتيجة وإنت بالنادي لتاخد XP. منشيك على موقعك مرة وحدة.",
-  pmXp1h:"انشر قبل ساعة عالأقل من البداية لتاخد XP بالباس.", pmSoon:"⏳ باقي أقل من ساعة: هالمباراة ما رح تعطي XP.",
+  pmXp1h:"انشر قبل نص ساعة عالأقل من البداية لتاخد XP بالباس.", pmSoon:"⏳ باقي أقل من نص ساعة: هالمباراة ما رح تعطي XP.",
   repB:"🚩 بلّغ: هالمباراة ما صارت", repPh:"شو صار؟ (اختياري)", repSend:"ابعت البلاغ", repDone:"شكراً. رح نتأكد من هالمباراة.", repCancel:"إلغاء",
   ppRule:"المباريات المزيفة: بتخسر كل XP الموسم ومكافآت الباس.", ppBanned:"باس PlayPal تبعك مسكّر هالموسم بسبب مباريات مزيفة.", nPassBan:"باس PlayPal تبعك مسكّر بـ{s} بسبب مباريات مزيفة.",
   nPtsRemoved:"انشال {p} XP: ما قدرنا نتأكد إنو النشاط حقيقي."});
