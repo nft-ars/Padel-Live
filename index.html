@@ -3333,6 +3333,88 @@ nav.tabs button[aria-current="page"] svg{background:#2B6EE8;color:#fff;border:2p
 .af-log time{font:italic 900 16px var(--disp);color:var(--blue-t,#1F5BC9)}.af-log em{font-style:normal;font-weight:800;color:#B38600}.af-log li.bad span{color:#E5484D}
 @media(max-width:600px){.af-flow{grid-template-columns:minmax(0,1fr)}.af-flow>span{transform:rotate(90deg);justify-self:center}.af-leg .note{margin-inline-start:0;width:100%}}
 .af-dh .ghost{flex:none;width:auto;min-width:0;padding:0 18px;min-height:40px}
+/* 👥 Duplicate accounts */
+.ac{display:flex;flex-direction:column;gap:10px}
+.ac .ag-h .ghost{margin-inline-start:auto}
+.ac-q{display:flex;gap:6px}.ac-q input{flex:1;min-width:0}
+.ac-g{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px dashed color-mix(in srgb,var(--ink-3,#888) 45%,transparent);border-radius:14px}
+.ac-a{padding:10px;border-radius:12px;background:color-mix(in srgb,var(--ink-3,#888) 8%,transparent);display:flex;flex-direction:column;gap:4px;border:1.5px solid transparent}
+.ac-a.keep{border-color:#2EDB72;background:color-mix(in srgb,#2EDB72 10%,transparent)}
+.ac-top{display:flex;align-items:center;gap:6px}.ac-top b{font-size:15px}
+.ac-id,.ac-when{font-size:12px;opacity:.75}
+.ac-st{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px}.ac-st b{font-variant-numeric:tabular-nums}
+.ac-bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ac-bt button{padding:7px 12px;font-size:13px}
+.ac .ghost{background:transparent!important;color:inherit;border:1px solid color-mix(in srgb,var(--ink-3,#888) 50%,transparent);border-radius:999px}
+.ac .ghost.ac-del{color:#D3363C;border-color:color-mix(in srgb,#D3363C 45%,transparent)}
+.ac-go{background:#2B6EE8!important;color:#fff!important;border:0;border-radius:999px;font-weight:700;box-shadow:0 3px 0 #173F8F}
+.ac-go.red{background:#D3363C!important;box-shadow:0 3px 0 #8f1f24}
+.ac-sh{display:flex;flex-direction:column;gap:8px;border:2px solid #2B6EE8}
+.ac-k{font-size:11px;letter-spacing:.12em;font-weight:800;color:#2B6EE8}
+.ac-mv{margin:0;padding-inline-start:18px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:13px}
+.ac-sh input{width:100%}
+.ac-log summary{cursor:pointer;font-size:13px;opacity:.8}.ac-log div{font-size:12px;padding:3px 0}
+.ac button{width:auto!important;flex:0 0 auto;min-height:0}
+.ac .ag-h{display:flex;align-items:center;gap:10px}.ac .ag-h .t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.ac .ag-h .ghost{padding:7px 14px;font-size:13px}
+.ac-q input{flex:1 1 auto!important;width:auto!important;min-width:0;padding:9px 12px;border-radius:12px;font-size:14px}
+.ac-q button{padding:8px 14px;font-size:13px}
+/* 🔔 iPhone guide */
+.pg{display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
+.pg-dots-row{display:flex;gap:6px}.pg-dots-row i{flex:1;height:5px;border-radius:9px;background:var(--line)}.pg-dots-row i.on{background:#2B6EE8}
+.pg-step{animation:pgIn .25s ease}@keyframes pgIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.pg-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFD23F;color:#0B1220;font:800 16px var(--body);margin-bottom:6px}
+.pg-st{font:700 20px/1.2 var(--body);margin:0 0 4px;color:var(--ink)}
+.pg .note{margin:0}
+.pg-ill{margin:14px 0 4px;height:290px;border-radius:20px;background:linear-gradient(160deg,#E9EEF7,#D6DEEC);position:relative;overflow:hidden;border:1px solid var(--line);color:#111;direction:ltr}
+.pg-why{display:flex;gap:8px;align-items:flex-start;background:rgba(255,210,63,.2);border-radius:14px;padding:10px 12px;font:500 13px/1.35 var(--body);color:var(--ink)}
+.pg-nav{display:flex;gap:8px}.pg-nav .ghost{width:auto;padding:11px 18px}.pg-nav .cta{flex:1}
+.pg .cta.blue,.pg-nav .cta{background:#2B6EE8!important;color:#fff!important;box-shadow:0 4px 0 #173F8F}
+.pg-sft{position:absolute;left:14px;right:14px;top:14px;height:38px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font:500 13px var(--body);color:#333;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pg-sfb{position:absolute;left:0;right:0;bottom:0;height:60px;background:#F7F7F9;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;color:#1E7BF2}
+.pg-sfb svg{width:26px;height:26px}
+.pg-hl{position:relative;display:inline-flex}.pg-hl::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid #FF8A45;animation:pgP 1.3s infinite}
+@keyframes pgP{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.pg-f{position:absolute;font-size:34px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));pointer-events:none}
+.pg-ig{position:absolute;left:0;right:0;top:0;height:52px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:600 14px var(--body);border-bottom:1px solid #eee}
+.pg-dots{font-size:20px;letter-spacing:1px}
+.pg-menu{position:absolute;right:12px;top:58px;width:200px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);font:500 14px var(--body);overflow:hidden}
+.pg-menu div{padding:11px 14px;border-top:1px solid #eee}.pg-menu div:first-child{border:0}.pg-menu .hi{background:rgba(255,138,69,.25);font-weight:700}
+.pg-sh{position:absolute;left:10px;right:10px;bottom:10px;background:#F2F2F7;border-radius:16px;padding:10px}
+.pg-sh-h{font:600 13px var(--body);color:#666;padding:4px 4px 2px}
+.pg-row{background:#fff;border-radius:10px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;font:500 14px var(--body);margin-top:6px}
+.pg-row.hi{outline:3px solid #FF8A45}
+.pg-plus{width:22px;height:22px;border:2px solid #111;border-radius:5px;display:grid;place-items:center;font:700 15px/1 var(--body)}
+.pg-home{position:absolute;inset:0;background:linear-gradient(170deg,#3A5BA8,#1B2C57);display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;padding:24px 18px;align-content:start}
+.pg-ic{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font:500 10px var(--body)}
+.pg-ic b{width:50px;height:50px;border-radius:13px;background:rgba(255,255,255,.22)}
+.pg-ic.pp b{background:#2B6EE8;display:grid;place-items:center;color:#fff;font:italic 900 13px/.9 var(--disp);text-align:center;box-shadow:0 0 0 3px #FFD23F}
+.pg-al{position:absolute;left:30px;right:30px;top:124px;background:rgba(245,245,247,.97);border-radius:14px;text-align:center;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pg-al p{margin:0;padding:15px 14px 11px;font:600 14px/1.3 var(--body)}.pg-al small{display:block;font:400 12px var(--body);margin-top:4px;color:#555}
+.pg-al .bt{display:flex;border-top:1px solid #ccc}.pg-al .bt span{flex:1;padding:11px;font:500 15px var(--body);color:#1E7BF2}.pg-al .bt span+span{border-left:1px solid #ccc;font-weight:700}
+.pg-al .bt .hi{background:rgba(255,138,69,.25)}
+.pg-done{text-align:center;padding:20px 4px;display:flex;flex-direction:column;gap:10px;align-items:stretch}.pg-done .big{font-size:64px}.pg-done .pg-why{text-align:start}
+/* 🔔 Admin card */
+.pn{display:flex;flex-direction:column;gap:8px}
+.pn-hero{display:flex;align-items:center;gap:14px;margin:4px 0 6px}.pn-ring{width:92px;height:92px;flex:none}
+.pn-num{font:italic 900 38px/1 var(--disp);color:var(--ink)}
+.pn-dl{font:700 13px var(--body)}.pn-dl.up{color:#14A651}.pn-dl.dn{color:#D3363C}html[data-theme=dark] .pn-dl.up{color:#2EDB72}
+.pn-dv .top{display:flex;justify-content:space-between;font:500 14px var(--body);margin-bottom:5px}
+.pn-bar{height:12px;border-radius:9px;background:var(--line);display:flex;overflow:hidden}.pn-bar i{display:block;height:100%}
+.pn-leg{display:flex;gap:4px 10px;flex-wrap:wrap;font:500 11px var(--body);color:var(--ink-2);margin-top:5px}.pn-leg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px;background:var(--c)}
+.pn-unk{font-size:12px}
+.pn-sec{font:800 11px var(--body);letter-spacing:.14em;color:var(--ink-3);margin-top:8px;text-transform:uppercase}
+.pn-spark{width:100%;height:70px;color:var(--ink)}
+.pn-ax{display:flex;justify-content:space-between;font:500 11px var(--body);color:var(--ink-3);margin-top:-4px}
+.pn-mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pn-mini div{background:var(--chip);border-radius:12px;padding:9px 6px;text-align:center}.pn-mini b{display:block;font:italic 900 24px/1 var(--disp);color:var(--ink)}.pn-mini span{font:500 11px/1.25 var(--body);color:var(--ink-2)}
+.pn-who{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font:500 14px var(--body)}
+.pn-av{width:34px;height:34px;flex:none;border-radius:50%;background:rgba(43,110,232,.16);display:grid;place-items:center;font:700 12px var(--body);color:#2B6EE8}html[data-theme=dark] .pn-av{color:#7AAEFF}
+.pn-who .t{flex:1;min-width:0}.pn-who small{display:block;color:var(--ink-2);font-size:12px}
+.pn-pill{font:700 11px var(--body);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.pn-pill.ios{background:rgba(255,138,69,.2);color:#B5531A}.pn-pill.blk{background:rgba(211,54,60,.15);color:#D3363C}.pn-pill.and{background:rgba(46,219,114,.2);color:#127A3D}.pn-pill.unk{background:var(--chip);color:var(--ink-2)}.pn-pill.ok{background:rgba(43,110,232,.14);color:#2B6EE8}
+html[data-theme=dark] .pn-pill.ios{color:#FF8A45}html[data-theme=dark] .pn-pill.and{color:#2EDB72}html[data-theme=dark] .pn-pill.ok{color:#7AAEFF}
+.pn .cta.blue{background:#2B6EE8!important;color:#fff!important;box-shadow:0 4px 0 #173F8F;margin-top:6px}
+.pn .ghost.pn-more{background:transparent!important;border:1px solid var(--line);border-radius:999px;padding:8px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3589,7 +3671,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v201";
+const VERSION = "v203";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -5114,7 +5196,7 @@ async function pushEnable(){
 async function pushDisable(){ try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription();
   if (sub){ await sb.rpc("drop_push", {p_endpoint: sub.endpoint}); await sub.unsubscribe(); } } catch (e) {} S.pushOn = false; render(); }
 function pushCard(home){ if (!S.user) return "";
-  if (!home && pushOK() && Notification.permission === "denied") return `<div class="card pushc"><span class="pbell">🔕</span><div style="flex:1;min-width:0"><b>${t("psT")}</b><span class="note">${t("psBlocked")}</span></div></div>`;
+  if (!home && pushOK() && Notification.permission === "denied") return `<div class="card pushc"><span class="pbell">🔕</span><div style="flex:1;min-width:0"><b>${t("psT")}</b><span class="note">${t("psBlocked")}</span></div><div class="act"><button class="cta blue sm" data-pgopen>${t("pgHow")}</button></div></div>`;
   if (home){ let later = false; try { later = Date.now() - (+localStorage.getItem("pl-push-later2") || 0) < 3 * 864e5; } catch (e) {} if (S.pushOn || later || !pushOK()) return ""; }
   return `<div class="card pushc"><span class="pbell">🔔</span><div style="flex:1;min-width:0"><b>${t("psT")}</b><span class="note">${!pushOK() && isIOS() && !standalone() ? t("psIOS") : t("psS")}</span></div>
    <div class="act">${S.pushOn ? `<span class="tag g">${t("psIsOn")}</span>${home ? "" : `<button class="linkbtn" data-pushoff>${t("psOff")}</button>`}` : `<button class="cta blue sm" data-pushon>${t("psOn")}</button>${home ? `<button class="linkbtn" data-pushlater>${t("psLater")}</button>` : ""}`}</div></div>`; }
@@ -6917,7 +6999,7 @@ V.admin = () => { if (!S.profile || !S.profile.is_admin) return V.me();
   const nav2 = `<div class="adm-tabs">${tabs.map(([k, l]) => `<button data-admtab="${k}" aria-pressed="${tab === k}">${l}</button>`).join("")}</div>`;
   let body;
   if (!d) body = S.admErr ? `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Couldn't load the dashboard</b><span class="note">${esc(S.admErr)}</span><span class="note">If it says a function is missing, run Step 70 on the SQL page.</span><button class="cta blue" data-admre>Try again</button></div>` : `<div class="card note">…</div>`;
-  else body = tab === "players" ? admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? (S.clRep && Array.isArray(S.clMo) && S.clMo.find(x => x.id === S.clRep) ? clReport(S.clMo.find(x => x.id === S.clRep)) : clMonth() + admClubs(d)) : tab === "points" ? admPoints() : tab === "push" ? admPush() : tab === "health" ? admHealth() : tab === "ops" ? cosCard() + admOps() : tab === "ag" ? admFlow() : tab === "fp" ? admFair() : tab === "mo" ? admMoney() : tab === "su" ? admSupport() : tab === "sp" ? admSponsors() : admOver(d);
+  else body = tab === "players" ? acctCard() + admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? (S.clRep && Array.isArray(S.clMo) && S.clMo.find(x => x.id === S.clRep) ? clReport(S.clMo.find(x => x.id === S.clRep)) : clMonth() + admClubs(d)) : tab === "points" ? admPoints() : tab === "push" ? pnCard() + admPush() : tab === "health" ? admHealth() : tab === "ops" ? cosCard() + admOps() : tab === "ag" ? admFlow() : tab === "fp" ? admFair() : tab === "mo" ? admMoney() : tab === "su" ? admSupport() : tab === "sp" ? admSponsors() : admOver(d);
   return `<main class="adm">${head}${nav2}${d ? `<p class="note adm-upd">Updated ${new Intl.DateTimeFormat("en-GB", {hour: "numeric", minute: "2-digit"}).format(new Date())} · only you see this</p>` : ""}${body}</main>${nav("me")}`; };
 V.me = () => { if (!S.user) return V.auth();
  const p = S.profile || {}, tab = S.meTab || "card", todo = pendingScores().length;
@@ -6980,7 +7062,7 @@ function pmPaint(){ const sh = document.querySelector(".sheet"); if (!sh || !sh.
 function sheetHtml(){
   if (!S.sheet) return "";
   let inner = "";
-  if (S.sheet === "push") inner = !pushOK() && isIOS() && !standalone() ? `<span class="sh-ic">🔔</span><b>${t("shPushT")}</b><p class="note">${t("psIOS2")}</p><button class="cta blue wide" data-shx>${t("psGotIt")}</button>` : `<span class="sh-ic">🔔</span><b>${t("shPushT")}</b><p class="note">${t("shPushS")}</p><button class="cta blue wide" data-pushon data-shx>${t("psOn")}</button><button class="ghost" data-shx>${t("shLater")}</button>`;
+  if (S.sheet === "push") inner = pnNeedGuide() ? pnSheetIn() : `<span class="sh-ic">🔔</span><b>${t("shPushT")}</b><p class="note">${t("shPushS")}</p><button class="cta blue wide" data-pushon data-shx>${t("psOn")}</button><button class="ghost" data-shx>${t("shLater")}</button>`;
   else if (S.sheet === "runlb") inner = runLbSheet();
   else if (S.sheet === "admpl") inner = admPlSheet(S.admPlId);
   else if (S.sheet === "admpage") inner = admPageSheet();
@@ -6999,7 +7081,7 @@ function sheetHtml(){
 }
 function maybeAsk(kind){
   if (S.sheet) return;
-  if (kind === "push"){ if (!S.user || S.pushOn) return; const ios = isIOS() && !standalone(); if (!pushOK() && !ios) return; if (pushOK() && Notification.permission === "denied") return;
+  if (kind === "push"){ if (!S.user || S.pushOn) return; const ios = (isIOS() && !standalone()) || pnInApp(); if (!pushOK() && !ios) return; if (pushOK() && Notification.permission === "denied") return;
     const last = +(ls.get("pl-ask-push2") || 0), n = +(ls.get("pl-ask-pushn") || 0); if (Date.now() - last < 3 * 864e5 || n >= 6) return; ls.set("pl-ask-push2", String(Date.now())); ls.set("pl-ask-pushn", String(n + 1)); }
   if (kind === "install"){ if (standalone() || ls.get("pl-ask-inst") || +(ls.get("pl-visits") || 0) < 3) return; ls.set("pl-ask-inst", "1"); }
   S.sheet = kind; render();
@@ -8967,6 +9049,188 @@ app.addEventListener("click", e => { const s = e.target.closest("[data-afsel],[d
   if (s.dataset.afsel){ S.afSel = s.dataset.afsel; softRender(); return; }
   if (s.dataset.afinbox){ const c = document.querySelector(".af-ib"); if (c) c.scrollIntoView({behavior: "smooth", block: "center"}); } }, true);
 app.addEventListener("keydown", e => { const s = e.target.closest && e.target.closest("[data-afsel]"); if (s && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); S.afSel = s.dataset.afsel; softRender(); } });
+/* ---------- 👥 Admin → Players → Duplicate accounts: merge or delete (Step 121) ---------- */
+const AC_WORDS = {match_results: "match results", bookings: "bookings", booking_players: "booking spots", points_tx: "points entries", friends: "friend links", t_entries: "tournament entries",
+  notifications: "notifications", wallet_tx: "wallet entries", level_history: "level changes", lv_history: "level changes", group_members: "group memberships", posts: "posts", match_messages: "chat messages",
+  group_messages: "group messages", league_matches: "league matches", league_players: "league spots", mm_queue: "matchmaking requests", mm_matches: "matchmaking games", season_badges: "season badges",
+  shop_orders: "shop orders", support_tickets: "help messages", app_activity: "active days", app_page_time: "screen-time rows", push_subs: "phones for notifications", class_signups: "class sign-ups", t_follows: "followed tournaments"};
+const acWord = k => AC_WORDS[k] || k.replace(/_/g, " ");
+function acLoad(){ sb.rpc("admin_dupes", S.acQ ? {p_q: S.acQ} : {}).then(r => { S.acData = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") softRender(); }).catch(e => { S.acData = {err: String(e && e.message || e)}; softRender(); });
+  sb.rpc("admin_merge_log").then(r => { if (!r.error) S.acLog = r.data || []; }).catch(() => {}); }
+const acMail = a => a && a.email && !/\.invalid$/.test(a.email) ? a.email : "";
+const acDay = s => s ? new Date(s).toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "Asia/Damascus"}) : "—";
+function acRow(a, gi){ const keep = (S.acKeep || {})[gi] === a.id;
+  return `<div class="ac-a${keep ? " keep" : ""}">
+   <div class="ac-top"><b>${esc(a.name || "No name")}</b>${a.admin ? `<span class="tag">admin</span>` : ""}${keep ? `<span class="tag g">KEEP</span>` : ""}</div>
+   <div class="ac-id" dir="ltr">${esc(a.phone || "no phone")}${acMail(a) ? " · " + esc(acMail(a)) : ""}</div>
+   <div class="ac-st"><span><b>${a.matches ?? 0}</b> matches</span><span><b>${a.bookings ?? 0}</b> bookings</span><span><b>${a.tours ?? 0}</b> tournaments</span><span><b>${a.points ?? 0}</b> pts</span><span><b>${a.friends ?? 0}</b> friends</span><span>Level <b>${a.level != null ? a.level : "—"}</b></span></div>
+   <div class="ac-when">Joined ${acDay(a.created)} · last active ${acDay(a.last)}</div>
+   <div class="ac-bt">${keep ? "" : `<button class="ghost" data-ackeep="${gi}|${a.id}">Keep this one</button>`}
+    ${!keep && (S.acKeep || {})[gi] && !a.admin ? `<button class="ac-go" data-acmerge="${gi}|${a.id}">Merge into kept →</button>` : ""}
+    ${a.admin ? "" : `<button class="ghost ac-del" data-acdel="${a.id}">Delete</button>`}</div></div>`; }
+function acSheet(){ const P = S.acPrev; if (!P) return "";
+  if (P.loading) return `<div class="card ac-sh"><span class="note">Checking what's on this account…</span></div>`;
+  if (P.err) return `<div class="card ac-sh"><b>Couldn't check</b><span class="note">${esc(P.err)}</span><button class="ghost" data-acx>Close</button></div>`;
+  const mv = Object.entries(P.moves || {}).sort((a, b) => b[1] - a[1]), list = mv.length ? `<ul class="ac-mv">${mv.map(([k, n]) => `<li><b>${n}</b> ${esc(acWord(k))}</li>`).join("")}</ul>` : `<span class="note">This account has nothing on it — no matches, bookings or points.</span>`;
+  if (P.kind === "merge") return `<div class="card ac-sh">
+   <div class="ac-k">MERGE</div><b>Move everything from ${esc(P.from.name)} (${esc(P.from.phone || acMail(P.from) || "")}) into ${esc(P.keep.name)} (${esc(P.keep.phone || acMail(P.keep) || "")})</b>
+   ${list}
+   <span class="note">Then the empty account is removed. The player signs in with the kept account from now on. If both played in the same group or are friends with the same person, it's kept once. This can't be undone, but it's written to the log.</span>
+   <div class="ac-bt"><button class="ac-go" data-acdo="merge">Merge now</button><button class="ghost" data-acx>Cancel</button></div></div>`;
+  return `<div class="card ac-sh">
+   <div class="ac-k" style="color:#D3363C">DELETE</div><b>Delete ${esc(P.from.name)} (${esc(P.from.phone || acMail(P.from) || "")})?</b>
+   ${mv.length ? `<span class="note">This goes with it:</span>${list}<span class="note">Matches it played stay for the other players, without this name. If this person has another account, use Merge instead so nothing is lost.</span>` : list}
+   <input id="ac-name" placeholder="Type ${esc(P.from.name)} to confirm" autocomplete="off">
+   <div class="ac-bt"><button class="ac-go red" data-acdo="del">Delete forever</button><button class="ghost" data-acx>Cancel</button></div></div>`; }
+function acctCard(){ if (S.acData === undefined){ S.acData = null; acLoad(); }
+  const D = S.acData, G = D && Array.isArray(D.groups) ? D.groups.filter(g => Array.isArray(g) && g.length) : [], open = !!S.acOpen || !!S.acQ;
+  const head = `<div class="ag-h"><span class="ag-ic">👥</span><span class="t"><b>Duplicate accounts</b><small>${D == null ? "Looking…" : D.err ? esc(D.err) : S.acQ ? `${(G[0] || []).length} found for "${esc(S.acQ)}"` : G.length ? `${G.length} people may have more than one account (same name or phone)` : "No look-alike accounts right now"}</small></span>
+   <button class="ghost" data-acopen>${open ? "Hide" : "Review"}</button></div>`;
+  if (!open) return `<div class="card ac">${head}</div>`;
+  const keyOf = (g, i) => S.acQ ? "q" : g.map(a => a.id).sort()[0];
+  return `<div class="card ac">${head}
+   <div class="ac-q"><input id="ac-q" placeholder="Search a name or phone" value="${esc(S.acQ || "")}" autocomplete="off"><button class="ghost" data-acsearch>Search</button>${S.acQ ? `<button class="ghost" data-acclear>Clear</button>` : ""}</div>
+   <span class="note">Tap <b>Keep this one</b> on the account the player will use (usually the one with the most matches), then <b>Merge</b> the others into it. Use <b>Delete</b> only for an empty or fake account.</span>
+   ${acSheet()}
+   ${G.slice(0, S.acMore ? 60 : 8).map((g, i) => { const gi = keyOf(g, i); return `<div class="ac-g">${g.map(a => acRow(a, gi)).join("")}</div>`; }).join("")}
+   ${G.length > 8 && !S.acMore ? `<button class="ghost" data-acmore>Show all ${G.length}</button>` : ""}
+   ${(S.acLog || []).length ? `<details class="ac-log"><summary>Last merges and deletes</summary>${S.acLog.map(l => `<div>${acDay(l.at)} · ${l.action === "merge" ? `merged <b>${esc(l.gone_name || "?")}</b> into ${esc(l.keep_name || "?")}` : `deleted <b>${esc(l.gone_name || "?")}</b>`}</div>`).join("")}</details>` : ""}
+  </div>`; }
+app.addEventListener("keydown", e => { if (e.key === "Enter" && e.target && e.target.id === "ac-q"){ e.preventDefault(); S.acQ = e.target.value.trim(); S.acData = undefined; S.acPrev = null; softRender(); } });
+app.addEventListener("click", async e => { const el = e.target.closest("[data-acopen],[data-ackeep],[data-acmerge],[data-acdel],[data-acdo],[data-acx],[data-acsearch],[data-acclear],[data-acmore],[data-admre]"); if (!el) return; const d = el.dataset;
+  if ("admre" in d){ S.acData = undefined; return; }
+  e.preventDefault(); e.stopPropagation();
+  const all = () => ((S.acData && S.acData.groups) || []).flat(), find = id => all().find(a => a.id === id);
+  if ("acopen" in d){ S.acOpen = !S.acOpen; if (!S.acOpen){ S.acQ = ""; S.acPrev = null; S.acData = undefined; } softRender(); return; }
+  if ("acmore" in d){ S.acMore = true; softRender(); return; }
+  if ("acsearch" in d){ const q = document.getElementById("ac-q"); S.acQ = q ? q.value.trim() : ""; S.acData = undefined; S.acPrev = null; softRender(); return; }
+  if ("acclear" in d){ S.acQ = ""; S.acData = undefined; S.acPrev = null; softRender(); return; }
+  if ("acx" in d){ S.acPrev = null; softRender(); return; }
+  if (d.ackeep){ const [gi, id] = d.ackeep.split("|"); S.acKeep = S.acKeep || {}; S.acKeep[gi] = id; S.acPrev = null; softRender(); return; }
+  if (d.acmerge || d.acdel){ const [gi, from] = d.acmerge ? d.acmerge.split("|") : [null, d.acdel], keep = gi != null ? S.acKeep[gi] : from;
+    S.acPrev = {kind: d.acmerge ? "merge" : "del", loading: true}; softRender(); document.querySelector(".ac-sh")?.scrollIntoView({block: "center", behavior: "smooth"});
+    const r = await sb.rpc("admin_merge_preview", {p_keep: keep, p_from: from});
+    S.acPrev = r.error ? {err: errMsg(r.error)} : Object.assign({kind: d.acmerge ? "merge" : "del"}, r.data, {keep: r.data.keep || find(keep), from: r.data.from || find(from)}); softRender(); return; }
+  if (d.acdo){ const P = S.acPrev; if (!P || !P.from) return; el.disabled = true; let r;
+    if (d.acdo === "merge") r = await sb.rpc("admin_merge_players", {p_keep: P.keep.id, p_from: P.from.id});
+    else { const n = document.getElementById("ac-name"); r = await sb.rpc("admin_delete_player", {p_user: P.from.id, p_name: n ? n.value : ""}); }
+    el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; }
+    toast(d.acdo === "merge" ? `Merged ✓ ${P.from.name}'s account is now part of the kept one` : "Deleted ✓"); S.acPrev = null; S.acData = undefined; S.admPl = null; softRender(); } }, true);
+/* ---------- 🔔 Notifications: iPhone guide + state report + Admin → 🔔 Notify card (Step 122) ---------- */
+Object.assign(W.en, {pgT:"Notifications", pgK:"PLAYPAL · NOTIFICATIONS", pgH:"Turn on alerts", pgWhy:"Know when someone joins your match, a score needs confirming, or your draw is out. Takes 20 seconds.",
+  pgNext:"Next", pgBack:"Back", pgDone:"Done", pgHome:"Back to PlayPal", pgShow:"Show me how", pgHow:"How to fix", pgSheetS:"On iPhone it takes a few quick steps. We'll show you exactly where to tap.",
+  pg1T:"Open PlayPal in Safari", pg1S:"If you opened the link from Instagram or WhatsApp, tap ••• at the top, then Open in browser.", pg1Menu:"Open in browser",
+  pg1aS:"If you opened the link from Instagram or WhatsApp, tap ⋮ at the top, then Open in Chrome.", pg1aMenu:"Open in Chrome",
+  pg2T:"Tap Share", pg2S:"It's the square with the arrow, at the bottom of Safari.",
+  pg3T:"Tap \"Add to Home Screen\"", pg3S:"Scroll down a little if you don't see it. Then tap Add.", pg3Row:"Add to Home Screen",
+  pg4T:"Open PlayPal from the new icon, then tap Allow", pg4S:"From now on, always open PlayPal from this icon.",
+  pgAT:"Open PlayPal and tap Allow", pgAS:"In Chrome, open Profile → Settings → Notifications → Turn on, then tap Allow.",
+  pgUpT:"Update your iPhone", pgUpS:"Notifications need iOS 16.4 or newer. Go to Settings → General → Software Update, then open PlayPal from its icon again.",
+  pgBlT:"Notifications are blocked", pgBlIos:"Open your iPhone Settings → Notifications → PlayPal → turn on Allow Notifications.", pgBlAnd:"Tap the 🔒 next to the web address → Notifications → Allow. Then come back and tap Turn on.", pgBlDesk:"Click the 🔒 next to the web address → Notifications → Allow. Then come back and tap Turn on.",
+  pgOkT:"You're all set", pgOkS:"You'll know when someone joins your match, when a score needs confirming and when your tournament draw is out.", pgOkTip:"Tip: keep PlayPal on your first Home Screen page so you always open it from the icon."});
+Object.assign(W.ar, {pgT:"الإشعارات", pgK:"PLAYPAL · الإشعارات", pgH:"شغّل التنبيهات", pgWhy:"اعرف لما حدا ينضم لمباراتك، أو لازم تأكد نتيجة، أو طلعت القرعة. بياخد ٢٠ ثانية.",
+  pgNext:"التالي", pgBack:"رجوع", pgDone:"تم", pgHome:"ارجع لـ PlayPal", pgShow:"فرجيني كيف", pgHow:"كيف بصلحها", pgSheetS:"عالآيفون هي كم خطوة سريعة. رح نفرجيك وين تكبس بالضبط.",
+  pg1T:"افتح PlayPal بسفاري", pg1S:"إذا فتحت الرابط من إنستغرام أو واتساب، اكبس ••• فوق، وبعدين فتح بالمتصفح.", pg1Menu:"فتح بالمتصفح",
+  pg1aS:"إذا فتحت الرابط من إنستغرام أو واتساب، اكبس ⋮ فوق، وبعدين فتح بكروم.", pg1aMenu:"فتح بكروم",
+  pg2T:"اكبس مشاركة", pg2S:"هي المربع يلي فيه سهم، تحت بسفاري.",
+  pg3T:"اكبس \"إضافة إلى الشاشة الرئيسية\"", pg3S:"انزل شوي إذا ما شفتها. وبعدين اكبس إضافة.", pg3Row:"إضافة إلى الشاشة الرئيسية",
+  pg4T:"افتح PlayPal من الأيقونة الجديدة، واكبس سماح", pg4S:"من هلأ ورايح، افتح PlayPal دايماً من هالأيقونة.",
+  pgAT:"افتح PlayPal واكبس سماح", pgAS:"بكروم، افتح حسابي ← الإعدادات ← الإشعارات ← تشغيل، وبعدين اكبس سماح.",
+  pgUpT:"حدّث الآيفون", pgUpS:"الإشعارات بدها iOS 16.4 أو أحدث. روح عالإعدادات ← عام ← تحديث البرنامج، وبعدين افتح PlayPal من أيقونته.",
+  pgBlT:"الإشعارات مسكّرة", pgBlIos:"افتح إعدادات الآيفون ← الإشعارات ← PlayPal ← شغّل السماح بالإشعارات.", pgBlAnd:"اكبس 🔒 جنب عنوان الموقع ← الإشعارات ← سماح. وبعدين ارجع واكبس تشغيل.", pgBlDesk:"اكبس 🔒 جنب عنوان الموقع ← الإشعارات ← سماح. وبعدين ارجع واكبس تشغيل.",
+  pgOkT:"كلشي جاهز", pgOkS:"رح تعرف لما حدا ينضم لمباراتك، ولما لازم تأكد نتيجة، ولما تطلع قرعة بطولتك.", pgOkTip:"نصيحة: خلّي PlayPal بأول صفحة بالشاشة الرئيسية لتفتحه دايماً من الأيقونة."});
+const pnInApp = () => /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Snapchat|TikTok|musical_ly|Line\//i.test(navigator.userAgent);
+const pnDev = () => isIOSdev() ? "ios" : /android/i.test(navigator.userAgent) ? "android" : "desktop";
+const pnPerm = () => pushOK() ? Notification.permission : "unsupported";
+const pnNeedGuide = () => !S.pushOn && (pnPerm() === "denied" || (!pushOK() && ((isIOSdev() && !standalone()) || pnInApp() || (isIOSdev() && standalone()))));
+function pnSteps(){ const d = pnDev(), out = [];
+  if (pnPerm() === "denied") return ["blocked"];
+  if (pnInApp()) out.push(d === "ios" ? "open" : "openA");
+  if (d === "ios"){ if (standalone()) return ["update"]; out.push("share", "add", "icon"); }
+  else out.push("allow");
+  return out; }
+async function pnReport(force){ if (!S.user) return; const sig = [S.user.id, pnDev(), standalone(), pnInApp(), pnPerm(), !!S.pushOn].join("|");
+  try { if (!force && sessionStorage.getItem("pl-pn") === sig) return; sessionStorage.setItem("pl-pn", sig); } catch (e) {}
+  try { const r = await sb.rpc("push_report", {p_device: pnDev(), p_standalone: !!standalone(), p_inapp: pnInApp(), p_perm: pnPerm()});
+    if (r.error || !r.data || !r.data.guide || S.pushOn) return;
+    setTimeout(() => { if (S.sheet || S.view === "auth" || S.view === "pushguide" || S.pushOn) return;
+      if (pnNeedGuide() || (pushOK() && Notification.permission === "default")){ sb.rpc("push_guide", {p_done: false}).then(() => {}, () => {}); S.sheet = "push"; render(); } }, 2500);
+  } catch (e) {} }
+{ const _lp = loadPush, _pe = pushEnable, _pd = pushDisable;
+  loadPush = async function(){ await _lp(); pnReport(); };
+  pushEnable = async function(){ await _pe(); pnReport(true); };
+  pushDisable = async function(){ await _pd(); pnReport(true); }; }
+function pnSheetIn(){ const bl = pnPerm() === "denied";
+  return `<span class="sh-ic">${bl ? "🔕" : "🔔"}</span><b>${bl ? t("pgBlT") : t("shPushT")}</b><p class="note">${bl ? t("pgWhy") : t("pgSheetS")}</p><button class="cta blue wide" data-pgopen data-shx>${bl ? t("pgHow") : t("pgShow")}</button><button class="ghost" data-shx>${t("shLater")}</button>`; }
+/* pictures for each step (they show the phone's own screens, so they stay light in dark mode) */
+const PG_SHARE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>`;
+function pnIll(k){ const ar = S.lang === "ar";
+  if (k === "open" || k === "openA") return `<div class="pg-ill"><div class="pg-ig"><span>‹</span><span>padel-live-sy…</span><span class="pg-hl pg-dots">${k === "open" ? "•••" : "⋮"}</span></div>
+    <div class="pg-menu"><div>Copy link</div><div>Share</div><div class="hi">🧭 ${t(k === "open" ? "pg1Menu" : "pg1aMenu")}</div><div>Report</div></div><div class="pg-f" style="right:34px;top:150px">👆</div></div>`;
+  if (k === "share") return `<div class="pg-ill"><div class="pg-sft">🔒 padel-live-sy.netlify.app</div><div class="pg-sfb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg><span class="pg-hl">${PG_SHARE}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg></div><div class="pg-f" style="left:50%;bottom:46px;transform:translateX(-30%)">👆</div></div>`;
+  if (k === "add") return `<div class="pg-ill"><div class="pg-sh"><div class="pg-sh-h">PlayPal · padel-live-sy.netlify.app</div><div class="pg-row">Copy <span>⧉</span></div><div class="pg-row">Add Bookmark <span>📖</span></div><div class="pg-row hi">${t("pg3Row")} <span class="pg-plus">+</span></div><div class="pg-row">Find on Page <span>🔍</span></div></div><div class="pg-f" style="${ar ? "left" : "right"}:64px;bottom:66px">👆</div></div>`;
+  if (k === "icon") return `<div class="pg-ill"><div class="pg-home"><div class="pg-ic"><b></b>Photos</div><div class="pg-ic pp"><b>PLAY<br>PAL</b>PlayPal</div><div class="pg-ic"><b></b>Maps</div><div class="pg-ic"><b></b>Clock</div><div class="pg-ic"><b></b>Notes</div><div class="pg-ic"><b></b>Camera</div><div class="pg-ic"><b></b>Music</div><div class="pg-ic"><b></b>Mail</div></div>
+    <div class="pg-al" dir="ltr"><p>"PlayPal" Would Like to Send You Notifications<small>Notifications may include alerts, sounds and icon badges.</small></p><div class="bt"><span>Don't Allow</span><span class="hi">Allow</span></div></div><div class="pg-f" style="right:58px;top:228px">👆</div></div>`;
+  if (k === "allow") return `<div class="pg-ill"><div class="pg-sft">🔒 padel-live-sy.netlify.app</div><div class="pg-al" dir="ltr" style="top:84px"><p>padel-live-sy.netlify.app wants to<small>🔔 Show notifications</small></p><div class="bt"><span>Block</span><span class="hi">Allow</span></div></div><div class="pg-f" style="right:58px;top:184px">👆</div></div>`;
+  return ""; }
+const PG_TXT = {open: ["pg1T", "pg1S"], openA: ["pg1T", "pg1aS"], share: ["pg2T", "pg2S"], add: ["pg3T", "pg3S"], icon: ["pg4T", "pg4S"], allow: ["pgAT", "pgAS"], update: ["pgUpT", "pgUpS"],
+  blocked: ["pgBlT", () => pnDev() === "ios" ? "pgBlIos" : pnDev() === "android" ? "pgBlAnd" : "pgBlDesk"]};
+V.pushguide = () => { if (!S.user) return V.auth();
+  const st = pnSteps(), n = st.length, i = Math.min(S.pgI || 0, n), done = i >= n || S.pushOn;
+  const step = done ? "" : st[i], tx = PG_TXT[step] || [], sub = typeof tx[1] === "function" ? tx[1]() : tx[1];
+  return `<main>${backBar(t("pgH"), S.pnFrom || "home")}<div class="pg">
+   ${done ? `<div class="pg-done"><div class="big">🔔</div><p class="pg-st">${t("pgOkT")}</p><p class="note">${t("pgOkS")}</p><div class="pg-why"><span>⭐</span><span>${t("pgOkTip")}</span></div><button class="cta blue wide" data-pghome>${t("pgHome")}</button></div>` : `
+   ${n > 1 ? `<div class="pg-dots-row">${st.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</div>` : ""}
+   <div class="pg-step">${n > 1 ? `<span class="pg-n">${i + 1}</span>` : ""}<p class="pg-st">${t(tx[0])}</p><p class="note">${sub ? t(sub) : ""}</p>${pnIll(step)}</div>
+   ${step === "blocked" || step === "update" ? "" : `<div class="pg-why"><span>🔔</span><span>${t("pgWhy")}</span></div>`}
+   <div class="pg-nav">${i > 0 ? `<button class="ghost" data-pgstep="${i - 1}">${t("pgBack")}</button>` : ""}<button class="cta blue" data-pgstep="${i + 1}">${i === n - 1 ? t("pgDone") : t("pgNext")}</button></div>`}
+  </div></main>`; };
+document.addEventListener("click", e => { const el = e.target.closest("[data-pgopen],[data-pgstep],[data-pghome],[data-pushon]"); if (!el) return; const d = el.dataset;
+  if ("pushon" in d && !("pgopen" in d)){ if (!pnNeedGuide()) return; e.preventDefault(); e.stopPropagation(); S.sheet = null; }
+  else e.preventDefault();
+  if ("pgopen" in d || "pushon" in d){ if (S.view !== "pushguide") S.pnFrom = S.view; S.pgI = 0; sb.rpc("push_guide", {p_done: false}).then(() => {}, () => {}); go("pushguide"); return; }
+  if (d.pgstep != null){ const n = pnSteps().length, k = +d.pgstep; S.pgI = Math.max(0, k); if (k >= n) sb.rpc("push_guide", {p_done: true}).then(() => {}, () => {}); render(); scrollTo(0, 0); return; }
+  if ("pghome" in d){ S.pgI = 0; go(S.pnFrom && S.pnFrom !== "pushguide" ? S.pnFrom : "home"); } }, true);
+
+/* Admin → 🔔 Notify: who gets notifications */
+function pnLoad(){ sb.rpc("admin_notif").then(r => { S.pnData = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") softRender(); }).catch(e => { S.pnData = {err: String(e && e.message || e)}; softRender(); }); }
+const PN_K = {on: ["On", "#2B6EE8"], home: ["On Home Screen, not allowed", "#FF8A45"], blocked: ["Blocked", "#D3363C"], nohome: ["Not on Home Screen", ""], skipped: ["Never asked / skipped", ""], unknown: ["Not opened since the update", ""]};
+const PN_PILL = {nohome: ["iPhone · not on Home Screen", "ios"], home: ["iPhone · not allowed", "ios"], blocked: ["Blocked", "blk"], skipped: ["skipped", "and"], unknown: ["Not opened since update", "unk"]};
+function pnBar(label, m, order){ const tot = order.reduce((a, k) => a + (+m[k] || 0), 0); if (!tot) return "";
+  return `<div class="pn-dv"><div class="top"><b>${label}</b><span>${+m.on || 0} of ${tot} on</span></div><div class="pn-bar">${order.filter(k => PN_K[k][1]).map(k => `<i style="width:${(100 * (+m[k] || 0) / tot).toFixed(1)}%;background:${PN_K[k][1]}"></i>`).join("")}</div>
+   <div class="pn-leg">${order.filter(k => +m[k]).map(k => `<span style="--c:${PN_K[k][1] || "var(--line)"}">${PN_K[k][0]} ${m[k]}</span>`).join("")}</div></div>`; }
+function pnSpark(T, from){ if (!Array.isArray(T) || T.length < 2) return ""; const mx = Math.max(1, ...T.map(x => +x.n)), mn = Math.min(...T.map(x => +x.n)), lo = Math.max(0, mn - Math.ceil((mx - mn) * .3) - 1);
+  const X = i => (i * 300 / (T.length - 1)).toFixed(1), Y = v => (64 - (v - lo) * 54 / Math.max(1, mx - lo)).toFixed(1), line = T.map((x, i) => `${i ? "L" : "M"}${X(i)} ${Y(+x.n)}`).join(" ");
+  const gi = from ? T.findIndex(x => x.d >= from) : -1;
+  return `<svg class="pn-spark" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="${line} L300 70 L0 70Z" fill="rgba(43,110,232,.16)"/><path d="${line}" fill="none" stroke="#2B6EE8" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${gi > 0 ? `<line x1="${X(gi)}" x2="${X(gi)}" y1="4" y2="70" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>` : ""}</svg>
+   <div class="pn-ax"><span>${esc(T[0].d.slice(5))}</span>${gi > 0 ? `<span>┆ iPhone guide from ${esc(from.slice(5))}</span>` : ""}<span>today ${T[T.length - 1].n}</span></div>`; }
+function pnCard(){ if (S.pnData === undefined){ S.pnData = null; pnLoad(); }
+  const D = S.pnData; if (!D) return `<div class="card note">…</div>`;
+  if (D.err) return `<div class="card pn"><b>🔔 Who gets notifications</b><span class="note">${esc(D.err)}${/admin_notif/.test(D.err) ? " · Run Step 122 on the SQL page." : ""}</span></div>`;
+  const act = +D.active || 0, on = +D.on || 0, pct = act ? Math.round(100 * on / act) : 0, was = act ? Math.round(100 * (+D.on_week_ago || 0) / act) : 0, dl = pct - was, C = 2 * Math.PI * 42;
+  const dev = D.dev || {}, unk = Object.values(dev).reduce((a, m) => a + (+m.unknown || 0), 0), gp = +D.guide_n ? Math.round(100 * (+D.guide_on || 0) / +D.guide_n) + "%" : "—";
+  const soon = Array.isArray(D.soon) ? D.soon : [], todo = soon.filter(x => !x.asked);
+  return `<div class="card pn"><div class="ag-h"><span class="ag-ic">🔔</span><span class="t"><b>Who gets notifications</b><small>Players active in the last 30 days</small></span></div>
+   <div class="pn-hero"><svg class="pn-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="50" cy="50" r="42" fill="none" stroke="#2B6EE8" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg>
+    <div><div class="pn-num">${pct}%</div><div class="note"><b>${on}</b> of ${act} players have them on</div>${dl ? `<div class="pn-dl ${dl > 0 ? "up" : "dn"}">${dl > 0 ? "▲ +" : "▼ "}${dl}% this week</div>` : ""}</div></div>
+   ${pnBar("📱 iPhone", dev.ios || {}, ["on", "home", "blocked", "nohome"])}${pnBar("🤖 Android", dev.android || {}, ["on", "blocked", "skipped"])}${pnBar("💻 Computer", dev.desktop || {}, ["on", "blocked", "skipped"])}
+   ${unk ? `<span class="note pn-unk">${unk} active players haven't opened the app since this update, so their phone type isn't known yet${(dev.unknown || {}).on ? ` (${dev.unknown.on} of them have notifications on)` : ""}.</span>` : ""}
+   <div class="pn-sec">Players with notifications on · 14 days</div>${pnSpark(D.trend, D.guide_from)}
+   <div class="pn-mini"><div><b>${+D.today || 0}</b><span>turned on today</span></div><div><b>${+D.off_week || 0}</b><span>turned off this week</span></div><div><b>${gp}</b><span>of guide openers turned them on</span></div></div>
+   <div class="pn-sec">Match or tournament soon · can't be reached (${soon.length})</div>
+   ${soon.length ? soon.slice(0, S.pnMore ? 40 : 6).map(x => { const p = PN_PILL[x.k] || PN_PILL.unknown, lab = x.k === "skipped" ? (x.dev === "desktop" ? "Computer · skipped" : "Android · skipped") : p[0];
+     return `<div class="pn-who"><span class="pn-av">${esc((x.name || "?").split(/\s+/).map(w => w[0] || "").slice(0, 2).join("").toUpperCase())}</span><span class="t">${esc(x.name || "")}<small>${esc(x.what || "")}</small></span>${x.asked ? `<span class="pn-pill ok">Guide queued ✓</span>` : `<span class="pn-pill ${p[1]}">${lab}</span>`}</div>`; }).join("")
+     + (soon.length > 6 && !S.pnMore ? `<button class="ghost pn-more" data-pnmore>Show all ${soon.length}</button>` : "")
+     + (todo.length ? `<button class="cta blue wide" data-pnguide="${todo.map(x => x.id).join(",")}">Show them the guide next time they open (${todo.length})</button>` : `<span class="note">Everyone here will see the guide next time they open PlayPal.</span>`)
+     + `<span class="note" style="font-size:12px">iPhone players get the step-by-step guide, Android players get the Allow button. Once each. Nothing is sent outside the app.</span>`
+   : `<span class="note">Everyone with a match or tournament in the next days can get notifications ✓</span>`}
+  </div>`; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-pnguide],[data-pnmore],[data-admre]"); if (!el) return; const d = el.dataset;
+  if ("admre" in d){ S.pnData = undefined; return; }
+  e.preventDefault(); e.stopPropagation();
+  if ("pnmore" in d){ S.pnMore = true; softRender(); return; }
+  if (d.pnguide){ el.disabled = true; const r = await sb.rpc("admin_notif_guide", {p_users: d.pnguide.split(",")}); el.disabled = false;
+    if (r.error){ toast(errMsg(r.error)); return; } toast(`Done ✓ ${r.data} players will see it next time they open PlayPal`); pnLoad(); } }, true);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
