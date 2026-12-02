@@ -3458,6 +3458,46 @@ html[data-theme=dark] .pn-pill.ios{color:#FF8A45}html[data-theme=dark] .pn-pill.
 .tk2-steps span{font:700 10.5px var(--body);padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--ink-2);white-space:nowrap}
 .tk2-steps span.d{background:rgba(46,219,114,.16);color:#14A651}[data-theme=dark] .tk2-steps span.d{color:#2EDB72}
 .tk2-steps span.n{background:rgba(255,210,63,.32);color:#7a5c00}[data-theme=dark] .tk2-steps span.n{color:#FFD23F;background:rgba(255,210,63,.16)}
+/* Welcome back pop-ups */
+.wbx{position:fixed;inset:0;z-index:9000;pointer-events:none}
+.wbx-dim{position:absolute;inset:0;background:rgba(5,9,18,.55);backdrop-filter:blur(2px);opacity:0;transition:opacity .3s;pointer-events:auto}
+.wbx.on .wbx-dim{opacity:1}
+.wbx-sh{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:92vh;overflow:auto;pointer-events:auto;border-radius:28px 28px 0 0;color:#fff;
+ background:radial-gradient(220px 220px at 100% 0,rgba(255,210,63,.28),transparent 70%),linear-gradient(170deg,#18305E,#0B1220 62%);box-shadow:0 -12px 40px rgba(0,0,0,.45);
+ padding:18px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .42s cubic-bezier(.2,1.2,.4,1);font-family:var(--body)}
+.wbx.on .wbx-sh{transform:none}
+.wbx-sh::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);transform:translateX(-50%)}
+.wbx-x{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;z-index:3;padding:0;
+ background:radial-gradient(circle at 35% 30%,#FF7A82,#E5303B 55%,#B71F29);box-shadow:0 4px 0 #8f1f24,0 0 0 3px rgba(255,255,255,.12),0 0 18px rgba(229,48,59,.65);transition:transform .15s}
+.wbx-x svg{width:18px;height:18px}.wbx-x:active{transform:translateY(3px) rotate(90deg);box-shadow:0 1px 0 #8f1f24}
+.wbx-x::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(229,48,59,.6);animation:wbring 2s ease-out infinite}
+@keyframes wbring{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.wbx-k{font:800 10px var(--body);letter-spacing:.16em;color:#FFD23F;text-transform:uppercase;margin-top:6px;padding-inline-end:52px}
+html[dir=rtl] .wbx-k{letter-spacing:0;font-size:12px}
+.wbx-h{margin:4px 0 12px;font:italic 900 30px/0.95 var(--disp);text-transform:uppercase;padding-inline-end:52px;color:#fff}
+html[dir=rtl] .wbx-h{font-style:normal;font-size:25px;line-height:1.2}
+.wbx-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.wbx-ul li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.07)}
+.wbx-ul .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px;flex:none}
+.wbx-ul .t{flex:1;min-width:0;display:flex;flex-direction:column;font:600 12.5px/1.3 var(--body);color:rgba(255,255,255,.72)}.wbx-ul .t b{font:800 14px/1.25 var(--body);color:#fff}
+.wbx-ul .go{border:0;cursor:pointer;font:800 12px var(--body);padding:7px 11px;border-radius:999px;background:#2B6EE8;color:#fff;box-shadow:0 2px 0 #173F8F;white-space:nowrap}
+.wbx-ul .go.soft{background:rgba(255,255,255,.14);box-shadow:none}
+.wb-up{color:#2EDB72}.wb-dn{color:#FF8A8F}
+.wbx-ft{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font:600 12px var(--body);color:rgba(255,255,255,.6)}
+.wbx-next{border:0;cursor:pointer;background:#FFD23F;color:#0B1220;font:800 14px var(--body);padding:10px 18px;border-radius:999px;box-shadow:0 3px 0 #B38F00}
+.wbx-dots{display:flex;gap:5px;justify-content:center;margin-top:10px}.wbx-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}.wbx-dots i.on{background:#FFD23F;width:18px;border-radius:9px}
+.wbx-bars{display:flex;gap:4px;margin:8px 0 0;padding-inline-end:56px}.wbx-bars i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}.wbx-bars i b{display:block;height:100%;width:0;background:#FFD23F}
+.wbx-bars i.done b{width:100%}.wbx-bars i.now b{animation:wbfill 3.4s linear forwards}@keyframes wbfill{to{width:100%}}
+.wbx-st{text-align:center;padding:16px 4px 2px}
+.wbx-st .em{width:120px;height:120px;margin:4px auto 12px;border-radius:32px;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.25),transparent 60%),var(--c,#2B6EE8);box-shadow:0 10px 30px -6px var(--c,#2B6EE8);animation:wbbob 2.4s ease-in-out infinite}
+@keyframes wbbob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.wbx-st .n{font:800 11px var(--body);letter-spacing:.16em;color:#FFD23F}.wbx-st .wbx-h{padding:0;margin:4px 0 8px}
+.wbx-st p{font:600 14px/1.45 var(--body);color:rgba(255,255,255,.85);margin:0 auto 14px;max-width:340px;min-height:60px}
+.wbx-st .cta{display:block;width:100%;border:0;cursor:pointer;border-radius:999px;background:#2B6EE8;color:#fff;font:800 15px var(--body);padding:13px;box-shadow:0 4px 0 #173F8F}
+.wbx-st .cta.soft{background:rgba(255,255,255,.12);box-shadow:none}.wbx-st .cta.y{background:#FFD23F;color:#0B1220;box-shadow:0 4px 0 #B38F00}
+.wbx-st .two{display:flex;gap:8px}.wbx-st .two .cta{flex:1;padding:13px 6px}
+.wbx-tap{display:flex;justify-content:space-between;font:700 11px var(--body);color:rgba(255,255,255,.4);margin-top:10px}
+@media (prefers-reduced-motion:reduce){.wbx-x::after,.wbx-st .em{animation:none}.wbx-sh{transition:none}}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3714,7 +3754,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v209";
+const VERSION = "v211";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4215,7 +4255,8 @@ function mfGet(){ if (!S.mf){ let x = null; try { x = JSON.parse(ls.get("pl-mf")
 function mfPass(m, f){ const d = new Date(m.starts_at), dk = x => new Intl.DateTimeFormat("en-CA", {timeZone: TZ}).format(x), now = new Date();
   if (m.joined || m.inv) return true;
   if (f.when === "tonight") f.when = "today";
-  if (f.when === "today" && (dk(d) !== dk(now) || d - now < 36e5)) return false;
+  if (d - now < 30 * 6e4) return false;
+  if (f.when === "today" && dk(d) !== dk(now)) return false;
   if (f.when === "tomorrow" && dk(d) !== dk(new Date(now.getTime() + 864e5))) return false;
   if (f.when === "week" && d - now > 7 * 864e5) return false;
   if (f.lvl && myLevel() != null && !(inRange(m, myLevel()) && !tooHigh(m))) return false;
@@ -7123,7 +7164,7 @@ function sheetHtml(){
   return `<div class="sheet-bg" data-shx></div><div class="sheet" role="dialog">${inner}</div>`;
 }
 function maybeAsk(kind){
-  if (S.sheet) return;
+  if (S.sheet || S.wbOpen) return;
   if (kind === "push"){ if (!S.user || S.pushOn) return; const ios = (isIOS() && !standalone()) || pnInApp(); if (!pushOK() && !ios) return; if (pushOK() && Notification.permission === "denied") return;
     const last = +(ls.get("pl-ask-push2") || 0), n = +(ls.get("pl-ask-pushn") || 0); if (Date.now() - last < 3 * 864e5 || n >= 6) return; ls.set("pl-ask-push2", String(Date.now())); ls.set("pl-ask-pushn", String(n + 1)); }
   if (kind === "install"){ if (standalone() || ls.get("pl-ask-inst") || +(ls.get("pl-visits") || 0) < 3) return; ls.set("pl-ask-inst", "1"); }
@@ -9306,6 +9347,83 @@ function tk2Steps(e){
   const paid = e.paid === true, ci = e.checked_in === true;
   const s = [["d", "✓ " + t("nxOk")], [paid ? "d" : "n", paid ? "✓ " + t("nxPaid") : t("nxPay")], [ci ? "d" : paid ? "n" : "", ci ? "✓ " + t("nxCiD") : t("nxCi")]];
   return `<span class="tk2-steps">${s.map(([c, l]) => `<span class="${c}">${l}</span>`).join("")}</span>`; }
+/* ---------- Welcome back pop-ups (Step 125): 1 "What you missed" after 5+ days away · 2 "Find a match or post a match" stories, once per player ---------- */
+Object.assign(W.en, {wbK: "{n} days away · here's what you missed", wbH: "Welcome back, {n}", wbH0: "Welcome back", wbMore: "More in 🔔", wbNext: "Next →", wbClose: "Close",
+  wbRes: "{n} results to confirm", wbRes1: "1 result to confirm", wbResS: "Confirm them so they count", wbConfirm: "Confirm",
+  wbLv: "Your level: {a} → {b}", wbSee: "See", wbTourS: "Sign-up open · starts {d}", wbJoin: "Sign up",
+  wbFr: "{names} played {n} matches", wbFr1: "{names} played a match", wbFrS: "Your friends were on court", wbPass: "{n} Pass rewards waiting", wbPass1: "1 Pass reward waiting", wbPassS: "Collect them before they expire", wbCollect: "Collect",
+  wbOpen: "{n} open matches at your level", wbOpen1: "1 open match at your level", wbOpenS: "This week · take a spot", wbFind: "Find one", wbNone: "Find a match this week", wbNoneS: "Open matches at your level, near you",
+  fpK: "New on PlayPal", fp1T: "Find a match", fp1S: "Open matches at your level, near you. Tap one, take a spot, play tonight.",
+  fp2T: "Or post a match", fp2S: "Already booked a court? Post it in 20 seconds and invite your friends.",
+  fp3T: "Make it count!", fp3S: "Play, confirm the score: free Season Pass items and your rating goes up.",
+  fpFind: "🔍 Find a match", fpPost: "＋ Post a match", fpN: "{i} of 3", fpBack: "‹ back", fpFwd: "next ›"});
+Object.assign(W.ar, {wbK: "غبت {n} أيام · هاد يلي فاتك", wbH: "أهلين فيك من جديد، {n}", wbH0: "أهلين فيك من جديد", wbMore: "في أكتر بالإشعارات 🔔", wbNext: "التالي ←", wbClose: "سكّر",
+  wbRes: "{n} نتائج ناطرة تأكيدك", wbRes1: "نتيجة ناطرة تأكيدك", wbResS: "أكّدها لتنحسب", wbConfirm: "أكّد",
+  wbLv: "مستواك: {a} ← {b}", wbSee: "شوف", wbTourS: "التسجيل مفتوح · بتبلش {d}", wbJoin: "سجّل",
+  wbFr: "{names} لعبوا {n} مباريات", wbFr1: "{names} لعب مباراة", wbFrS: "رفقاتك كانوا عالملعب", wbPass: "{n} جوائز بالـ Pass بانتظارك", wbPass1: "جائزة بالـ Pass بانتظارك", wbPassS: "استلمها قبل ما تخلص", wbCollect: "استلم",
+  wbOpen: "{n} مباريات مفتوحة بمستواك", wbOpen1: "مباراة مفتوحة بمستواك", wbOpenS: "هالأسبوع · خود مكان", wbFind: "لاقي وحدة", wbNone: "لاقي مباراة هالأسبوع", wbNoneS: "مباريات مفتوحة بمستواك وقريبة منك",
+  fpK: "جديد على PlayPal", fp1T: "لاقي ماتش", fp1S: "مباريات مفتوحة بمستواك وقريبة منك. اكبس عليها، خود مكان، والعب الليلة.",
+  fp2T: "أو انشر ماتش", fp2S: "حاجز ملعب؟ انشره بـ٢٠ ثانية واعزم رفقاتك.",
+  fp3T: "خلّيها تنحسب!", fp3S: "العب وأكّد النتيجة: أغراض ببلاش من الـ Season Pass وتقييمك بيطلع.",
+  fpFind: "🔍 لاقي ماتش", fpPost: "＋ انشر ماتش", fpN: "{i} من 3", fpBack: "‹ رجوع", fpFwd: "التالي ›"});
+const WB = {done: false, fp: false, el: null, tm: 0, i: 0};
+const WBX = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function wbItems(w){ const out = [];
+  const pend = typeof pendingScores === "function" ? pendingScores().length : 0;
+  if (pend) out.push({ic: "⚑", bg: "rgba(255,138,69,.22)", b: pend === 1 ? t("wbRes1") : tf("wbRes", {n: pend}), s: t("wbResS"), btn: t("wbConfirm"), hot: 1, go: () => { S.meTab = "games"; go("me"); }});
+  if (w.lv0 != null && w.lv1 != null && Math.abs(w.lv1 - w.lv0) >= 0.01){ const up = w.lv1 > w.lv0;
+    out.push({ic: up ? "📈" : "📉", bg: up ? "rgba(46,219,114,.18)" : "rgba(211,54,60,.2)", b: tf("wbLv", {a: (+w.lv0).toFixed(2), b: `<span class="${up ? "wb-up" : "wb-dn"}">${(+w.lv1).toFixed(2)} ${up ? "▲" : "▼"}</span>`}), s: S.card && S.card.category ? `${esc(tierName(S.card.category))}` : "", btn: t("wbSee"), go: () => { S.meTab = "card"; go("me"); }}); }
+  const mine = new Set((S.myEntries || []).map(e => e.slug)), soon = Date.now() + 10 * 864e5;
+  const tour = (S.tours || []).find(x => x.open && !mine.has(x.slug) && x.starts_on && new Date(x.starts_on + "T12:00:00+03:00") <= soon);
+  if (tour) out.push({ic: "🏆", bg: "rgba(255,210,63,.2)", b: esc(tour.name), s: tf("wbTourS", {d: esc(fmtDay(new Date(tour.starts_on + "T12:00:00+03:00")))}), btn: t("wbJoin"), hot: 1, go: () => { location.href = `t.html?${encodeURIComponent(tour.slug)}#info`; }});
+  if (w.fr > 0) out.push({ic: "👥", bg: "rgba(122,174,255,.2)", b: tf(w.fr === 1 ? "wbFr1" : "wbFr", {names: esc(w.frn || ""), n: w.fr}), s: t("wbFrS"), btn: t("wbSee"), go: () => { S.com = S.com || {}; S.com.tab = "feed"; go("community"); }});
+  const pn = typeof ppCollectN === "function" ? ppCollectN() : 0;
+  if (pn) out.push({ic: "🎁", bg: "rgba(176,92,255,.22)", b: pn === 1 ? t("wbPass1") : tf("wbPass", {n: pn}), s: t("wbPassS"), btn: t("wbCollect"), go: () => { S.ptTab = "pass"; go("rewards"); }});
+  if (!out.length){ let n = 0; try { n = (S.matches || []).filter(m => !m.joined && mfPass(m, {when: "week", lvl: true, club: "all", spots: "all", side: "all"})).length; } catch (e) {}
+    out.push({ic: "🎾", bg: "rgba(43,110,232,.25)", b: n ? (n === 1 ? t("wbOpen1") : tf("wbOpen", {n})) : t("wbNone"), s: n ? t("wbOpenS") : t("wbNoneS"), btn: t("wbFind"), hot: 1, go: () => go("matches")}); }
+  return out.slice(0, 5); }
+function wbShell(inner, cls){ wbClose(true); S.wbOpen = true;
+  const el = document.createElement("div"); el.className = "wbx"; el.setAttribute("role", "dialog");
+  el.innerHTML = `<div class="wbx-dim"></div><div class="wbx-sh ${cls || ""}"><button class="wbx-x" aria-label="${t("wbClose")}">${WBX}</button>${inner}</div>`;
+  document.body.appendChild(el); WB.el = el; requestAnimationFrame(() => el.classList.add("on"));
+  let y0 = null; const sh = el.querySelector(".wbx-sh");
+  sh.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, {passive: true});
+  sh.addEventListener("touchend", e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 90) el.querySelector(".wbx-x").click(); y0 = null; }, {passive: true});
+  return el; }
+function wbClose(quiet){ clearTimeout(WB.tm); if (WB.el){ const el = WB.el; WB.el = null; el.classList.remove("on"); setTimeout(() => el.remove(), 320); } if (!quiet) S.wbOpen = false; }
+function wbAfter(){ S.wbOpen = false; setTimeout(() => { if (S.view === "home" && !S.sheet && !S.wbOpen) maybeAsk("push"); }, 2500); }
+function wbOpen1(w, items){
+  const el = wbShell(`<div class="wbx-k">${esc(tf("wbK", {n: w.away}))}</div><h2 class="wbx-h">${esc(w.name ? tf("wbH", {n: w.name}) : t("wbH0"))}</h2>
+    <ul class="wbx-ul">${items.map((x, k) => `<li><span class="ic" style="background:${x.bg}">${x.ic}</span><span class="t"><b>${x.b}</b>${x.s ? `<small>${x.s}</small>` : ""}</span><button class="go${x.hot ? "" : " soft"}" data-wbgo="${k}">${x.btn}</button></li>`).join("")}</ul>
+    <div class="wbx-ft"><span>${t("wbMore")}</span><button class="wbx-next">${WB.fp ? t("wbNext") : t("wbClose")}</button></div>${WB.fp ? `<div class="wbx-dots"><i class="on"></i><i></i></div>` : ""}`);
+  const done = () => { if (WB.fp) setTimeout(wbOpen2, 350); else { wbClose(); wbAfter(); } };
+  el.querySelector(".wbx-x").onclick = () => { wbClose(true); done(); };
+  el.querySelector(".wbx-dim").onclick = () => { wbClose(true); done(); };
+  el.querySelector(".wbx-next").onclick = () => { wbClose(true); done(); };
+  el.querySelectorAll("[data-wbgo]").forEach(b => b.onclick = () => { const x = items[+b.dataset.wbgo]; wbClose(true); try { x.go(); } catch (e) {} if (WB.fp) setTimeout(wbOpen2, 1200); else wbAfter(); }); }
+const FP = [["#2B6EE8", "🔍", "fp1T", "fp1S"], ["#B05CFF", "📅", "fp2T", "fp2S"], ["#E0A800", "🎁", "fp3T", "fp3S"]];
+function wbOpen2(){ WB.fp = false; sb.rpc("popup_seen", {p_kind: "fp1"}).then(() => {}, () => {}); WB.i = 0;
+  const el = wbShell(`<div class="wbx-bars">${FP.map(() => "<i><b></b></i>").join("")}</div><div class="wbx-st"></div><div class="wbx-tap"><span>${t("fpBack")}</span><span>${t("fpFwd")}</span></div>`, "fp");
+  const st = el.querySelector(".wbx-st"), bars = [...el.querySelectorAll(".wbx-bars i")], sh = el.querySelector(".wbx-sh");
+  const show = () => { const [c, e, h, s] = FP[WB.i], last = WB.i === FP.length - 1;
+    st.innerHTML = `<div class="em" style="--c:${c}">${e}</div><div class="n">${esc(tf("fpN", {i: WB.i + 1}))}</div><h2 class="wbx-h">${t(h)}</h2><p>${t(s)}</p>
+      ${last ? `<div class="two"><button class="cta y" data-fp="find">${t("fpFind")}</button><button class="cta" data-fp="post">${t("fpPost")}</button></div>` : `<button class="cta soft" data-fp="next">${t("wbNext").replace(" →", "")}</button>`}`;
+    bars.forEach((b, k) => { b.className = k < WB.i ? "done" : k === WB.i ? "now" : ""; const x = b.querySelector("b"); x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; });
+    clearTimeout(WB.tm); if (!last) WB.tm = setTimeout(() => { WB.i++; show(); }, 3400); };
+  sh.addEventListener("click", e => { const b = e.target.closest("[data-fp],.wbx-x"); if (b){ const k = b.dataset && b.dataset.fp;
+      if (k === "next"){ WB.i = Math.min(FP.length - 1, WB.i + 1); show(); return; }
+      wbClose(); if (k === "find") go("matches"); else if (k === "post"){ const p = document.createElement("button"); p.dataset.pmpick = ""; p.hidden = true; app.appendChild(p); p.click(); p.remove(); } else wbAfter(); return; }
+    const r = sh.getBoundingClientRect(), rtl = document.documentElement.dir === "rtl", left = e.clientX - r.left < r.width / 3, right = e.clientX - r.left > r.width * 2 / 3;
+    if (left || right){ const back = rtl ? right : left; WB.i = back ? Math.max(0, WB.i - 1) : Math.min(FP.length - 1, WB.i + 1); show(); } });
+  el.querySelector(".wbx-dim").onclick = () => { wbClose(); wbAfter(); };
+  show(); }
+async function wbRun(){ if (WB.done || !S.user) return; WB.done = true; S.wbOpen = true; let shown = false;
+  try { const r = await sb.rpc("wb_check"); if (!r.error && r.data && !S.sheet && S.view === "home"){ const d = r.data; WB.fp = !!d.fp;
+      if (d.wb){ sb.rpc("popup_seen", {p_kind: "wb", p_last: d.wb.last}).then(() => {}, () => {}); wbOpen1(d.wb, wbItems(d.wb)); shown = true; }
+      else if (WB.fp){ wbOpen2(); shown = true; } } } catch (e) {}
+  if (!shown) wbAfter(); }
+setInterval(() => { if (WB.done || !S.user || S.view !== "home" || S.sheet || document.hidden || !ls.get("pl-tips")) return;
+  if (!S.wbAt) S.wbAt = Date.now(); else if (Date.now() - S.wbAt > 1800) wbRun(); }, 600);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
