@@ -3616,12 +3616,22 @@ html[data-theme=dark] .kp-note{background:#1A1408;border-color:#4A3A10}html[data
 .mxp .sw-req{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)}
 .mxp .sw-req .fr-rm{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 .mxp .sw-req.out{background:transparent;border:1.5px dashed rgba(255,255,255,.35)}
+.g4,.mx3{cursor:pointer}
+.g4:active,.mx3:active{transform:scale(.985);transition:transform .08s}
 /* iPhone Home Screen edge swipe back */
 .eswb{position:fixed;z-index:60;top:50%;inset-inline-start:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
   background:rgba(17,26,43,.8);color:#fff;border:1.5px solid rgba(255,255,255,.16);box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(-50%) scale(.6)}
 .eswb.go{background:#2B6EE8;border-color:#173F8F}
 html[dir=rtl] .eswb svg{transform:scaleX(-1)}
 html:not([data-theme=dark]) .eswb:not(.go){background:rgba(255,255,255,.9);color:#0B1220;border-color:rgba(11,18,32,.12)}
+.rgrid{display:grid;gap:6px;align-items:center}
+.rgrid small{text-align:center;font-size:11px;font-weight:700;color:var(--ink-3)}
+.rgrid .rg-n{display:flex;flex-direction:column;min-width:0;font-size:14px;line-height:1.3;padding:4px 0;color:var(--ink-2)}
+.rgrid .rg-n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rgrid .rg-n.w{font-weight:800;color:var(--ink)}
+.rgrid .rg-n em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--green)}
+.rgrid b{display:flex;align-items:center;justify-content:center;height:46px;border-radius:10px;background:var(--bg);font-size:21px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rgrid b.w{background:color-mix(in srgb,var(--green) 18%,var(--card));color:var(--ink);font-weight:800}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3878,7 +3888,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v232";
+const VERSION = "v236";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4651,8 +4661,7 @@ V.match = () => { const m = S.match; if (!m) return V.me();
     const myTeam = r.team_a.includes(me.id) ? 0 : 1, repTeam = r.team_a.includes(r.reported_by) ? 0 : 1;
     const delta = r.deltas && r.deltas[me.id] != null ? +r.deltas[me.id] : null;
     res = `<div class="card resbox"><div class="between"><b>${t("result")}</b>${r.status === "confirmed" ? `<span class="tag g">${t("confirmedS")}</span>` : r.status === "held" ? `<span class="tag pend">${t("fpHeld")}</span>` : `<span class="tag pend">${t("waitConfirm")}</span>`}</div>${r.status === "held" ? `<div class="fp-held"><span>⏳</span><span><small>${t("fpHeldN")}</small></span></div>` : ""}
-      <div class="rteam${r.winner === 0 ? " win" : ""}"><span>${esc(nameOf(r.team_a[0]))} / ${esc(nameOf(r.team_a[1]))}</span><b>${r.sets.map(s => s[0]).join(" ")}</b></div>
-      <div class="rteam${r.winner === 1 ? " win" : ""}"><span>${esc(nameOf(r.team_b[0]))} / ${esc(nameOf(r.team_b[1]))}</span><b>${r.sets.map(s => s[1]).join(" ")}</b></div>
+      ${resGrid(r, nameOf)}
       ${delta != null ? `<p class="note" style="margin:0">${t("yourLevel")}: <b class="${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : ""}${delta.toFixed(2)}</b></p>` : ""}
       ${r.deltas && Object.keys(r.deltas).length > 1 ? `<div class="resall"><small>${t("resAll")}</small>${[...r.team_a, ...r.team_b].filter(id => r.deltas[id] != null).map(id => { const v = +r.deltas[id]; return `<span><b>${esc(nameOf(id))}</b><em class="${v >= 0 ? "up" : "down"}" dir="ltr">${v >= 0 ? "+" : ""}${v.toFixed(2)}</em></span>`; }).join("")}</div>` : ""}
       ${m.friendly && r.status === "confirmed" ? `<p class="note" style="margin:0">🤝 ${t("gtFrNote")}</p>` : ""}
@@ -6499,10 +6508,10 @@ function mxExtras(m){
     const days = nextDays(7), day = S.rmDay || days[Math.min(6, days.length - 1)];
     const base = hhmmOf(d), shifts = [-60, -30, 0, 30, 60];
     const tm = s => { const x = addMin(at(day, base), s); return x; };
-    h += `<div class="card rmcard"><b>🔁 ${t("rmT")}</b><span class="note">${t("rmTxt")}</span>
+    h += `<div class="card rmcard"><b>🔁 ${t("rmT")}</b><span class="note">${m.posted ? kL("Same court, same players, posted again. PlayPal doesn't book the court: book it with the club by phone. Their spots are saved for 24 hours.", "نفس الملعب ونفس اللاعبين، بتنتشر من جديد. PlayPal ما بيحجز الملعب: احجزه من النادي بالتلفون. أماكنهم محجوزة 24 ساعة.") : t("rmTxt")}</span>
       <b class="snh">${t("rmDay")}</b><div class="chips" style="flex-wrap:wrap">${days.map(x => `<button class="chip" data-rmday="${x}" aria-pressed="${day === x}">${esc(fmtDay(at(x, "12:00")))}</button>`).join("")}</div>
       <b class="snh">${t("rmTime")}</b><div class="chips" style="flex-wrap:wrap">${shifts.map(s => `<button class="chip" data-rmshift="${s}" aria-pressed="${S.rmShift === s}">${esc(fmtTime(tm(s)))}</button>`).join("")}</div>
-      <button class="cta gold wide" data-rmbook="${m.id}"${S.busyOp ? " disabled" : ""}>${S.busyOp ? "…" : `${t("rmBook")} · ${esc(fmtDay(at(day, "12:00")))} ${esc(fmtTime(tm(S.rmShift)))}`}</button></div>`;
+      <button class="cta gold wide" data-rmbook="${m.id}"${S.busyOp ? " disabled" : ""}>${S.busyOp ? "…" : `${m.posted ? kL("Post rematch", "انشر المباراة الثأرية") : t("rmBook")} · ${esc(fmtDay(at(day, "12:00")))} ${esc(fmtTime(tm(S.rmShift)))}`}</button></div>`;
   }
   return h;
 }
@@ -6555,7 +6564,7 @@ app.addEventListener("click", async e => {
   if (d.rmbook){ const m = S.match; const days = nextDays(7), day = S.rmDay || days[days.length - 1];
     const start = addMin(at(day, hhmmOf(new Date(m.starts_at))), S.rmShift || 0);
     S.busyOp = true; render(); const r = await sb.rpc("rematch", {p_booking: d.rmbook, p_start: start.toISOString()}); S.busyOp = false;
-    if (r.error){ toast(errMsg(r.error)); render(); return; } toast("✓ " + t("rmDone")); S.rmDay = null; S.rmShift = 0; S.matchId = r.data; await afterAuth(true); go("match"); return; }
+    if (r.error){ toast(errMsg(r.error)); render(); return; } toast("✓ " + (S.match && S.match.posted ? kL("Rematch posted. Book the court with the club by phone.", "انتشرت المباراة الثأرية. احجز الملعب من النادي بالتلفون.") : t("rmDone"))); S.rmDay = null; S.rmShift = 0; S.matchId = r.data; await afterAuth(true); go("match"); return; }
   if (d.psend){ const body = (document.getElementById("ps-body") || {}).value || ""; S.psBody = body; S.busyOp = true; render();
     const r = await sb.rpc("staff_post", {p_club: d.psend, p_body: body, p_photo: S.psPhoto}); S.busyOp = false;
     if (r.error){ toast(errMsg(r.error)); render(); return; } toast("✓ " + t("psSent")); S.psBody = ""; S.psPhoto = null; await loadMgrPosts(); render(); return; }
@@ -9935,6 +9944,7 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
    Android Chrome skips history entries a page adds without a tap. So the guard entry is added only on a tap,
    and after each back press we step forward onto it again (history.go(1)) instead of adding a new one. */
 const BK = {n: 0, last: 0, t: null, restoring: false, has: false, pop: false};
+try { history.scrollRestoration = "manual"; } catch (e) {}   // our back steps must not let the browser jump the scroll
 function bkArm(){ try { if (!(history.state && history.state.plg)){ history.pushState({plg: 1}, "", location.href); } BK.has = true; } catch (e) {} }
 function bkHandle(){
   const ov = document.querySelector(".kp-ov"); if (ov){ kpSheetClose(); return true; }
@@ -9943,21 +9953,28 @@ function bkHandle(){
   if ((window.scrollY || document.documentElement.scrollTop) > 80){ window.scrollTo({top: 0, behavior: "smooth"}); return true; }
   const BK_SKIP = ["auth", "pickclub", "reset", "pushguide"];
   S.navStack = (S.navStack || []).filter(v => v && V[v] && !BK_SKIP.includes(v));
-  if (S.navStack.filter(v => v !== S.view).length){ goBack("home"); return true; }
+  let v = null; while (S.navStack.length){ v = S.navStack.pop(); if (v !== S.view) break; v = null; }
+  if (v){ const y = (S.bkScroll || {})[v] || 0; S.sheet = null; S._back = true;
+    Promise.resolve(go(v)).then(() => { let n = 0; const f = () => { window.scrollTo(0, y); if (++n < 4 && Math.abs(window.scrollY - y) > 30) setTimeout(f, 120); }; setTimeout(f, 60); }); return true; }
   if (S.view && S.view !== "home"){ S._back = true; go("home"); return true; }
   return false; }
-const BK_FAST = 500;
+/* Every press goes back. After 2 presses within 0.3 s the guard waits 0.3 s before coming back,
+   so only a 3rd press inside that 0.3 s closes the app. */
+const BK_FAST = 300;
 function bkRestore(){ if (!BK.has) return; BK.restoring = true; try { history.go(1); } catch (e) { BK.restoring = false; } setTimeout(() => { BK.restoring = false; }, 600); }
 window.addEventListener("popstate", () => {
   BK.pop = true; setTimeout(() => { BK.pop = false; }, 150);
   if (BK.restoring){ BK.restoring = false; return; }        // our own step forward onto the guard
   if (history.state && history.state.plg) return;          // another overlay's history entry closed (tournament view)
   const now = Date.now(); BK.n = now - BK.last < BK_FAST ? BK.n + 1 : 1; BK.last = now; clearTimeout(BK.t);
-  if (BK.n >= 2){ toast(kL("Press back once more to close PlayPal","اكبس رجوع مرة كمان لتسكّر PlayPal"));
-    BK.t = setTimeout(() => { BK.n = 0; bkRestore(); }, BK_FAST); return; }   // stay on the bottom entry: a 3rd quick press closes
-  if (!bkHandle()) toast(kL("Press back 3 times quickly to close PlayPal","اكبس رجوع ٣ مرات بسرعة لتسكّر PlayPal"));
+  if (!bkHandle() && BK.n === 1) toast(kL("Press back 3 times quickly to close PlayPal","اكبس رجوع ٣ مرات بسرعة لتسكّر PlayPal"));
+  if (BK.n >= 2){ BK.t = setTimeout(() => { BK.n = 0; bkRestore(); }, BK_FAST); return; }   // a 3rd press in the next 0.3 s closes the app
   bkRestore(); });
 ["pointerdown", "keydown", "click"].forEach(k => document.addEventListener(k, () => { if (!(BK.n >= 2 && Date.now() - BK.last < BK_FAST)) bkArm(); }, {capture: true, passive: true}));
+
+/* the trail: remember where you were on each page; landing on Home clears it */
+{ const _go = go; go = async function(v){ try { if (S.view && v !== S.view) (S.bkScroll || (S.bkScroll = {}))[S.view] = window.scrollY || 0; } catch (e) {}
+    if (v === "home"){ S.navStack = []; S.bkScroll = {}; } const r = await _go.apply(this, arguments); if (v === "home"){ S.navStack = []; S.bkScroll = {}; } return r; }; }
 /* ---------- iPhone Home Screen app: swipe from the left edge to go back (like native iPhone apps) ---------- */
 const IOSBK = (() => { try { if (localStorage.getItem("pl-iosbk") === "1") return true; } catch (e) {}
   const ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -9989,6 +10006,17 @@ if (IOSBK){
     else reset(true); }, {passive: true});
   document.addEventListener("touchcancel", () => { if (G.on) reset(true); }, {passive: true});
   function bkHandleSwipe(){ const ov = overlay(); if (ov) return bkHandle(); const tb = topBack(); if (tb){ tb.click(); return true; } return bkHandle(); }
+}
+/* ---------- Open-match cards: tap anywhere on the card to open it ---------- */
+app.addEventListener("click", e => { const card = e.target.closest(".g4,.mx3"); if (!card || e.target.closest("button,a,input,select,textarea,label,[data-join]")) return;
+  const b = card.querySelector(".g4-bt button,.g4-bt a,.jb button,.jb a"); if (b){ e.preventDefault(); e.stopPropagation(); b.click(); } }, true);
+/* ---------- v236: clear score grid + posted-match rematch ---------- */
+function resGrid(r, nameOf){
+  const n = (r.sets || []).length;
+  const row = (team, i) => { const win = r.winner === i;
+    return `<div class="rg-n${win ? " w" : ""}">${team.map(id => `<span>${esc(nameOf(id))}</span>`).join("")}${win ? `<em>${kL("WON", "ربحوا")}</em>` : ""}</div>` +
+      r.sets.map(s => `<b class="${+s[i] > +s[1 - i] ? "w" : ""}" dir="ltr">${s[i]}</b>`).join(""); };
+  return `<div class="rgrid" style="grid-template-columns:minmax(0,1fr) repeat(${n},46px)"><span></span>${r.sets.map((_, k) => `<small>${t("set")} ${k + 1}</small>`).join("")}${row(r.team_a, 0)}${row(r.team_b, 1)}</div>`;
 }
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
