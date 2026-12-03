@@ -3423,10 +3423,10 @@ html[data-theme=dark] .pn-pill.ios{color:#FF8A45}html[data-theme=dark] .pn-pill.
 .tl-k b{font:italic 900 26px/1 var(--disp);letter-spacing:.01em;color:var(--tc);margin-top:4px;text-transform:uppercase}
 .tl-lv{font:italic 900 46px/0.9 var(--disp);color:#fff}.tl-lv small{font-size:16px;opacity:.55;margin-inline-start:3px}
 .tl-lad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
-.tl-r{position:relative;height:34px;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;font:800 10px var(--body);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.5);white-space:nowrap;overflow:visible;min-width:0;padding:0 2px}
-.tl-r.done{background:color-mix(in srgb,var(--c) 30%,transparent);color:#fff}
-.tl-r.me{background:var(--c);color:#0B1220;box-shadow:0 0 0 2px #fff,0 0 18px var(--c)}
-.tl-r em{position:absolute;top:-16px;font:900 9px var(--body);font-style:normal;letter-spacing:.1em;color:#FFD23F}
+.tlrung{position:relative;height:34px;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;font:800 10px var(--body);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.5);white-space:nowrap;overflow:visible;min-width:0;padding:0 2px}
+.tlrung.done{background:color-mix(in srgb,var(--c) 30%,transparent);color:#fff}
+.tlrung.me{background:var(--c);color:#0B1220;box-shadow:0 0 0 2px #fff,0 0 18px var(--c)}
+.tlrung em{position:absolute;top:-16px;font:900 9px var(--body);font-style:normal;letter-spacing:.1em;color:#FFD23F}
 .tl-bot{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tl-nx{font:600 13px var(--body);color:rgba(255,255,255,.85)}.tl-nx.bad{color:#FF8A8F}
 .tl-cat{display:flex;align-items:center;gap:6px}.tl-cat small{font:800 9px var(--body);letter-spacing:.14em;color:rgba(255,255,255,.55)}
@@ -3436,8 +3436,8 @@ html[data-theme=dark] .pn-pill.ios{color:#FF8A45}html[data-theme=dark] .pn-pill.
 .tlad{gap:8px;padding:12px 14px;border-radius:20px;box-shadow:0 4px 0 #070B14,0 10px 22px -16px var(--tc)}
 .tl-k{font-size:10px}.tl-k b{font-size:21px;margin-top:2px}
 .tl-lv{font-size:34px}.tl-lv small{font-size:13px}
-.tl-lad{margin-top:2px;gap:3px}.tl-r{height:24px;border-radius:7px;font-size:9px}
-.tl-r.me{box-shadow:0 0 0 1.5px #fff,0 0 10px var(--c)}.tl-r em{top:-13px;font-size:8px}
+.tl-lad{margin-top:2px;gap:3px}.tlrung{height:24px;border-radius:7px;font-size:9px}
+.tlrung.me{box-shadow:0 0 0 1.5px #fff,0 0 10px var(--c)}.tlrung em{top:-13px;font-size:8px}
 .tl-nx{font-size:12px}.tl-cat b{width:30px;height:30px;border-radius:9px;font-size:18px}.tl-cat small{font-size:8px}
 /* Home tiles stand out in light mode */
 :root:not([data-theme=dark]) .hneon{gap:12px;padding-top:10px;padding-bottom:6px}
@@ -3837,7 +3837,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v218";
+const VERSION = "v219";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -9412,7 +9412,7 @@ document.addEventListener("click", e => { const el = e.target.closest && e.targe
   rankStrip = function(){ const c = S.card, p = S.profile || {};
     if (!p.level_set || !c || !c.level_set) return _rs();
     const cat = c.category || lvCat(+c.level), order = ["E", "D", "C", "B", "A"], me = order.indexOf(cat), [, col] = TIER[cat] || TIER.D, pr = progressInfo(c), dv = divIdx(+c.level, cat);
-    const rungs = order.map((k, i) => `<span class="tl-r${i < me ? " done" : i === me ? " me" : ""}" style="--c:${(TIER[k] || TIER.D)[1]}">${i === me ? `<em>${t("tlYou")}</em>` : ""}${esc(tierName(k))}</span>`).join("");
+    const rungs = order.map((k, i) => `<span class="tlrung${i < me ? " done" : i === me ? " me" : ""}" style="--c:${(TIER[k] || TIER.D)[1]}">${i === me ? `<em>${t("tlYou")}</em>` : ""}${esc(tierName(k))}</span>`).join("");
     return `<button class="tlad" data-go="me" style="--tc:${col}"><span class="tl-top"><span class="tl-k">${t("rsK")}<b>${esc(tierName(cat))} ${divName(dv)}</b></span><span class="tl-lv" dir="ltr">${(+c.level).toFixed(2)}<small>/7</small></span></span>
      <span class="tl-lad">${rungs}</span>
      <span class="tl-bot"><span class="tl-nx${pr.danger ? " bad" : ""}">${esc(pr.txt || "")}</span><span class="tl-cat"><small>${t("catU")}</small><b>${esc(cat)}</b></span></span></button>`; }; }
