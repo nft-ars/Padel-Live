@@ -3578,9 +3578,28 @@ button,a,[data-go],.chip{-webkit-tap-highlight-color:transparent}
 .kp-shiftl{align-self:flex-end;margin-top:-4px;font-weight:800}
 .kp-sh,.kp-sh *{box-sizing:border-box}
 .kp-sh .kp-li{min-width:0}
-.mgr-wrap .seg.sm{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;justify-content:flex-start}
-.mgr-wrap .seg.sm::-webkit-scrollbar{display:none}
-.mgr-wrap .seg.sm button{flex:none;white-space:nowrap;padding:0 12px}
+.mgr-wrap .seg.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
+.mgr-wrap .seg.sm button{white-space:nowrap;padding:0 6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mgr-wrap{padding-bottom:120px!important}
+.kp-jump{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin:-6px 0 0}
+.nscard:not(.kp-all) .dep-row:nth-of-type(n+4){display:none}
+.kp-nsall{align-self:flex-start;font-weight:800}
+.kp-todo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;background:var(--card);border:1.5px dashed #FF8A45}
+.kp-todo .kp-k{width:100%;color:#FF8A45}
+.kp-todo-b{border:0;border-radius:999px;padding:7px 12px;background:var(--chip);color:var(--ink);font:800 13px var(--body)}
+.kp-setup{display:flex;flex-direction:column;gap:6px;border:1.5px solid #2B6EE8}
+.kp-setup .kp-bar{margin:2px 0 6px}
+.kp-step{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);font:700 14px var(--body);padding:8px 2px;border-top:1px solid var(--line);text-align:start}
+.kp-step .sp{flex:1}.kp-step.ok{color:var(--ink-3)}.kp-step.ok .kp-ck{background:#1FB866;border-color:#1FB866;color:#fff}
+.kp-ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:900 12px var(--body);flex:none}
+.kp-cust{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 0;text-align:start}
+.kp-cust:first-child{border-top:0}.kp-cn{display:flex;flex-direction:column;min-width:0;flex:1}.kp-cn b{font:700 14px var(--body)}.kp-cn small{font:600 12px var(--body);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-cr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}.kp-cr b{font:800 14px var(--body)}
+.kp-pill.y{background:#FFF3C4;color:#8A6A00}.kp-pill.n{background:var(--chip);color:var(--ink-2)}
+.kp-note{display:flex;flex-direction:column;gap:8px;background:#FFF8DC;border-color:#F2E2A8}.kp-note .kp-k{color:#8A6A00}
+.kp-note textarea{border-radius:12px;border:1px solid #E6D9A8;background:#FFFDF2;color:#0B1220;padding:10px;font:600 14px var(--body);resize:vertical}
+html[data-theme=dark] .kp-note{background:#1A1408;border-color:#4A3A10}html[data-theme=dark] .kp-note .kp-k{color:#FFD23F}html[data-theme=dark] .kp-note textarea{background:#0F0C05;border-color:#4A3A10;color:#E8EEF7}
+.between.kp-k{display:flex;justify-content:space-between}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3837,7 +3856,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v219";
+const VERSION = "v223";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4472,19 +4491,17 @@ V.manager = () => { if (!S.user || !S.staff.length) return V.me();
  return `<main class="mgr-wrap">
   <div class="top"><div><div class="hello">${t("mgr")}</div><div class="logo">${esc(club.name)}</div></div><button class="pill" data-go="me">${t("back")}</button></div>
   ${mgrTabs()}
-  <button class="cta wide ci-btn" data-ciopen>📷 ${t("fabCi")}</button><button class="linkbtn kp-shiftl" data-kpshift>🧾 ${kL("End my shift","سكّر الشفت")}</button>
-  ${walletPendCard()}
-  ${nsCard(club)}
+  <button class="cta wide ci-btn" data-ciopen>📷 ${t("fabCi")}</button><button class="linkbtn kp-shiftl" data-kpshift>🧾 ${kL("End my shift","سكّر الشفت")}</button>${kpSetup()}${kpTodo()}
   ${todayCard(club)}
   <div class="chips">${days.map(d => `<button class="chip" data-mday="${d}" aria-pressed="${S.mDay === d}">${esc(fmtDay(at(d,"12:00")))}</button>`).join("")}</div>
   <div class="stats"><div class="card stat"><small>${t("mToday")}</small><b>${live.filter(b => b.status !== "blocked").length}</b></div><div class="card stat"><small>${t("filled")}</small><b>${fill}%</b></div><div class="card stat"><small>${t("cash")}</small><b>${money(cash)}</b></div><div class="card stat"><small>${t("deps")}</small><b>${md.deps.length}</b></div></div>
   <div class="note live-dot">${t("autoUp")}</div>
   <div class="tl" dir="ltr"><div class="tl-in"><div class="tl-h"><span></span><div class="hrs">${hours.map(h => `<span style="left:${pos(h)}%">${esc(fmtTime(h).replace(":00",""))}</span>`).join("")}</div></div>
-   ${courts.map(ct => `<div class="tl-r"><b>${esc(ct.name)}</b><div class="tl-track">${grid}${live.filter(b => b.court_id === ct.id).map(b => { const l = pos(b.starts_at), w = pos(b.ends_at) - l; const cls = b.status === "blocked" ? "blk" : b.status === "deposit_pending" ? "dep" : b.open_spots ? "open" : "paid"; return `<div class="bk ${cls}"${b.status === "blocked" ? "" : ` data-clbk="${b.id}"`} style="left:${l}%;width:${w}%" title="${esc(b.who)}">${b.checked_in ? "✓ " : ""}${esc(b.who || "—")} · ${esc(fmtTime(new Date(b.starts_at)))}</div>`; }).join("")}</div></div>`).join("")}
+   ${courts.map(ct => `<div class="tl-r"><b>${esc(ct.name)}</b><div class="tl-track">${grid}${live.filter(b => b.court_id === ct.id).map(b => { const l = pos(b.starts_at), w = pos(b.ends_at) - l; const cls = b.status === "blocked" ? "blk" : b.status === "deposit_pending" ? "dep" : b.open_spots ? "open" : "paid"; return `<div class="bk ${cls}"${b.status === "blocked" ? "" : ` data-clbk="${b.id}"`} style="left:${l}%;width:${w}%" title="${esc(b.who)}">${b.checked_in ? "✓ " : ""}${esc(b.who || kL("Walk-in","زبون عالكاونتر"))} · ${esc(fmtTime(new Date(b.starts_at)))}</div>`; }).join("")}</div></div>`).join("")}
   </div></div>
   <div class="card"><h2 style="font-size:17px">${t("deps")}</h2>${md.deps.length ? md.deps.map(d => `<div class="dep-row"><div class="who"><b>${esc(d.who)}${d.kind === "share" ? ` · ${t("share1")}` : ""}</b><small>${esc(fmtDay(new Date(d.starts_at)))} ${esc(fmtTime(new Date(d.starts_at)))} · ${esc(d.court_name)} · ${esc(payName(d.pay_method))} · ${money(d.price)}</small><small>Ref ${esc(d.pay_ref || "–")}${d.phone ? ` · ${esc(d.phone)}` : ""}</small></div>${d.player_id ? `<button class="sbtn ok" data-share="${d.id}|${d.player_id}|paid">${t("okBtn")}</button><button class="sbtn" data-share="${d.id}|${d.player_id}|unpaid">${t("rej")}</button>` : `<button class="sbtn ok" data-st="${d.id}" data-to="confirmed">${t("okBtn")}</button><button class="sbtn" data-st="${d.id}" data-to="cancelled">${t("rej")}</button>`}</div>`).join("") : `<p class="note" style="margin:6px 0 0">${t("noDeps")}</p>`}</div>
-  <div class="card"><h2 style="font-size:17px">${t("mToday")}</h2>${live.length ? live.map(b => `<div class="dep-row"><div class="who"><b>${esc(fmtTime(new Date(b.starts_at)))} · ${esc((courts.find(c => c.id === b.court_id) || {}).name || "")}</b><small>${esc(b.who || "—")}${b.phone ? ` · ${esc(b.phone)}` : ""} · ${b.minutes} ${t("min")} · ${b.status === "blocked" ? "Blocked" : money(b.price) + " · " + esc(b.pay_method)}${b.code ? ` · code ${esc(b.code)}` : ""}</small></div>${b.status === "deposit_pending" ? `<span class="tag pend">${t("pending")}</span>` : ""}${b.phone ? `<a class="sbtn wa" href="${esc(waLink(b.phone, `PlayPal · ${club.name}: your booking on ${fmtDay(new Date(b.starts_at))} at ${fmtTime(new Date(b.starts_at))} (${(courts.find(c => c.id === b.court_id) || {}).name || ""}) is ${b.status === "deposit_pending" ? "waiting for your deposit" : "confirmed"}.${b.code ? ` Code ${b.code}.` : ""}`))}" target="_blank" rel="noopener">${t("waConfirm")}</a>` : ""}${b.status === "blocked" ? "" : `<button class="sbtn" data-clbk="${b.id}">🧾 ${t("kpBill")}</button>`}${dpBtn(b)}<button class="sbtn" data-st="${b.id}" data-to="cancelled">${t("cancel")}</button></div>`).join("") : `<p class="note" style="margin:6px 0 0">${t("noBk")}</p>`}</div>
-  <form id="addF" class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:17px">${t("add")}</h2>
+  <div class="card"><h2 style="font-size:17px">${t("mToday")}</h2>${live.length ? live.map(b => `<div class="dep-row"><div class="who"><b>${esc(fmtTime(new Date(b.starts_at)))} · ${esc((courts.find(c => c.id === b.court_id) || {}).name || "")}</b><small>${esc(b.who || kL("Walk-in","زبون عالكاونتر"))}${b.phone ? ` · ${esc(b.phone)}` : ""} · ${b.minutes} ${t("min")} · ${b.status === "blocked" ? "Blocked" : money(b.price) + " · " + esc(b.pay_method)}${b.code ? ` · code ${esc(b.code)}` : ""}</small></div>${b.status === "deposit_pending" ? `<span class="tag pend">${t("pending")}</span>` : ""}${b.phone ? `<a class="sbtn wa" href="${esc(waLink(b.phone, `PlayPal · ${club.name}: your booking on ${fmtDay(new Date(b.starts_at))} at ${fmtTime(new Date(b.starts_at))} (${(courts.find(c => c.id === b.court_id) || {}).name || ""}) is ${b.status === "deposit_pending" ? "waiting for your deposit" : "confirmed"}.${b.code ? ` Code ${b.code}.` : ""}`))}" target="_blank" rel="noopener">${t("waConfirm")}</a>` : ""}${b.status === "blocked" ? "" : `<button class="sbtn" data-clbk="${b.id}">🧾 ${t("kpBill")}</button>`}${dpBtn(b)}<button class="sbtn" data-st="${b.id}" data-to="cancelled">${t("cancel")}</button></div>`).join("") : `<p class="note" style="margin:6px 0 0">${t("noBk")}</p>`}</div>
+  ${walletPendCard()}${nsCard(club)}<form id="addF" class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:17px">${t("add")}</h2>
    <div class="grid2"><label class="fld"><span>${t("court")}</span><select id="ad-court">${courts.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
    <label class="fld"><span>${t("time")}</span><select id="ad-time">${startOpts.map(d => `<option value="${d.toISOString()}">${esc(fmtTime(d))}</option>`).join("")}</select></label>
    <label class="fld"><span>${t("length")}</span><select id="ad-min">${[60,90,120,180,240].map(m => `<option value="${m}"${m === 90 ? " selected" : ""}>${m} ${t("min")}</option>`).join("")}</select></label>
@@ -5069,7 +5086,7 @@ async function loadLeague(id, rnd){ const r = await sb.rpc("league_get", {p_leag
 
 /* ---------- manager: tabs ---------- */
 const clubSwitch = () => S.staff.length > 1 ? `<div class="chips mclubs">${S.staff.map(c => `<button class="chip" data-mclub="${c.id}" aria-pressed="${S.mClub === c.id}">${esc(c.name)}</button>`).join("")}</div>` : "";
-const mGroup = () => { const k = S.mTab || "day"; return ["mem","coach","packs"].includes(k) ? "people" : ["stats","set","week","money","team","camp"].includes(k) ? "club" : "day"; };
+const mGroup = () => { const k = S.mTab || "day"; return ["mem","coach","packs","cust"].includes(k) ? "people" : ["stats","set","week","money","team","camp"].includes(k) ? "club" : "day"; };
 const mgrTabs = () => { const g = mGroup(), sub = kpSubs(g);
   return clubSwitch() + `<div class="mtabs m3">${kpMains().map(([k, l]) => `<button data-mtab="${k}" aria-pressed="${g === k}">${t(l)}</button>`).join("")}</div>`
    + (sub ? `<div class="seg sm">${sub.map(([k, l]) => `<button data-mtab="${k}" aria-pressed="${S.mTab === k}">${t(l)}</button>`).join("")}</div>` : "")
@@ -5099,7 +5116,7 @@ function mgrStats(club){ const s = S.stats; if (!s) return `<div class="card not
   ${+s.minutes ? `<div class="card"><h2 style="font-size:16px">${t("stByDay")}</h2><div class="bars" dir="ltr">${days.map((d, i) => `<div class="bcol" title="${esc(d.d)} · ${money(d.revenue)}"><i style="height:${Math.round(+d.revenue / mx * 100)}%"></i>${days.length <= 31 && (i % Math.ceil(days.length / 8) === 0) ? `<small>${esc(String(d.d).slice(8,10))}</small>` : ""}</div>`).join("")}</div></div>
   <div class="card"><h2 style="font-size:16px">${t("stBand")}</h2>${bandRev.map(([b, r, m]) => `<div class="hbar"><span>${t("band_" + b)}</span><div class="meter"><i style="width:${Math.round(r / bMax * 100)}%"></i></div><b>${money(r)}</b><small>${Math.round(m / 60)} h</small></div>`).join("")}</div>
   <div class="card"><h2 style="font-size:16px">${t("stHeat")}</h2><div class="heat" style="grid-template-columns:34px repeat(${hrs.length},1fr)" dir="ltr"><span></span>${hrs.map(h => `<small>${h}</small>`).join("")}${dows.map(d => `<small class="dn">${esc(dn(d))}</small>${hrs.map(h => { const c = heat.find(x => x.dow === d && x.h === h); const v = c ? c.m / hMax : 0; return `<i style="opacity:${v ? (0.15 + v * 0.85).toFixed(2) : 0.06}" title="${c ? Math.round(c.m / 60) + " h" : ""}"></i>`; }).join("")}`).join("")}</div></div>
-  <div class="card"><h2 style="font-size:16px">${t("stTop")}</h2>${(s.top || []).map((p, i) => `<div class="srow"><span class="srk${i < 3 ? " top" : ""}">${i + 1}</span><b>${esc(p.name)}</b><span class="note">${p.games} ${t("stGames")}</span><span class="spts">${money(p.spent)}</span></div>`).join("")}</div>`
+  <div class="card"><h2 style="font-size:16px">${kL("Top players","أفضل اللاعبين")}</h2>${(s.top || []).map((p, i) => `<div class="srow"><span class="srk${i < 3 ? " top" : ""}">${i + 1}</span><b>${esc(p.name)}</b><span class="note">${p.games} ${t("stGames")}</span><span class="spts">${money(p.spent)}</span></div>`).join("")}</div>`
   : `<div class="card note">${t("stEmpty")}</div>`}`; }
 function mgrMembers(club){ const pend = S.mMembers.filter(m => m.status === "pending"), act = S.mMembers.filter(m => m.status === "active"), f = S.planEdit && S.planEdit !== "new" ? S.mPlans.find(p => p.id === S.planEdit) || {} : {};
   return `<div class="card"><h2 style="font-size:17px">${t("memReq")}</h2>${pend.map(m => `<div class="dep-row"><div class="who"><b>${esc(m.name)} · ${esc(m.plan)}</b><small>${money(m.price)} · ${esc(payName(m.pay_method))}${m.pay_ref ? ` · Ref ${esc(m.pay_ref)}` : ""}</small><small dir="ltr">${esc(m.phone || "")}</small></div><button class="sbtn ok" data-mset="${m.id}|active">${t("okBtn")}</button><button class="sbtn" data-mset="${m.id}|cancelled">${t("rej")}</button></div>`).join("") || `<p class="note" style="margin:6px 0 0">–</p>`}</div>
@@ -5821,7 +5838,7 @@ app.addEventListener("click", async e => {
   if ("lgnext" in d){ if (!confirm(t("lgStartQ"))) return; const r = await sb.rpc("admin_league_next_round", {p_league: S.leagueId}); if (r.error){ toast(errMsg(r.error)); return; } toast("✓ " + tf("lgRunning", {r: r.data, d: ""})); await loadLeague(S.leagueId); render(); return; }
   if ("lgfinish" in d){ if (!confirm(t("lgFinishQ"))) return; const r = await sb.rpc("admin_league_finish", {p_league: S.leagueId}); if (r.error){ toast(errMsg(r.error)); return; } toast("🏆"); await loadLeague(S.leagueId); render(); return; }
   if (d.mclub){ S.mClub = d.mclub; S.planEdit = null; S.coachEdit = null; S.wkDraft = null; S.classOpen = null; S.stats = null; await Promise.all([loadManager(), loadMgrTab(), loadToday()]); render(); window.scrollTo(0, 0); return; }
-  if (d.mtab){ let mk = d.mtab; const kpP = kpSubs("people") || [["mem"]], kpC = kpSubs("club") || [["week"]]; if (mk === "people") mk = kpP.some(x => x[0] === S.mSubP) ? S.mSubP : kpP[0][0]; if (mk === "club") mk = kpC.some(x => x[0] === S.mSubC) ? S.mSubC : kpC[0][0]; if (["mem","coach","packs"].includes(mk)) S.mSubP = mk; if (["stats","set","money","week","team","camp"].includes(mk)) S.mSubC = mk; S.mTab = mk; S.planEdit = null; S.coachEdit = null; S.wkDraft = null; S.classOpen = null; await loadMgrTab(); render(); window.scrollTo(0, 0); return; }
+  if (d.mtab){ let mk = d.mtab; const kpP = kpSubs("people") || [["mem"]], kpC = kpSubs("club") || [["week"]]; if (mk === "people") mk = kpP.some(x => x[0] === S.mSubP) ? S.mSubP : kpP[0][0]; if (mk === "club") mk = kpC.some(x => x[0] === S.mSubC) ? S.mSubC : kpC[0][0]; if (["mem","coach","packs","cust"].includes(mk)) S.mSubP = mk; if (["stats","set","money","week","team","camp"].includes(mk)) S.mSubC = mk; S.mTab = mk; S.planEdit = null; S.coachEdit = null; S.wkDraft = null; S.classOpen = null; await loadMgrTab(); render(); window.scrollTo(0, 0); return; }
   if (d.sdays){ S.statsDays = +d.sdays; await loadMgrTab(); render(); return; }
   if (d.mset){ const [mid, st] = d.mset.split("|"); const r = await sb.rpc("staff_member_set", {p_id: mid, p_status: st}); if (r.error){ toast(errMsg(r.error)); return; } toast("✓"); await loadMgrTab(); render(); return; }
   if (d.planedit){ S.planEdit = S.planEdit === d.planedit ? null : d.planedit; render(); return; }
@@ -9548,11 +9565,11 @@ const kpOwner = () => kpRole() === "owner" || !!(S.profile && S.profile.is_admin
 async function kpRolesLoad(){ if (S.kpRoles) return; try { const r = await sb.rpc("my_club_roles"); if (!r.error){ S.kpRoles = {}; (r.data || []).forEach(x => S.kpRoles[x.club_id] = x.role); } else S.kpRoles = {}; } catch (e) { S.kpRoles = {}; } }
 function kpMains(){ const r = kpRole(); if (kpOwner()) return [["day","mTabDay"],["people","mTabPeople"],["club","mTabClub"]]; return r === "coach" ? [["day","mTabDay"],["people","mTabPeople"]] : [["day","mTabDay"],["people","mTabPeople"]]; }
 function kpSubs(g){ const o = kpOwner(), r = kpRole();
-  if (g === "people") return o ? [["mem","mTabMem"],["packs","kpTPacks"],["coach","mTabCoach"]] : r === "coach" ? [["coach","mTabCoach"],["packs","kpTPacks"]] : [["packs","kpTPacks"]];
+  if (g === "people") return o ? [["mem","mTabMem"],["cust","kpTCust"],["packs","kpTPacks"],["coach","mTabCoach"]] : r === "coach" ? [["coach","mTabCoach"],["cust","kpTCust"],["packs","kpTPacks"]] : [["cust","kpTCust"],["packs","kpTPacks"]];
   if (g === "club") return o ? [["money","kpTMoney"],["week","mTabWeek"],["stats","mTabStats"],["camp","kpTCamp"],["team","kpTTeam"],["set","mTabSet"]] : null;
   return null; }
-Object.assign(W.en, {kpTMoney:"💰 Money", kpTPacks:"🎟️ Packs", kpTCamp:"📣 Bring back", kpTTeam:"👥 Team", kpBill:"Bill"});
-Object.assign(W.ar, {kpTMoney:"💰 المصاري", kpTPacks:"🎟️ الباقات", kpTCamp:"📣 رجّعهن", kpTTeam:"👥 الفريق", kpBill:"الفاتورة"});
+Object.assign(W.en, {kpTMoney:"💰 Money", kpTPacks:"🎟️ Packs", kpTCamp:"📣 Bring back", kpTTeam:"👥 Team", kpBill:"Bill", kpTCust:"Customers"});
+Object.assign(W.ar, {kpTMoney:"💰 المصاري", kpTPacks:"🎟️ الباقات", kpTCamp:"📣 رجّعهن", kpTTeam:"👥 الفريق", kpBill:"الفاتورة", kpTCust:"الزباين"});
 
 /* data per tab */
 const kpDay = d => localDate(addMin(d, -300));
@@ -9562,6 +9579,8 @@ async function kpLoad(){ const id = S.mClub; if (!id) return; await kpRolesLoad(
   try {
     if (S.mTab === "money"){ const [a, b] = kpRange(); const r = await sb.rpc("club_money", {p_club: id, p_from: a, p_to: b}); S.kpMoney = r.error ? {err: errMsg(r.error)} : r.data; }
     if (S.mTab === "team"){ const [a, b] = await Promise.all([sb.rpc("club_team", {p_club: id}), sb.rpc("club_shifts_list", {p_club: id})]); S.kpTeam = a.error ? {err: errMsg(a.error)} : a.data; S.kpShifts = b.data || []; }
+    if (S.mTab === "cust"){ if (S.kpCustId){ const r = await sb.rpc("club_customer", {p_club: id, p_user: S.kpCustId}); S.kpCust1 = r.error ? {err: errMsg(r.error)} : r.data; }
+      else { const r = await sb.rpc("club_customers", {p_club: id}); S.kpCusts = r.error ? {err: errMsg(r.error)} : r.data; } }
     if (S.mTab === "packs"){ const r = await sb.rpc("club_packs_get", {p_club: id}); S.kpPacks = r.error ? {err: errMsg(r.error)} : r.data; }
     if (S.mTab === "camp"){ const r = await sb.rpc("club_campaign_info", {p_club: id}); S.kpCamp = r.error ? {err: errMsg(r.error)} : r.data; }
     if (S.mTab === "set"){ const [a, b] = await Promise.all([sb.rpc("club_rules_get", {p_club: id}), sb.rpc("club_products_list", {p_club: id})]); S.kpRules = a.data || {}; S.kpProds = b.data || []; }
@@ -9569,8 +9588,9 @@ async function kpLoad(){ const id = S.mClub; if (!id) return; await kpRolesLoad(
 const kpErr = x => x && x.err ? `<div class="card note">${esc(x.err)}${/function|does not exist|schema cache/i.test(x.err) ? " · Run Step 128 on the SQL page." : ""}</div>` : "";
 
 function kpBody(club){ const k = S.mTab;
+  if (k === "cust") return S.kpCustId ? kpCust1V(club) : kpCustsV(club);
   if (k === "money") return kpMoneyV(club); if (k === "team") return kpTeamV(club); if (k === "packs") return kpPacksV(club); if (k === "camp") return kpCampV(club);
-  if (k === "set") return mgrSettings(club) + (kpOwner() ? kpRulesV(club) + kpProdsV(club) : "");
+  if (k === "set") return kpJumps() + mgrSettings(club) + (kpOwner() ? kpRulesV(club) + kpProdsV(club) : "");
   return ""; }
 
 /* 1 · money */
@@ -9580,13 +9600,13 @@ function kpMoneyV(club){ const M = S.kpMoney; const chips = [["today", kL("Today
   const tot = +M.total || 0, prev = +M.prev_total || 0, d = prev ? Math.round((tot - prev) / prev * 100) : null, unp = M.unpaid || [], unpT = unp.reduce((a, b) => a + (+b.price || 0), 0);
   const bc = M.by_court || [], bcM = Math.max(1, ...bc.map(x => +x.amount || 0)), one = M.from === M.to;
   return head + `<div class="card kp-tot"><small class="kp-k">${kL("Collected","انقبض")}</small><div class="kp-big">${money(tot)}${unpT ? `<i> / ${money(tot + unpT)}</i>` : ""}</div>
-   ${d != null ? `<span class="kp-pill ${d >= 0 ? "g" : "r"}">${d >= 0 ? "▲" : "▼"} ${Math.abs(d)}% ${kL("vs before","عن قبل")}</span>` : ""}
+   ${d != null && (S.kpRange || "today") !== "today" ? `<span class="kp-pill ${d >= 0 ? "g" : "r"}">${d >= 0 ? "▲" : "▼"} ${Math.abs(d)}% ${kL("vs before","عن قبل")}</span>` : ""}
    <div class="kp-bar"><i style="width:${tot + unpT ? Math.round(tot / (tot + unpT) * 100) : 0}%"></i></div>
    <div class="kp-mini4"><div><b>${money(M.court_cash)}</b><small>💵 ${kL("Courts (cash)","ملاعب (كاش)")}</small></div><div><b>${money(M.sales)}</b><small>🥤 ${kL("Desk sales","مبيعات")}</small></div>
     <div><b>${money(M.packs)}</b><small>🎟️ ${kL("Packs sold","باقات")}</small></div><div><b>${money(M.fees)}</b><small>⏰ ${kL("Late fees","رسوم تأخير")}</small></div></div>
    <div class="note" style="margin-top:6px">${+M.online ? `${kL("Paid online","مدفوع أونلاين")}: ${money(M.online)} · ` : ""}${+M.pack_hours ? `${kL("Pack hours used","ساعات باقات")}: ${+(+M.pack_hours).toFixed(1)} h` : ""}</div></div>
   <div class="card${unp.length ? " kp-red" : ""}"><div class="between"><small class="kp-k"${unp.length ? ' style="color:#D3363C"' : ""}>${kL("Not paid yet","لسا ما اندفع")} · ${money(unpT)}</small><span class="kp-pill ${unp.length ? "r" : "g"}">${unp.length}</span></div>
-   ${unp.map(b => `<div class="kp-li"><span class="kp-t">${esc(fmtTime(new Date(b.at)))}</span>${esc(b.court)} · ${esc(b.who || "—")}<span class="sp"></span><b>${money(b.price)}</b><button class="sbtn" data-clbk="${b.id}">🧾</button></div>`).join("") || `<div class="note">✓ ${kL("Everything is paid","كلشي مدفوع")}</div>`}</div>
+   ${unp.map(b => `<div class="kp-li"><span class="kp-t">${esc(fmtTime(new Date(b.at)))}</span>${esc(b.court)} · ${esc(b.who || kL("Walk-in","زبون عالكاونتر"))}<span class="sp"></span><b>${money(b.price)}</b><button class="sbtn" data-clbk="${b.id}">🧾</button></div>`).join("") || `<div class="note">✓ ${kL("Everything is paid","كلشي مدفوع")}</div>`}</div>
   <div class="card"><small class="kp-k">${kL("By court","حسب الملعب")}</small>${bc.map(x => `<div class="kp-li">${esc(x.court)} <small>· ${+(+x.hours).toFixed(1)} h</small><span class="sp"></span><div class="kp-bar sm"><i style="width:${Math.round((+x.amount || 0) / bcM * 100)}%"></i></div><b class="kp-r">${money(x.amount)}</b></div>`).join("") || `<div class="note">–</div>`}
    ${(M.by_sale || []).length ? `<small class="kp-k" style="margin-top:8px;display:block">${kL("Desk sales","مبيعات الكاونتر")}</small>${M.by_sale.map(x => `<div class="kp-li">${esc(x.emoji || "")} ${esc(x.name)} <small>×${x.qty}</small><span class="sp"></span><b>${money(x.amount)}</b></div>`).join("")}` : ""}
    <small class="kp-k" style="margin-top:8px;display:block">${kL("By staff","حسب الموظف")}</small>${(M.by_staff || []).map(x => `<div class="kp-li"><span class="kp-av">${esc((x.name || "?").split(" ").map(w => w[0]).join("").slice(0,2))}</span>${esc(x.name)}<span class="sp"></span><b>${money(x.amount)}</b></div>`).join("") || `<div class="note">–</div>`}</div>
@@ -9605,6 +9625,7 @@ function kpTeamV(){ const T = S.kpTeam; if (!T) return `<div class="card note">�
   return `<div class="card"><h2 style="font-size:17px">${kL("Team","الفريق")}</h2>${T.map(m => `<div class="kp-li"><span class="kp-av">${esc((m.name || "?").split(" ").map(w => w[0]).join("").slice(0,2))}</span><b>${esc(m.name)}</b>${m.me ? ` <small>(${kL("you","إنت")})</small>` : ""}<span class="sp"></span>
     ${m.me ? `<span class="kp-pill b">${kL("Owner","المالك")}</span>` : `<select class="kp-sel" data-kprole="${m.id}">${KP_ROLES.map(([k, e, a]) => `<option value="${k}"${m.role === k ? " selected" : ""}>${kL(e, a)}</option>`).join("")}<option value="none">${kL("Remove","شيل")}</option></select>`}</div>`).join("")}
    <form id="kpAddF" class="kp-add"><input id="kp-q" placeholder="${kL("Add staff: type a PlayPal player's name","ضيف موظف: اكتب اسم لاعب بـPlayPal")}" autocomplete="off"><button class="sbtn" type="submit">${kL("Find","دور")}</button></form>
+   <small class="note" style="display:block;margin-top:6px">${kL("People who join with the club's staff code start as Desk. Only you can make someone an owner.","يلي بيدخلوا بكود الموظفين بيبلشوا كـكاونتر. بس إنت بتقدر تخلي حدا مالك.")}</small>
    ${(S.kpFound || []).map(p => `<div class="kp-li">${esc(p.name)}<span class="sp"></span><button class="sbtn" data-kpadd="${p.id}|desk">+ ${kL("Desk","كاونتر")}</button><button class="sbtn" data-kpadd="${p.id}|coach">+ ${kL("Coach","مدرب")}</button></div>`).join("")}</div>
   <div class="card"><h2 style="font-size:17px">${kL("Who can do what","مين بيقدر يعمل شو")}</h2><table class="kp-tb"><tr><th></th><th>${kL("Owner","مالك")}</th><th>${kL("Desk","كاونتر")}</th><th>${kL("Coach","مدرب")}</th></tr>
    ${can.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="${v ? "ok" : "no"}">${v ? "●" : "○"}</td>`).join("")}</tr>`).join("")}</table>
@@ -9684,7 +9705,7 @@ function kpSheet(){ const B = S.kpBill; if (!B) return; let el = document.queryS
   const day = localDate(addMin(st, -300)), base = at(day, club.opens || "14:00"), opts = []; for (let m = 0; m < openLen(club); m += 30) opts.push(addMin(base, m));
   const prods = (S.kpProds || []).filter(p => p.active);
   el.innerHTML = `<div class="kp-sh" role="dialog"><button class="kp-x" data-kpx aria-label="Close">✕</button>
-   <small class="kp-k">${esc(B.court || "")} · ${esc(fmtDay(st))} ${esc(fmtTime(st))} · ${B.minutes} ${t("min")}${B.series ? " · 🔁" : ""}</small><h3>${esc(B.who || "—")}</h3>
+   <small class="kp-k">${esc(B.court || "")} · ${esc(fmtDay(st))} ${esc(fmtTime(st))} · ${B.minutes} ${t("min")}${B.series ? " · 🔁" : ""}</small><h3>${esc(B.who || kL("Walk-in","زبون عالكاونتر"))}</h3>
    ${S.kpReceipt ? `<div class="kp-rc"><pre>${esc(S.kpReceipt)}</pre></div><div class="kp-row"><a class="cta wa" href="https://wa.me/?text=${encodeURIComponent(S.kpReceipt)}" target="_blank" rel="noopener">📲 WhatsApp</a><button class="cta ghost" data-kpcopy>${kL("Copy","نسخ")}</button></div>
      <div class="note">✓ ${kL("Players with PlayPal also got the receipt in their notifications.","اللاعبين يلي معهن PlayPal وصلهن الإيصال كمان.")}</div>` : `
    <div class="kp-bill">${B.online ? `<div class="kp-li">${kL("Court · paid online","الملعب · مدفوع أونلاين")}<span class="sp"></span><b>✓</b></div>` : `<div class="kp-li">${kL("Court","الملعب")} ${B.minutes} ${t("min")}<span class="sp"></span><b>${B.paid ? (B.pay === "pack" ? "🎟️ " + kL("pack","باقة") : "✓ " + money(B.price)) : money(B.price)}</b></div>`}
@@ -9768,8 +9789,80 @@ document.addEventListener("click", async e => { const el = e.target.closest(".kp
   if (d.kpcopy != null){ try { await navigator.clipboard.writeText(S.kpReceipt || ""); toast("✓"); } catch (x) {} return; } });
 
 /* hook the manager loaders */
-{ const _lmt = loadMgrTab; loadMgrTab = async function(){ await kpRolesLoad(); if (!["money","team","packs","camp"].includes(S.mTab)) await _lmt(); await kpLoad(); }; }
+{ const _lmt = loadMgrTab; loadMgrTab = async function(){ await kpRolesLoad(); if (!["money","team","packs","camp","cust"].includes(S.mTab)) await _lmt(); await kpLoad(); }; }
 { const _lm = loadManager; loadManager = async function(){ await Promise.all([_lm(), kpRolesLoad()]); }; }
+
+/* settings: jump chips (the page is long) */
+const KP_JUMP = [["Prices","الأسعار",["price","سعر","أسعار"]],["Rules","القوانين",["cancel","إلغاء","no-show","غياب"]],["Deals","العروض",["deal","عرض"]],["Club page","صفحة النادي",["club page","صفحة"]],["Desk items","الكاونتر",["desk","كاونتر"]]];
+function kpJumps(){ return `<div class="chips kp-jump">${KP_JUMP.map((j, i) => `<button class="chip" data-kpjump="${i}">${kL(j[0], j[1])}</button>`).join("")}</div>`; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-kpjump]"); if (b){ const keys = KP_JUMP[+b.dataset.kpjump][2]; const h = [...document.querySelectorAll(".mgr-wrap .card h2")].find(x => keys.some(k => x.textContent.toLowerCase().includes(k)));
+  if (h) h.closest(".card").scrollIntoView({behavior: "smooth", block: "start"}); return; }
+  const n = e.target.closest("[data-kpnsall]"); if (n){ S.kpNsAll = !S.kpNsAll; render(); } });
+/* Today: one line of things waiting further down */
+function kpTodo(){ const w = (S.mWPend || []).length, n = (S.nsList || []).length; if (!w && !n) return "";
+  const bits = []; if (w) bits.push(`<button class="kp-todo-b" data-kpgo=".wpend-card,.card:has(> h2 .wp-ic)">💳 ${w} ${kL("wallet top-up" + (w > 1 ? "s" : ""), "شحن محفظة")}</button>`);
+  if (n) bits.push(`<button class="kp-todo-b" data-kpgo=".nscard">🚫 ${n} ${kL("no-show" + (n > 1 ? "s" : ""), "غياب")}</button>`);
+  return `<div class="kp-todo"><small class="kp-k">${kL("To check","لازم تشوف")}</small>${bits.join("")}</div>`; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-kpgo]"); if (!b) return; let el = null; b.dataset.kpgo.split(",").some(s => { try { el = document.querySelector(s); } catch (x) {} return el; });
+  if (!el && /wallet|محفظة/.test(b.textContent)) el = [...document.querySelectorAll(".mgr-wrap .card h2")].find(h => /💳/.test(h.textContent)); if (el) (el.closest(".card") || el).scrollIntoView({behavior: "smooth", block: "start"}); });
+/* Set up your club: checklist for owners until it's done */
+const KP_SETUP = [["prices","Court prices","أسعار الملاعب","set",0],["page","Club page (photo, area, about)","صفحة النادي (صورة، منطقة، نبذة)","set",3],["rules","Cancel rule","قانون الإلغاء","set",1],
+  ["desk","Desk items (drinks, balls, rentals)","أغراض الكاونتر (مشروبات، طابات، أجار)","set",4],["packs","Packs or memberships","باقات أو اشتراكات","packs",-1],["team","Your team (give receptionists Desk)","فريقك (الموظفين = كاونتر)","team",-1]];
+function kpSetup(){ if (!kpOwner()) return ""; const id = S.mClub, C = S.kpSetupC || (S.kpSetupC = {});
+  if (C[id] === undefined){ C[id] = null; sb.rpc("club_setup", {p_club: id}).then(r => { C[id] = r.error ? false : r.data; if (S.view === "manager") softRender(); }).catch(() => { C[id] = false; }); return ""; }
+  const D = C[id]; if (!D) return ""; let hide = false; try { hide = localStorage.getItem("pl-kpsetup-" + id) === "1"; } catch (e) {}
+  const done = KP_SETUP.filter(x => D[x[0]]).length; if (hide || done === KP_SETUP.length) return "";
+  return `<div class="card kp-setup"><div class="between"><h2 style="font-size:17px">${kL("Set up your club","جهّز ناديك")}</h2><span class="kp-pill b">${done}/${KP_SETUP.length}</span></div>
+   <div class="kp-bar"><i style="width:${Math.round(done / KP_SETUP.length * 100)}%;background:#2B6EE8"></i></div>
+   ${KP_SETUP.map(([k, e, a, tab, j]) => `<button class="kp-step${D[k] ? " ok" : ""}" data-kpsetup="${tab}|${j}"><span class="kp-ck">${D[k] ? "✓" : ""}</span>${kL(e, a)}<span class="sp"></span>${D[k] ? "" : "→"}</button>`).join("")}
+   <button class="linkbtn" data-kpsetuphide style="align-self:flex-end;font-size:12px">${kL("Hide this","خبّي")}</button></div>`; }
+document.addEventListener("click", async e => { const b = e.target.closest("[data-kpsetup],[data-kpsetuphide]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  if (b.dataset.kpsetuphide != null){ try { localStorage.setItem("pl-kpsetup-" + S.mClub, "1"); } catch (x) {} render(); return; }
+  const [tab, j] = b.dataset.kpsetup.split("|"); (S.kpSetupC || {})[S.mClub] = undefined;
+  if (tab === "packs" || tab === "team" || tab === "set"){ if (["set","team"].includes(tab)) S.mSubC = tab; else S.mSubP = tab; S.mTab = tab; await loadMgrTab(); render(); window.scrollTo(0, 0);
+    if (tab === "set" && +j >= 0) setTimeout(() => { const x = document.querySelector(`[data-kpjump="${j}"]`); if (x) x.click(); }, 150); } }, true);
+
+/* Customers (step 130) */
+const kpAgo = d => { if (!d) return "–"; const n = Math.floor((Date.now() - new Date(d)) / 864e5); return n <= 0 ? kL("Today","اليوم") : n === 1 ? kL("Yesterday","مبارح") : kL(`${n} days ago`, `من ${n} يوم`); };
+const kpIni = n => esc(String(n || "?").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase());
+function kpTag(c){ const now = Date.now(), last = c.last ? new Date(c.last).getTime() : 0, first = c.first ? new Date(c.first).getTime() : 0;
+  if (c.weekly) return ["b", kL("Weekly group","مجموعة أسبوعية")]; if (+c.pack && +c.pack <= 2) return ["y", kL("Pack ending","الباقة خلصانة")];
+  if (+c.ns >= 2) return ["r", kL("No-shows","غياب")]; if (first > now - 14 * 864e5) return ["g", kL("New","جديد")];
+  if (+c.v30 >= 4) return ["g", kL("Regular","دايم")]; if (last && last < now - 30 * 864e5) return ["n", kL("Gone quiet","انقطع")]; return null; }
+function kpCustF(c, f){ const now = Date.now(), last = c.last ? new Date(c.last).getTime() : 0, first = c.first ? new Date(c.first).getTime() : 0;
+  return f === "reg" ? +c.v30 >= 4 : f === "new" ? first > now - 14 * 864e5 : f === "away" ? last && last < now - 30 * 864e5 : true; }
+function kpCustsV(){ const L = S.kpCusts; if (!L) return `<div class="card note">…</div>`; if (L.err) return kpErr(L);
+  const f = S.kpCustF || "all", q = (S.kpCustQ || "").trim().toLowerCase(), cnt = k => L.filter(c => kpCustF(c, k)).length;
+  const rows = L.filter(c => kpCustF(c, f) && (!q || (c.name || "").toLowerCase().includes(q))), own = kpOwner();
+  const chips = [["all", kL("All","الكل")], ["reg", kL("Regulars","الدايمين")], ["new", kL("New","جداد")], ["away", kL("Haven't come","ما إجوا")]];
+  return `<div class="kp-add" style="margin-top:0"><input id="kp-cq" placeholder="🔍 ${kL("Search a name…","دوّر على اسم…")}" value="${esc(S.kpCustQ || "")}" autocomplete="off"></div>
+  <div class="chips" style="flex-wrap:wrap">${chips.map(([k, l]) => `<button class="chip" data-kpcf="${k}" aria-pressed="${f === k}">${l} · ${cnt(k)}</button>`).join("")}</div>
+  <div class="between kp-k"><span>${kL("Last visit first","الأحدث أول")}</span>${own ? `<span>${kL("Spent · 90 days","صرف · ٩٠ يوم")}</span>` : ""}</div>
+  <div class="card" style="padding:4px 12px">${rows.map(c => { const tg = kpTag(c); return `<button class="kp-cust" data-kpcust="${c.id}"><span class="kp-av">${kpIni(c.name)}</span>
+    <span class="kp-cn"><b>${esc(c.name)}${c.note ? " 📝" : ""}</b><small>${c.last ? esc(kpAgo(c.last)) + " · " : kL("Booked, not played yet · ","حاجز، ما لعب لسا · ")}${c.visits ? `${c.visits} ${kL(c.visits === 1 ? "visit" : "visits","زيارة")}` : ""}${c.weekly ? " · 🔁" : ""}${+c.pack ? ` · 🎟️ ${+(+c.pack).toFixed(1)} h` : ""}${+c.ns ? ` · 🚫 ${c.ns}` : ""}</small></span>
+    <span class="kp-cr">${own ? `<b>${money(c.spent)}</b>` : ""}${tg ? `<span class="kp-pill ${tg[0]}">${tg[1]}</span>` : ""}</span></button>`; }).join("") || `<div class="note" style="padding:10px 0">${kL("No players here yet.","ما في لاعبين لسا.")}</div>`}</div>
+  <div class="kp-row">${own ? `<button class="cta ghost" data-kpcustcsv>⬇ Excel</button>` : ""}${own && cnt("away") ? `<button class="cta yel" data-kpcustback>📣 ${kL(`Bring back the ${cnt("away")}`, `رجّع الـ${cnt("away")}`)}</button>` : ""}</div>`; }
+function kpCust1V(){ const C = S.kpCust1, back = `<button class="linkbtn" data-kpcust="" style="align-self:flex-start">← ${kL("All customers","كل الزباين")}</button>`;
+  if (!C) return back + `<div class="card note">…</div>`; if (C.err) return back + kpErr(C); const own = kpOwner(), cat = C.cat || lvCat(+C.level);
+  return back + `<div class="card"><div class="kp-li" style="border:0"><span class="kp-av" style="width:44px;height:44px;font-size:15px">${kpIni(C.name)}</span><div><b style="font-size:17px;display:block">${esc(C.name)}</b><small>${C.level != null ? `${(+C.level).toFixed(2)} · ` : ""}${kL("Category","فئة")} ${esc(cat || "–")} · ${kL("since","من")} ${C.first ? esc(fmtDay(new Date(C.first))) : "–"}</small></div></div>
+   <div class="kp-mini4" style="grid-template-columns:repeat(${own ? 3 : 2},1fr)"><div><b>${C.visits}</b><small>${kL("Visits","زيارات")}</small></div>${own ? `<div><b>${money(C.spent)}</b><small>${kL("Spent","صرف")}</small></div>` : ""}<div><b>${C.ns}</b><small>${kL("No-shows","غياب")}</small></div></div>
+   ${(C.pack || []).map(p => `<div class="kp-li">🎟️ ${esc(p.name)}<span class="sp"></span><small>${+(+p.left).toFixed(1)} h ${kL("left","باقي")}</small></div>`).join("")}</div>
+  <div class="card"><small class="kp-k">${kL("Coming up","الجاي")}</small>${(C.next || []).slice(0, 4).map(b => `<div class="kp-li">${b.weekly ? "🔁" : "📅"} ${esc(fmtDay(new Date(b.at)))} ${esc(fmtTime(new Date(b.at)))} · ${esc(b.court)}<span class="sp"></span>${b.unpaid ? `<span class="kp-pill r">${kL("Not paid","ما اندفع")}</span>` : ""}</div>`).join("") || `<div class="note">–</div>`}</div>
+  <div class="card"><small class="kp-k">${kL("Last visits","آخر زيارات")}</small>${(C.last || []).map(v => `<div class="kp-li"><span class="kp-t">${esc(fmtDay(new Date(v.at)))}</span>${v.ns ? `🚫 ${kL("No-show","غياب")} · ` : ""}${esc(v.court)} · ${v.minutes} ${t("min")}${v.sales ? ` + ${esc(v.sales)}` : ""}<span class="sp"></span>${v.pack ? `<small>🎟️</small>` : own && v.amount != null ? `<b>${money(v.amount)}</b>` : ""}</div>`).join("") || `<div class="note">–</div>`}</div>
+  <form id="kpNoteF" class="card kp-note"><small class="kp-k">📝 ${kL("Staff note · only staff see this","ملاحظة للموظفين بس")}</small><textarea id="kp-note" rows="3" maxlength="500" placeholder="${kL("e.g. Always pays cash. Likes Court 2.","مثلاً: بيدفع كاش دايماً. بيحب ملعب ٢.")}">${esc(C.note || "")}</textarea><button class="cta blue sm" type="submit">${t("save")}</button></form>
+  <div class="kp-row">${C.phone ? `<a class="cta ghost" href="${waLink(C.phone, "")}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">💬 WhatsApp</a>` : ""}<button class="cta blue" data-kpbookfor="${C.id}">+ ${kL("Book for this player","احجز لهاللاعب")}</button></div>`; }
+app.addEventListener("input", e => { if (e.target.id !== "kp-cq") return; S.kpCustQ = e.target.value; const pos = e.target.selectionStart; render(); const x = document.getElementById("kp-cq"); if (x){ x.focus(); try { x.setSelectionRange(pos, pos); } catch (er) {} } });
+app.addEventListener("click", async e => { const el = e.target.closest("[data-kpcf],[data-kpcust],[data-kpcustcsv],[data-kpcustback],[data-kpbookfor]"); if (!el || !app.contains(el)) return; e.preventDefault(); e.stopPropagation(); const d = el.dataset;
+  if (d.kpcf){ S.kpCustF = d.kpcf; render(); return; }
+  if (d.kpcust != null){ S.kpCustId = d.kpcust || null; S.kpCust1 = null; render(); await kpLoad(); render(); window.scrollTo(0, 0); return; }
+  if (d.kpcustcsv != null){ const L = Array.isArray(S.kpCusts) ? S.kpCusts : [], q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const lines = [["Name","Visits","Visits 30 days","Last visit","First visit","Spent 90 days (USD)","No-shows","Weekly","Pack hours left"].map(q).join(",")].concat(L.map(c => [c.name, c.visits, c.v30, c.last ? new Date(c.last).toLocaleDateString("en-GB", {timeZone: TZ}) : "", c.first ? new Date(c.first).toLocaleDateString("en-GB", {timeZone: TZ}) : "", c.spent, c.ns, c.weekly ? "yes" : "", c.pack || ""].map(q).join(",")));
+    const club = (S.clubs.find(c => c.id === S.mClub) || {}).name || "club", a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], {type: "text/csv"})); a.download = `${club.replace(/\W+/g, "-")}_customers.csv`; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500); return; }
+  if (d.kpcustback != null){ S.kpSeg = "away"; S.mSubC = "camp"; S.mTab = "camp"; await loadMgrTab(); render(); window.scrollTo(0, 0); return; }
+  if (d.kpbookfor){ const C = S.kpCust1 || {}; S.kpRepFound = [{id: C.id, name: C.name}]; S.kpRepUser = C.id; S.mTab = "day"; await loadMgrTab(); render();
+    setTimeout(() => { const n = document.getElementById("ad-name"), f = document.getElementById("addF"); if (n) n.value = C.name || ""; if (f){ f.scrollIntoView({behavior: "smooth", block: "center"}); f.classList.add("flash"); } }, 120); return; } }, true);
+app.addEventListener("submit", async e => { if (e.target.id !== "kpNoteF") return; e.preventDefault(); e.stopImmediatePropagation();
+  const r = await sb.rpc("club_note_set", {p_club: S.mClub, p_user: S.kpCustId, p_note: document.getElementById("kp-note").value}); if (r.error){ toast(errMsg(r.error)); return; } toast("📝 ✓"); }, true);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
@@ -10070,7 +10163,7 @@ V.mwallet = () => { if (!S.user || !S.staff.length) return V.me(); const m = S.m
 /* no-shows at this club (staff) */
 function nsCard(club){ if (S.nsFor !== club.id){ S.nsFor = club.id; S.nsList = null; sb.rpc("noshow_sweep").then(() => sb.rpc("staff_noshows", {p_club: club.id})).then(r => { if (S.nsFor === club.id){ S.nsList = (r && r.data) || []; if (S.view === "manager") render(); } }).catch(() => {}); }
   const L = S.nsList || []; if (!L.length) return "";
-  return `<div class="card nscard"><h2 style="font-size:17px">🚫 ${t("nsT")} · ${L.length}</h2><span class="note">${t("nsS")}</span>${L.map(n => `<div class="dep-row"><div class="who"><b>${esc(n.name)}${n.count > 1 ? ` <span class="tag pend">${tf("nsTimes", {n: n.count})}</span>` : ""}${n.paused ? ` <span class="tag b">${t("nsPaused")}</span>` : ""}</b><small>${esc(fmtDay(new Date(n.at)))} ${esc(fmtTime(new Date(n.at)))}${+n.owed ? ` · ${n.paid ? t("nsPaid") : tf("nsOwes", {x: money(n.owed)})}` : ""}${n.phone ? ` · ${esc(n.phone)}` : ""}</small></div>${+n.owed && !n.paid ? `<button class="sbtn ok" data-nspaid="${n.booking}|${n.player}">${t("nsMarkPaid")}</button>` : ""}<button class="sbtn" data-nsundo="${n.booking}|${n.player}">${t("nsUndo")}</button></div>`).join("")}</div>`; }
+  return `<div class="card nscard${S.kpNsAll ? " kp-all" : ""}"><h2 style="font-size:17px">🚫 ${t("nsT")} · ${L.length}</h2><span class="note">${t("nsS")}</span>${L.length > 3 ? `<button class="linkbtn kp-nsall" data-kpnsall>${S.kpNsAll ? kL("Show fewer ↑","عرض أقل ↑") : kL(`Show all ${L.length} ↓`, `عرض الكل ${L.length} ↓`)}</button>` : ""}${L.map(n => `<div class="dep-row"><div class="who"><b>${esc(n.name)}${n.count > 1 ? ` <span class="tag pend">${tf("nsTimes", {n: n.count})}</span>` : ""}${n.paused ? ` <span class="tag b">${t("nsPaused")}</span>` : ""}</b><small>${esc(fmtDay(new Date(n.at)))} ${esc(fmtTime(new Date(n.at)))}${+n.owed ? ` · ${n.paid ? t("nsPaid") : tf("nsOwes", {x: money(n.owed)})}` : ""}${n.phone ? ` · ${esc(n.phone)}` : ""}</small></div>${+n.owed && !n.paid ? `<button class="sbtn ok" data-nspaid="${n.booking}|${n.player}">${t("nsMarkPaid")}</button>` : ""}<button class="sbtn" data-nsundo="${n.booking}|${n.player}">${t("nsUndo")}</button></div>`).join("")}</div>`; }
 function walletPendCard(){ const L = S.mWPend || []; if (!L.length) return "";
   return `<div class="card"><h2 style="font-size:16px">💳 ${t("wPendT")} · ${L.length}</h2>${L.map(x => `<div class="dep-row"><div class="who"><b>${esc(x.name)} · ${money(+x.amount)}</b><small>${esc(payName(x.pay_method))} · Ref ${esc(x.pay_ref || "")}${x.phone ? ` · ${esc(x.phone)}` : ""}</small></div><div class="row" style="gap:6px"><button class="sbtn ok" data-wdec="${x.id}|1">${t("wOk")}</button><button class="sbtn" data-wdec="${x.id}|0">${t("wNo")}</button></div></div>`).join("")}</div>`; }
 async function loadWPend(){ if (!S.mClub) return; try { const r = await sb.rpc("staff_wallet_pending", {p_club: S.mClub}); S.mWPend = r.error ? [] : r.data; } catch (e) { S.mWPend = []; } }
