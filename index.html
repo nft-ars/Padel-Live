@@ -3632,6 +3632,27 @@ html:not([data-theme=dark]) .eswb:not(.go){background:rgba(255,255,255,.9);color
 .rgrid .rg-n em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--green)}
 .rgrid b{display:flex;align-items:center;justify-content:center;height:46px;border-radius:10px;background:var(--bg);font-size:21px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .rgrid b.w{background:color-mix(in srgb,var(--green) 18%,var(--card));color:var(--ink);font-weight:800}
+button.hs-undo{cursor:pointer;font:800 12px var(--body);color:var(--green);border:1.5px solid color-mix(in srgb,var(--green) 45%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent);border-radius:99px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;align-self:center;width:auto;max-width:100%}
+button.hs-undo i{font-style:normal;font-size:.9em;opacity:.7}
+button.hs-undo:active{transform:scale(.94)}
+.np-p button.hs-undo{padding:6px 14px}
+.fr-list summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fr-badge{font:800 11.5px var(--body);color:#fff;background:#E5484D;border-radius:99px;padding:3px 9px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.fr-list summary::after{margin-inline-start:auto}
+.fr-sec{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.fr-sec+.fr-sec{margin-top:14px}
+.fr-h{font-size:13px;color:var(--ink-2);padding-bottom:4px}
+.fr-more{align-self:flex-start;font-weight:700;padding:6px 0}
+.fr-list .np-p{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:8px 0}
+.fr-list .np-p>.cav{flex:none}
+.fr-list .np-p>span:not(.cav){align-items:flex-start}
+.fr-list .np-p .linkbtn{text-align:start}
+.fr-list .np-p .hs-add{padding:7px 14px}
+.fr-list .fr-no{flex:none}
+.fr-list .fr-sec .np-p>span:not(.cav){align-items:flex-start;text-align:start}
+.fr-list .fr-sec .np-p .linkbtn{align-self:flex-start;margin:0;width:auto;text-align:start;justify-content:flex-start}
+.nav-num{position:absolute;top:3px;left:calc(50% + 8px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#E5484D;color:#fff;font:800 11px/15px var(--body);text-align:center;border:2px solid var(--card);box-sizing:border-box}
+[dir=rtl] .nav-num{left:auto;right:calc(50% + 8px)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3888,7 +3909,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v236";
+const VERSION = "v240";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -3973,7 +3994,7 @@ async function loadClubs(){
 }
 async function afterAuth(silent){
   if (S.user){ if (!S._swAt || Date.now() - S._swAt > 6e5){ S._swAt = Date.now(); try { sb.rpc("noshow_sweep").then(() => {}, () => {}); } catch (e) {} }
-    const om = sb.rpc("open_matches"), side = Promise.all([loadNotifN(), loadCard(), loadMems(), loadPush()]); /* all at the same time */
+    const om = sb.rpc("open_matches"), side = Promise.all([loadNotifN(), loadCard(), loadMems(), loadPush(), kpFrLoad()]); /* all at the same time */
     const [p, mine, st] = await Promise.all([sb.from("profiles").select("*").eq("id", S.user.id).maybeSingle(), sb.rpc("my_bookings"), sb.rpc("my_clubs")]);
     S._om = om;
     if (!p.error && !p.data){ /* the account was deleted: sign out cleanly so they can sign up again */
@@ -5764,7 +5785,7 @@ async function poll(force){
         softRender();
       }
     } else if (S.dirty) softRender();
-    if (S.user && tick % 2 === 0){ const old = S.notifN; await loadNotifN(); if (old !== S.notifN && ["home","me","matches"].includes(S.view)) softRender(); }
+    if (S.user && tick % 2 === 0){ const old = S.notifN, oldF = (S.frIn || []).length; await Promise.all([loadNotifN(), kpFrLoad()]); if ((old !== S.notifN || oldF !== (S.frIn || []).length) && ["home","me","matches","community"].includes(S.view)) softRender(); }
   } catch (e) {} finally { polling = false; }
 }
 document.addEventListener("focusout", () => { if (S.dirty) setTimeout(() => { if (S.dirty) softRender(); }, 300); });
@@ -8143,7 +8164,7 @@ function shrinkPhoto(file, max){ return new Promise((ok, bad) => { const fr = ne
 /* ---------- tabs ---------- */
 const NAV_OF = v => COM_V.includes(v) ? "community" : ["me", "profile", "rewards", "wallet", "inbox", "settings", "level"].includes(v) ? "me" : "home";
 function nav3(cur){ cur = NAV_OF(cur === "clubs" || cur === "matches" || cur === "events" ? "home" : cur); const pop = S._navLast !== cur; S._navLast = cur;
-  return `<nav class="tabs tabs3${pop ? " pop" : ""}" aria-label="Main">${[["home", IC.home, "home"], ["community", IC.com, "tCom"], ["me", IC.me, "tProfile"]].map(([v, i, k]) => `<button data-go="${v}"${cur === v ? ' aria-current="page"' : ""}>${i}${t(k)}${v === "community" && S.comUnread ? `<span class="nav-dot"></span>` : ""}</button>`).join("")}</nav>`; }
+  return `<nav class="tabs tabs3${pop ? " pop" : ""}" aria-label="Main">${[["home", IC.home, "home"], ["community", IC.com, "tCom"], ["me", IC.me, "tProfile"]].map(([v, i, k]) => `<button data-go="${v}"${cur === v ? ' aria-current="page"' : ""}>${i}${t(k)}${v === "community" ? kpNavBadge() : ""}</button>`).join("")}</nav>`; }
 
 /* ---------- Home ---------- */
 function hNeon(){ return `<div class="hneon"><button class="hn" data-go="matches">${NEON.match}<span>${t("hFind")}</span></button><button class="hn" data-go="events">${NEON.trophy}<span>${t("hComp")}</span></button>${bookLive() ? `<button class="hn" data-hbook>${NEON.book}<span>${t("hBook")}</span></button>` : `<button class="hn off" disabled aria-disabled="true"><em class="hn-soon">${t("hSoon")}</em>${NEON.book}<span>${t("hBook")}</span></button>`}</div>`; }
@@ -8161,7 +8182,7 @@ function hPass(){ const P = S.pass; if (!S.user || !P || !P.season) return "";
 function hSug(){ if (!S.user) return ""; const hid = (() => { try { return JSON.parse(ls.get("pl-sugx") || "[]"); } catch (e) { return []; } })(), cids = contactIds();
   const list = (S.sug || []).filter(p => !hid.includes(p.id)).slice(0, 10);
   const why = p => cids.includes(p.id) ? t("whyContact") : p.why === "played" ? (+p.n > 1 ? tf("whyPlayedN", {n: p.n}) : t("whyPlayed")) : (() => { const c = (S.clubs || []).find(x => S.profile && x.id === S.profile.home_club); return c ? tf("whyLevel", {c: c.name}) : t("whyLevel2"); })();
-  return `<div class="hd2"><h2>${t("hSug")}</h2></div><div class="hsug">${list.map(p => `<div class="hs"><button class="hs-x" data-sugx="${p.id}" aria-label="Hide">×</button><button class="hs-p" data-profile="${p.id}">${cAv(p, 52)}${p.level != null ? `<span class="hs-lv">${lvl2(p.level)}</span>` : ""}<b>${esc(first(p.name))} ${esc((String(p.name || "").split(/\s+/)[1] || "").slice(0, 1))}${String(p.name || "").split(/\s+/)[1] ? "." : ""}</b><small>${esc(why(p))}</small></button>${kpFrHas(p.id) ? `<span class="hs-ok">${kpFrLbl(p.id)}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}<div class="hs hs-find"><button class="hs-p" data-frfind><span class="cav fr-plus" style="--tr:#6CC8FF;--sz:52px">${NEON.plus}</span><b>${t("frMore")}</b><small>${t(canContacts() ? "frMoreS" : "frMoreS2")}</small></button><button class="hs-add" data-frfind>${t("frFind")}</button></div></div>`; }
+  return `<div class="hd2"><h2>${t("hSug")}</h2></div><div class="hsug">${list.map(p => `<div class="hs"><button class="hs-x" data-sugx="${p.id}" aria-label="Hide">×</button><button class="hs-p" data-profile="${p.id}">${cAv(p, 52)}${p.level != null ? `<span class="hs-lv">${lvl2(p.level)}</span>` : ""}<b>${esc(first(p.name))} ${esc((String(p.name || "").split(/\s+/)[1] || "").slice(0, 1))}${String(p.name || "").split(/\s+/)[1] ? "." : ""}</b><small>${esc(why(p))}</small></button>${kpFrHas(p.id) ? kpFrTag(p.id, 1) : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}<div class="hs hs-find"><button class="hs-p" data-frfind><span class="cav fr-plus" style="--tr:#6CC8FF;--sz:52px">${NEON.plus}</span><b>${t("frMore")}</b><small>${t(canContacts() ? "frMoreS" : "frMoreS2")}</small></button><button class="hs-add" data-frfind>${t("frFind")}</button></div></div>`; }
 function hNews(){ let all = []; try { all = wnItems(); const big = wnBig(); if (big) all.unshift({at: Date.now(), bd: big.st === "live" ? "🔴" : "📝", t: esc(big.name.split(" · ").slice(-1)[0]) + (big.prize ? " · " + esc(big.prize.replace(/^prize pool\s*/i, "")) : ""), sub: esc(big.club || ""), href: `t.html?${encodeURIComponent(big.slug)}${big.st === "open" ? "#signup" : ""}`, club: null, cname: big.club}); } catch (e) {}
   (S.clubs || []).filter(c => c.soon).forEach(c => all.splice(1, 0, {at: Date.now(), k: "nkNew", t: esc(c.name), sub: tf("nNewS", {n: S.courts.filter(x => x.club_id === c.id).length, a: c.area || c.city || ""}), clubId: c.id, cover: clubCover(c)}));
   if (S.passInfo && S.passInfo.double_weekend) all.splice(2, 0, {at: Date.now(), k: "nkX2", t: t("nX2"), sub: t("nX2s"), x2: 1, go: "rewards"});
@@ -8341,10 +8362,10 @@ const COM_SHEETS = {
  frfind: () => { const seen = new Set(S.frIds || []), rows = []; const add = (p, why) => { if (!p || !p.id || (S.user && p.id === S.user.id) || rows.some(r => r.p.id === p.id)) return; rows.push({p, why}); };
    (S.pplRes || []).forEach(p => add(p, "")); (S.ctList || []).forEach(p => add(p, t("whyContact"))); (S.sug || []).forEach(p => add(p, p.why === "played" ? t("whyPlayed") : t("whyLevel2")));
    return `<div class="pk-hd"><b>${t("frAddT")}</b><span>${t("frAddS")}</span></div><form id="ppl-f" class="np-srch"><input id="ppl-q" placeholder="${t("npSearch")}" value="${esc(S.pplQ || "")}" autocomplete="off"><button>⌕</button></form>
-    <div class="np-ml">${rows.map(({p, why}) => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name || "")}</b><small>${esc([p.level != null ? lvl2(p.level) : "", why].filter(Boolean).join(" · "))}</small></span>${seen.has(p.id) || frIsS(p.id) ? `<span class="hs-ok">${kpFrLbl(p.id)}</span>` : `<button class="hs-add fr-b" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("") || `<div class="note">${t("frNone")}</div>`}</div>
+    <div class="np-ml">${rows.map(({p, why}) => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name || "")}</b><small>${esc([p.level != null ? lvl2(p.level) : "", why].filter(Boolean).join(" · "))}</small></span>${frIsS(p.id) || (seen.has(p.id) && !(S.frUndo || []).includes(p.id)) ? kpFrTag(p.id, 1) : `<button class="hs-add fr-b" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("") || `<div class="note">${t("frNone")}</div>`}</div>
     ${canContacts() ? `<button class="b3s wide" data-ctallow>📇 ${t("ctAllow")}</button>` : ""}<button class="ghost wide" data-ctinv>${t("ctInv")} · WhatsApp</button>`; },
  ctask: () => `<span class="sh-ic">📇</span><b>${t("ctAskT")}</b><p class="note">${t("ctAskS")}</p><button class="b3s wide" data-ctallow>${t("ctAllow")}</button><button class="ghost wide" data-shx>${t("ctLater")}</button>`,
- contacts: () => { const L = S.ctList || []; return `<div class="pk-hd"><b>${L.length ? (L.length === 1 ? t("ctFound1") : tf("ctFound", {n: L.length})) : t("ctFind")}</b></div>${L.length ? `<div class="np-ml">${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name)}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span>${kpFrHas(p.id) || p.friend ? `<span class="hs-ok">${kpFrLbl(p.id)}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>` : `<div class="card note">${t("ctNone")}</div>`}<button class="b3s wide" data-ctinv>${t("ctInv")}</button>`; }};
+ contacts: () => { const L = S.ctList || []; return `<div class="pk-hd"><b>${L.length ? (L.length === 1 ? t("ctFound1") : tf("ctFound", {n: L.length})) : t("ctFind")}</b></div>${L.length ? `<div class="np-ml">${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name)}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span>${kpFrHas(p.id) || p.friend ? kpFrTag(p.id, 1) : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>` : `<div class="card note">${t("ctNone")}</div>`}<button class="b3s wide" data-ctinv>${t("ctInv")}</button>`; }};
 
 /* ---------- notifications ---------- */
 const COM_N = {tour_champ: d => tf("nChamp", {x: esc(d.title || ""), c: esc(d.c || d.cat || "")}), friend_add: d => tf("nFriend", {n: esc(d.name || t("someone"))}), friend_req: d => tf("nFriendReq", {n: esc(d.name || t("someone"))}), friend_ok: d => tf("nFriendOk", {n: esc(d.name || t("someone"))}), post_tag: d => tf("nTag", {n: esc(d.name || t("someone"))}), post_like: d => tf("nLike", {n: esc(d.name || t("someone"))}),
@@ -8370,7 +8391,7 @@ app.addEventListener("click", async e => {
   if ("frfind" in d){ if (!needUser()) return; S.pplQ = ""; S.pplRes = null; if (!S.sug) await homeSug(); S.sheet = "frfind"; render(); return; }
   if ("hbook" in d){ S.pMode = "book"; go("clubs"); return; }
   if (d.hpass){ S.ptTab = d.hpass; go("rewards"); return; }
-  if (d.fadd){ if (!needUser()) return; S.frSent = (S.frSent || []).concat(d.fadd); (S.frStC || (S.frStC = {}))[d.fadd] = "sent"; S.sheet ? sheetKeep() : render(); try { const r = await sb.rpc("friend_add", {p_user: d.fadd}); if (r.error) throw r.error; toast(kL("👋 Friend request sent","👋 انبعت طلب الصداقة")); await kpFrLoad(); render(); if (S.com) S.com.friends = null; } catch (x) { S.frIds = S.frIds.filter(i => i !== d.fadd); render(); toast(errMsg(x)); } return; }
+  if (d.fadd){ const fid = d.fadd; if (!needUser()) return; S.frUndo = (S.frUndo || []).filter(x => x !== fid); S.frSent = (S.frSent || []).concat(fid); (S.frStC || (S.frStC = {}))[fid] = "sent"; S.sheet ? sheetKeep() : render(); try { const pr = sb.rpc("friend_add", {p_user: fid}); (S.frAddP || (S.frAddP = {}))[fid] = pr; const r = await pr; if (r.error) throw r.error; if ((S.frUndo || []).includes(fid)) return; toast(kL("👋 Friend request sent","👋 انبعت طلب الصداقة")); await kpFrLoad(); render(); if (S.com) S.com.friends = null; } catch (x) { S.frSent = (S.frSent || []).filter(i => i !== fid); render(); toast(errMsg(x)); } return; }
   if (d.sugx){ let h = []; try { h = JSON.parse(ls.get("pl-sugx") || "[]"); } catch (x) {} h.push(d.sugx); ls.set("pl-sugx", JSON.stringify(h.slice(-200))); render(); return; }
   if ("pmpick" in d){ if (!needUser()) return; S.pmGroup = null; if (!(S.profile && S.profile.level_set)){ toast(t("pmLvFirst")); go("level"); return; } S.sheet = "pmpick"; render(); return; }
   if (d.comtab){ S.com.tab = d.comtab; render(); await comLoad("community"); if (S.view === "community") render(); return; }
@@ -9900,11 +9921,16 @@ Object.assign(W.ar, {nFriendReq:"{n} بدو يكون صديقك 👋", nFriendOk
 const frIsF = id => (S.frIds || []).includes(id), frIsS = id => (S.frSent || []).includes(id);
 const kpFrHas = id => frIsF(id) || frIsS(id);
 const kpFrLbl = id => frIsF(id) ? t("added") : kL("Requested","انبعت الطلب");
-async function kpFrLoad(){ if (!S.user) return; try { const r = await sb.rpc("my_friend_requests"); if (!r.error && r.data){ S.frIn = r.data.in || []; S.frSent = r.data.out || []; } } catch (e) {} }
+async function kpFrLoad(){ if (!S.user) return; try { const r = await sb.rpc("my_friend_requests"); if (!r.error && r.data){ S.frIn = r.data.in || []; S.frSent = (r.data.out || []).filter(x => !(S.frUndo || []).includes(x.id || x)); } } catch (e) {} }
 function kpFrReqCard(){ if (!S.user) return ""; if (S.frIn === undefined){ S.frIn = null; kpFrLoad().then(() => { if (S.view === "community") softRender(); }); return ""; }
-  const L = S.frIn || [], F = (S.com && S.com.friends) || [];
-  return (L.length ? `<div class="card fr-req"><h2 style="font-size:17px">👋 ${kL("Friend requests","طلبات صداقة")} · ${L.length}</h2>${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name || "")}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span><button class="hs-add" data-fracc="${p.id}">${kL("Accept","قبول")}</button><button class="fr-no" data-frdec="${p.id}" aria-label="${kL("Decline","رفض")}">✕</button></div>`).join("")}</div>` : "")
-   + (F.length ? `<details class="card fr-list"><summary><b>${kL("Your friends","أصحابك")} · ${F.length}</b></summary>${F.map(p => `<div class="np-p">${cAv(p, 36)}<span><button class="linkbtn" data-profile="${p.id}" style="font-weight:700;padding:0">${esc(p.name || "")}</button><small>${p.level != null ? lvl2(p.level) : ""}</small></span><button class="fr-rm" data-frrm="${p.id}">${kL("Remove","شيل")}</button></div>`).join("")}</details>` : ""); }
+  const L = S.frIn || [], F = (S.com && S.com.friends) || []; if (!L.length && !F.length) return "";
+  const nL = S.frAllL ? L.length : 5, nF = S.frAllF ? F.length : 10;
+  const req = L.length ? `<div class="fr-sec"><b class="fr-h">👋 ${kL("Friend requests","طلبات صداقة")} · ${L.length}</b>${L.slice(0, nL).map(p => `<div class="np-p">${cAv(p, 40)}<span><button class="linkbtn" data-profile="${p.id}" style="font-weight:700;padding:0">${esc(p.name || "")}</button><small>${p.level != null ? lvl2(p.level) : ""}</small></span><button class="hs-add" data-fracc="${p.id}">${kL("Accept","قبول")}</button><button class="fr-no" data-frdec="${p.id}" aria-label="${kL("Decline","رفض")}">✕</button></div>`).join("")}${L.length > nL ? `<button class="linkbtn fr-more" data-frall="L">${kL("Show all","شوف الكل")} (${L.length}) ▾</button>` : ""}</div>` : "";
+  const fr = F.length ? `<div class="fr-sec"><b class="fr-h">🤝 ${kL("Friends","أصحاب")} · ${F.length}</b>${F.slice(0, nF).map(p => `<div class="np-p">${cAv(p, 36)}<span><button class="linkbtn" data-profile="${p.id}" style="font-weight:700;padding:0">${esc(p.name || "")}</button><small>${p.level != null ? lvl2(p.level) : ""}</small></span><button class="fr-rm" data-frrm="${p.id}">${kL("Remove","شيل")}</button></div>`).join("")}${F.length > nF ? `<button class="linkbtn fr-more" data-frall="F">${kL("Show all","شوف الكل")} (${F.length}) ▾</button>` : ""}</div>`
+    : `<p class="note" style="margin:4px 0 0">${kL("No friends yet. Accept a request or add players you know.","لسا ما عندك أصحاب. اقبل طلب أو ضيف لاعبين بتعرفهم.")}</p>`;
+  return `<details class="card fr-list"${S.frOpen ? " open" : ""}><summary><b>${kL("Your friends","أصحابك")} · ${F.length}</b>${L.length ? `<span class="fr-badge">${L.length} ${L.length === 1 ? kL("request","طلب") : kL("requests","طلبات")}</span>` : ""}</summary>${req}${fr}</details>`; }
+document.addEventListener("toggle", e => { const d = e.target; if (d && d.classList && d.classList.contains("fr-list")) S.frOpen = d.open; }, true);
+document.addEventListener("click", e => { const b = e.target.closest("[data-frall]"); if (!b) return; e.preventDefault(); if (b.dataset.frall === "L") S.frAllL = true; else S.frAllF = true; S.frOpen = true; render(); }, true);
 function kpFrBtn(){ const id = S.pfId; if (!S.user || !id || id === "me" || id === S.user.id) return ""; const C = S.frStC || (S.frStC = {});
   if (C[id] === undefined){ C[id] = null; sb.rpc("friend_state", {p_user: id}).then(r => { C[id] = r.error ? "x" : r.data; if (S.view === "profile") softRender(); }).catch(() => {}); return ""; }
   const st = C[id]; if (!st || st === "x") return "";
@@ -9943,20 +9969,25 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
 /* ---------- Phone back button: go back inside the app; 3 quick presses close it ----------
    Android Chrome skips history entries a page adds without a tap. So the guard entry is added only on a tap,
    and after each back press we step forward onto it again (history.go(1)) instead of adding a new one. */
-const BK = {n: 0, last: 0, t: null, restoring: false, has: false, pop: false};
+const BK = {n: 0, last: 0, t: null, restoring: false, has: false, pop: false, tok: 0};
 try { history.scrollRestoration = "manual"; } catch (e) {}   // our back steps must not let the browser jump the scroll
 function bkArm(){ try { if (!(history.state && history.state.plg)){ history.pushState({plg: 1}, "", location.href); } BK.has = true; } catch (e) {} }
-function bkHandle(){
+/* how far down the page is (window, or the page's own scroller) and a scroll to the top that always finishes */
+function bkY(){ return Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0); }
+function bkTop(){ const tk = ++BK.tok; try { window.scrollTo({top: 0, behavior: "smooth"}); } catch (e) { window.scrollTo(0, 0); }
+  // a re-render (live countdowns, new data) can stop a smooth scroll half way: finish it
+  setTimeout(() => { if (tk === BK.tok && bkY() > 2){ window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } }, 450); }
+function bkHandle(){ BK.tok++;
   const ov = document.querySelector(".kp-ov"); if (ov){ kpSheetClose(); return true; }
   if (document.querySelector(".wbx")){ try { wbClose(); } catch (e) { document.querySelectorAll(".wbx").forEach(x => x.remove()); S.wbOpen = false; } return true; }
   if (S.sheet){ S.sheet = null; render(); return true; }
-  if ((window.scrollY || document.documentElement.scrollTop) > 80){ window.scrollTo({top: 0, behavior: "smooth"}); return true; }
+  if (bkY() > (S.view === "home" ? 8 : 40)){ bkTop(); return true; }   // on Home the last back always lands at the very top
   const BK_SKIP = ["auth", "pickclub", "reset", "pushguide"];
   S.navStack = (S.navStack || []).filter(v => v && V[v] && !BK_SKIP.includes(v));
   let v = null; while (S.navStack.length){ v = S.navStack.pop(); if (v !== S.view) break; v = null; }
   if (v){ const y = (S.bkScroll || {})[v] || 0; S.sheet = null; S._back = true;
-    Promise.resolve(go(v)).then(() => { let n = 0; const f = () => { window.scrollTo(0, y); if (++n < 4 && Math.abs(window.scrollY - y) > 30) setTimeout(f, 120); }; setTimeout(f, 60); }); return true; }
-  if (S.view && S.view !== "home"){ S._back = true; go("home"); return true; }
+    const tk = ++BK.tok; Promise.resolve(go(v)).then(() => { let n = 0; const f = () => { if (tk !== BK.tok) return; window.scrollTo(0, y); if (++n < 4 && Math.abs(window.scrollY - y) > 30) setTimeout(f, 120); }; setTimeout(f, 60); }); return true; }
+  if (S.view && S.view !== "home"){ S._back = true; BK.tok++; Promise.resolve(go("home")).then(() => setTimeout(() => window.scrollTo(0, 0), 60)); return true; }
   return false; }
 /* Every press goes back. After 2 presses within 0.3 s the guard waits 0.3 s before coming back,
    so only a 3rd press inside that 0.3 s closes the app. */
@@ -10018,6 +10049,20 @@ function resGrid(r, nameOf){
       r.sets.map(s => `<b class="${+s[i] > +s[1 - i] ? "w" : ""}" dir="ltr">${s[i]}</b>`).join(""); };
   return `<div class="rgrid" style="grid-template-columns:minmax(0,1fr) repeat(${n},46px)"><span></span>${r.sets.map((_, k) => `<small>${t("set")} ${k + 1}</small>`).join("")}${row(r.team_a, 0)}${row(r.team_b, 1)}</div>`;
 }
+/* ---------- v237: tap "Requested" to cancel a friend request ---------- */
+const kpFrTag = (id, done) => frIsS(id) && !frIsF(id)
+  ? `<button class="hs-ok hs-undo" data-fundo="${id}" aria-label="${kL("Cancel request", "إلغاء الطلب")}">${kL("Requested", "تم الطلب")} <i>✕</i></button>`
+  : (frIsF(id) || done) ? `<span class="hs-ok">${kpFrLbl(id)}</span>` : "";
+document.addEventListener("click", async e => { const b = e.target.closest("[data-fundo]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.fundo; S.frUndo = (S.frUndo || []).concat(id);
+  S.frSent = (S.frSent || []).filter(x => x !== id); if (S.frStC) delete S.frStC[id];
+  S.sheet ? sheetKeep() : render();
+  try { if (S.frAddP && S.frAddP[id]) await S.frAddP[id]; } catch (x) {}
+  const r = await sb.rpc("friend_decline", {p_user: id});
+  if (r.error){ toast(errMsg(r.error)); S.frUndo = S.frUndo.filter(x => x !== id); await kpFrLoad(); S.sheet ? sheetKeep() : render(); return; }
+  toast(kL("Request cancelled", "انلغى الطلب")); }, true);
+/* v240: number on the Players tab while friend requests wait */
+function kpNavBadge(){ const n = (S.frIn || []).length; if (n) return `<span class="nav-num" aria-label="${n} ${kL("friend requests", "طلبات صداقة")}">${n > 9 ? "9+" : n}</span>`; return S.comUnread ? `<span class="nav-dot"></span>` : ""; }
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
