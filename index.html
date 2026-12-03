@@ -3878,7 +3878,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v228";
+const VERSION = "v231";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -8053,7 +8053,7 @@ Object.assign(W.en, {rhLeftS:"{n} LEFT", rhGoS:"{x} XP to go →", rhLvS:"Level 
   fmPost:"Post a match", fmNote:"📞 Already booked a court with the club? Post it here so it counts for your level and Pass XP.", fmSwipe:"SWIPE FOR MORE →",
   pkWhere:"Where did you book?", pkWhereS:"Pick your club, then the court, day and time.",
   hFind:"Find a<br>Match", hComp:"Competitive", hBook:"Book a<br>Court", hPassT:"PlayPal Pass", hOpen:"Open →", hPassK:"PLAYPAL PASS · SEASON {s} · {d} DAYS LEFT", hNext:"Next: {r}", hMax:"All rewards reached", hSpend:"Spend",
-  hSug:"Suggested for you", hNews:"News & what's new", hSeeAll:"See all →", whyPlayed:"Played with you", whyPlayedN:"Played {n}× with you", whyLevel:"Your level · {c}", whyLevel2:"Your level", whyContact:"In your contacts",
+  hSug:"Suggested friends", hNews:"News & what's new", hSeeAll:"See all →", whyPlayed:"Played with you", whyPlayedN:"Played {n}× with you", whyLevel:"Your level · {c}", whyLevel2:"Your level", whyContact:"In your contacts",
   add:"Add", added:"Added ✓", nkSign:"SIGN-UP OPEN", nkLive:"LIVE NOW", nkTom:"TOMORROW", nkChamp:"CHAMPIONS", nkDeal:"DEAL", nkClub:"CLUB NEWS", nkUp:"LEVEL UP", nkHit:"BIG HIT", nkLeague:"LEAGUE", nkDraw:"LIVE DRAW",
   nkNew:"NEW CLUB · OPENING SOON", nkX2:"THIS WEEKEND", nX2:"Double XP Friday & Saturday", nX2s:"Every match counts twice", nNewS:"{n} courts · {a}",
   cmFeed:"Feed", cmGroups:"Groups", ctFind:"Find friends on PlayPal", ctFindS:"See who already plays", ctAllow:"Allow contacts", ctInv:"Invite friends", ctInvS:"Send your friends a link",
@@ -8078,7 +8078,7 @@ Object.assign(W.ar, {rhLeftS:"باقي {n}", rhGoS:"باقي {x} XP ←", rhLvS:
   fmPost:"انشر ماتش", fmNote:"📞 حجزت ملعب من النادي؟ انشره هون ليتحسب لمستواك وXP الباس.", fmSwipe:"اسحب لتشوف أكتر ←",
   pkWhere:"وين حجزت؟", pkWhereS:"اختار النادي، بعدين الملعب واليوم والوقت.",
   hFind:"لاقي<br>ماتش", hComp:"تنافسي", hBook:"احجز<br>ملعب", hPassT:"باس PlayPal", hOpen:"افتح ←", hPassK:"باس PLAYPAL · الموسم {s} · باقي {d} يوم", hNext:"الجاي: {r}", hMax:"وصلت لكل الجوايز", hSpend:"اصرف",
-  hSug:"مقترحين إلك", hNews:"الأخبار والجديد", hSeeAll:"شوف الكل ←", whyPlayed:"لعبت معه", whyPlayedN:"لعبت معه {n} مرات", whyLevel:"بمستواك · {c}", whyLevel2:"بمستواك", whyContact:"من جهات اتصالك",
+  hSug:"أصحاب مقترحين", hNews:"الأخبار والجديد", hSeeAll:"شوف الكل ←", whyPlayed:"لعبت معه", whyPlayedN:"لعبت معه {n} مرات", whyLevel:"بمستواك · {c}", whyLevel2:"بمستواك", whyContact:"من جهات اتصالك",
   add:"ضيف", added:"انضاف ✓", nkSign:"التسجيل مفتوح", nkLive:"مباشر هلق", nkTom:"بكرا", nkChamp:"الأبطال", nkDeal:"عرض", nkClub:"أخبار النادي", nkUp:"طلع مستوى", nkHit:"ضربة قوية", nkLeague:"دوري", nkDraw:"قرعة مباشرة",
   nkNew:"نادي جديد · قريباً", nkX2:"هالويكند", nX2:"XP مضاعف الجمعة والسبت", nX2s:"كل ماتش بينحسب مرتين", nNewS:"{n} ملاعب · {a}",
   cmFeed:"المنشورات", cmGroups:"المجموعات", ctFind:"لاقي رفقاتك عـPlayPal", ctFindS:"شوف مين عم يلعب", ctAllow:"اسمح بجهات الاتصال", ctInv:"ادعي رفقاتك", ctInvS:"ابعتلهم رابط",
@@ -9949,16 +9949,19 @@ function bkHandle(){
   // 4. a main page that isn't Home: go Home
   if (S.view && S.view !== "home"){ S._back = true; go("home"); return true; }
   return false; }
+/* Back never closes the app by accident: 3 quick presses (each within 0.5 s) close it.
+   Press 1 is handled; a quick press 2 shows "press once more"; a quick press 3 leaves the app. */
+const BK_FAST = 500;
 window.addEventListener("popstate", () => {
   BK.pop = true; setTimeout(() => { BK.pop = false; }, 120);
   if (history.state && history.state.plg) return;          // another overlay's own history entry closed (tournament view)
-  if (Date.now() < BK.exitUntil) return;                    // second press in time: let the phone close the app
-  if (bkHandle()){ bkArm(); return; }
-  // on Home at the top: ask for a second press
-  BK.exitUntil = Date.now() + 2000; toast(kL("Press back again to close PlayPal","اكبس رجوع مرة تانية لتسكّر PlayPal"));
-  clearTimeout(BK.t); BK.t = setTimeout(() => { BK.exitUntil = 0; bkArm(); }, 2000); });
+  const now = Date.now(); BK.n = now - (BK.last || 0) < BK_FAST ? (BK.n || 1) + 1 : 1; BK.last = now; clearTimeout(BK.t);
+  if (BK.n >= 2){ toast(kL("Press back once more to close PlayPal","اكبس رجوع مرة كمان لتسكّر PlayPal"));
+    BK.t = setTimeout(() => { BK.n = 0; bkArm(); }, BK_FAST); return; }       // no guard for 0.5 s: a 3rd quick press closes
+  if (!bkHandle()) toast(kL("Press back 3 times quickly to close PlayPal","اكبس رجوع ٣ مرات بسرعة لتسكّر PlayPal"));
+  bkArm(); });
 window.addEventListener("load", () => setTimeout(bkArm, 300));
-document.addEventListener("click", () => { if (!(history.state && history.state.plg) && Date.now() > BK.exitUntil) bkArm(); }, {capture: true, passive: true});
+document.addEventListener("click", () => { if (!(history.state && history.state.plg) && !(BK.n >= 2)) bkArm(); }, {capture: true, passive: true});
 /* ---------- iPhone Home Screen app: swipe from the left edge to go back (like native iPhone apps) ---------- */
 const IOSBK = (() => { try { if (localStorage.getItem("pl-iosbk") === "1") return true; } catch (e) {}
   const ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
