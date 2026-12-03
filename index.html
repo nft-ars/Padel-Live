@@ -3610,6 +3610,18 @@ html[data-theme=dark] .kp-note{background:#1A1408;border-color:#4A3A10}html[data
 .fr-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 4px}.fr-st{font:800 14px var(--body);flex:1}
 .g-acts{position:absolute;top:max(18px,env(safe-area-inset-top));right:14px;display:flex;gap:6px}html[dir=rtl] .g-acts{right:auto;left:14px}
 .g-acts .g-leave{position:static}
+.sw-req{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin-top:10px;border-radius:14px;background:var(--chip);font:600 13.5px var(--body)}
+.sw-req>span:first-child{flex:1;min-width:160px}.sw-req .sw-b{display:flex;gap:6px}.sw-req.out{background:transparent;border:1.5px dashed var(--line)}
+.m2s.mine{outline:3px solid #FFD23F;outline-offset:2px}
+.mxp .sw-req{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.mxp .sw-req .fr-rm{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.mxp .sw-req.out{background:transparent;border:1.5px dashed rgba(255,255,255,.35)}
+/* iPhone Home Screen edge swipe back */
+.eswb{position:fixed;z-index:60;top:50%;inset-inline-start:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  background:rgba(17,26,43,.8);color:#fff;border:1.5px solid rgba(255,255,255,.16);box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(-50%) scale(.6)}
+.eswb.go{background:#2B6EE8;border-color:#173F8F}
+html[dir=rtl] .eswb svg{transform:scaleX(-1)}
+html:not([data-theme=dark]) .eswb:not(.go){background:rgba(255,255,255,.9);color:#0B1220;border-color:rgba(11,18,32,.12)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3866,7 +3878,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v224";
+const VERSION = "v228";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4054,9 +4066,9 @@ function matchRow(m){
 /* open-match card v2: the club's photo, logo and colours; flat court with tappable free spots */
 function m2Day(d){ const n = new Date(), a = new Date(n.getFullYear(), n.getMonth(), n.getDate()), b = new Date(d.getFullYear(), d.getMonth(), d.getDate()), k = Math.round((b - a) / 864e5);
   return k === 0 ? (d.getHours() >= 17 ? t("m2Tonight") : t("m2Today")) : k === 1 ? t("m2Tmrw") : d.toLocaleDateString(lang === "ar" ? "ar" : "en-GB", {weekday: "short"}).toUpperCase(); }
-function m2Seat(map, k, o){ const s = map[k], sd = k[1] === "L" ? t("sdL") : t("sdR"), sel = o.sel === k ? " sel" : "", tag = o.swap ? "button" : "span";
-  const sw = o.swap ? ` type="button" data-seat="${k}"` : "";
-  if (!s) return o.join ? `<button type="button" class="m2s free${sel}" data-join="${o.join}" data-jpos="${k}"><i>+</i><span>${sd}</span></button>` : `<${tag}${sw} class="m2s free${o.swap ? "" : " off"}${sel}"><i>+</i><span>${sd}</span></${tag}>`;
+function m2Seat(map, k, o){ const s = map[k], sd = k[1] === "L" ? t("sdL") : t("sdR"), sel = (o.sel === k ? " sel" : "") + (o.mine === k ? " mine" : ""), tag = o.swap || o.self ? "button" : "span";
+  const sw = o.swap ? ` type="button" data-seat="${k}"` : o.self ? ` type="button" data-myseat="${k}"` : "";
+  if (!s) return o.join ? `<button type="button" class="m2s free${sel}" data-join="${o.join}" data-jpos="${k}"><i>+</i><span>${sd}</span></button>` : `<${tag}${sw} class="m2s free${o.swap || o.self ? "" : " off"}${sel}"><i>+</i><span>${sd}</span></${tag}>`;
   const p = s.p; return `<${tag}${sw} class="m2s${sel}"><i>${p.friend ? "👤" : esc(initials(p.n || "?"))}</i>${p.friend ? `<small>${esc(p.n)}</small>` : lvChip(p.l, p.b)}</${tag}>`; }
 const m2Court = (map, o) => `<div class="m2-court"><div class="m2-side">${m2Seat(map, "AL", o)}${m2Seat(map, "AR", o)}</div><div class="m2-side">${m2Seat(map, "BR", o)}${m2Seat(map, "BL", o)}</div></div>`;
 /* the club-style top of a card: photo, day tag, time */
@@ -5625,7 +5637,7 @@ function render(soft){
     if (soft === true && key === lastHtml) return; /* background refresh with nothing new: keep the page as it is (no flash, no work) */
     const vk = S.view + "|" + lang, same = !MORPH_OFF && lastHtml && lastView === vk && app.firstElementChild && !app.querySelector(".splash");
     lastHtml = key; lastView = vk; if (same) morphInto(app, html); else { app.innerHTML = html; if (lang === "ar") rtlArrows(app); } liteCalm(); if (LITE) setTimeout(liteCalm, 400); runIdle(); try { const tc = S.card && TIER[S.card.category]; document.documentElement.style.setProperty("--tierc", tc ? tc[1] : "#2C5FAE"); } catch (e) {} const ra = app.querySelector(".rk2[data-rkauto]"); if (ra) rk2Burst(ra, ra.dataset.rkauto); }
-  catch (e) { console.error(e); lastHtml = ""; if (S.view !== "home"){ S.view = "home"; history.replaceState(null, "", "#home"); app.innerHTML = V.home(); } }
+  catch (e) { console.error(e); lastHtml = ""; if (S.view !== "home"){ S.view = "home"; history.replaceState(history.state, "", "#home"); app.innerHTML = V.home(); } }
 }
 const QUICK = ["home", "matches", "me", "clubs", "events", "feed", "season", "inbox", "wallet", "manager", "rewards", "community"];
 async function goLoad(v){
@@ -5691,7 +5703,7 @@ function prefetchPages(){ if (S.prefetched || !S.user) return; S.prefetched = tr
 async function go(v){
   if (!V[v]) v = "home"; try { sessionStorage.setItem("pl-ctx", JSON.stringify({m: S.matchId || null, p: S.pfId || null, g: S.grpId || null, l: S.leagueId || null, c: S.club ? S.club.id : null})); } catch (e) {} if (!S._back && S.view && S.view !== v && S.loaded) S.navStack = (S.navStack || []).concat(S.view).slice(-30); S._back = false; S.view = v;
   if (v === "events") voice("events");
-  if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+  if (location.hash !== "#" + v) history.replaceState(history.state, "", "#" + v);
   const seq = ++goSeq; S.seen = S.seen || {};
   if (QUICK.includes(v) && S.seen[v] && !(v === "manager" && S.mKey !== (S.mClub || "") + (S.mDay || ""))){
     /* we have this page from before: show it now, refresh the data in the background */
@@ -6027,7 +6039,7 @@ app.addEventListener("change", async e => {
   if (el.id === "cf-photo" && el.files && el.files[0]){ try { S.newPhoto = await shrinkPhoto(el.files[0]); render(); } catch (x) { toast("Could not read that photo."); } return; }
   if (el.id === "rate"){ const r = await sb.rpc("staff_set_rate", {p_club: S.mClub, p_rate: el.value.trim() === "" ? null : Number(el.value)}); if (r.error) toast(errMsg(r.error)); else toast(t("saved")); }
 });
-window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v && v !== S.view && V[v]) go(v); });
+window.addEventListener("hashchange", () => { if (typeof BK !== "undefined" && BK.pop) return; const v = location.hash.slice(1); if (v && v !== S.view && V[v]) go(v); });
 /* ---------- motion sensor: read files, live Bluetooth packets, swing analysis ---------- */
 const SN = {
   R: 0.8,            // metres: wrist-to-racket radius used to turn wrist rotation into racket speed (estimate)
@@ -6473,8 +6485,8 @@ function mxExtras(m){
     const cov = WEL_COVER(m.club || "");
     h += `<div class="mx2 mxp" style="${sv.style}${cov ? `;--cv:url(${cov})` : ""}">${m2Head(m.club, d)}
      <div class="m2-bd">${m2Club(sv, m.club, `${esc(m.court)} · ${m.minutes} ${t("min")}`)}
-      <b class="m2-h">${t("sdSwapT")}</b>${m2Court(map, {swap: canSwap, sel: S.seatSel, join: !m.in && !started && m.open_spots > 0 ? m.id : null})}
-      ${canSwap ? `<span class="m2-note">${t("sdSwapN")}</span>` : ""}</div></div>`; }
+      <b class="m2-h">${t("sdSwapT")}</b>${m2Court(map, {swap: canSwap, self: !canSwap && m.in && !started && m.status !== "cancelled", mine: S.user ? ["AL","AR","BL","BR"].find(k => String(m.seats[k]) === String(S.user.id)) : null, sel: S.seatSel, join: !m.in && !started && m.open_spots > 0 ? m.id : null})}
+      ${canSwap ? `<span class="m2-note">${t("sdSwapN")}</span>` : !canSwap && m.in && !started && m.status !== "cancelled" ? `<span class="m2-note">${kL("Tap an empty spot to move there. Tap a player to ask them to swap.","اكبس على مكان فاضي لتنتقل. اكبس على لاعب لتطلب منو يبدّل.")}</span>` : ""}${m.in ? seatSwapBox(m) : ""}</div></div>`; }
   h += m.in ? lobbyCard(m) : "";
   if (iBooked && !started && m.kind !== "lesson" && m.status !== "cancelled" && (!S.lobby || S.lobby.vis === "public")){
     const max = 3 - joined, cur = S.opSpots != null ? S.opSpots : m.open_spots, rng = S.opRange;
@@ -9902,6 +9914,83 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
   S.frIn = (S.frIn || []).filter(p => p.id !== id);
   try { const f = await sb.rpc("my_friends"); if (!f.error){ if (S.com) S.com.friends = f.data || []; S.frIds = (f.data || []).map(x => x.id); } } catch (x) {}
   render(); }, true);
+/* ---------- Players pick their own position (step 132) ---------- */
+{ const _lm = loadMatch; loadMatch = async function(id){ const r = await _lm.apply(this, arguments); S.mSwaps = null;
+    try { if (S.user && S.match && S.match.in){ const x = await sb.rpc("match_swaps", {p_booking: S.match.id}); if (!x.error) S.mSwaps = x.data; } } catch (e) {} return r; }; }
+function seatSwapBox(m){ const W2 = S.mSwaps; if (!W2) return ""; const nm = k => k[1] === "L" ? t("sdL") : t("sdR");
+  return (W2.in || []).map(r => `<div class="sw-req"><span>🔄 <b>${esc(r.name)}</b> ${kL(`wants to swap: ${nm(r.fk)} ↔ ${nm(r.tk)}`, `بدو يبدّل: ${nm(r.fk)} ↔ ${nm(r.tk)}`)}</span><span class="sw-b"><button class="hs-add" data-swok="${r.from}">${kL("Accept","موافق")}</button><button class="fr-rm" data-swno="${r.from}">${kL("No","لا")}</button></span></div>`).join("")
+    + (W2.out ? `<div class="sw-req out"><span>⏳ ${kL("Swap request sent. Waiting for an answer.","انبعت طلب التبديل. ناطر الرد.")}</span><button class="fr-rm" data-swcancel>${kL("Cancel","إلغاء")}</button></div>` : ""); }
+document.addEventListener("click", async e => { const b = e.target.closest("[data-myseat],[data-swok],[data-swno],[data-swcancel]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const m = S.match; if (!m) return; const d = b.dataset;
+  if (d.myseat){ const v = m.seats && m.seats[d.myseat];
+    const mine = v != null && (String(v) === String(S.user && S.user.id));
+    if (mine) return;
+    if (v != null && !confirm(kL("Someone is in that spot. Ask them to swap with you?","في حدا بهالمكان. بدك تطلب منو يبدّل معك؟"))) return;
+    const r = await sb.rpc("match_seat_self", {p_booking: m.id, p_to: d.myseat}); if (r.error){ toast(errMsg(r.error)); return; }
+    toast(r.data && r.data.asked ? kL("🔄 Swap request sent","🔄 انبعت طلب التبديل") : t("sdSwapped")); await loadMatch(m.id); render(); return; }
+  if (d.swok || d.swno){ const r = await sb.rpc("match_swap_answer", {p_booking: m.id, p_from: d.swok || d.swno, p_ok: !!d.swok}); if (r.error){ toast(errMsg(r.error)); await loadMatch(m.id); render(); return; }
+    toast(d.swok ? t("sdSwapped") : "✓"); await loadMatch(m.id); render(); return; }
+  if (d.swcancel != null){ await sb.rpc("match_swap_cancel", {p_booking: m.id}); await loadMatch(m.id); render(); } }, true);
+/* ---------- Phone back button: go back inside the app; press twice fast to close ---------- */
+const BK = {armed: false, exitUntil: 0, t: null};
+function bkArm(){ try { if (!(history.state && history.state.plg)) history.pushState({plg: 1}, "", "#" + (S.view || "home")); BK.armed = true; } catch (e) {} }
+function bkHandle(){
+  // 1. close whatever is open on top
+  const ov = document.querySelector(".kp-ov"); if (ov){ kpSheetClose(); return true; }
+  if (document.querySelector(".wbx")){ try { wbClose(); } catch (e) { document.querySelectorAll(".wbx").forEach(x => x.remove()); S.wbOpen = false; } return true; }
+  if (S.sheet){ S.sheet = null; render(); return true; }
+  // 2. scrolled down: back to the top first
+  if ((window.scrollY || document.documentElement.scrollTop) > 80){ window.scrollTo({top: 0, behavior: "smooth"}); return true; }
+  // 3. a page you came to from another page: go back
+  const BK_SKIP = ["auth", "pickclub", "reset", "pushguide"];
+  S.navStack = (S.navStack || []).filter(v => v && V[v] && !BK_SKIP.includes(v));
+  const st = S.navStack.filter(v => v !== S.view);
+  if (st.length){ goBack("home"); return true; }
+  // 4. a main page that isn't Home: go Home
+  if (S.view && S.view !== "home"){ S._back = true; go("home"); return true; }
+  return false; }
+window.addEventListener("popstate", () => {
+  BK.pop = true; setTimeout(() => { BK.pop = false; }, 120);
+  if (history.state && history.state.plg) return;          // another overlay's own history entry closed (tournament view)
+  if (Date.now() < BK.exitUntil) return;                    // second press in time: let the phone close the app
+  if (bkHandle()){ bkArm(); return; }
+  // on Home at the top: ask for a second press
+  BK.exitUntil = Date.now() + 2000; toast(kL("Press back again to close PlayPal","اكبس رجوع مرة تانية لتسكّر PlayPal"));
+  clearTimeout(BK.t); BK.t = setTimeout(() => { BK.exitUntil = 0; bkArm(); }, 2000); });
+window.addEventListener("load", () => setTimeout(bkArm, 300));
+document.addEventListener("click", () => { if (!(history.state && history.state.plg) && Date.now() > BK.exitUntil) bkArm(); }, {capture: true, passive: true});
+/* ---------- iPhone Home Screen app: swipe from the left edge to go back (like native iPhone apps) ---------- */
+const IOSBK = (() => { try { if (localStorage.getItem("pl-iosbk") === "1") return true; } catch (e) {}
+  const ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const sa = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches); return ios && sa; })();
+if (IOSBK){
+  const ind = document.createElement("div"); ind.className = "eswb"; ind.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  document.body.appendChild(ind);
+  const G = {on: false, x0: 0, y0: 0, dx: 0, t0: 0, lock: null, el: null};
+  const rtl = () => document.documentElement.dir === "rtl";
+  const topBack = () => document.querySelector("main .kh-bk, main .g-bk, main .np-x, main [data-back]");
+  const overlay = () => document.querySelector(".kp-ov,.wbx,.sheet,.tf.on");
+  const canBack = () => !!overlay() || !!topBack() || S.view !== "home";
+  const reset = anim => { const el = G.el; if (el){ el.style.transition = anim ? "transform .22s ease" : ""; el.style.transform = ""; setTimeout(() => { el.style.transition = ""; el.style.willChange = ""; }, 240); }
+    ind.style.transition = "opacity .2s, transform .2s"; ind.style.opacity = "0"; ind.style.transform = "translateY(-50%) scale(.6)"; G.on = false; G.el = null; };
+  document.addEventListener("touchstart", e => { if (e.touches.length !== 1) return; const x = e.touches[0].clientX, w = window.innerWidth;
+    const edge = rtl() ? x > w - 24 : x < 24; if (!edge || !canBack()) return;
+    G.on = true; G.x0 = x; G.y0 = e.touches[0].clientY; G.dx = 0; G.t0 = Date.now(); G.lock = null; G.el = overlay() ? null : document.querySelector("main"); }, {passive: true});
+  document.addEventListener("touchmove", e => { if (!G.on) return; const t = e.touches[0]; let dx = t.clientX - G.x0; const dy = t.clientY - G.y0; if (rtl()) dx = -dx;
+    if (G.lock === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) G.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? "x" : "y";
+    if (G.lock !== "x"){ if (G.lock === "y") reset(false); return; }
+    e.preventDefault(); G.dx = Math.max(0, dx); const p = Math.min(1, G.dx / 110);
+    if (G.el){ G.el.style.willChange = "transform"; G.el.style.transform = `translateX(${(rtl() ? -1 : 1) * G.dx * 0.85}px)`; }
+    ind.style.transition = ""; ind.style.opacity = String(p); ind.style.transform = `translateY(-50%) scale(${0.6 + p * 0.4})`; ind.classList.toggle("go", p >= 1); }, {passive: false});
+  document.addEventListener("touchend", () => { if (!G.on) return; const fast = G.dx > 40 && G.dx / Math.max(1, Date.now() - G.t0) > 0.5, go1 = G.lock === "x" && (G.dx >= 110 || fast);
+    const el = G.el;
+    if (go1){ if (el){ el.style.transition = "transform .16s ease-out"; el.style.transform = `translateX(${(rtl() ? -1 : 1) * window.innerWidth * 0.35}px)`; }
+      setTimeout(() => { if (!bkHandleSwipe()) {} if (el){ el.style.transition = ""; el.style.transform = ""; el.style.willChange = ""; } window.scrollTo(0, 0); }, 150);
+      ind.style.opacity = "0"; G.on = false; G.el = null; }
+    else reset(true); }, {passive: true});
+  document.addEventListener("touchcancel", () => { if (G.on) reset(true); }, {passive: true});
+  function bkHandleSwipe(){ const ov = overlay(); if (ov) return bkHandle(); const tb = topBack(); if (tb){ tb.click(); return true; } return bkHandle(); }
+}
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
