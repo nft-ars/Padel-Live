@@ -3600,6 +3600,16 @@ button,a,[data-go],.chip{-webkit-tap-highlight-color:transparent}
 .kp-note textarea{border-radius:12px;border:1px solid #E6D9A8;background:#FFFDF2;color:#0B1220;padding:10px;font:600 14px var(--body);resize:vertical}
 html[data-theme=dark] .kp-note{background:#1A1408;border-color:#4A3A10}html[data-theme=dark] .kp-note .kp-k{color:#FFD23F}html[data-theme=dark] .kp-note textarea{background:#0F0C05;border-color:#4A3A10;color:#E8EEF7}
 .between.kp-k{display:flex;justify-content:space-between}
+/* friend requests */
+.fr-req,.fr-list{display:flex;flex-direction:column;gap:6px}
+.fr-list summary{cursor:pointer;list-style:none}.fr-list summary::-webkit-details-marker{display:none}.fr-list summary::after{content:" ▾";color:var(--ink-3)}
+.fr-req .np-p,.fr-list .np-p{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.fr-req .np-p>span,.fr-list .np-p>span{flex:1;display:flex;flex-direction:column;min-width:0}
+.fr-no{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-weight:900}
+.fr-rm{border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:7px 12px;font:700 13px var(--body)}
+.fr-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 4px}.fr-st{font:800 14px var(--body);flex:1}
+.g-acts{position:absolute;top:max(18px,env(safe-area-inset-top));right:14px;display:flex;gap:6px}html[dir=rtl] .g-acts{right:auto;left:14px}
+.g-acts .g-leave{position:static}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3856,7 +3866,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v223";
+const VERSION = "v224";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -5313,7 +5323,7 @@ V.profile = () => { if (!S.user) return V.auth(); const p = S.pf;
     <div class="pfmeta">${p.level != null ? `<span class="pfl">${lvl2(p.level)}</span>` : ""}${p.category ? `<span>${esc(tierName(p.category))} · ${esc(p.category)}</span>` : ""}${p.titles ? `<span>🏆 ${p.titles}</span>` : ""}</div>
     <small>${tf("pfSince", {d: esc(p.since)})}</small></div></div>
   ${S.pfLv && S.pfLv.level != null ? lvBox(S.pfLv, false) : ""}
-  ${socialBlock()}
+  ${socialBlock()}${kpFrBtn()}
   ${!p.played ? `<div class="card note">${t("pfEmpty")}</div>${statsList(p)}${snProfile()}` : `
   <div class="pfstats"><div><b>${p.played}</b><small>${t("pfPlayed")}</small></div><div><b>${p.wins}</b><small>${t("pfWins")}</small></div><div class="hl"><b>${pct}%</b><small>${t("pfWinPct")}</small></div><div><b>${p.streak ? "🔥" + p.streak : "0"}</b><small>${t("pfStreak")}</small></div><div><b>${p.best_streak}</b><small>${t("pfBest")}</small></div></div>
   <div class="card"><div class="between"><b>${t("pfForm")}</b><span class="note">${t("pfSets")} ${p.sets_w}-${p.sets_l} · ${t("pfGames")} ${p.games_w}-${p.games_l}</span></div><div class="form">${(p.form || []).map(w => `<span class="${w ? "w" : "l"}">${w ? "W" : "L"}</span>`).join("")}</div></div>
@@ -8130,7 +8140,7 @@ function hPass(){ const P = S.pass; if (!S.user || !P || !P.season) return "";
 function hSug(){ if (!S.user) return ""; const hid = (() => { try { return JSON.parse(ls.get("pl-sugx") || "[]"); } catch (e) { return []; } })(), cids = contactIds();
   const list = (S.sug || []).filter(p => !hid.includes(p.id)).slice(0, 10);
   const why = p => cids.includes(p.id) ? t("whyContact") : p.why === "played" ? (+p.n > 1 ? tf("whyPlayedN", {n: p.n}) : t("whyPlayed")) : (() => { const c = (S.clubs || []).find(x => S.profile && x.id === S.profile.home_club); return c ? tf("whyLevel", {c: c.name}) : t("whyLevel2"); })();
-  return `<div class="hd2"><h2>${t("hSug")}</h2></div><div class="hsug">${list.map(p => `<div class="hs"><button class="hs-x" data-sugx="${p.id}" aria-label="Hide">×</button><button class="hs-p" data-profile="${p.id}">${cAv(p, 52)}${p.level != null ? `<span class="hs-lv">${lvl2(p.level)}</span>` : ""}<b>${esc(first(p.name))} ${esc((String(p.name || "").split(/\s+/)[1] || "").slice(0, 1))}${String(p.name || "").split(/\s+/)[1] ? "." : ""}</b><small>${esc(why(p))}</small></button>${(S.frIds || []).includes(p.id) ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}<div class="hs hs-find"><button class="hs-p" data-frfind><span class="cav fr-plus" style="--tr:#6CC8FF;--sz:52px">${NEON.plus}</span><b>${t("frMore")}</b><small>${t(canContacts() ? "frMoreS" : "frMoreS2")}</small></button><button class="hs-add" data-frfind>${t("frFind")}</button></div></div>`; }
+  return `<div class="hd2"><h2>${t("hSug")}</h2></div><div class="hsug">${list.map(p => `<div class="hs"><button class="hs-x" data-sugx="${p.id}" aria-label="Hide">×</button><button class="hs-p" data-profile="${p.id}">${cAv(p, 52)}${p.level != null ? `<span class="hs-lv">${lvl2(p.level)}</span>` : ""}<b>${esc(first(p.name))} ${esc((String(p.name || "").split(/\s+/)[1] || "").slice(0, 1))}${String(p.name || "").split(/\s+/)[1] ? "." : ""}</b><small>${esc(why(p))}</small></button>${kpFrHas(p.id) ? `<span class="hs-ok">${kpFrLbl(p.id)}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}<div class="hs hs-find"><button class="hs-p" data-frfind><span class="cav fr-plus" style="--tr:#6CC8FF;--sz:52px">${NEON.plus}</span><b>${t("frMore")}</b><small>${t(canContacts() ? "frMoreS" : "frMoreS2")}</small></button><button class="hs-add" data-frfind>${t("frFind")}</button></div></div>`; }
 function hNews(){ let all = []; try { all = wnItems(); const big = wnBig(); if (big) all.unshift({at: Date.now(), bd: big.st === "live" ? "🔴" : "📝", t: esc(big.name.split(" · ").slice(-1)[0]) + (big.prize ? " · " + esc(big.prize.replace(/^prize pool\s*/i, "")) : ""), sub: esc(big.club || ""), href: `t.html?${encodeURIComponent(big.slug)}${big.st === "open" ? "#signup" : ""}`, club: null, cname: big.club}); } catch (e) {}
   (S.clubs || []).filter(c => c.soon).forEach(c => all.splice(1, 0, {at: Date.now(), k: "nkNew", t: esc(c.name), sub: tf("nNewS", {n: S.courts.filter(x => x.club_id === c.id).length, a: c.area || c.city || ""}), clubId: c.id, cover: clubCover(c)}));
   if (S.passInfo && S.passInfo.double_weekend) all.splice(2, 0, {at: Date.now(), k: "nkX2", t: t("nX2"), sub: t("nX2s"), x2: 1, go: "rewards"});
@@ -8199,7 +8209,7 @@ function ctBar(){ if (ctHidden()) return ""; const ok = canContacts();
   return `<div class="cm-ct"><span class="faces">${f.length ? f.map(p => `<i>${esc(initials(p.name))}</i>`).join("") : "<i>+</i><i>+</i><i>+</i>"}</span><span class="tx"><b>${t(ok ? "ctFind" : "ctInv")}</b><small>${t(ok ? "ctFindS" : "ctInvS")}</small></span><button class="go" ${ok ? "data-ctallow" : "data-ctinv"}>${t(ok ? "ctAllow" : "ctInv")}</button></div>`; }
 function cmFeedTab(){ const C = S.com || {}, list = C.feed;
   if (list == null) return `<div class="card note">…</div>`;
-  return `${ctBar()}${cmpBox()}${list.length ? list.map(postCard).join("") : `<div class="card note cm-empty">${C.err ? esc(C.err) : t("pEmpty")}<button class="b3s" data-npnew>${t("npT")}</button></div>`}${C.more ? `<button class="ghost wide" data-fmore>${t("pMore")}</button>` : ""}`; }
+  return `${kpFrReqCard()}${ctBar()}${cmpBox()}${list.length ? list.map(postCard).join("") : `<div class="card note cm-empty">${C.err ? esc(C.err) : t("pEmpty")}<button class="b3s" data-npnew>${t("npT")}</button></div>`}${C.more ? `<button class="ghost wide" data-fmore>${t("pMore")}</button>` : ""}`; }
 function grpCover(g){ return g.photo || coverOf(g.club) || ""; }
 function cmGroupsTab(){ const C = S.com || {}, G = C.groups || {}, fr = C.friends || [];
   const gRow = g => `<button class="cm-gr" data-grp="${g.id}">${grpCover(g) ? `<img src="${esc(grpCover(g))}" alt="" loading="lazy">` : `<span class="noimg">${courtsArt()}</span>`}<span class="m"><b>${esc(g.name)}</b><small>${esc([tf("gPlayers", {n: g.n}), g.club].filter(Boolean).join(" · "))}</small>${g.pending ? `<small class="wait">${t("gWait")}</small>` : g.faces ? `<span class="fc">${g.faces.map(p => `<i style="--t:${tierCol(p.level)}"></i>`).join("")}</span>` : ""}</span>${+g.unread ? `<span class="n">${g.unread}</span>` : ""}</button>`;
@@ -8286,7 +8296,7 @@ V.group = () => { if (!S.user) return V.auth(); const g = S.grp;
  if (!S.grpId || S.grpErr) return `<main class="grp">${kHead(t("khCom"), t("cmGroups"), "", "community")}<div class="card note">${esc(S.grpErr || t("gGone"))}</div><button class="b3s wide" data-back="community">${t("cmGroups")}</button></main>${nav("community")}`;
  if (!g || g.id !== S.grpId){ if (!S.grpBusy){ S.grpBusy = true; grpLoad(true).then(() => { S.grpBusy = false; if (S.view === "group"){ render(); grpBottom(); } }); } return `<main class="grp"><div class="card note">…</div></main>${nav("community")}`; }
  const cov = g.photo || coverOf(g.club), n = (g.members || []).filter(m => m.role !== "pending").length, pend = g.owner ? (g.members || []).filter(m => m.role === "pending") : [];
- return `<main class="grp"><div class="g-head">${cov ? `<img src="${esc(cov)}" alt="">` : courtsArt()}<span class="f"></span><button class="kh-bk g-bk" data-back="community" aria-label="Back">${IC.back}</button>${g.owner ? `<button class="g-leave" data-gdel>${t("gDel")}</button>` : g.member ? `<button class="g-leave" data-gleave>${t("gLeave")}</button>` : ""}<div class="t"><small>${esc(g.club ? tf("gK", {c: g.club, n}) : tf("gK0", {n}))}</small><b>${esc(g.name)}</b></div></div>
+ return `<main class="grp"><div class="g-head">${cov ? `<img src="${esc(cov)}" alt="">` : courtsArt()}<span class="f"></span><button class="kh-bk g-bk" data-back="community" aria-label="Back">${IC.back}</button>${g.owner ? `<span class="g-acts"><button class="g-leave" data-gleave>${t("gLeave")}</button><button class="g-leave" data-gdel>${t("gDel")}</button></span>` : g.member ? `<button class="g-leave" data-gleave>${t("gLeave")}</button>` : ""}<div class="t"><small>${esc(g.club ? tf("gK", {c: g.club, n}) : tf("gK0", {n}))}</small><b>${esc(g.name)}</b></div></div>
   ${g.member ? `<div class="g-act"><button class="a" data-gpost>${t("gPostM")}</button><button data-ginv>${t("gInvBtn")}</button></div>
    ${pend.map(p => `<div class="g-pend">${cAv(p, 30)}<span>${esc(tf("gWants", {n: first(p.name)}))}</span><button data-gacc="${p.id}">${t("gAccept")}</button></div>`).join("")}
    <div class="g-msgs" id="g-msgs">${(g.msgs || []).map(grpMsg).join("")}</div>
@@ -8310,16 +8320,16 @@ const COM_SHEETS = {
  frfind: () => { const seen = new Set(S.frIds || []), rows = []; const add = (p, why) => { if (!p || !p.id || (S.user && p.id === S.user.id) || rows.some(r => r.p.id === p.id)) return; rows.push({p, why}); };
    (S.pplRes || []).forEach(p => add(p, "")); (S.ctList || []).forEach(p => add(p, t("whyContact"))); (S.sug || []).forEach(p => add(p, p.why === "played" ? t("whyPlayed") : t("whyLevel2")));
    return `<div class="pk-hd"><b>${t("frAddT")}</b><span>${t("frAddS")}</span></div><form id="ppl-f" class="np-srch"><input id="ppl-q" placeholder="${t("npSearch")}" value="${esc(S.pplQ || "")}" autocomplete="off"><button>⌕</button></form>
-    <div class="np-ml">${rows.map(({p, why}) => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name || "")}</b><small>${esc([p.level != null ? lvl2(p.level) : "", why].filter(Boolean).join(" · "))}</small></span>${seen.has(p.id) ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add fr-b" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("") || `<div class="note">${t("frNone")}</div>`}</div>
+    <div class="np-ml">${rows.map(({p, why}) => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name || "")}</b><small>${esc([p.level != null ? lvl2(p.level) : "", why].filter(Boolean).join(" · "))}</small></span>${seen.has(p.id) || frIsS(p.id) ? `<span class="hs-ok">${kpFrLbl(p.id)}</span>` : `<button class="hs-add fr-b" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("") || `<div class="note">${t("frNone")}</div>`}</div>
     ${canContacts() ? `<button class="b3s wide" data-ctallow>📇 ${t("ctAllow")}</button>` : ""}<button class="ghost wide" data-ctinv>${t("ctInv")} · WhatsApp</button>`; },
  ctask: () => `<span class="sh-ic">📇</span><b>${t("ctAskT")}</b><p class="note">${t("ctAskS")}</p><button class="b3s wide" data-ctallow>${t("ctAllow")}</button><button class="ghost wide" data-shx>${t("ctLater")}</button>`,
- contacts: () => { const L = S.ctList || []; return `<div class="pk-hd"><b>${L.length ? (L.length === 1 ? t("ctFound1") : tf("ctFound", {n: L.length})) : t("ctFind")}</b></div>${L.length ? `<div class="np-ml">${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name)}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span>${(S.frIds || []).includes(p.id) || p.friend ? `<span class="hs-ok">${t("added")}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>` : `<div class="card note">${t("ctNone")}</div>`}<button class="b3s wide" data-ctinv>${t("ctInv")}</button>`; }};
+ contacts: () => { const L = S.ctList || []; return `<div class="pk-hd"><b>${L.length ? (L.length === 1 ? t("ctFound1") : tf("ctFound", {n: L.length})) : t("ctFind")}</b></div>${L.length ? `<div class="np-ml">${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name)}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span>${kpFrHas(p.id) || p.friend ? `<span class="hs-ok">${kpFrLbl(p.id)}</span>` : `<button class="hs-add" data-fadd="${p.id}">${t("add")}</button>`}</div>`).join("")}</div>` : `<div class="card note">${t("ctNone")}</div>`}<button class="b3s wide" data-ctinv>${t("ctInv")}</button>`; }};
 
 /* ---------- notifications ---------- */
-const COM_N = {tour_champ: d => tf("nChamp", {x: esc(d.title || ""), c: esc(d.c || d.cat || "")}), friend_add: d => tf("nFriend", {n: esc(d.name || t("someone"))}), post_tag: d => tf("nTag", {n: esc(d.name || t("someone"))}), post_like: d => tf("nLike", {n: esc(d.name || t("someone"))}),
+const COM_N = {tour_champ: d => tf("nChamp", {x: esc(d.title || ""), c: esc(d.c || d.cat || "")}), friend_add: d => tf("nFriend", {n: esc(d.name || t("someone"))}), friend_req: d => tf("nFriendReq", {n: esc(d.name || t("someone"))}), friend_ok: d => tf("nFriendOk", {n: esc(d.name || t("someone"))}), post_tag: d => tf("nTag", {n: esc(d.name || t("someone"))}), post_like: d => tf("nLike", {n: esc(d.name || t("someone"))}),
   post_comment: d => tf("nCmt", {n: esc(d.name || t("someone"))}), group_add: d => tf("nGAdd", {n: esc(d.name || t("someone")), x: esc(d.x || "")}), group_ask: d => tf("nGAsk", {n: esc(d.name || t("someone")), x: esc(d.x || "")})};
 const nTextBase = nText; nText = n => COM_N[n.kind] ? COM_N[n.kind](n.data || {}) : nTextBase(n);
-const comLink = n => /^group_/.test(n.kind) && n.data && n.data.g ? `data-grp="${esc(n.data.g)}"` : n.kind === "friend_add" && n.data && n.data.uid ? `data-profile="${esc(n.data.uid)}"` : `data-go="community"`;
+const comLink = n => /^group_/.test(n.kind) && n.data && n.data.g ? `data-grp="${esc(n.data.g)}"` : /^friend_(add|req|ok)$/.test(n.kind) && n.data && n.data.uid ? `data-profile="${esc(n.data.uid)}"` : `data-go="community"`;
 
 /* ---------- back = one page back, wherever you came from ---------- */
 function goBack(fallback){ const st = S.navStack || []; let v;
@@ -8339,7 +8349,7 @@ app.addEventListener("click", async e => {
   if ("frfind" in d){ if (!needUser()) return; S.pplQ = ""; S.pplRes = null; if (!S.sug) await homeSug(); S.sheet = "frfind"; render(); return; }
   if ("hbook" in d){ S.pMode = "book"; go("clubs"); return; }
   if (d.hpass){ S.ptTab = d.hpass; go("rewards"); return; }
-  if (d.fadd){ if (!needUser()) return; S.frIds = (S.frIds || []).concat(d.fadd); S.sheet ? sheetKeep() : render(); try { const r = await sb.rpc("friend_add", {p_user: d.fadd}); if (r.error) throw r.error; if (S.com) S.com.friends = null; } catch (x) { S.frIds = S.frIds.filter(i => i !== d.fadd); render(); toast(errMsg(x)); } return; }
+  if (d.fadd){ if (!needUser()) return; S.frSent = (S.frSent || []).concat(d.fadd); (S.frStC || (S.frStC = {}))[d.fadd] = "sent"; S.sheet ? sheetKeep() : render(); try { const r = await sb.rpc("friend_add", {p_user: d.fadd}); if (r.error) throw r.error; toast(kL("👋 Friend request sent","👋 انبعت طلب الصداقة")); await kpFrLoad(); render(); if (S.com) S.com.friends = null; } catch (x) { S.frIds = S.frIds.filter(i => i !== d.fadd); render(); toast(errMsg(x)); } return; }
   if (d.sugx){ let h = []; try { h = JSON.parse(ls.get("pl-sugx") || "[]"); } catch (x) {} h.push(d.sugx); ls.set("pl-sugx", JSON.stringify(h.slice(-200))); render(); return; }
   if ("pmpick" in d){ if (!needUser()) return; S.pmGroup = null; if (!(S.profile && S.profile.level_set)){ toast(t("pmLvFirst")); go("level"); return; } S.sheet = "pmpick"; render(); return; }
   if (d.comtab){ S.com.tab = d.comtab; render(); await comLoad("community"); if (S.view === "community") render(); return; }
@@ -9863,6 +9873,35 @@ app.addEventListener("click", async e => { const el = e.target.closest("[data-kp
     setTimeout(() => { const n = document.getElementById("ad-name"), f = document.getElementById("addF"); if (n) n.value = C.name || ""; if (f){ f.scrollIntoView({behavior: "smooth", block: "center"}); f.classList.add("flash"); } }, 120); return; } }, true);
 app.addEventListener("submit", async e => { if (e.target.id !== "kpNoteF") return; e.preventDefault(); e.stopImmediatePropagation();
   const r = await sb.rpc("club_note_set", {p_club: S.mClub, p_user: S.kpCustId, p_note: document.getElementById("kp-note").value}); if (r.error){ toast(errMsg(r.error)); return; } toast("📝 ✓"); }, true);
+/* ---------- Friend requests, unfriend (step 131) ---------- */
+Object.assign(W.en, {nFriendReq:"{n} wants to be your friend 👋", nFriendOk:"{n} accepted your friend request 🤝"});
+Object.assign(W.ar, {nFriendReq:"{n} بدو يكون صديقك 👋", nFriendOk:"{n} قبل طلب الصداقة 🤝"});
+const frIsF = id => (S.frIds || []).includes(id), frIsS = id => (S.frSent || []).includes(id);
+const kpFrHas = id => frIsF(id) || frIsS(id);
+const kpFrLbl = id => frIsF(id) ? t("added") : kL("Requested","انبعت الطلب");
+async function kpFrLoad(){ if (!S.user) return; try { const r = await sb.rpc("my_friend_requests"); if (!r.error && r.data){ S.frIn = r.data.in || []; S.frSent = r.data.out || []; } } catch (e) {} }
+function kpFrReqCard(){ if (!S.user) return ""; if (S.frIn === undefined){ S.frIn = null; kpFrLoad().then(() => { if (S.view === "community") softRender(); }); return ""; }
+  const L = S.frIn || [], F = (S.com && S.com.friends) || [];
+  return (L.length ? `<div class="card fr-req"><h2 style="font-size:17px">👋 ${kL("Friend requests","طلبات صداقة")} · ${L.length}</h2>${L.map(p => `<div class="np-p">${cAv(p, 40)}<span><b>${esc(p.name || "")}</b><small>${p.level != null ? lvl2(p.level) : ""}</small></span><button class="hs-add" data-fracc="${p.id}">${kL("Accept","قبول")}</button><button class="fr-no" data-frdec="${p.id}" aria-label="${kL("Decline","رفض")}">✕</button></div>`).join("")}</div>` : "")
+   + (F.length ? `<details class="card fr-list"><summary><b>${kL("Your friends","أصحابك")} · ${F.length}</b></summary>${F.map(p => `<div class="np-p">${cAv(p, 36)}<span><button class="linkbtn" data-profile="${p.id}" style="font-weight:700;padding:0">${esc(p.name || "")}</button><small>${p.level != null ? lvl2(p.level) : ""}</small></span><button class="fr-rm" data-frrm="${p.id}">${kL("Remove","شيل")}</button></div>`).join("")}</details>` : ""); }
+function kpFrBtn(){ const id = S.pfId; if (!S.user || !id || id === "me" || id === S.user.id) return ""; const C = S.frStC || (S.frStC = {});
+  if (C[id] === undefined){ C[id] = null; sb.rpc("friend_state", {p_user: id}).then(r => { C[id] = r.error ? "x" : r.data; if (S.view === "profile") softRender(); }).catch(() => {}); return ""; }
+  const st = C[id]; if (!st || st === "x") return "";
+  if (st === "friend") return `<div class="fr-bar"><span class="fr-st">🤝 ${kL("Friends","أصحاب")}</span><button class="fr-rm" data-frrm="${id}">${kL("Remove friend","شيل الصداقة")}</button></div>`;
+  if (st === "sent") return `<div class="fr-bar"><span class="fr-st">⏳ ${kL("Request sent","انبعت الطلب")}</span><button class="fr-rm" data-frdec="${id}">${kL("Cancel request","إلغاء الطلب")}</button></div>`;
+  if (st === "received") return `<div class="fr-bar"><span class="fr-st">👋 ${kL("Wants to be your friend","بدو يكون صديقك")}</span><button class="hs-add" data-fracc="${id}">${kL("Accept","قبول")}</button><button class="fr-rm" data-frdec="${id}">${kL("Decline","رفض")}</button></div>`;
+  return `<div class="fr-bar"><button class="cta blue sm" data-fadd="${id}">+ ${kL("Add friend","ضيف صديق")}</button></div>`; }
+document.addEventListener("click", async e => { const b = e.target.closest("[data-fracc],[data-frdec],[data-frrm]"); if (!b) return; e.preventDefault(); e.stopPropagation(); const d = b.dataset;
+  const id = d.fracc || d.frdec || d.frrm;
+  if (d.frrm && !confirm(kL("Remove this friend?","تشيل هالصديق؟"))) return;
+  const fn = d.fracc ? "friend_accept" : d.frdec ? "friend_decline" : "friend_remove";
+  b.disabled = true; const r = await sb.rpc(fn, {p_user: id}); if (r.error){ toast(errMsg(r.error)); b.disabled = false; return; }
+  toast(d.fracc ? kL("🤝 You're friends now","🤝 صرتوا أصحاب") : "✓");
+  if (S.frStC) delete S.frStC[id]; if (S.com) S.com.friends = null;
+  if (d.fracc) S.frIds = (S.frIds || []).concat(id); else { S.frIds = (S.frIds || []).filter(x => x !== id); S.frSent = (S.frSent || []).filter(x => x !== id); }
+  S.frIn = (S.frIn || []).filter(p => p.id !== id);
+  try { const f = await sb.rpc("my_friends"); if (!f.error){ if (S.com) S.com.friends = f.data || []; S.frIds = (f.data || []).map(x => x.id); } } catch (x) {}
+  render(); }, true);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
