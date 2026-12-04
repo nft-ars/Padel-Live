@@ -3978,6 +3978,10 @@ html[dir=rtl] .am-hd b,html[dir=rtl] .am-h{font-style:normal}
 .pp-t{font:800 15px var(--body)}
 .acc .ds-go,.cn-f .ds-go{width:100%;margin:4px 0 0}
 .acc .dsp-f,.cn-f .dsp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* v253 manager dashboard font */
+body.mgr-font{--disp:"Oswald","Rubik","Arial Narrow",Arial,sans-serif;--body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[dir="rtl"] body.mgr-font{--disp:"Rubik",Tahoma,sans-serif;--body:"Rubik",Tahoma,sans-serif}
+body.mgr-font #app main *,body.mgr-font #ds-sh *,body.mgr-font #inv-ov *{font-style:normal}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4234,7 +4238,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v251";
+const VERSION = "v253";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -10644,7 +10648,7 @@ function dsNewHtml(){ const s = DS.sel, club = S.clubs.find(c => c.id === S.mClu
   const seg = (k, v, l) => `<button class="${s[k] === v ? "on" : ""}" data-dsset="${k}|${v}">${l}</button>`;
   const p = s.player;
   return `<div class="ds-hd"><small>${dsT("NEW BOOKING", "حجز جديد")}</small><b>${esc(dsCourt(s.court))} · ${esc(dsWhen(s.at))}</b><button class="ds-x" data-dsx aria-label="Close">✕</button></div>
-   <div class="ds-seg big">${seg("type", "player", "🎾 " + dsT("Player", "لاعب"))}${seg("type", "walkin", "🚶 " + dsT("Walk-in", "زبون"))}${seg("type", "block", "⛔ " + dsT("Block", "تسكير"))}</div>
+   <div class="ds-seg big">${seg("type", "player", "🎾 " + dsT("PlayPal player", "لاعب PlayPal"))}${seg("type", "walkin", "🚶 " + dsT("Walk-in", "زبون"))}${seg("type", "block", "⛔ " + dsT("Block", "تسكير"))}</div>
    ${s.type === "player" ? (p ? `<div class="ds-pl"><span class="ds-av">${esc((p.name || "?").split(" ").map(w => w[0]).join("").slice(0, 2))}</span><div><b>${esc(p.name)}</b><small>${p.level != null ? (+p.level).toFixed(2) + " · " : ""}${p.visits} ${dsT("visits", "زيارة")}${p.tail ? " · •••" + esc(p.tail) : ""}</small></div><button class="ds-lk" data-dsunpick>${dsT("Change", "غيّر")}</button></div>
        <div class="ds-k">${dsT("Needs players? (open match in the app)", "بدو لاعبين؟ (ماتش مفتوح بالتطبيق)")}</div><div class="ds-seg">${[0, 1, 2, 3].map(n => seg("spots", n, n ? "+" + n : dsT("No", "لا"))).join("")}</div>
        ${s.spots && p.level != null ? `<div class="ds-note">${dsT("Shown to players", "بيطلع للاعبين")} ${Math.max(1, p.level - .5).toFixed(1)}–${Math.min(7, p.level + .5).toFixed(1)}</div>` : ""}`
@@ -11246,6 +11250,10 @@ const NETG = {t: null, names: [], msg: ""};
     NETG.names.push(name); NETG.msg = why || NETG.msg; if (!NETG.t) NETG.t = setTimeout(() => { const n = NETG.names.length, first = NETG.names[0];
       NETG.t = null; NETG.names = []; _hr("request", `${first}${n > 1 ? ` (+${n - 1} more)` : ""} · no answer · ${NETG.msg}`, null, Object.assign({n}, extra || {})); }, 3000); return; }
   return _hr(kind, msg, stack, extra, force); }; }
+/* ---------- v253: club manager dashboard font = Oswald (headings) + Rubik (text, also Arabic) ---------- */
+(function(){ try { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap"; document.head.appendChild(l); } catch (e) {} })();
+function mgrFontSync(){ try { document.body.classList.toggle("mgr-font", S.view === "manager"); } catch (e) {} }
+{ const _rd = render; render = function(){ mgrFontSync(); return _rd.apply(this, arguments); }; }
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
