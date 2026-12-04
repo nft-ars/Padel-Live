@@ -3653,6 +3653,71 @@ button.hs-undo:active{transform:scale(.94)}
 .fr-list .fr-sec .np-p .linkbtn{align-self:flex-start;margin:0;width:auto;text-align:start;justify-content:flex-start}
 .nav-num{position:absolute;top:3px;left:calc(50% + 8px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#E5484D;color:#fff;font:800 11px/15px var(--body);text-align:center;border:2px solid var(--card);box-sizing:border-box}
 [dir=rtl] .nav-num{left:auto;right:calc(50% + 8px)}
+.sc-alert .sc-go{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;background:#fff;color:#A8471A;border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;margin-top:6px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.pk{position:fixed;inset:0;z-index:9999;overflow:hidden;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--body)}
+.pk-bg{position:absolute;inset:0;background:radial-gradient(55% 42% at 50% 44%,color-mix(in srgb,var(--tc) 55%,#fff),var(--tc) 28%,color-mix(in srgb,var(--tc) 28%,#000) 62%,#050402)}
+.pk-beam{position:absolute;left:50%;top:-20%;width:62%;height:140%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,250,225,.55),transparent);filter:blur(8px);opacity:0;animation:pkBeam .5s .45s ease-out forwards}
+.pk-beam.n{width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)}
+.pk-flash{position:absolute;inset:0;background:#fff;opacity:0;animation:pkFlash .45s .42s ease-out}
+.pk-half{position:absolute;left:50%;width:min(68vw,270px);height:118px;margin-left:calc(min(68vw,270px) / -2);background:linear-gradient(135deg,#4C8BFF,#2B6EE8 45%,#173F8F);border:3px solid #0B1220;display:flex;align-items:center;justify-content:center;z-index:2}
+.pk-half img{height:34px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.pk-half.t{top:calc(44% - 118px);clip-path:polygon(0 0,100% 0,100% 72%,80% 100%,60% 76%,40% 100%,20% 80%,0 100%);animation:pkTop .7s .35s cubic-bezier(.3,1.3,.5,1) both}
+.pk-half.b{top:44%;clip-path:polygon(0 22%,20% 0,40% 25%,60% 0,80% 22%,100% 0,100% 100%,0 100%);animation:pkBot .7s .35s cubic-bezier(.3,1.3,.5,1) both}
+.pk-half.t,.pk-half.b{animation-name:pkShake,pkTop}.pk-half.b{animation-name:pkShake,pkBot}
+.pk-half.t,.pk-half.b{animation-duration:.35s,.7s;animation-delay:0s,.35s;animation-timing-function:ease-in-out,cubic-bezier(.3,1.3,.5,1);animation-fill-mode:both,both}
+.pk-in{position:relative;z-index:3;width:min(92vw,380px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0}
+.pk-kick{font:800 12px var(--body);letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:.9;animation:pkUp .4s .85s both}
+.pk-title{margin:0;font:900 italic 44px/1 var(--disp,inherit);text-transform:uppercase;text-align:center;color:#fff;text-shadow:0 5px 0 color-mix(in srgb,var(--tc) 35%,#000),0 0 30px rgba(255,245,200,.8);animation:pkUp .45s .8s both}
+.pk-card{width:220px;height:300px;position:relative;filter:drop-shadow(0 0 40px rgba(255,245,190,.9)) drop-shadow(0 20px 30px rgba(0,0,0,.6));animation:pkCard .75s .5s cubic-bezier(.2,1.4,.4,1) both}
+.pk-ci{position:absolute;top:0;left:50%;width:314px;transform:translateX(-50%) scale(.7);transform-origin:top center}
+.pk-chips{display:flex;gap:8px;justify-content:center;animation:pkUp .4s 1s both}
+.pk-chips span{background:#05080F;border:2px solid var(--tc);border-radius:12px;padding:7px 10px;text-align:center;font:800 11px var(--body);letter-spacing:.06em;min-width:70px}
+.pk-chips small{display:block;font:800 10px var(--body);opacity:.8}.pk-chips b{display:block;font:900 italic 20px/1.1 var(--disp,inherit);color:var(--tc);text-transform:uppercase;white-space:nowrap}
+.pk-path{margin:0;font:700 13px var(--body);color:rgba(255,255,255,.85);animation:pkUp .4s 1.05s both}.pk-path em{font-style:normal;color:#27D17F}
+.pk-btns{display:flex;gap:10px;width:100%;padding:4px 14px 0;animation:pkUp .4s 1.15s both}
+.pk-share{flex:1;font:900 italic 22px var(--disp,inherit);text-transform:uppercase;color:#fff;background:#2B6EE8;border:3px solid #0B1220;border-radius:18px;padding:13px;box-shadow:0 7px 0 #173F8F,0 7px 0 3px #0B1220;cursor:pointer}
+.pk-share:active{transform:translateY(4px);box-shadow:0 3px 0 #173F8F,0 3px 0 3px #0B1220}
+.pk-ok{font:800 16px var(--body);color:#fff;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.4);border-radius:18px;padding:13px 20px;cursor:pointer}
+@keyframes pkShake{0%,100%{transform:none}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes pkTop{from{transform:none}to{transform:translate(-40px,calc(-44vh + 70px)) rotate(-14deg)}}
+@keyframes pkBot{from{transform:none}to{transform:translate(30px,calc(56vh - 40px)) rotate(10deg)}}
+@keyframes pkCard{from{opacity:0;transform:translateY(60px) scale(.3)}to{opacity:1;transform:none}}
+@keyframes pkUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pkBeam{to{opacity:1}}@keyframes pkFlash{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pk *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* v244 Approvals + club self-setup */
+.ap{display:flex;flex-direction:column;gap:10px}
+.ap-c,.ap-y{display:flex;flex-direction:column;gap:7px}
+.ap-c.hot{border-left:4px solid #FF8A2B}
+.ap-c.going{opacity:.45;pointer-events:none;transition:opacity .2s}
+.ap-h{display:flex;align-items:center;gap:8px;font:800 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.ap-h em{margin-inline-start:auto;font-style:normal;letter-spacing:0;text-transform:none;font-weight:600}
+.ap-ic{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:var(--line)}
+.ap-t{font:800 16px/1.25 var(--body);color:var(--ink)}
+.ap-s{font:600 13.5px/1.4 var(--body);color:var(--ink-2,var(--ink))}
+.ap-why{font:600 12.5px/1.4 var(--body);color:var(--ink-3)}
+.ap-sets{font:900 italic 18px var(--disp);letter-spacing:.04em;color:var(--ink)}
+.ap-cap summary{font:700 13px var(--body);color:#2B6EE8;cursor:pointer}
+.ap-cap p{white-space:pre-wrap;font:500 13px/1.45 var(--body);margin:6px 0 0;padding:10px;border-radius:12px;background:var(--line)}
+.ap-row{display:flex;gap:8px;margin-top:4px}
+.ap-ok{flex:1;min-height:46px;border:2.5px solid #0B1220;border-radius:14px;background:#2B6EE8;color:#fff;font:900 italic 17px var(--disp);text-transform:uppercase;box-shadow:0 4px 0 #173F8F,0 4px 0 2.5px #0B1220;transform:translateY(-2px);transition:transform .08s,box-shadow .08s}
+.ap-ok:active{transform:translateY(2px);box-shadow:0 0 0 #173F8F,0 0 0 2.5px #0B1220}
+html[dir=rtl] .ap-ok{font-style:normal}
+.ap-no{min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink-3);font:800 14px var(--body)}
+.ap-no.warn{color:#E5484D}
+.ap-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ap-st{border:2px solid var(--line);border-radius:14px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.ap-st b{font:900 italic 28px/1 var(--disp);color:var(--ink)}
+.ap-st small{font:700 11.5px var(--body);color:var(--ink-3)}
+.ap-st i{font-style:normal;font-weight:800}.ap-st i.up{color:#1FB866}.ap-st i.dn{color:#E5484D}
+.ap-top{margin-top:6px}
+.ap-done{font:800 12px var(--body);color:#1FB866}
+.ap-ft{text-align:center;font-size:12px;margin:4px 0 0}
+.adm-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#E5484D;color:#fff;font:800 12px var(--body);font-style:normal;margin-inline-start:8px;vertical-align:middle}
+.kp-sp{display:flex;flex-direction:column;gap:8px;padding:4px 0 10px}
+.kp-hr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.kp-hr label{display:flex;flex-direction:column;gap:4px;font:700 12px var(--body);color:var(--ink-3)}
+.kp-hr input{width:100%;min-height:42px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px var(--body);padding:0 6px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3909,7 +3974,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v240";
+const VERSION = "v244";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4672,7 +4737,7 @@ async function loadMatch(id){
 }
 function setsStr(sets){ return (sets || []).map(s => `${s[0]}-${s[1]}`).join("  "); }
 V.match = () => { const m = S.match; if (!m) return V.me();
-  const d = new Date(m.starts_at), me = m.players.find(p => p.me) || {}, ended = new Date(d.getTime() + m.minutes * 6e4) <= new Date(), started = ended && !!m.checked_in, full = m.players.length === 4;
+  const d = new Date(m.starts_at), me = m.players.find(p => p.me) || {}, ended = new Date(d.getTime() + m.minutes * 6e4) <= new Date(), started = ended && (!!m.checked_in || !!m.posted), full = m.players.length === 4;
   const nameOf = id => (m.players.find(p => p.id === id) || {}).name || "?";
   const share = m.split ? m.price / 4 : null;
   let res = "";
@@ -4854,9 +4919,9 @@ function celebrate(){
   else if (c.note && /^Tournament · /.test(c.note) && !up && !down && !(c.cat_after === c.cat_before && dA !== dB)){ const tn = c.note.replace(/^Tournament · /, "");
     kick = `🏆 ${tn}`; big = c.won ? `${t("winU")} +${Math.abs(d).toFixed(2)}` : `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(2)}`; sub = c.won ? t("rmWin") : t("rmLoss"); conf = !!c.won; }
   else if (c.note && !/^Tournament · /.test(c.note)){ kick = t("orgSet"); big = `${tierName(c.cat_after)} · ${c.cat_after}`; sub = c.note; conf = up; }
-  else if (up){ kick = t("rankUnlocked"); big = tierName(c.cat_after); sub = `${t("youReached")} ${t("catU")} ${c.cat_after}`; conf = true; }
+  else if (up){ return packOpen(c, "up", dB, dA); kick = t("rankUnlocked"); big = tierName(c.cat_after); sub = `${t("youReached")} ${t("catU")} ${c.cat_after}`; conf = true; }
   else if (down){ kick = t("backTo"); big = tierName(c.cat_after); sub = t("climbBack"); }
-  else if (c.cat_after === c.cat_before && dA > dB){ kick = t("divUp"); big = `${tierName(c.cat_after)} ${divName(dA)}`; sub = `${tierName(c.cat_before)} ${divName(dB)} → ${tierName(c.cat_after)} ${divName(dA)}`; conf = true; }
+  else if (c.cat_after === c.cat_before && dA > dB){ return packOpen(c, "div", dB, dA); kick = t("divUp"); big = `${tierName(c.cat_after)} ${divName(dA)}`; sub = `${tierName(c.cat_before)} ${divName(dB)} → ${tierName(c.cat_after)} ${divName(dA)}`; conf = true; }
   else if (c.won){ kick = t("winU"); big = `+${Math.abs(d).toFixed(2)}`; sub = t("levelUp"); conf = true; }
   else { kick = t("matchDone"); big = `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(2)}`; sub = t("nextTime"); }
   const el = document.createElement("div"); el.id = "celeb"; el.className = "celeb" + (conf ? " party" : "") + (reveal ? " reveal" : "") + (c.shield === "on" ? " shieldc" : "");
@@ -5225,7 +5290,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
     tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|matches|level|rewards|home|events|admin|manager|help)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+const nLink = n => n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|matches|level|rewards|home|events|admin|manager|help)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -5793,6 +5858,7 @@ let tt; function toast(msg){ const el = document.getElementById("toast"); el.tex
 const errMsg = e => { const m = (e && (e.message || e.error_description)) || String(e);
   if (/^Check the set scores: a set ends/.test(m)) return t("errSets");
   if (/^You already have a level/.test(m)) return t("errOnce");
+  if (/^Enter the score at the club/.test(m)) return kL("📍 Enter the score at the club: allow location so we can check you're there (once). It works from 30 minutes before the match until 3 hours after it ends.", "📍 سجّل النتيجة وإنت بالنادي: اسمح بالموقع لنتأكد إنك هنيك (مرة وحدة). بتشتغل من قبل الماتش بنص ساعة لبعد ما يخلص بـ3 ساعات.");
   return m; };
 
 app.addEventListener("click", async e => {
@@ -7230,19 +7296,19 @@ function admClubs(d){ return d.clubs.map(c => `<div class="card adm-c"><div clas
    <div class="adm-st">${[[c.courts, "courts"], [c.staff, "staff"], [c.bookings_7d, "bookings / wk"], [c.bookings_30d, "bookings / 30d"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>
    <div class="adm-st">${[[c.members, "members"], [c.tours, "tournaments"], [c.owed, "unpaid no-shows"], [esc(c.city || "–"), "city"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div></div>`).join("") || `<div class="card note">No clubs yet.</div>`; }
 V.admin = () => { if (!S.profile || !S.profile.is_admin) return V.me();
-  const d = S.adm, tab = S.admTab || "over", tabs = [["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["points", "Points"], ["ops", "📋 Today"], ["ag", "⚡ Agents"], ["fp", "🛡️ Fair play"], ["mo", "💰 Money"], ["su", "🆘 Support"], ["sp", "🤝 Sponsors"], ["push", "🔔 Notify"], ["health", "🩺 Health"], ["clubs", "Clubs"]];
+  const d = S.adm, tab = S.admTab || "ap", apn = apCount(), tabs = [["ap", "✅ Approvals" + (apn ? ` · ${apn}` : "")], ["over", "Overview"], ["players", "Players"], ["tours", "Tournaments"], ["eng", "Engagement"], ["points", "Points"], ["ops", "📋 Today"], ["ag", "⚡ Agents"], ["fp", "🛡️ Fair play"], ["mo", "💰 Money"], ["su", "🆘 Support"], ["sp", "🤝 Sponsors"], ["push", "🔔 Notify"], ["health", "🩺 Health"], ["clubs", "Clubs"]];
   const head = backBar("Admin", "me", `<button class="ib" data-admre aria-label="Refresh">${IC.refresh || "↻"}</button>`);
   const nav2 = `<div class="adm-tabs">${tabs.map(([k, l]) => `<button data-admtab="${k}" aria-pressed="${tab === k}">${l}</button>`).join("")}</div>`;
   let body;
   if (!d) body = S.admErr ? `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Couldn't load the dashboard</b><span class="note">${esc(S.admErr)}</span><span class="note">If it says a function is missing, run Step 70 on the SQL page.</span><button class="cta blue" data-admre>Try again</button></div>` : `<div class="card note">…</div>`;
-  else body = tab === "players" ? acctCard() + admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? (S.clRep && Array.isArray(S.clMo) && S.clMo.find(x => x.id === S.clRep) ? clReport(S.clMo.find(x => x.id === S.clRep)) : clMonth() + admClubs(d)) : tab === "points" ? admPoints() : tab === "push" ? pnCard() + admPush() : tab === "health" ? admHealth() : tab === "ops" ? cosCard() + admOps() : tab === "ag" ? admFlow() : tab === "fp" ? admFair() : tab === "mo" ? admMoney() : tab === "su" ? admSupport() : tab === "sp" ? admSponsors() : admOver(d);
+  else body = tab === "players" ? acctCard() + admPlayers() : tab === "tours" ? admTours(d) : tab === "eng" ? admEng(d) : tab === "clubs" ? (S.clRep && Array.isArray(S.clMo) && S.clMo.find(x => x.id === S.clRep) ? clReport(S.clMo.find(x => x.id === S.clRep)) : clMonth() + admClubs(d)) : tab === "points" ? admPoints() : tab === "push" ? pnCard() + admPush() : tab === "health" ? admHealth() : tab === "ops" ? cosCard() + admOps() : tab === "ap" ? apView() : tab === "ag" ? admFlow() : tab === "fp" ? admFair() : tab === "mo" ? admMoney() : tab === "su" ? admSupport() : tab === "sp" ? admSponsors() : admOver(d);
   return `<main class="adm">${head}${nav2}${d ? `<p class="note adm-upd">Updated ${new Intl.DateTimeFormat("en-GB", {hour: "numeric", minute: "2-digit"}).format(new Date())} · only you see this</p>` : ""}${body}</main>${nav("me")}`; };
 V.me = () => { if (!S.user) return V.auth();
  const p = S.profile || {}, tab = S.meTab || "card", todo = pendingScores().length;
  const head = `${kHead(t("khPro"), p.full_name || "", myLevel() != null ? tierName((S.card && S.card.category) || lvCat(myLevel())).toUpperCase() + (S.card ? " " + subTier(S.card) : "") + " · " + lvl2(myLevel()) : "")}
   <div class="seg popA">${[["card", "meCard"], ["games", "meGames"], ["set", "meSet"]].map(([k, l]) => `<button data-metab="${k}" aria-pressed="${tab === k}">${k === "set" ? "⚙️ " : ""}${t(l)}${k === "games" && todo ? `<i class="dot"></i>` : ""}</button>`).join("")}</div>`;
  let body = "";
-  if (tab === "card") body = `${pfTop()}${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard</span><b>→</b></button>` : ""}${ptMeCard()}${walletCard()}${playerCard(S.card && S.card.level_set ? Object.assign({}, S.card, {ppHolo: !!ppLooks().holo}) : S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}`;
+  if (tab === "card") body = `${pfTop()}${p.is_admin ? `<button class="cta wide adm-entry" data-go="admin"><span>Admin dashboard${apCount() ? `<i class="adm-n">${S.apN}</i>` : ""}</span><b>→</b></button>` : ""}${ptMeCard()}${walletCard()}${playerCard(S.card && S.card.level_set ? Object.assign({}, S.card, {ppHolo: !!ppLooks().holo}) : S.card)}${lvBox(S.lvInfo, true)}${relLine()}${meBoardCard()}${seasonCard()}`;
  else if (tab === "games"){ const up = upcoming(), past = S.mine.filter(b => !up.includes(b));
    body = `${todo ? `<h2>⚑ ${t("meToDo")}</h2><div class="glist">${pendingScores().map(gameRow).join("")}</div>` : ""}
     ${schedSec()}
@@ -9585,6 +9651,7 @@ async function wbRun(){ if (WB.done || !S.user) return; WB.done = true; S.wbOpen
       else if (WB.fp){ wbOpen2(); shown = true; } } } catch (e) {}
   if (!shown) wbAfter(); }
 setInterval(() => { if (WB.done || !S.user || S.view !== "home" || S.sheet || document.hidden || !ls.get("pl-tips")) return;
+  if (document.getElementById("celeb") || (S.card && S.card.celebrate)){ S.wbAt = 0; return; }   /* v242: the level card goes first, stories wait until it is closed */
   if (!S.wbAt) S.wbAt = Date.now(); else if (Date.now() - S.wbAt > 1800) wbRun(); }, 600);
 /* ---------- Speed: instant page skeleton, wider prefetch, press feedback, "new version" pill ---------- */
 Object.assign(W.en, {upNew: "New version ready", upTap: "Update"}); Object.assign(W.ar, {upNew: "في نسخة جديدة", upTap: "حدّث"});
@@ -9858,19 +9925,19 @@ function kpTodo(){ const w = (S.mWPend || []).length, n = (S.nsList || []).lengt
 document.addEventListener("click", e => { const b = e.target.closest("[data-kpgo]"); if (!b) return; let el = null; b.dataset.kpgo.split(",").some(s => { try { el = document.querySelector(s); } catch (x) {} return el; });
   if (!el && /wallet|محفظة/.test(b.textContent)) el = [...document.querySelectorAll(".mgr-wrap .card h2")].find(h => /💳/.test(h.textContent)); if (el) (el.closest(".card") || el).scrollIntoView({behavior: "smooth", block: "start"}); });
 /* Set up your club: checklist for owners until it's done */
-const KP_SETUP = [["prices","Court prices","أسعار الملاعب","set",0],["page","Club page (photo, area, about)","صفحة النادي (صورة، منطقة، نبذة)","set",3],["rules","Cancel rule","قانون الإلغاء","set",1],
+const KP_SETUP = [["prices","Court prices","أسعار الملاعب","set",0],["geo","Map location (checks scores at the club)","موقع النادي (للتأكد من النتائج)","geo",-1],["hours","Opening hours","أوقات الدوام","hours",-1],["page","Club page (photo, area, about)","صفحة النادي (صورة، منطقة، نبذة)","set",3],["rules","Cancel rule","قانون الإلغاء","set",1],
   ["desk","Desk items (drinks, balls, rentals)","أغراض الكاونتر (مشروبات، طابات، أجار)","set",4],["packs","Packs or memberships","باقات أو اشتراكات","packs",-1],["team","Your team (give receptionists Desk)","فريقك (الموظفين = كاونتر)","team",-1]];
 function kpSetup(){ if (!kpOwner()) return ""; const id = S.mClub, C = S.kpSetupC || (S.kpSetupC = {});
-  if (C[id] === undefined){ C[id] = null; sb.rpc("club_setup", {p_club: id}).then(r => { C[id] = r.error ? false : r.data; if (S.view === "manager") softRender(); }).catch(() => { C[id] = false; }); return ""; }
-  const D = C[id]; if (!D) return ""; let hide = false; try { hide = localStorage.getItem("pl-kpsetup-" + id) === "1"; } catch (e) {}
+  if (C[id] === undefined){ C[id] = null; sb.rpc("club_setup2", {p_club: id}).then(r => { C[id] = r.error ? false : r.data; if (S.view === "manager") softRender(); }).catch(() => { C[id] = false; }); return ""; }
+  const D = C[id]; if (!D) return ""; let hide = false; try { hide = localStorage.getItem("pl-kpsetup2-" + id) === "1"; } catch (e) {}
   const done = KP_SETUP.filter(x => D[x[0]]).length; if (hide || done === KP_SETUP.length) return "";
   return `<div class="card kp-setup"><div class="between"><h2 style="font-size:17px">${kL("Set up your club","جهّز ناديك")}</h2><span class="kp-pill b">${done}/${KP_SETUP.length}</span></div>
    <div class="kp-bar"><i style="width:${Math.round(done / KP_SETUP.length * 100)}%;background:#2B6EE8"></i></div>
-   ${KP_SETUP.map(([k, e, a, tab, j]) => `<button class="kp-step${D[k] ? " ok" : ""}" data-kpsetup="${tab}|${j}"><span class="kp-ck">${D[k] ? "✓" : ""}</span>${kL(e, a)}<span class="sp"></span>${D[k] ? "" : "→"}</button>`).join("")}
+   ${KP_SETUP.map(([k, e, a, tab, j]) => `<button class="kp-step${D[k] ? " ok" : ""}" data-kpsetup="${tab}|${j}"><span class="kp-ck">${D[k] ? "✓" : ""}</span>${kL(e, a)}<span class="sp"></span>${D[k] ? "" : "→"}</button>${kpSetPanel(k, D)}`).join("")}
    <button class="linkbtn" data-kpsetuphide style="align-self:flex-end;font-size:12px">${kL("Hide this","خبّي")}</button></div>`; }
 document.addEventListener("click", async e => { const b = e.target.closest("[data-kpsetup],[data-kpsetuphide]"); if (!b) return; e.preventDefault(); e.stopPropagation();
-  if (b.dataset.kpsetuphide != null){ try { localStorage.setItem("pl-kpsetup-" + S.mClub, "1"); } catch (x) {} render(); return; }
-  const [tab, j] = b.dataset.kpsetup.split("|"); (S.kpSetupC || {})[S.mClub] = undefined;
+  if (b.dataset.kpsetuphide != null){ try { localStorage.setItem("pl-kpsetup2-" + S.mClub, "1"); } catch (x) {} render(); return; }
+  const [tab, j] = b.dataset.kpsetup.split("|"); if (tab === "geo" || tab === "hours"){ S.kpSetOpen = S.kpSetOpen === tab ? null : tab; render(); return; } (S.kpSetupC || {})[S.mClub] = undefined;
   if (tab === "packs" || tab === "team" || tab === "set"){ if (["set","team"].includes(tab)) S.mSubC = tab; else S.mSubP = tab; S.mTab = tab; await loadMgrTab(); render(); window.scrollTo(0, 0);
     if (tab === "set" && +j >= 0) setTimeout(() => { const x = document.querySelector(`[data-kpjump="${j}"]`); if (x) x.click(); }, 150); } }, true);
 
@@ -10063,6 +10130,79 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
   toast(kL("Request cancelled", "انلغى الطلب")); }, true);
 /* v240: number on the Players tab while friend requests wait */
 function kpNavBadge(){ const n = (S.frIn || []).length; if (n) return `<span class="nav-num" aria-label="${n} ${kL("friend requests", "طلبات صداقة")}">${n > 9 ? "9+" : n}</span>`; return S.comUnread ? `<span class="nav-dot"></span>` : ""; }
+/* ---------- v243: rank-up "pack opening" card (rank up or division up) ---------- */
+function packOpen(c, kind, dB, dA){
+  const cat = c.cat_after || (S.card && S.card.category) || "D", [, col] = TIER[cat] || TIER.D;
+  const tn = tierName(cat), fromT = `${tierName(c.cat_before || cat)} ${divName(dB)}`.trim(), toT = `${tn} ${divName(dA)}`.trim();
+  const d = c.after != null && c.before != null ? +c.after - +c.before : 0;
+  const title = kind === "up" ? kL(`${tn} unlocked`, `انفتح ${tn}`) : toT;
+  const kick = kind === "up" ? t("rankUnlocked") : t("divUp");
+  const card = S.card ? playerCard(Object.assign({}, S.card, {placement: 0, level: c.after != null ? c.after : S.card.level, category: cat})).replace(/\s*<div class="pc-prog[\s\S]*$/, "") : emblem(col, 170);
+  const el = document.createElement("div"); el.id = "celeb"; el.className = "pk"; el.style.setProperty("--tc", col);
+  el.innerHTML = `<div class="pk-bg"></div><div class="pk-beam"></div><div class="pk-beam n"></div><div class="pk-flash"></div>
+    <div class="pk-half t"><img src="playpal-word.png" alt="PlayPal"></div><div class="pk-half b"></div>
+    <div class="pk-in"><span class="pk-kick">${esc(kick)}</span><h1 class="pk-title">${esc(title)}</h1>
+      <div class="pk-card"><div class="pk-ci">${card}</div></div>
+      <div class="pk-chips"><span><small>${kL("RANK", "الرتبة")}</small><b>${esc(toT)}</b></span><span><small>${t("lvlU")}</small><b dir="ltr">${(+(c.after != null ? c.after : 0)).toFixed(2)}</b></span><span><small>${t("catU")}</small><b>${esc(cat)}</b></span></div>
+      <p class="pk-path" dir="ltr">${esc(fromT)} → <b>${esc(toT)}</b>${d ? ` <em>${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(2)}</em>` : ""}</p>
+      <div class="pk-btns"><button class="pk-share" data-celebshare>${t("shareCard")}</button><button class="pk-ok" data-celebok>${t("okBtn2")}</button></div></div>`;
+  document.body.appendChild(el);
+  try { navigator.vibrate && navigator.vibrate([40, 60, 40, 60, 140]); } catch (e) {}
+}
+/* ---------- v244: Admin → ✅ Approvals (Step 137): everything only Talal decides, one tap each ---------- */
+function apLoad(){ sb.rpc("approvals").then(r => { S.apData = r.error ? {err: errMsg(r.error)} : r.data; if (!r.error) S.apN = (r.data.items || []).length; if (S.view === "admin" || S.view === "me") softRender(); })
+  .catch(e => { S.apData = {err: String(e && e.message || e)}; softRender(); }); }
+function apCount(){ if (!(S.profile && S.profile.is_admin)) return 0; if (S.apN === undefined){ S.apN = null; sb.rpc("approvals_count").then(r => { S.apN = r.error ? 0 : +r.data || 0; if (S.view === "me" || S.view === "admin") softRender(); }).catch(() => { S.apN = 0; }); } return S.apN || 0; }
+const apAgo = d => { if (!d) return ""; const m = Math.max(0, Math.round((Date.now() - new Date(d)) / 6e4)); return m < 60 ? `${m || 1} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`; };
+const apSets = s => Array.isArray(s) ? s.map(x => Array.isArray(x) ? x.join("–") : "").join("  ") : "";
+function apView(){ if (S.apData === undefined){ S.apData = null; apLoad(); }
+  const A = S.apData; if (!A) return `<div class="card note">…</div>`;
+  if (A.err) return `<div class="card ag-miss"><b>✅ Approvals isn't set up yet</b><span class="note">Run <b>Step 137</b> on the SQL page, then tap ↻.</span><span class="note">${esc(A.err)}</span></div>`;
+  const L = A.items || [], Y = (A.yday || {}), N = Y.now || {}, P = Y.prev || {};
+  const pc = (a, b) => b ? Math.round(100 * ((+a || 0) - b) / b) : null;
+  const st = (k, lab, m) => { const p = pc(N[k], +P[k]); return `<div class="ap-st"><b dir="ltr">${N[k] == null ? "–" : m ? money(+N[k]) : N[k]}</b><small>${lab}${p != null ? ` <i class="${p >= 0 ? "up" : "dn"}" dir="ltr">${p >= 0 ? "+" : ""}${p}%</i>` : ""}</small></div>`; };
+  const card = (x, i) => `<div class="card ap-c${x.k === "fp" || x.k === "fpd" ? " hot" : ""}"><div class="ap-h"><span class="ap-ic">${esc(x.ic || "•")}</span>${esc(x.ag || "")}<em>${esc(apAgo(x.at))}</em></div>
+    <b class="ap-t">${esc(x.t || "")}</b>${x.s ? `<span class="ap-s">${esc(x.s)}</span>` : ""}${x.sets ? `<span class="ap-sets" dir="ltr">${esc(apSets(x.sets))}</span>` : ""}
+    ${x.why ? `<span class="ap-why">${esc(x.why)}</span>` : ""}${x.copy ? `<details class="ap-cap"><summary>See the caption</summary><p dir="auto">${esc(x.copy)}</p></details>` : ""}
+    <div class="ap-row">${(x.acts || []).map(a => `<button class="${a.main ? "ap-ok" : "ap-no"}${a.warn ? " warn" : ""}" data-apact="${i}|${esc(a.a)}">${esc(a.l)}</button>`).join("")}</div></div>`;
+  return `<div class="ap">
+   <div class="card ap-y"><div class="ap-h"><span class="ap-ic">☀️</span>Yesterday<em>every day 9:00 in your notifications</em></div>
+    <div class="ap-g">${st("matches", "Matches")}${st("signups", "New players")}${st("active", "Active players")}${st("money", "Money in", 1)}</div></div>
+   <div class="between ap-top"><h2 style="margin:0">${L.length ? `${L.length} waiting for you` : "Nothing waiting"}</h2>${+A.done ? `<span class="ap-done">✓ ${A.done} done today</span>` : ""}</div>
+   ${L.length ? L.map(card).join("") : `<div class="ag-zero"><span>✅</span><b>All clear</b><small>Your agents handled everything. New things show up here, and in the 9:00 message.</small></div>`}
+   <p class="note ap-ft">Agents never post, charge, ban or contact sponsors by themselves. They ask here.</p></div>`; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-apact]"); if (!el) return; e.preventDefault(); e.stopPropagation();
+  const [i, a] = el.dataset.apact.split("|"), x = ((S.apData || {}).items || [])[+i]; if (!x) return;
+  if (a === "open"){ if (x.slug){ location.href = "t.html?" + encodeURIComponent(x.slug); return; } S.admTab = x.tab || "ops"; render(); scrollTo(0, 0); return; }
+  const act = (x.acts || []).find(y => y.a === a) || {};
+  if (act.warn && !confirm(`${act.l}: ${x.t}?`)) return;
+  if (x.copy && a === "yes"){ try { await navigator.clipboard.writeText(x.copy); } catch (er) {} }
+  el.disabled = true; el.closest(".ap-c") && el.closest(".ap-c").classList.add("going");
+  const r = await sb.rpc("approval_act", {p_kind: x.k, p_ref: String(x.ref), p_act: a});
+  if (r.error){ el.disabled = false; el.closest(".ap-c") && el.closest(".ap-c").classList.remove("going"); toast(errMsg(r.error)); return; }
+  S.apData = r.data; S.apN = (r.data.items || []).length;
+  toast(a === "hide" ? "Hidden until tomorrow" : x.copy && a === "yes" ? "Approved ✓ Caption copied" : a === "no" && x.k === "post" ? "Skipped" : "Done ✓"); render(); }, true);
+document.addEventListener("click", e => { if (e.target.closest("[data-apgo]")){ S.admTab = "ap"; S.apData = undefined; }
+  if (e.target.closest("[data-admre]")){ S.apData = undefined; S.apN = undefined; } }, true);
+
+/* ---------- v244: club owners set their own map location and opening hours (Step 137) ---------- */
+function kpSetPanel(k, D){ if (S.kpSetOpen !== k) return "";
+  if (k === "geo") return `<div class="kp-sp"><span class="note">${kL("Stand at the club, near the courts, then tap the button. Scores of posted matches are checked against this place.","وقاف بالنادي جنب الملاعب واكبس الزر. نتائج الماتشات المنشورة بتنفحص على هالمكان.")}</span>
+    <button class="cta blue wide" data-kpgeo>📍 ${D.geo ? kL("Update to where I am now","حدّث لمكاني هلق") : kL("Save my location here","احفظ موقعي هون")}</button></div>`;
+  if (k === "hours") return `<div class="kp-sp"><div class="kp-hr"><label>${kL("Opens","بيفتح")}<input type="time" id="kp-ho" value="${esc(D.opens || "14:00")}"></label><label>${kL("Closes","بيسكر")}<input type="time" id="kp-hc" value="${esc(D.closes || "01:00")}"></label><label>${kL("Evening price from","سعر المسا من")}<input type="time" id="kp-hp" value="${esc(D.peak || "19:00")}"></label></div>
+    <button class="cta blue wide" data-kphours>${kL("Save hours","احفظ الأوقات")}</button></div>`;
+  return ""; }
+document.addEventListener("click", async e => { const b = e.target.closest("[data-kpgeo],[data-kphours]"); if (!b) return; e.preventDefault(); e.stopPropagation(); const id = S.mClub;
+  const done = msg => { toast(msg); (S.kpSetupC || {})[id] = undefined; S.kpSetOpen = null; render(); };
+  if (b.dataset.kphours != null){ const v = s => (document.getElementById(s) || {}).value || null; b.disabled = true;
+    const r = await sb.rpc("staff_set_hours", {p_club: id, p_opens: v("kp-ho"), p_closes: v("kp-hc"), p_peak: v("kp-hp")}); b.disabled = false;
+    if (r.error){ toast(errMsg(r.error)); return; } done(kL("Hours saved ✓","انحفظت الأوقات ✓")); return; }
+  if (!navigator.geolocation){ toast(kL("This phone can't share location.","هالموبايل ما بيعطي موقع.")); return; }
+  b.disabled = true; b.textContent = kL("Finding you…","عم دوّر عليك…");
+  navigator.geolocation.getCurrentPosition(async p => { const r = await sb.rpc("staff_club_geo", {p_club: id, p_lat: p.coords.latitude, p_lng: p.coords.longitude, p_acc: p.coords.accuracy});
+      b.disabled = false; if (r.error){ toast(errMsg(r.error)); render(); return; } done(kL(`Location saved ✓ (±${Math.round(p.coords.accuracy)} m)`, `انحفظ الموقع ✓ (±${Math.round(p.coords.accuracy)} م)`)); },
+    () => { b.disabled = false; toast(kL("Allow location for PlayPal, then try again.","اسمح بالموقع لـPlayPal وجرّب مرة تانية.")); render(); },
+    {enableHighAccuracy: true, timeout: 20000, maximumAge: 0}); }, true);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
@@ -10282,13 +10422,13 @@ app.addEventListener("click", async e => {
 
 /* ---------- fake-match protection: location check, report, penalty ---------- */
 Object.assign(W.en, {geoOk:"📍 You're at the club · this match gives XP", geoFar:"📍 You're not at the club, so this match won't give XP. The score still counts for your level.", geoLate:"📍 Too long after the match to give XP. The score still counts for your level.",
-  geoNo:"📍 Allow location to get XP for this match. The score still counts for your level.", geoNote:"📍 Enter or confirm the score at the club to get Pass XP. We check your location once.",
+  geoNo:"📍 Allow location to get XP for this match. The score still counts for your level.", geoNote:"📍 Enter the score at the club (from 30 min before the match until 3 h after it). We check your location once.",
   pmXp1h:"Post at least 30 minutes before the start to earn Pass XP.", pmSoon:"⏳ Starts in under 30 minutes: this match won't give Pass XP.",
   repB:"🚩 Report: this match didn't happen", repPh:"What happened? (optional)", repSend:"Send report", repDone:"Thanks. We'll check this match.", repCancel:"Cancel",
   ppRule:"Fake matches: you lose all your season XP and Pass rewards.", ppBanned:"Your PlayPal Pass is locked this season because of fake matches.", nPassBan:"Your PlayPal Pass is locked for {s} because of fake matches.",
   nPtsRemoved:"{p} XP was removed: the activity couldn't be confirmed as real."});
 Object.assign(W.ar, {geoOk:"📍 إنت بالنادي · هالمباراة بتعطي XP", geoFar:"📍 إنت مو بالنادي، فهالمباراة ما رح تعطي XP. النتيجة بتنحسب لمستواك.", geoLate:"📍 صار وقت طويل بعد المباراة لتعطي XP. النتيجة بتنحسب لمستواك.",
-  geoNo:"📍 اسمح بالموقع لتاخد XP عهالمباراة. النتيجة بتنحسب لمستواك.", geoNote:"📍 سجّل أو أكّد النتيجة وإنت بالنادي لتاخد XP. منشيك على موقعك مرة وحدة.",
+  geoNo:"📍 اسمح بالموقع لتاخد XP عهالمباراة. النتيجة بتنحسب لمستواك.", geoNote:"📍 سجّل النتيجة وإنت بالنادي (من قبل الماتش بنص ساعة لبعد ما يخلص بـ3 ساعات). منشيك على موقعك مرة وحدة.",
   pmXp1h:"انشر قبل نص ساعة عالأقل من البداية لتاخد XP بالباس.", pmSoon:"⏳ باقي أقل من نص ساعة: هالمباراة ما رح تعطي XP.",
   repB:"🚩 بلّغ: هالمباراة ما صارت", repPh:"شو صار؟ (اختياري)", repSend:"ابعت البلاغ", repDone:"شكراً. رح نتأكد من هالمباراة.", repCancel:"إلغاء",
   ppRule:"المباريات المزيفة: بتخسر كل XP الموسم ومكافآت الباس.", ppBanned:"باس PlayPal تبعك مسكّر هالموسم بسبب مباريات مزيفة.", nPassBan:"باس PlayPal تبعك مسكّر بـ{s} بسبب مباريات مزيفة.",
