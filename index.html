@@ -3718,6 +3718,41 @@ html[dir=rtl] .ap-ok{font-style:normal}
 .kp-hr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .kp-hr label{display:flex;flex-direction:column;gap:4px;font:700 12px var(--body);color:var(--ink-3)}
 .kp-hr input{width:100%;min-height:42px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px var(--body);padding:0 6px}
+/* v245 PlayPal ball */
+#pb{display:none}#pb.on{display:block}
+#pb .pb-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:46}
+#pb .pb-dock{position:fixed;width:96px;height:64px;pointer-events:none;z-index:44}
+#pb .pb-dock svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pb .pb-beam{position:absolute;left:50%;bottom:30px;width:46px;height:150px;transform:translateX(-50%);background:linear-gradient(to top,rgba(77,139,255,.55),rgba(77,139,255,0));clip-path:polygon(30% 100%,70% 100%,100% 0,0 0);opacity:0;transition:opacity .4s;filter:blur(1px)}
+#pb.away .pb-beam{opacity:1;animation:pbBeam 1.2s ease-in-out infinite}
+@keyframes pbBeam{50%{opacity:.55}}
+#pb .pb-led{animation:pbLed 1.4s linear infinite}
+@keyframes pbLed{0%,100%{fill:#2B6EE8;opacity:.35}12%{fill:#BFE0FF;opacity:1}30%{fill:#5D97FF;opacity:.7}}
+#pb .pb-wave{position:absolute;left:50%;top:22px;width:80px;height:22px;margin-left:-40px;border-radius:50%;border:3px solid #7FB3FF;opacity:0}
+#pb .pb-wave.go{animation:pbWave .6s ease-out}
+@keyframes pbWave{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.7)}}
+#pb .pb-sh{position:fixed;left:0;top:0;width:40px;height:10px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(2.5px);pointer-events:none;opacity:0;z-index:45}
+#pb .pb-ball{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;padding:0;border:0;background:none;cursor:grab;touch-action:none;will-change:transform;z-index:47;-webkit-user-select:none;user-select:none}
+#pb .pb-ball:focus-visible{outline:3px solid #7FB3FF;outline-offset:4px;border-radius:50%}
+#pb .pb-in{position:absolute;inset:0;display:block}
+#pb:not(.away) .pb-in{animation:pbBob 3.2s ease-in-out infinite}
+@keyframes pbBob{50%{transform:translateY(-1.5px)}}
+#pb .pb-sq{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 30%,#FBFFD0 0,#EAF84A 20%,#D2E61C 48%,#A9BD10 75%,#6E7E06 100%);box-shadow:0 0 0 1px rgba(60,70,0,.55),0 0 3px 1px rgba(225,245,70,.35)}
+#pb .pb-spin{position:absolute;inset:0;width:100%;height:100%}
+#pb .pb-lite{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 66%,transparent 38%,rgba(20,24,0,.5) 100%),radial-gradient(ellipse 30% 20% at 34% 26%,rgba(255,255,255,.85),rgba(255,255,255,0) 100%),radial-gradient(circle at 80% 85%,rgba(120,170,255,.45),transparent 40%)}
+#pb .pb-badge{position:absolute;right:-8px;top:-8px;min-width:20px;height:20px;border-radius:10px;background:linear-gradient(#FF6B6F,#D9363B);border:2px solid #0B1220;color:#fff;font:800 11px var(--body);display:none;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 2px 0 #7A1316}
+#pb.away .pb-badge{display:none!important}
+#pb .pb-hint{position:fixed;z-index:48;background:#fff;color:#0B1220;border-radius:12px;padding:7px 11px;font:800 13px var(--body);box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .4s}
+#pb .pb-hint.on{opacity:1}
+#pb .pb-menu{position:fixed;inset:0;background:rgba(4,8,16,.66);display:none;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:10px;padding:0 max(18px,calc(50vw - 202px)) 150px;z-index:49}
+#pb .pb-menu.on{display:flex}
+#pb .pb-mi{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer;animation:pbUp .25s both;min-height:50px}
+#pb .pb-mi span{font:800 14px var(--body);color:#fff;background:#121B2C;border:2px solid #2A3A55;border-radius:12px;padding:8px 12px}
+#pb .pb-mi i{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-style:normal;border:3px solid #0B1220;box-shadow:0 4px 0 #0B1220}
+#pb .pb-mi i svg{width:24px;height:24px}
+@keyframes pbUp{from{opacity:0;transform:translateY(14px)}}
+body.pb-on main{padding-bottom:180px}
+@media (prefers-reduced-motion:reduce){#pb *{animation:none!important}}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -3974,7 +4009,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v244";
+const VERSION = "v245";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -10203,6 +10238,145 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
       b.disabled = false; if (r.error){ toast(errMsg(r.error)); render(); return; } done(kL(`Location saved ✓ (±${Math.round(p.coords.accuracy)} m)`, `انحفظ الموقع ✓ (±${Math.round(p.coords.accuracy)} م)`)); },
     () => { b.disabled = false; toast(kL("Allow location for PlayPal, then try again.","اسمح بالموقع لـPlayPal وجرّب مرة تانية.")); render(); },
     {enableHighAccuracy: true, timeout: 20000, maximumAge: 0}); }, true);
+/* ---------- v245: PlayPal ball (floating button on Home): throw it, it bounces on fire and flies back to its blue pad; tap = quick menu ---------- */
+(function(){
+  const R = 21, RM = matchMedia("(prefers-reduced-motion: reduce)");
+  const SEAMS = `<path d="M5,2 C25,15 26,49 5,62" fill="none" stroke="#5E6C04" stroke-width="4.5" opacity=".35" transform="translate(1.2,1.2)"/><path d="M59,2 C39,15 38,49 59,62" fill="none" stroke="#5E6C04" stroke-width="4.5" opacity=".35" transform="translate(1.2,1.2)"/><path d="M5,2 C25,15 26,49 5,62" fill="none" stroke="#F7FAF0" stroke-width="3.6"/><path d="M59,2 C39,15 38,49 59,62" fill="none" stroke="#F7FAF0" stroke-width="3.6"/>`;
+  const FELT = `<defs><filter id="pb-felt"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 .7 0 0 0 .5 -.12"/></filter></defs><rect width="64" height="64" filter="url(#pb-felt)" opacity=".55"/>`;
+  let leds = ""; for (let i = 0; i < 16; i++){ const a = i * Math.PI / 8; leds += `<circle class="pb-led" cx="${(48 + 40 * Math.cos(a)).toFixed(1)}" cy="${(30 + 12 * Math.sin(a)).toFixed(1)}" r="2" style="animation-delay:${(i * .0875).toFixed(3)}s"/>`; }
+  const PAD = `<svg viewBox="0 0 96 64"><defs><radialGradient id="pb-dg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4D8BFF" stop-opacity=".9"/><stop offset=".6" stop-color="#1E4FB8" stop-opacity=".5"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/></radialGradient>
+    <linearGradient id="pb-side" x1="0" x2="1"><stop offset="0" stop-color="#0E2A63"/><stop offset=".45" stop-color="#2B6EE8"/><stop offset=".55" stop-color="#6FA2FF"/><stop offset="1" stop-color="#0E2A63"/></linearGradient>
+    <radialGradient id="pb-top" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1B3A80"/><stop offset=".7" stop-color="#0F1E40"/><stop offset="1" stop-color="#0B1220"/></radialGradient></defs>
+    <ellipse cx="48" cy="44" rx="50" ry="16" fill="url(#pb-dg)"/><path d="M4,30 v9 a44,13 0 0 0 88,0 v-9" fill="url(#pb-side)" stroke="#0B1220" stroke-width="2"/>
+    <path d="M4,36 a44,13 0 0 0 88,0" fill="none" stroke="#9CC2FF" stroke-width="1" opacity=".6"/><ellipse cx="48" cy="30" rx="44" ry="13" fill="url(#pb-top)" stroke="#0B1220" stroke-width="2"/>
+    <ellipse cx="48" cy="30" rx="44" ry="13" fill="none" stroke="#2B6EE8" stroke-width="1.5"/>${leds}
+    <ellipse cx="48" cy="30" rx="26" ry="7.5" fill="none" stroke="#4D8BFF" stroke-width="1.6" opacity=".9"/><ellipse cx="48" cy="30" rx="14" ry="4" fill="#4D8BFF" opacity=".35"/>
+    <text x="48" y="33" text-anchor="middle" font-family="var(--disp),sans-serif" font-style="italic" font-weight="900" font-size="9" fill="#9CC2FF" opacity=".8">PLAYPAL</text></svg>`;
+  let root, ball, spin, sh, dockw, beam, wave, menu, badge, fx, cx, hint;
+  let L = 0, RT = 0, FLOOR = 0, dock = {x: 0, y: 0}, DPR = 1, shown = false;
+  let x = 0, y = 0, vx = 0, vy = 0, ang = 0, mode = "dock", drag = null, rest = 0, sqz = 0, sqAng = 0, hop = null, raf = 0, last = 0, px = 0, py = 0, P = [];
+
+  function build(){
+    root = document.createElement("div"); root.id = "pb"; root.setAttribute("aria-hidden", "false");
+    root.innerHTML = `<canvas class="pb-fx"></canvas><div class="pb-dock"><div class="pb-beam"></div>${PAD}<div class="pb-wave"></div></div><div class="pb-sh"></div>
+      <button class="pb-ball" type="button" aria-label="PlayPal menu"><span class="pb-in"><span class="pb-sq"><svg class="pb-spin" viewBox="0 0 64 64">${FELT}${SEAMS}</svg><span class="pb-lite"></span></span></span><span class="pb-badge"></span></button>
+      <div class="pb-hint"></div><div class="pb-menu"></div>`;
+    document.body.appendChild(root);
+    ball = root.querySelector(".pb-ball"); spin = root.querySelector(".pb-spin"); sh = root.querySelector(".pb-sh"); dockw = root.querySelector(".pb-dock");
+    beam = root.querySelector(".pb-beam"); wave = root.querySelector(".pb-wave"); menu = root.querySelector(".pb-menu"); badge = root.querySelector(".pb-badge");
+    fx = root.querySelector(".pb-fx"); cx = fx.getContext("2d"); hint = root.querySelector(".pb-hint");
+    ball.addEventListener("pointerdown", down); ball.addEventListener("pointermove", move); ball.addEventListener("pointerup", up); ball.addEventListener("pointercancel", up);
+    ball.addEventListener("click", e => { e.preventDefault(); if (e.detail === 0) openMenu(); });   /* keyboard Enter/Space */
+    menu.addEventListener("click", e => { const b = e.target.closest("[data-pbgo]"); closeMenu(); if (b) act(b.dataset.pbgo); });
+    addEventListener("resize", () => { if (shown) size(); });
+  }
+  function size(){ const nv = document.querySelector("nav.tabs"), r = nv ? nv.getBoundingClientRect() : null;
+    L = r ? r.left : 0; RT = r ? r.right : innerWidth; FLOOR = (r ? r.top : innerHeight - 80) - 3; DPR = Math.min(2, devicePixelRatio || 1);
+    fx.width = innerWidth * DPR; fx.height = innerHeight * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const rtl = document.documentElement.dir === "rtl"; dock = {x: rtl ? L + 14 + 48 : RT - 14 - 48, y: FLOOR - 30 - R + 6}; dockw.style.left = (dock.x - 48) + "px"; dockw.style.top = (dock.y + R - 30) + "px";
+    if (mode === "dock"){ x = dock.x; y = dock.y; draw(); } }
+
+  /* fire */
+  function sprite(stops){ const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c; }
+  let SP = null;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function emitFire(dt, speed, ux, uy){ if (speed < 220 || RM.matches) return;
+    const k = Math.min(1, (speed - 220) / 1400), n = Math.round((30 + 110 * k) * dt * 6);
+    for (let i = 0; i < n; i++){ const back = rnd(.2, .9) * R;
+      P.push({t: "f", x: x - ux * back + rnd(-.5, .5) * R * .9, y: y - uy * back + rnd(-.5, .5) * R * .9, vx: -ux * rnd(40, 160) * (1 + k) + rnd(-40, 40), vy: -uy * rnd(40, 160) * (1 + k) + rnd(-40, 40) - 30,
+        life: 0, max: rnd(.18, .34) * (.7 + k * .5), r: R * rnd(.55, .95) * (.8 + k * .35)}); }
+    if (Math.random() < .35 * k) P.push({t: "s", x: x - ux * R, y: y - uy * R, vx: -ux * 30 + rnd(-20, 20), vy: -uy * 30 - 40, life: 0, max: rnd(.6, 1), r: R * rnd(.8, 1.4)}); }
+  function sparks(n, sx, sy){ if (RM.matches) return; for (let i = 0; i < n; i++){ const a = rnd(0, Math.PI * 2), v = rnd(150, 520);
+    P.push({t: "k", x: sx, y: sy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: 0, max: rnd(.25, .55), r: rnd(3, 6)}); } }
+  function drawFx(dt, speed){ cx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P){ p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.t === "f"){ p.vy -= 520 * dt; p.vx *= Math.pow(.2, dt); } else if (p.t === "s"){ p.vy -= 60 * dt; p.r += 26 * dt; } else p.vy += 900 * dt; }
+    P = P.filter(p => p.life < p.max); if (P.length > 600) P.splice(0, P.length - 600);
+    cx.globalCompositeOperation = "source-over";
+    for (const p of P) if (p.t === "s"){ cx.globalAlpha = (1 - p.life / p.max) * .7; cx.drawImage(SP.smoke, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
+    cx.globalCompositeOperation = "lighter";
+    for (const p of P){ if (p.t === "s") continue; const q = p.life / p.max, a = 1 - q;
+      if (p.t === "k"){ cx.globalAlpha = a; cx.drawImage(SP.spark, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); continue; }
+      const r = p.r * (1 - q * .55), img = q < .25 ? SP.core : q < .6 ? SP.mid : SP.out; cx.globalAlpha = a * .8; cx.drawImage(img, p.x - r, p.y - r, r * 2, r * 2); }
+    if (speed > 300 && !RM.matches){ const g = Math.min(1, (speed - 300) / 1200), r = R * (1.5 + g * .8); cx.globalAlpha = .35 * g; cx.drawImage(SP.mid, x - r, y - r, r * 2, r * 2); }
+    cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over"; }
+
+  const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+  function hit(speed, a, hx, hy){ const k = Math.min(.3, speed / 4200); if (k > .04){ sqz = Math.max(sqz, k); sqAng = a; }
+    if (speed > 700){ buzz(Math.min(25, speed / 120)); sparks(Math.min(16, Math.round(speed / 150)), hx, hy); } }
+  function step(dt){
+    if (mode === "fly"){ vy += 2300 * dt; x += vx * dt; y += vy * dt;
+      if (x < L + R){ x = L + R; hit(Math.abs(vx), 0, L, y); vx = -vx * .74; }
+      if (x > RT - R){ x = RT - R; hit(Math.abs(vx), 0, RT, y); vx = -vx * .74; }
+      if (y < R + 8){ y = R + 8; hit(Math.abs(vy), 90, x, 8); vy = -vy * .74; }
+      if (y > FLOOR - R){ y = FLOOR - R; if (Math.abs(vy) > 60) hit(Math.abs(vy), 90, x, FLOOR); vy = -vy * .62; vx *= .9; if (Math.abs(vy) < 90) vy = 0; }
+      const onF = y >= FLOOR - R - .5; if (onF) vx *= Math.pow(.25, dt);
+      ang += (onF ? vx / R : vx / R * .6) * dt * 57.3;
+      rest = (onF && Math.abs(vx) < 25 && vy === 0) ? rest + dt : 0; if (rest > .35) goHome();
+    } else if (mode === "hop"){ hop.t = Math.min(1, hop.t + dt / hop.d); const e = hop.t;
+      x = hop.x0 + (dock.x - hop.x0) * e; y = hop.y0 + (dock.y - hop.y0) * e - Math.sin(Math.PI * e) * hop.h; ang += (dock.x - hop.x0) / R * 57.3 * dt / hop.d;
+      if (hop.t >= 1){ mode = "dock"; x = dock.x; y = dock.y; sqz = .22; sqAng = 90; buzz(12); wave.classList.remove("go"); void wave.offsetWidth; wave.classList.add("go"); }
+    }
+    sqz *= Math.pow(.0005, dt); }
+  function goHome(){ mode = "hop"; rest = 0; const dx = Math.abs(dock.x - x); hop = {t: 0, x0: x, y0: y, d: Math.min(.95, .45 + dx / 700), h: 60 + dx * .18}; }
+  function draw(){ const s = 1 + sqz, s2 = 1 - sqz;
+    ball.style.transform = `translate(${x}px,${y}px) rotate(${sqAng}deg) scale(${s2},${s}) rotate(${-sqAng}deg)`; spin.style.transform = `rotate(${ang}deg)`;
+    const hgt = Math.max(0, FLOOR - R - y), k = Math.max(.25, 1 - hgt / 420), away = mode !== "dock" && !(mode === "hop" && hop.t > .85);
+    sh.style.left = x + "px"; sh.style.top = (FLOOR - 3) + "px"; sh.style.opacity = away ? .85 * k : 0; sh.style.transform = `translate(-50%,-50%) scale(${k})`;
+    root.classList.toggle("away", mode !== "dock"); }
+  function loop(now){ const dt = Math.min(.033, (now - last) / 1000); last = now;
+    if (!drag){ step(dt / 2); step(dt / 2); }
+    const mvx = (x - px) / Math.max(dt, .001), mvy = (y - py) / Math.max(dt, .001); px = x; py = y;
+    const speed = mode === "dock" ? 0 : Math.hypot(mvx, mvy); if (speed > 1) emitFire(dt, speed, mvx / speed, mvy / speed);
+    drawFx(dt, speed); draw();
+    raf = (mode !== "dock" || P.length || sqz > .005) && shown ? requestAnimationFrame(loop) : 0; if (!raf){ cx.clearRect(0, 0, innerWidth, innerHeight); draw(); } }
+  function kick(){ if (!raf){ last = performance.now(); px = x; py = y; raf = requestAnimationFrame(loop); } }
+
+  function loc(e){ return {x: e.clientX, y: e.clientY}; }
+  function down(e){ if (e.button > 0) return; e.preventDefault(); try { ball.setPointerCapture(e.pointerId); } catch (x2) {} const p = loc(e);
+    drag = {ox: p.x - x, oy: p.y - y, pts: [{x: p.x, y: p.y, t: performance.now()}], sx: p.x, sy: p.y, t: performance.now(), moved: false}; sqz = .08; sqAng = 90; kick(); }
+  function move(e){ if (!drag) return; const p = loc(e), now = performance.now();
+    if (Math.hypot(p.x - drag.sx, p.y - drag.sy) > 8) drag.moved = true; if (!drag.moved) return;
+    mode = "held"; x = Math.max(L + R, Math.min(RT - R, p.x - drag.ox)); y = Math.max(R + 8, Math.min(FLOOR - R, p.y - drag.oy));
+    drag.pts.push({x, y, t: now}); while (drag.pts.length > 2 && now - drag.pts[0].t > 90) drag.pts.shift(); kick(); }
+  function up(){ if (!drag) return; const d = drag; drag = null;
+    if (!d.moved){ if (performance.now() - d.t < 400) openMenu(); return; }
+    const a = d.pts[0], b = d.pts[d.pts.length - 1], dt = Math.max(16, b.t - a.t) / 1000;
+    vx = Math.max(-3200, Math.min(3200, (b.x - a.x) / dt)); vy = Math.max(-3600, Math.min(3200, (b.y - a.y) / dt)); mode = "fly"; rest = 0;
+    try { localStorage.setItem("pl-pb-thrown", "1"); } catch (x2) {} hint.classList.remove("on"); kick(); }
+
+  /* quick menu */
+  const IC = {ask: '<path d="M4 5h16v11H9l-5 4z" fill="#fff"/>', post: '<circle cx="12" cy="12" r="8" fill="#0B1220"/><path d="M6 6c4 3 4 9 0 12M18 6c-4 3-4 9 0 12" stroke="#27D17F" stroke-width="2" fill="none"/>',
+    find: '<circle cx="10" cy="10" r="6" stroke="#0B1220" stroke-width="3" fill="none"/><path d="M15 15l5 5" stroke="#0B1220" stroke-width="3"/>', score: '<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z" stroke="#0B1220" stroke-width="2" fill="none"/>'};
+  function openMenu(){ sqz = .25; sqAng = 90; buzz(10); kick();
+    const ps = S.user && typeof pendingScores === "function" ? pendingScores() : [];
+    const it = [["ask", "#2B6EE8", kL("Ask for help", "اطلب مساعدة")], ["post", "#27D17F", kL("Post a match", "انشر ماتش")], ["find", "#FFD21F", kL("Find a match", "لاقي ماتش")]];
+    if (ps.length) it.push(["score", "#FF8A2B", kL(`Score waiting · ${ps.length}`, `نتيجة ناطرة · ${ps.length}`)]);
+    menu.innerHTML = it.map(([k, c, l], n) => `<button class="pb-mi" type="button" data-pbgo="${k}" style="animation-delay:${(it.length - n) * 40}ms"><span>${esc(l)}</span><i style="background:${c}"><svg viewBox="0 0 24 24">${IC[k]}</svg></i></button>`).join("");
+    menu.classList.add("on"); }
+  function closeMenu(){ menu.classList.remove("on"); }
+  function act(k){ const ps = S.user ? pendingScores() : [];
+    const attr = k === "ask" ? ["data-go", "help"] : k === "find" ? ["data-go", "matches"] : k === "post" ? ["data-pmpick", ""] : ["data-match", ps[0] ? ps[0].id : ""];
+    if (k === "post" && !S.user){ go("auth"); return; }
+    const b = document.createElement("button"); b.hidden = true; b.setAttribute(attr[0], attr[1]); (document.getElementById("app") || document.body).appendChild(b); b.click(); b.remove(); }
+
+  /* show only on Home, never over a sheet or the level card */
+  function sync(){ const want = S.view === "home" && !S.sheet && !document.getElementById("celeb") && !document.querySelector(".wbx") && !!document.querySelector("nav.tabs");
+    if (want && !root) build();
+    if (!root) return;
+    if (want !== shown){ shown = want; root.classList.toggle("on", want); document.body.classList.toggle("pb-on", want);
+      if (want){ if (!SP) SP = {core: sprite([[0, "rgba(255,255,240,1)"], [.25, "rgba(255,240,150,.9)"], [.6, "rgba(255,170,40,.35)"], [1, "rgba(255,120,0,0)"]]), mid: sprite([[0, "rgba(255,210,90,.9)"], [.4, "rgba(255,130,20,.55)"], [1, "rgba(220,50,0,0)"]]),
+          out: sprite([[0, "rgba(255,110,20,.7)"], [.5, "rgba(200,40,0,.3)"], [1, "rgba(120,10,0,0)"]]), smoke: sprite([[0, "rgba(60,60,70,.45)"], [1, "rgba(30,30,40,0)"]]), spark: sprite([[0, "rgba(255,255,220,1)"], [.3, "rgba(255,200,80,.8)"], [1, "rgba(255,120,0,0)"]])};
+        mode = "dock"; P = []; size();
+        let seen = false; try { seen = localStorage.getItem("pl-pb-thrown") === "1"; } catch (x2) {}
+        if (!seen){ hint.textContent = kL("Throw me 👆", "ارميني 👆"); hint.style.left = Math.max(8, Math.min(innerWidth - 130, dock.x - 60)) + "px"; hint.style.top = (dock.y - 70) + "px"; hint.classList.add("on"); setTimeout(() => hint.classList.remove("on"), 5000); }
+      } else { closeMenu(); P = []; if (mode !== "dock"){ mode = "dock"; x = dock.x; y = dock.y; } } }
+    if (shown){ const n = S.user && typeof pendingScores === "function" ? pendingScores().length : 0; badge.textContent = n; badge.style.display = n ? "flex" : "none";
+      const nv = document.querySelector("nav.tabs"); if (nv && mode === "dock"){ const r = nv.getBoundingClientRect(); if (Math.abs(r.top - 3 - FLOOR) > 2 || Math.abs(r.right - RT) > 2 || (document.documentElement.dir === "rtl") !== (dock.x < (L + RT) / 2)) size(); } } }
+  setInterval(sync, 300);
+  window.__pb = () => ({mode, x: Math.round(x), y: Math.round(y), vx: Math.round(vx), vy: Math.round(vy), FLOOR, L, RT, raf: !!raf});
+})();
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
