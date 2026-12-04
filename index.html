@@ -4029,6 +4029,110 @@ html[dir=rtl] .st-sec:not([open]) .st-chev{transform:rotate(45deg)}
 .qa-it:active .qa-ic{transform:scale(.94)}
 .qa-chev{width:8px;height:8px;border-right:2px solid var(--ink-3);border-top:2px solid var(--ink-3);transform:rotate(45deg);flex:none;margin-inline-end:4px}
 html[dir=rtl] .qa-chev{transform:rotate(-135deg)}
+/* v270: court slot states */
+.sl-lg{display:flex;gap:14px;flex-wrap:wrap;font:600 12px var(--body);color:var(--ink-2);margin:2px 0 -2px}
+.sl-lg span{display:inline-flex;align-items:center;gap:6px}
+.sl-lg i{width:14px;height:14px;border-radius:4px;display:inline-block;position:relative}
+.sl-lg i.ok{background:var(--card);border:2px solid #2BB673}
+.sl-lg i.sel{background:var(--blue);box-shadow:0 0 0 2px var(--lime)}
+.sl-lg i.bk{background:transparent}
+.sl-lg i.bk::before,.sl-lg i.bk::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:#E5322D;transform:rotate(45deg)}
+.sl-lg i.bk::after{transform:rotate(-45deg)}
+.sl-g{gap:10px;overflow:visible}
+.sl-g .slot{position:relative;overflow:visible;transition:transform .12s}
+.sl-g .slot:active{transform:scale(.96)}
+.slot.sl-ok{border:1.5px solid #2BB673;box-shadow:inset 0 -3px 0 rgba(43,182,115,.18)}
+.slot.sl-ok small{color:#1F8F58;font-weight:700}
+.slot.sl-sel{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 3px var(--lime);z-index:2}
+.slot.sl-sel small{color:#fff;font-weight:700;white-space:nowrap;font-size:10.5px}
+.slot.sl-span{background:color-mix(in srgb,var(--blue) 16%,var(--card));border:1.5px solid var(--blue);color:var(--blue)}
+.slot.sl-span small{color:var(--blue);font-weight:700}
+.slot.sl-taken,.slot.sl-no{--slbg:color-mix(in srgb,#E5322D 7%,var(--chip));background:var(--slbg);border:1px solid color-mix(in srgb,#E5322D 25%,var(--line));color:var(--ink-3);cursor:not-allowed}
+.sl-taken b,.sl-taken small,.sl-no b,.sl-no small{position:relative;z-index:2;padding:0 5px;border-radius:7px;background:var(--slbg);line-height:1.25}
+.slot.sl-taken b{color:var(--ink-2);text-decoration:line-through;text-decoration-color:rgba(229,50,45,.5)}
+.slot.sl-taken small{color:#C8231E;font-weight:800}
+.slot.sl-no small{color:#B5651D;font-weight:700}
+.sl-x{position:absolute;inset:-6px;pointer-events:none;z-index:1;animation:slX .45s cubic-bezier(.2,1.6,.4,1) both}
+.sl-x::before,.sl-x::after{content:"";position:absolute;left:50%;top:50%;width:112%;height:3px;border-radius:4px;background:#E5322D;box-shadow:0 1px 3px rgba(229,50,45,.45);transform:translate(-50%,-50%) rotate(31deg)}
+.sl-x::after{transform:translate(-50%,-50%) rotate(-31deg)}
+.sl-no .sl-x{opacity:.55}
+.sl-no .sl-x::before,.sl-no .sl-x::after{height:2.5px}
+@keyframes slX{0%{opacity:0;transform:scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}
+.sl-no .sl-x{animation-name:slXn}@keyframes slXn{0%{opacity:0;transform:scale(.4)}100%{opacity:.55;transform:none}}
+.slot.sl-shk{animation:slShk .35s}
+.slot.sl-shk .sl-x{animation:slXp .35s}
+@keyframes slShk{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes slXp{50%{transform:scale(1.12)}}
+.sl-mid{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;padding:6px 2px 0;border-top:1px dashed var(--line);margin-top:2px}
+.sl-mid span{font:800 13px var(--body);color:var(--ink)}
+.sl-mid small{font:600 12px var(--body);color:var(--ink-2)}
+.sl-warn{background:#FFF4E0;color:#8A4B00;border:1px solid #F3C98B;border-radius:12px;padding:9px 12px;font:600 13px var(--body)}
+[data-theme=dark] .sl-warn{background:#3A2A10;color:#FFD9A0;border-color:#6B4A1A}
+[data-theme=dark] .slot.sl-ok small{color:#4FD99A}
+/* Arabic: icon back buttons always point right */
+html[dir=rtl] [aria-label="Back"] > svg,html[dir=rtl] [data-back] > svg{transform:scaleX(-1)}
+/* v271 desk money */
+.dpb{display:inline-flex;align-items:center;gap:3px;margin-top:3px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#fff;color:#0B1220;border:1.5px solid #0B1220;border-radius:999px;padding:1px 7px 1px 5px;font:800 10.5px/1.35 var(--body);flex:none}
+.dpb[data-dspay]{cursor:pointer;box-shadow:0 2px 0 #0B1220}
+.dpb[data-dspay]:active{transform:translateY(1px);box-shadow:none}
+.dpb.cash{background:#DDF6EA;color:#0C6B40}.dpb.wallet{background:#E2ECFF;color:#1B4DB0}.dpb.deposit{background:#EEE6FF;color:#4B2AA6}
+.dpb.unpaid{background:#FFE3CC;color:#8A3B00}.dpb.app{background:rgba(255,255,255,.88);color:#3B2A7A;border-color:rgba(11,18,32,.5)}.dpb.pend{background:#FFF3C4;color:#6B5200}
+.ds-stats.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.shc{display:flex;flex-direction:column;gap:9px}
+.shc-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shc-h b{font:800 16px var(--disp,var(--body));text-transform:uppercase;letter-spacing:.02em}
+.shc-end{flex:none;background:var(--ink);color:var(--bg);border:2px solid #0B1220;border-radius:12px;padding:7px 11px;font:800 12.5px var(--body);box-shadow:0 3px 0 #0B1220}
+[data-theme=dark] .shc-end{background:#F2F5FA;color:#0B1220;border-color:#F2F5FA;box-shadow:0 3px 0 #9AA4B5}
+.shc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.shc-k div{background:var(--chip);border-radius:12px;padding:8px 10px;min-width:0}
+.shc-k small{display:block;font:700 10.5px var(--body);color:var(--ink-2)}
+.shc-k b{font:800 21px var(--disp,var(--body))}
+.shc-k .g b{color:#18A866}.shc-k .o b{color:#E08A00}
+.shc-bar{height:8px;border-radius:9px;background:var(--chip);overflow:hidden;display:flex}
+.shc-bar i{display:block;height:100%}
+.shc-n,.shc-me{font:600 12px var(--body);color:var(--ink-2)}
+.shc-me{border-top:1px dashed var(--line);padding-top:7px}
+.dpb-sh{display:flex;flex-direction:column;gap:12px}
+.dpb-hd b{display:block;font:800 18px var(--disp,var(--body))}.dpb-hd span{font:600 13px var(--body);color:var(--ink-2)}
+.dpb-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dpb-t{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;background:var(--card);color:var(--ink);border:2.5px solid #0B1220;border-radius:16px;padding:10px;box-shadow:0 4px 0 #0B1220;font:inherit;cursor:pointer}
+.dpb-t i{font-style:normal;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px}
+.dpb-t b{font:800 14px var(--body)}.dpb-t small{font:600 11px var(--body);color:var(--ink-2)}
+.dpb-t.cash i{background:#DDF6EA}.dpb-t.wallet i{background:#E2ECFF}.dpb-t.deposit i{background:#EEE6FF}.dpb-t.unpaid i{background:#FFE9D6}
+.dpb-t.on{transform:translateY(3px);box-shadow:0 1px 0 #0B1220}
+.dpb-t.cash.on{background:#18A866;color:#fff}.dpb-t.wallet.on{background:#2B6EE8;color:#fff}.dpb-t.deposit.on{background:#7B4BE0;color:#fff}.dpb-t.unpaid.on{background:#FFD3AE}
+.dpb-t.on small{color:inherit;opacity:.85}.dpb-t.on i{background:rgba(255,255,255,.25)}
+[data-theme=dark] .dpb-t{border-color:#C9D2E0;box-shadow:0 4px 0 #C9D2E0}[data-theme=dark] .dpb-t.on{box-shadow:0 1px 0 #C9D2E0}
+.dpb-dep{display:flex;flex-direction:column;gap:8px;background:var(--chip);border-radius:14px;padding:10px}
+.dpb-dep b{font:800 13px var(--body)}
+.dpb-dq{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.dpb-dq .ds-in{width:80px;flex:1;min-width:70px}
+.dpb-by{font:600 12px var(--body);color:var(--ink-2);margin:0}
+.dpe{display:flex;flex-direction:column;gap:6px}
+.dpe-t{font:800 22px var(--disp,var(--body))}.dpe-s{font:600 12.5px var(--body);color:var(--ink-2);margin:0}
+.dpe h3{font:800 14px var(--disp,var(--body));text-transform:uppercase;margin:10px 0 2px}
+.dpe-ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font:600 13.5px var(--body)}
+.dpe-ln b{font-weight:800}.dpe-ln.warn b{color:#E08A00}
+.dpe-ln.tot{border-bottom:0;font-size:15px}.dpe-ln.tot b{font:800 24px var(--disp,var(--body))}
+.dpe-in{width:96px;text-align:end}
+.dpe-cnt{display:flex;gap:8px;align-items:center}
+.dpe-cnt .ds-in{flex:1;border:2px solid var(--blue);font:800 18px var(--body)}
+.dpe-diff{font:800 13px var(--body);border-radius:10px;padding:7px 10px;white-space:nowrap}.dpe-diff:empty{display:none}
+.dpe-diff.ok{background:#DDF6EA;color:#0C6B40}.dpe-diff.bad{background:#FFF1DB;color:#8A4B00}
+.dpe-chk{display:flex;gap:8px;align-items:center;font:600 13px var(--body);margin-top:6px}
+.dpe-go{margin-top:10px}
+.dpb bdi{display:inline!important;margin:0!important;padding:0!important;font:inherit!important}
+/* v272: footer date chip mirrors the selected day pill */
+.days .day{position:relative}
+.days .day[aria-pressed="true"]::after{content:"";position:absolute;bottom:-6px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--ink)}
+.days{padding-bottom:6px}
+.bar .sum .bk-ln{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dchip{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 10px 2px 5px;font:800 12px var(--body);cursor:pointer;white-space:nowrap}
+.dchip i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--ink);font-style:normal;flex:none}
+.days .day.dflash{animation:dFlash .7s}
+@keyframes dFlash{30%{transform:scale(1.12)}}
+.sl-load{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sl-load i{height:54px;border-radius:10px;background:var(--chip);animation:slLd 1s infinite alternate}
+@keyframes slLd{to{opacity:.45}}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4285,7 +4389,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v269";
+const VERSION = "v272";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4562,7 +4666,7 @@ function slotsFor(c){
   }
   return {closed:false, list:out};
 }
-function clubCtrls(c, courts, days){ return `<div class="days">${days.map(d => { const dd = at(d, "12:00"); return `<button class="day" data-day="${d}" aria-pressed="${S.day === d}"><small>${esc(new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB",{timeZone:TZ,weekday:"short"}).format(dd))}</small><b>${esc(new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB",{timeZone:TZ,day:"numeric"}).format(dd))}</b></button>`; }).join("")}</div>
+function clubCtrls(c, courts, days){ return `<div class="days">${days.map(d => { const dd = at(d, "12:00"); return `<button class="day" data-day="${d}" aria-pressed="${S.day === d}"><small>${esc(dChipLbl(d, dd))}</small><b>${esc(new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB",{timeZone:TZ,day:"numeric"}).format(dd))}</b></button>`; }).join("")}</div>
   <div class="seg">${courts.map(x => `<button data-court="${x.id}" aria-pressed="${S.court === x.id}" class="c-${esc(x.color)}">${esc(x.name)}</button>`).join("")}</div>
   <div class="row" style="flex-wrap:wrap"><b style="font-size:13px;color:var(--ink-2)">${t("length")}</b>${[60,90,120].map(m => `<button class="chip" data-dur="${m}" aria-pressed="${S.dur === m}">${m} ${t("min")}</button>`).join("")}</div>
   ${coachChips()}`; }
@@ -4706,18 +4810,18 @@ document.addEventListener("pointerdown", e => { const ar = e.target.closest && e
   e.preventDefault(); const r = ar.getBoundingClientRect(), bx = r.left + KUP.x * r.width, by = r.top + KUP.y * r.height;
   if (!KUP.on || Math.hypot(e.clientX - bx, e.clientY - by) < 64) kupHit(); });
 V.club = () => { const c = S.club; if (!c) return V.clubs();
- const courts = S.courts.filter(x => x.club_id === c.id), days = nextDays(bookDays(c)), sl = slotsFor(c), pick = sl.list.find(x => x.iso === S.slot && !x.off);
+ const courts = S.courts.filter(x => x.club_id === c.id), days = clubDays(c), sl = slotsFor(c), pick = sl.list.find(x => x.iso === S.slot && !x.off);
  return `<main>${backBar(c.name, "clubs")}
   ${clubCover(c) ? `<div class="cpic">${clubPic(c)}</div>` : ""}
   <span class="note" style="margin-top:-8px">${esc([c.area, c.city].filter(Boolean).join(", "))} · ${esc(c.opens.slice(0,5))}–${esc(c.closes.slice(0,5))} · ${courts.length} ${courts.length === 1 ? "court" : "courts"}</span>
   ${clubSoon(c) ? clubSoonHtml(c) : !c.booking_on && !(S.bkAny || {})[c.id] ? clubOpenHtml(c) : `${bookOpen(c) ? clubCtrls(c, courts, days) : ""}
 ${!bookOpen(c) ? `<div class="card bksoon"><b>🗓️ ${t("bkSoonT")}</b><span class="note">${t("bkSoonS")}</span><div class="row" style="gap:8px;flex-wrap:wrap">${c.phone ? `<a class="cta blue" href="tel:${esc(c.phone)}">${t("bkCall")}</a><a class="ghost" href="${esc(waLink(c.phone, "Hi, I'd like to book a court. I found you on PlayPal."))}" target="_blank" rel="noopener">${t("bkWa")}</a>` : ""}</div></div>`
-  : (!c.booking_on ? `<div class="notice">${t("bkOffAdm")}</div>` : "") + (sl.closed ? `<div class="notice">${t("closedDay")}</div>` : `<div class="slots">${sl.list.map(x => `<button class="slot" data-slot="${x.iso}" aria-pressed="${S.slot === x.iso && !x.off}"${x.off ? " disabled" : ""}><b>${esc(fmtTime(x.d).replace(/\s?(am|pm)$/i,""))}</b>${x.off || x.price == null ? "" : `<small>${x.deal ? "🔥" : ""}$${x.price}</small>`}</button>`).join("")}</div>`)}
+  : (!c.booking_on ? `<div class="notice">${t("bkOffAdm")}</div>` : "") + (sl.closed ? `<div class="notice">${t("closedDay")}</div>` : slGrid(c, sl))}
 `}
   ${clubExtras(c)}
   ${clubPostsHtml()}
   <div class="card" style="display:flex;flex-direction:column;gap:10px"><p class="note" style="margin:0">${esc(c.about)}</p>${clubLinks(c)}</div>
- </main>${!bookOpen(c) || (!c.booking_on && !(S.bkAny || {})[c.id]) ? nav("clubs") : `<div class="bar"><div class="sum"><small>${esc(fmtDay(at(S.day,"12:00")))}${pick ? ` · ${esc(fmtTime(pick.d))}` : ""} · ${S.dur} ${t("min")}</small><b>${pick ? money(pick.price + coachFee()) : t("pick")}</b>${pick ? (coachSel() ? ` <span class="note">· ${t("lesson")} · ${esc(coachSel().name)}</span>` : ` <span class="note">· ${money(pick.price / 4)} ${t("each")}</span>`) : ""}</div><button class="cta" data-go="checkout"${pick ? "" : " disabled"}>${t("cont")}</button></div>`}`; };
+ </main>${!bookOpen(c) || (!c.booking_on && !(S.bkAny || {})[c.id]) ? nav("clubs") : `<div class="bar"><div class="sum"><small class="bk-ln">${dayChip()}<span>${pick ? `${esc(fmtTime(pick.d))}–${esc(fmtTime(addMin(pick.d, S.dur)))}${afterMid(pick.d) ? " 🌙" : ""} · ` : ""}${S.dur} ${t("min")}</span></small><b>${pick ? money(pick.price + coachFee()) : t("pick")}</b>${pick ? (coachSel() ? ` <span class="note">· ${t("lesson")} · ${esc(coachSel().name)}</span>` : ` <span class="note">· ${money(pick.price / 4)} ${t("each")}</span>`) : ""}</div><button class="cta" data-go="checkout"${pick ? "" : " disabled"}>${t("cont")}</button></div>`}`; };
 
 /* ---------- public / private lobby ---------- */
 function pvBlock(){ if (coachSel()) return ""; const v = S.vis || "public";
@@ -4750,7 +4854,7 @@ V.checkout = () => { const c = S.club; const sl = c && slotsFor(c).list.find(x =
  const ct = S.courts.find(x => x.id === S.court);
  const opt = (k, a, b) => `<button class="opt" data-pay="${k}" aria-pressed="${S.pay === k}"><i></i><span><b>${t(a)}</b><span>${t(b)}</span></span></button>`;
  return `<main>${backBar(t("checkout"), "club")}
-  <div class="card"><b>${esc(c.name)} · ${esc(ct.name)}</b><div class="note">${esc(fmtDay(sl.d))} · ${esc(fmtTime(sl.d))}–${esc(fmtTime(addMin(sl.d, S.dur)))} · ${S.dur} ${t("min")}</div></div>
+  <div class="card"><b>${esc(c.name)} · ${esc(ct.name)}</b><div class="note">${esc(opDayLbl(sl.d))} · ${esc(fmtTime(sl.d))}–${esc(fmtTime(addMin(sl.d, S.dur)))} · ${S.dur} ${t("min")}</div></div>
   ${coachSel() ? `<div class="card"><b>🎾 ${t("lesson")} · ${esc(coachSel().name)}</b><div class="note">$${+coachSel().price_hour}${t("perHr")}</div></div>` : ""}
   <div class="card" style="display:${coachSel() ? "none" : "flex"};flex-direction:column;gap:10px"><b>${t("openSpots")}</b><span class="note" style="margin-top:-6px">${t("openSpotsS")}</span>
    <div class="chips" style="flex-wrap:wrap">${[0,1,2,3].map(n => `<button class="chip" data-spots="${n}" aria-pressed="${S.openSpots === n}">${t("spots" + n)}</button>`).join("")}</div>
@@ -4920,10 +5024,10 @@ V.manager = () => { if (!S.user || !S.staff.length) return V.me();
  return `<main class="mgr-wrap">
   <div class="top"><div><div class="hello">${t("mgr")}</div><div class="logo">${esc(club.name)}</div></div><button class="pill" data-go="me">${t("back")}</button></div>
   ${mgrTabs()}
-  <button class="cta wide ci-btn" data-ciopen>📷 ${t("fabCi")}</button><button class="linkbtn kp-shiftl" data-kpshift>🧾 ${kL("End my shift","سكّر الشفت")}</button>${kpSetup()}${kpTodo()}
+  <button class="cta wide ci-btn" data-ciopen>📷 ${t("fabCi")}</button>${DP.off ? `<button class="linkbtn kp-shiftl" data-kpshift>🧾 ${kL("End my shift","سكّر الشفت")}</button>` : ""}${kpSetup()}${kpTodo()}
   ${dsDayChips(days)}
-  <div class="stats ds-stats"><div class="card stat"><small>${t("mToday")}</small><b>${live.filter(b => b.status !== "blocked").length}</b></div><div class="card stat"><small>${t("filled")}</small><b>${fill}%</b></div><div class="card stat"><small>${t("cash")}</small><b>${money(cash)}</b></div><div class="card stat"><small>${t("deps")}</small><b>${md.deps.length}</b></div></div>
-  <div class="note live-dot">${t("autoUp")}</div>${dsTop(club)}${S.dsWeekOn ? dsWeekGrid(club, courts) : deskGrid(club, courts, live, start, len)}${todayCard(club)}
+  <div class="stats ds-stats${DP.off ? "" : " n3"}"><div class="card stat"><small>${t("mToday")}</small><b>${live.filter(b => b.status !== "blocked").length}</b></div><div class="card stat"><small>${t("filled")}</small><b>${fill}%</b></div>${DP.off ? `<div class="card stat"><small>${t("cash")}</small><b>${money(cash)}</b></div>` : ""}<div class="card stat"><small>${t("deps")}</small><b>${md.deps.length}</b></div></div>
+  <div class="note live-dot">${t("autoUp")}</div>${S.dsWeekOn ? "" : shCard(club, live)}${dsTop(club)}${S.dsWeekOn ? dsWeekGrid(club, courts) : deskGrid(club, courts, live, start, len)}${todayCard(club)}
   <div class="tl" dir="ltr"><div class="tl-in"><div class="tl-h"><span></span><div class="hrs">${hours.map(h => `<span style="left:${pos(h)}%">${esc(fmtTime(h).replace(":00",""))}</span>`).join("")}</div></div>
    ${courts.map(ct => `<div class="tl-r"><b>${esc(ct.name)}</b><div class="tl-track">${grid}${live.filter(b => b.court_id === ct.id).map(b => { const l = pos(b.starts_at), w = pos(b.ends_at) - l; const cls = b.status === "blocked" ? "blk" : b.status === "deposit_pending" ? "dep" : b.open_spots ? "open" : "paid"; return `<div class="bk ${cls}"${b.status === "blocked" ? "" : ` data-clbk="${b.id}"`} style="left:${l}%;width:${w}%" title="${esc(b.who)}">${b.checked_in ? "✓ " : ""}${esc(b.who || kL("Walk-in","زبون عالكاونتر"))} · ${esc(fmtTime(new Date(b.starts_at)))}</div>`; }).join("")}</div></div>`).join("")}
   </div></div>
@@ -5653,7 +5757,7 @@ function findStatus(c){
 }
 function findBar(){
   const days = nextDays(7), times = findTimes();
-  const dl = d => { const dd = at(d, "12:00"); return `<small>${esc(new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB",{timeZone:TZ,weekday:"short"}).format(dd))}</small><b>${esc(new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB",{timeZone:TZ,day:"numeric"}).format(dd))}</b>`; };
+  const dl = d => { const dd = at(d, "12:00"); return `<small>${esc(dChipLbl(d, dd))}</small><b>${esc(new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB",{timeZone:TZ,day:"numeric"}).format(dd))}</b>`; };
   return `<div class="card findbar"><b>${t("fWhen")}</b>
    <div class="days">${days.map(d => `<button class="day" data-fday="${d}" aria-pressed="${S.fDay === d}">${dl(d)}</button>`).join("")}</div>
    <div class="chips ftimes"><button class="chip" data-ftime="" aria-pressed="${!S.fTime}">${t("fAny")}</button>${times.map(([k, d]) => `<button class="chip" data-ftime="${k}" aria-pressed="${S.fTime === k}">${esc(fmtTime(d).replace(/:00/, ""))}</button>`).join("")}</div>
@@ -6049,7 +6153,7 @@ async function goLoad(v){
   if (COM_V.includes(v)) await comLoad(v);
   if (v === "me" && S.user) loadMyPf().then(() => { if (S.view === "me") softRender(); });
   if (v === "home" && S.user){ homeSug().then(() => { if (S.view === "home") softRender(); }); if (!S.pass) loadPass().then(() => { if (S.view === "home") softRender(); }); }
-  if (v === "club" && S.club){ if (!S.day) S.day = nextDays(1)[0]; const cs = S.courts.filter(x => x.club_id === S.club.id); if (!cs.some(x => x.id === S.court) && cs[0]) S.court = cs[0].id; await Promise.all([loadBusy(), loadClubExtras(), loadClubPosts()]); }
+  if (v === "club" && S.club){ if (!S.day || S.day < opToday()) setDay(nextDays(1)[0]); const cs = S.courts.filter(x => x.club_id === S.club.id); if (!cs.some(x => x.id === S.court) && cs[0]) S.court = cs[0].id; await Promise.all([loadBusy(), loadClubExtras(), loadClubPosts()]); }
   if (v === "clubs"){ await loadFindBusy(); }
   if (v === "admin"){ S.admW = null; S.admPt = null; await adminLoad(); }
   if (v === "profile"){ S.pfSoc = null; await Promise.all([loadProfile(S.pfId), snLoad(S.pfId), loadSoc(S.pfId)]); }
@@ -6181,7 +6285,7 @@ app.addEventListener("click", async e => {
   if ("pushoff" in d){ await pushDisable(); return; }
   if ("pushlater" in d){ try { localStorage.setItem("pl-push-later2", String(Date.now())); } catch (x) {} render(); return; }
   if (d.profile){ S.pfId = d.profile === "me" ? null : d.profile; S.pf = null; go("profile"); return; }
-  if (d.dealclub){ S.club = S.clubs.find(c => c.id === d.dealclub); S.day = nextDays(1)[0]; S.slot = null; S.coach = null; S.dur = 60; go("club"); return; }
+  if (d.dealclub){ S.club = S.clubs.find(c => c.id === d.dealclub); setDay(nextDays(1)[0]); S.coach = null; S.dur = 60; go("club"); return; }
   if (d.dpct !== undefined && "dpct" in d){ S.dPct = +d.dpct; render(); return; }
   if (d.dhrs){ S.dHrs = +d.dhrs; render(); return; }
   if ("dsave" in d){ const club = S.clubs.find(c => c.id === S.mClub) || {}; const r = await sb.rpc("staff_set_deal", {p_club: S.mClub, p_pct: S.dPct ?? +club.deal_pct ?? 0, p_hours: S.dHrs ?? +club.deal_hours ?? 3});
@@ -6217,10 +6321,10 @@ app.addEventListener("click", async e => {
   if (d.fday){ S.fDay = d.fday; await loadFindBusy(); render(); return; }
   if (d.ftime !== undefined && "ftime" in d){ S.fTime = d.ftime; render(); return; }
   if (d.fdur){ S.fDur = +d.fdur; render(); return; }
-  if (d.fgo){ const [cid, ct, iso] = d.fgo.split("|"); S.club = S.clubs.find(c => c.id === cid); S.day = S.fDay; S.dur = S.fDur; S.court = ct; S.slot = iso; S.coach = null; S.openSpots = 0;
+  if (d.fgo){ const [cid, ct, iso] = d.fgo.split("|"); S.club = S.clubs.find(c => c.id === cid); setDay(S.fDay); S.dur = S.fDur; S.court = ct; S.slot = iso; S.coach = null; S.openSpots = 0;
     S.busy = S.fBusy[cid] || []; await loadClubExtras(); go("checkout"); return; }
   if (d.bkany){ S.bkAny = Object.assign({}, S.bkAny, {[d.bkany]: 1}); render(); return; }
-  if (d.club){ S.club = S.clubs.find(c => c.id === d.club); S.slot = null; if (S.fDay) S.day = S.fDay; if (S.fDur) S.dur = S.fDur; S.coach = null; S.classJoin = null; S.planBuy = null; go("club"); return; }
+  if (d.club){ S.club = S.clubs.find(c => c.id === d.club); setDay(S.fDay || S.day); if (S.fDur) S.dur = S.fDur; S.coach = null; S.classJoin = null; S.planBuy = null; go("club"); return; }
   if ("coach" in d && b.classList.contains("chip")){ S.coach = d.coach || null; if (S.coach) S.openSpots = 0; render(); return; }
   if (d.lesson){ S.coach = d.lesson; S.openSpots = 0; render(); window.scrollTo({top: 0, behavior: "smooth"}); return; }
   if (d.cjoin){ if (!S.user){ go("auth"); toast(t("needSign")); return; } S.classJoin = S.classJoin === d.cjoin ? null : d.cjoin; S.cPay = "club"; render(); return; }
@@ -6277,7 +6381,7 @@ app.addEventListener("click", async e => {
   if (d.wk !== undefined && "wk" in d){ const club = S.clubs.find(c => c.id === S.mClub) || {}; const bd = document.getElementById("bk-days"); if (bd) S.bkDraft = bd.value; const a = S.wkDraft || (club.weekend_days || []).slice(), v = +d.wk; S.wkDraft = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); render(); const b2 = document.getElementById("bk-days"); if (b2 && S.bkDraft) b2.value = S.bkDraft; return; }
   if ("saverules" in d){ const club = S.clubs.find(c => c.id === S.mClub) || {}; const r = await sb.rpc("staff_set_rules", {p_club: S.mClub, p_weekend: S.wkDraft || club.weekend_days || [], p_book_days: +document.getElementById("bk-days").value || 7});
     if (r.error){ toast(errMsg(r.error)); return; } toast(t("saved")); S.wkDraft = null; S.bkDraft = null; await loadClubs(); render(); return; }
-  if (d.day){ S.day = d.day; S.slot = null; await loadBusy(); render(); return; }
+  if (d.day){ setDay(d.day); await loadBusy(); render(); return; }
   if (d.court){ S.court = d.court; render(); return; }
   if (d.dur){ S.dur = +d.dur; render(); return; }
   if (d.slot){ S.slot = d.slot; render(); return; }
@@ -7212,7 +7316,7 @@ function calLink(ev, how){ /* ev: {title, start: Date, end: Date, allDay, locati
   const u = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ev.title) + "&dates=" + dates + "&location=" + encodeURIComponent(ev.location || "") + "&details=" + encodeURIComponent(ev.details || "");
   return u; }
 app.addEventListener("click", e => { const b = e.target.closest("[data-cal]"); if (!b) return; const [k, id, how0] = b.dataset.cal.split("|");
-  if (!how0 && isIOSdev()){ const box = b.closest(".tk-act,.me-act,.sc-b"); box.innerHTML = `<button class="tk-cal" data-cal="${k}|${id}|apple"> ${t("calApple")}</button><button class="tk-cal" data-cal="${k}|${id}|google">G ${t("calGoogle")}</button>`; return; }
+  if (!how0 && isIOSdev()){ const box = b.closest(".tk-act,.me-act,.sc-b"); if (!box){ b.dataset.cal = k + "|" + id + "|apple"; b.click(); return; } box.innerHTML = `<button class="tk-cal" data-cal="${k}|${id}|apple"> ${t("calApple")}</button><button class="tk-cal" data-cal="${k}|${id}|google">G ${t("calGoogle")}</button>`; return; }
   const how = how0 || "google";
   if (k === "t"){ const x = (S.myEntries || []).find(z => z.slug === id); if (!x) return; const n = x.next, link = location.origin + location.pathname.replace(/[^/]*$/, "") + "t.html?" + encodeURIComponent(x.slug);
     if (n && n.at){ const s0 = new Date(n.at); calAdd({title: `🎾 ${x.name}${n.vs ? " · vs " + n.vs : ""}`, start: s0, end: new Date(+s0 + 90 * 60000), location: [x.club, n.court].filter(Boolean).join(" · "), details: `${x.catn || ""}${x.partner ? " · with " + x.partner : ""}\n${link}`}, how); }
@@ -10673,8 +10777,8 @@ function deskGrid(club, courts, live, start, len){
   const labels = []; for (let i = 0; i <= rows; i += 2) labels.push(`<span style="top:${i * DS_ROW}px">${esc(fmtTime(addMin(start, i * 30)))}</span>`);
   const col = ct => `<div class="ds-col" data-dscol="${ct.id}" style="height:${H}px">${live.filter(b => b.court_id === ct.id).map(b => {
       const top = (new Date(b.starts_at) - start) / 60000 / 30 * DS_ROW, h = Math.max(DS_ROW - 4, b.minutes / 30 * DS_ROW - 4), k = dsKind(b), x = DS.x[b.id] || {};
-      const tags = [b.checked_in ? "✓ " + dsT("in", "وصل") : "", b.status !== "blocked" && b.pay_method === "club" && b.price ? (paid.has(b.id) ? dsT("paid", "مدفوع") : money(b.desk != null ? b.desk : b.price)) : "", x.series ? "🔁" : "", k.s || ""].filter(Boolean);
-      return `<button class="ds-b ${k.c}${DS.move && DS.move.id === b.id ? " mv" : ""}" data-dsb="${b.id}" style="top:${top + 2}px;height:${h}px"><b>${k.ic} ${esc(k.t || "")}</b>${h > 40 ? `<small>${esc(fmtTime(new Date(b.starts_at)))} · ${b.minutes}′</small>` : ""}${tags.length && h > 56 ? `<i>${tags.map(esc).join(" · ")}</i>` : ""}</button>`; }).join("")}</div>`;
+      const tags = [b.checked_in ? "✓ " + dsT("in", "وصل") : "", DP.off && b.status !== "blocked" && b.pay_method === "club" && b.price ? (paid.has(b.id) ? dsT("paid", "مدفوع") : money(b.desk != null ? b.desk : b.price)) : "", x.series ? "🔁" : "", k.s || ""].filter(Boolean);
+      return `<button class="ds-b ${k.c}${DS.move && DS.move.id === b.id ? " mv" : ""}" data-dsb="${b.id}" style="top:${top + 2}px;height:${h}px"><b>${k.ic} ${esc(k.t || "")}</b>${dpBadge(b)}${h > 40 ? `<small>${esc(fmtTime(new Date(b.starts_at)))} · ${b.minutes}′</small>` : ""}${tags.length && h > 56 ? `<i>${tags.map(esc).join(" · ")}</i>` : ""}</button>`; }).join("")}</div>`;
   return `<div class="ds${DS.move ? " moving" : ""}" dir="ltr">
    ${DS.move ? `<div class="ds-mvbar">✋ ${dsT("Tap the new time for", "اكبس عالوقت الجديد لـ")} <b>${esc(DS.move.who)}</b><button data-dsmvx>${dsT("Cancel", "إلغاء")}</button></div>` : `<div class="ds-hint">👆 ${dsT("Tap an empty time to book · tap a booking to bill, move or cancel", "اكبس على وقت فاضي لتحجز · اكبس على حجز لتحاسب، تنقل أو تلغي")}</div>`}
    <div class="ds-head" style="grid-template-columns:52px repeat(${courts.length},minmax(0,1fr))"><span></span>${courts.map(c => `<b>${esc(c.name)}</b>`).join("")}</div>
@@ -10813,22 +10917,22 @@ function dashTab(mk){ const G = ["people","act","money","club"]; S.mSubG = S.mSu
   S.mSubG[dashGroupOf(mk)] = mk; return mk; }
 
 /* ----- calendar: days (7 back, 14 ahead), day / week switch, special-day banner ----- */
-function dsDays(){ const out = [], today = localDate(new Date()); for (let i = -7; i < 14; i++) out.push(localDate(addMin(at(today, "12:00"), i * 1440))); return out; }
+function dsDays(){ const out = [], today = opToday(); for (let i = -7; i < 14; i++) out.push(localDate(addMin(at(today, "12:00"), i * 1440))); return out; }
 function dsSpecialOf(clubId, day){ const L = (S.dsSpec && S.dsSpec[clubId]) || []; return L.find(x => day >= x.day && day <= (x.to || x.day)); }
-function dsDayChips(days){ const today = localDate(new Date()), y = localDate(addMin(at(today, "12:00"), -1440));
+function dsDayChips(days){ const today = opToday(), y = localDate(addMin(at(today, "12:00"), -1440));
   const show = days.filter(d => S.dsPast || d >= y || d === S.mDay);
   return `<div class="chips ds-days">${S.dsPast ? "" : `<button class="chip past" data-dspast>◀ ${kL("Earlier","قبل")}</button>`}${show.map(d => { const sp = dsSpecialOf(S.mClub, d);
-    return `<button class="chip${d < today ? " past" : ""}" data-mday="${d}" aria-pressed="${S.mDay === d}">${d === today ? kL("Today","اليوم") : d === y ? kL("Yesterday","مبارح") : esc(fmtDay(at(d, "12:00")))}${sp ? `<i class="ds-spd ${sp.closed ? "x" : sp.pct > 0 ? "up" : "dn"}">${sp.closed ? "✕" : (sp.pct > 0 ? "+" : "") + sp.pct + "%"}</i>` : ""}</button>`; }).join("")}</div>`; }
+    return `<button class="chip${d < today ? " past" : ""}" data-mday="${d}" aria-pressed="${S.mDay === d}">${d === today ? (localDate(new Date()) !== today ? kL("Tonight","الليلة") : kL("Today","اليوم")) : d === y ? kL("Yesterday","مبارح") : esc(fmtDay(at(d, "12:00")))}${sp ? `<i class="ds-spd ${sp.closed ? "x" : sp.pct > 0 ? "up" : "dn"}">${sp.closed ? "✕" : (sp.pct > 0 ? "+" : "") + sp.pct + "%"}</i>` : ""}</button>`; }).join("")}</div>`; }
 function dsTop(club){ const sp = dsSpecialOf(club.id, S.mDay);
   return `<div class="ds-view"><div class="ds-seg"><button class="${S.dsWeekOn ? "" : "on"}" data-dsview="day">${kL("Day","يوم")}</button><button class="${S.dsWeekOn ? "on" : ""}" data-dsview="week">${kL("Week","أسبوع")}</button></div>
-    ${S.mDay !== localDate(new Date()) ? `<button class="ds-today" data-mday="${localDate(new Date())}">${kL("Back to today","رجوع لليوم")}</button>` : ""}</div>
+    ${S.mDay !== opToday() ? `<button class="ds-today" data-mday="${opToday()}">${kL("Back to today","رجوع لليوم")}</button>` : ""}</div>
     ${sp ? `<div class="ds-spbar ${sp.closed ? "x" : ""}">${sp.closed ? "⛔ " + kL("Closed", "مسكّر") : "⭐ " + esc(sp.label || kL("Special day","يوم خاص")) + ` · ${sp.pct > 0 ? "+" : ""}${sp.pct}% ${kL("on prices","عالأسعار")}`}${sp.closed && sp.label ? " · " + esc(sp.label) : ""}</div>` : ""}`; }
 async function dsWkLoad(){ const r = await sb.rpc("desk_week", {p_club: S.mClub, p_from: S.mDay}); S.dsWk = r.error ? {err: errMsg(r.error), items: []} : {from: S.mDay, club: S.mClub, items: r.data || []}; }
 function dsWeekGrid(club, courts){ const W2 = S.dsWk;
   if (!W2 || W2.from !== S.mDay || W2.club !== club.id){ if (!S.dsWkBusy){ S.dsWkBusy = true; dsWkLoad().then(() => { S.dsWkBusy = false; render(); }); } return `<div class="ds"><div class="ds-hint">…</div></div>`; }
   if (W2.err) return `<div class="card note">${esc(W2.err)} · Run Step 139 on the SQL page.</div>`;
   const len = openLen(club), rows = Math.ceil(len / 30), H = rows * DSW_ROW, days = []; for (let i = 0; i < 7; i++) days.push(localDate(addMin(at(S.mDay, "12:00"), i * 1440)));
-  const today = localDate(new Date()), labels = []; for (let i = 0; i <= rows; i += 4) labels.push(`<span style="top:${i * DSW_ROW}px">${esc(fmtTime(addMin(at(S.mDay, club.opens), i * 30)))}</span>`);
+  const today = opToday(), labels = []; for (let i = 0; i <= rows; i += 4) labels.push(`<span style="top:${i * DSW_ROW}px">${esc(fmtTime(addMin(at(S.mDay, club.opens), i * 30)))}</span>`);
   const lane = (d, ct) => { const st = at(d, club.opens), sp = dsSpecialOf(club.id, d);
     return `<div class="ds-col ds-wl${sp && sp.closed ? " shut" : ""}" data-dscol="${ct.id}" data-dsday="${d}" style="height:${H}px;--row:${DSW_ROW}px">${W2.items.filter(b => b.day === d && b.court_id === ct.id).map(b => {
       const top = (new Date(b.starts_at) - st) / 60000 / 30 * DSW_ROW, h = Math.max(DSW_ROW - 2, b.minutes / 30 * DSW_ROW - 2), k = dsKind(b);
@@ -10870,7 +10974,7 @@ function dashGrpV(){ const L = S.kpGrps; if (!L) return `<div class="card note">
 function dsSpecCard(club){ const L = (S.dsSpec && S.dsSpec[club.id]) || [], f = S.dsSpF || (S.dsSpF = {kind: "up", pct: 20});
   return `<div class="card dsp"><h2 style="font-size:17px">⭐ ${kL("Special days","أيام خاصة")}</h2><span class="note" style="margin-top:-6px">${kL("Holidays, Eid, a quiet day: change prices for one date, or close.","أعياد، عيد، يوم هادي: غيّر الأسعار ليوم واحد، أو سكّر.")}</span>
    ${L.map(x => `<div class="kp-li"><b>${esc(fmtDay(at(x.day, "12:00")))}${x.to && x.to !== x.day ? " → " + esc(fmtDay(at(x.to, "12:00"))) : ""}</b> · ${esc(x.label || "")}<span class="sp"></span><span class="kp-pill ${x.closed ? "r" : x.pct > 0 ? "y" : "g"}">${x.closed ? kL("Closed","مسكّر") : (x.pct > 0 ? "+" : "") + x.pct + "%"}</span><button class="ds-lk" data-dspdel="${x.day}" aria-label="delete">✕</button></div>`).join("")}
-   <div class="dsp-f"><input class="ds-in" type="date" id="dsp-d" value="${esc(f.day || "")}" min="${localDate(new Date())}"><input class="ds-in" id="dsp-l" value="${esc(f.label || "")}" placeholder="${kL("Name, e.g. Eid","الاسم، مثلاً العيد")}" maxlength="40"></div>
+   <div class="dsp-f"><input class="ds-in" type="date" id="dsp-d" value="${esc(f.day || "")}" min="${opToday()}"><input class="ds-in" id="dsp-l" value="${esc(f.label || "")}" placeholder="${kL("Name, e.g. Eid","الاسم، مثلاً العيد")}" maxlength="40"></div>
    <div class="ds-seg">${[["up", kL("Price up","زيادة")], ["dn", kL("Price down","حسم")], ["x", kL("Closed","مسكّر")]].map(([k, l]) => `<button class="${f.kind === k ? "on" : ""}" data-dspk="${k}">${l}</button>`).join("")}</div>
    ${f.kind !== "x" ? `<div class="ds-seg">${[10,20,30,50].map(n => `<button class="${+f.pct === n ? "on" : ""}" data-dspp="${n}">${f.kind === "up" ? "+" : "−"}${n}%</button>`).join("")}</div>` : ""}
    <button class="ds-go" data-dspsave>${kL("Save special day","احفظ اليوم الخاص")}</button></div>`; }
@@ -10945,7 +11049,7 @@ function amFormV(club){ const f = S.amForm, courts = S.courts.filter(x => x.club
   return `<button class="linkbtn" data-amback style="align-self:flex-start">← ${amL("Events","الفعاليات")}</button>
    <form class="card am-f" id="amF"><b class="am-h">🎾 ${f.id ? amL("Edit americano","عدّل الأمريكانو") : amL("New americano night","سهرة أمريكانو جديدة")}</b>
     <input class="ds-in" id="am-t" value="${esc(f.title || "")}" placeholder="${amL("Name, e.g. Friday Americano","الاسم، مثلاً أمريكانو الجمعة")}" maxlength="50">
-    <div class="dsp-f"><input class="ds-in" type="date" id="am-d" value="${esc(f.day || "")}" min="${localDate(new Date())}"><input class="ds-in" type="time" id="am-h" value="${esc(f.time || "19:00")}" step="1800"></div>
+    <div class="dsp-f"><input class="ds-in" type="date" id="am-d" value="${esc(f.day || "")}" min="${opToday()}"><input class="ds-in" type="time" id="am-h" value="${esc(f.time || "19:00")}" step="1800"></div>
     <div class="ds-k">${amL("Length","المدة")}</div>${seg("minutes", [[120, "2h"], [150, "2½h"], [180, "3h"]])}
     <div class="ds-k">${amL("Courts","الملاعب")}</div><div class="ds-seg wrap">${courts.map(c => `<button type="button" class="${(f.courts || []).includes(c.id) ? "on" : ""}" data-amct="${c.id}">${esc(c.name)}</button>`).join("")}</div>
     <div class="ds-k">${amL("Players","اللاعبين")}</div>${seg("max", [8, 12, 16, 20, 24].map(n => [n, n]))}
@@ -11072,7 +11176,7 @@ app.addEventListener("click", async e => { const el = e.target.closest("[data-ch
   const co = (S.coaches || []).filter(x => (x.club_id == null || x.club_id === c.id) && x.active && (S.coachHours || []).some(h => h.coach_id === x.id)); if (!co.length) return o;
   return `<h2>🎓 ${amL("Private lessons","دروس خاصة")}</h2>${co.map(x => `<div class="card coach"><span class="av">${esc(initials(x.name))}</span><div class="mid"><b>${esc(x.name)}</b>${x.bio ? `<span class="note">${esc(x.bio)}</span>` : ""}<span class="note"><b>$${+x.price_hour}</b>${t("perHr")}</span></div>
     <div class="act"><button class="cta blue sm" data-lsn="${x.id}">${amL("Pick a time","اختار وقت")}</button></div></div>`).join("")}` + o; }; }
-async function lsnOpen(id, day){ const co = S.coaches.find(x => x.id === id); if (!co) return; S.lsn = {id, day: day || localDate(new Date()), list: null};
+async function lsnOpen(id, day){ const co = S.coaches.find(x => x.id === id); if (!co) return; S.lsn = {id, day: day || opToday(), list: null};
   dsSheet(lsnHtml()); const r = await sb.rpc("coach_slots", {p_coach: id, p_day: S.lsn.day, p_minutes: 60}); if (!S.lsn) return; S.lsn.list = r.error ? [] : (r.data || []); dsSheet(lsnHtml()); }
 function lsnHtml(){ const L = S.lsn, co = S.coaches.find(x => x.id === L.id) || {}, days = nextDays(7);
   return `<div class="ds-hd"><small>🎓 ${amL("PRIVATE LESSON · 60 MIN","درس خاص · ٦٠ دقيقة")}</small><b>${esc(co.name || "")}</b><button class="ds-x" data-dsx aria-label="Close">✕</button></div>
@@ -11082,7 +11186,7 @@ function lsnHtml(){ const L = S.lsn, co = S.coaches.find(x => x.id === L.id) || 
 document.addEventListener("click", async e => { const el = e.target.closest("[data-lsn],[data-lsnday],[data-lsnpick]"); if (!el) return; e.preventDefault(); e.stopPropagation(); const d = el.dataset;
   if (d.lsn){ if (!S.user){ go("auth"); return; } lsnOpen(d.lsn); return; }
   if (d.lsnday){ lsnOpen(S.lsn.id, d.lsnday); return; }
-  if (d.lsnpick != null){ const s2 = S.lsn.list[+d.lsnpick], at0 = new Date(s2.at); S.coach = S.lsn.id; S.openSpots = 0; S.day = S.lsn.day; S.court = s2.courts[0]; S.dur = 60; S.slot = at0.toISOString(); const cid = S.lsn.id, cday = S.lsn.day; S.lsn = null; render(); lsnOk(cid, cday, at0); } }, true);
+  if (d.lsnpick != null){ const s2 = S.lsn.list[+d.lsnpick], at0 = new Date(s2.at); S.coach = S.lsn.id; S.openSpots = 0; setDay(S.lsn.day); S.court = s2.courts[0]; S.dur = 60; S.slot = at0.toISOString(); const cid = S.lsn.id, cday = S.lsn.day; S.lsn = null; render(); lsnOk(cid, cday, at0); } }, true);
 /* v266: after picking a time, one clear "Book lesson" step (court + coach together) */
 function lsnOk(cid, day, at0){ const co = S.coaches.find(x => x.id === cid) || {}, ct = S.courts.find(x => x.id === S.court) || {}, bar = document.querySelector(".bar .sum b"), price = bar ? bar.textContent.trim() : "";
   const row = (k, v) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)"><span class="note" style="margin:0">${k}</span><b style="text-align:end">${v}</b></div>`;
@@ -11239,7 +11343,7 @@ async function ppLoad(){ try { const r = await sb.rpc("club_plan", {p_club: S.mC
 if (typeof loadManager === "function"){ const _lm = loadManager; loadManager = async function(){ await _lm(); try { if (kpOwner() && (!S.ppPlan || S.ppPlan.club !== S.mClub)) await ppLoad(); await pinsLoad(); } catch (e) {} }; }
 function ppView(){ const P = S.ppPlan; if (!P) return `<div class="card note">…</div>`; if (P.err) return `<div class="card note">${esc(P.err)} · Run Step 142 on the SQL page.</div>`;
   if (!P.has) return `<div class="card pp"><b>💳 ${cL("PlayPal plan","خطة PlayPal")}</b><span class="note">${cL("Your club is a PlayPal partner club. No bills for now.","ناديك شريك لـPlayPal. ما في فواتير هلق.")}</span></div>`;
-  const today = localDate(new Date()), trial = P.trial_until && P.trial_until >= today, left = trial ? Math.max(0, Math.round((new Date(P.trial_until + "T12:00:00+03:00") - new Date()) / 864e5)) : 0;
+  const today = opToday(), trial = P.trial_until && P.trial_until >= today, left = trial ? Math.max(0, Math.round((new Date(P.trial_until + "T12:00:00+03:00") - new Date()) / 864e5)) : 0;
   return `<div class="card pp"><b class="pp-t">💳 ${cL("Your PlayPal plan","خطتك مع PlayPal")}</b><div class="pp-h"><b>${money(P.price)}</b><span>/ ${cL("month","شهر")}</span><i class="pp-s ${P.status}">${trial ? cL("Free month","شهر مجاني") : P.status === "active" ? cL("Active","فعّال") : P.status === "overdue" ? cL("Late","متأخر") : cL("Bill due","فاتورة مستحقة")}</i></div>
     <span class="note">${trial ? cL(`Free until ${fmtDay(new Date(P.trial_until + "T12:00:00+03:00"))} · ${left} days left`, `مجاني لـ${fmtDay(new Date(P.trial_until + "T12:00:00+03:00"))} · باقي ${left} يوم`) : P.paid_until ? cL(`Paid until ${fmtDay(new Date(P.paid_until + "T12:00:00+03:00"))}`, `مدفوع لـ${fmtDay(new Date(P.paid_until + "T12:00:00+03:00"))}`) : ""}</span>
     <span class="note">✓ ${cL("Nothing per booking. Bookings, calendar, customers, events, reports, agents.","بلا عمولة عالحجز. حجوزات، جدول، زباين، فعاليات، تقارير، وكلاء.")}</span></div>
@@ -11422,6 +11526,188 @@ app.addEventListener("click", e => { const b = e.target.closest('[data-fabgo="bo
   const busy = (ct, a) => ((S.mData && S.mData.day) || []).some(x => x.court_id === ct && x.status !== "cancelled" && new Date(x.starts_at) < addMin(a, 60) && addMin(new Date(x.starts_at), x.minutes) > a);
   const ct = (courts.find(c => !busy(c.id, t0)) || courts[0]).id;
   DS.q = ""; DS.res = []; DS.sel = {court: ct, day: S.mDay, at: t0, type: "player", min: 90, weeks: 1, spots: 0, why: "Maintenance", player: null}; dsSheet(dsNewHtml()); }, true);
+/* ---------- v270: club night = one operating day, clear court slots, RTL back arrows ----------
+   Damascus clubs open 10:00 and close 04:00. Times after midnight belong to that night's day, so at 00:51 on
+   Saturday the open day is still Friday night. "Today" for booking and the desk follows that. */
+const nL = (en, ar) => lang === "ar" ? ar : en;
+function opCut(){ let m = 0; (S.clubs || []).forEach(c => { if (c && c.opens && c.closes && tmin(c.closes) < tmin(c.opens)) m = Math.max(m, tmin(c.closes)); }); return Math.min(m, 360); }
+function opToday(){ return localDate(addMin(new Date(), -opCut())); }
+nextDays = function(n){ const out = [], today = opToday(); for (let i = 0; i < n; i++) out.push(localDate(addMin(at(today, "12:00"), i * 1440))); return out; };
+/* label a time by its club night: 1:00 AM Saturday shows as "Fri 4 Dec (night)" */
+function opDayLbl(d){ const k = localDate(addMin(d, -opCut())); return k === localDate(d) ? fmtDay(d) : fmtDay(at(k, "12:00")) + " " + nL("(night)", "(بالليل)"); }
+const afterMid = d => localDate(d) !== S.day;
+/* the club's days: drop last night if this club is already closed for it */
+function clubDays(c){ const n = bookDays(c); let d = nextDays(n + 1);
+  if (addMin(at(d[0], c.opens), openLen(c)) <= new Date()) d = d.slice(1);
+  d = d.slice(0, n);
+  if (S.day && !d.includes(S.day) && !S.dayFix){ S.dayFix = 1; setDay(d[0]);
+    setTimeout(() => loadBusy().then(() => { S.dayFix = 0; render(); }).catch(() => { S.dayFix = 0; }), 0); }
+  return d; }
+function bkDayLbl(){ const lbl = fmtDay(at(S.day, "12:00")); return S.day === opToday() ? (localDate(new Date()) !== S.day ? nL("Tonight", "الليلة") : nL("Today", "اليوم")) + " · " + lbl : lbl; }
+function dChipLbl(d, dd){ if (d === opToday()) return localDate(new Date()) !== d ? nL("Tonight", "الليلة") : nL("Today", "اليوم");
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", {timeZone: TZ, weekday: "short"}).format(dd); }
+
+/* ---------- court slots: Available / Selected / Booked (red X), and the length always fits ---------- */
+function slFits(c, s, m){ const e = addMin(s, m), end = addMin(at(S.day, c.opens), openLen(c));
+  if (e > end) return false;
+  if (!S.prices.some(p => p.club_id === c.id && p.minutes === m && p.price != null)) return false;
+  return !(S.busy || []).some(b => b.court_id === S.court && new Date(b.starts_at) < e && new Date(b.ends_at) > s); }
+function slGrid(c, sl){ if (typeof setDay === "function" && S.busyDay !== S.day) return `<div class="sl-load">${"<i></i>".repeat(8)}</div>`; const now = new Date(), bz = (S.busy || []).filter(b => b.court_id === S.court).map(b => [new Date(b.starts_at), new Date(b.ends_at)]);
+  const pick = sl.list.find(x => x.iso === S.slot && !x.off), pe = pick ? addMin(pick.d, S.dur) : null;
+  const want = S.slot && !pick ? sl.list.find(x => x.iso === S.slot) : null;
+  const tm = d => esc(fmtTime(d).replace(/\s?(am|pm)$/i, ""));
+  let mid = false, shown = 0; const cells = [];
+  sl.list.forEach(x => { const s = x.d; if (s < now) return; shown++;
+    if (!mid && afterMid(s)){ mid = true; cells.push(`<div class="sl-mid"><span>🌙 ${nL("After midnight", "بعد نص الليل")}</span><small>${esc(nL("still " + fmtDay(at(S.day, "12:00")) + " night", "لسا ليلة " + fmtDay(at(S.day, "12:00"))))}</small></div>`); }
+    const booked = bz.some(([a, b]) => a <= s && b > s);
+    if (booked){ cells.push(`<button class="slot sl-taken" data-slotx="bk" aria-disabled="true" aria-label="${esc(fmtTime(s))} ${nL("booked", "محجوز")}"><b>${tm(s)}</b><small>${nL("Booked", "محجوز")}</small><i class="sl-x" aria-hidden="true"></i></button>`); return; }
+    const sel = pick && x.iso === S.slot, span = pick && s > pick.d && s < pe;
+    if (x.off && !span){ const fit = [60, 90, 120].filter(m => m !== S.dur && slFits(c, s, m)).filter(m => m < S.dur).pop();
+      cells.push(`<button class="slot sl-no" data-slotx="${fit || 0}" aria-disabled="true"><b>${tm(s)}</b><small>${fit ? `${fit} ${nL("min only", "د بس")}` : nL("Busy", "مشغول")}</small><i class="sl-x" aria-hidden="true"></i></button>`); return; }
+    cells.push(`<button class="slot ${sel ? "sl-sel" : span ? "sl-span" : "sl-ok"}" ${span && x.off ? `data-slotx="span"` : `data-slot="${x.iso}"`} aria-pressed="${!!sel}"><b>${tm(s)}</b>${sel ? `<small>${tm(s)}–${tm(pe)}</small>` : span ? `<small>✓ ${S.dur} ${t("min")}</small>` : `<small>${x.deal ? "🔥" : ""}$${x.price}</small>`}</button>`); });
+  const legend = `<div class="sl-lg"><span><i class="ok"></i>${nL("Available", "متاح")}</span><span><i class="sel"></i>${nL("Selected", "مختار")}</span><span><i class="bk"></i>${nL("Booked", "محجوز")}</span></div>`;
+  const warn = want ? `<div class="sl-warn">⚠️ ${esc(nL(`${S.dur} min doesn't fit at ${fmtTime(want.d)}. Pick another time or a shorter length.`, `${S.dur} دقيقة ما بتزبط الساعة ${fmtTime(want.d)}. اختار وقت تاني أو مدة أقصر.`))}</div>` : "";
+  if (!shown) return `<div class="notice">${nL("No times left for this night. Pick another day.", "ما ضل أوقات لهالليلة. اختار يوم تاني.")}</div>`;
+  return legend + warn + `<div class="slots sl-g">${cells.join("")}</div>`; }
+/* tap on a booked / too-short slot: shake + say why */
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-slotx]"); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); if (b.getAttribute("data-slotx") === "span") return; b.classList.remove("sl-shk"); void b.offsetWidth; b.classList.add("sl-shk");
+  const v = b.getAttribute("data-slotx");
+  toast(v === "bk" ? nL("This time is booked.", "هالوقت محجوز.") : +v ? nL(`Only ${v} min fits here before the next booking.`, `بس ${v} دقيقة بتزبط هون قبل الحجز اللي بعده.`) : nL(`${S.dur} min doesn't fit here. Try a shorter length.`, `${S.dur} دقيقة ما بتزبط هون. جرب مدة أقصر.`)); }, true);
+/* Continue: check the court again first, so two players can't take the same time */
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('.bar [data-go="checkout"]'); if (!b || S.view !== "club" || S.slChk) return;
+  e.preventDefault(); e.stopPropagation(); S.slChk = 1;
+  Promise.race([loadBusy(), new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(() => { S.slChk = 0;
+    const x = S.club && slotsFor(S.club).list.find(y => y.iso === S.slot && !y.off);
+    if (!x){ S.slot = null; toast(t("taken")); render(); return; } go("checkout"); }); }, true);
+
+/* ---------- Arabic: every back arrow points right (the way back in Arabic) ---------- */
+function rtlBacks(root){ try { root.querySelectorAll("button,a").forEach(el => {
+    const back = el.matches('[data-back],[aria-label="Back"],[class*="-bk"],[data-spback],[data-spcancel],[data-amback],[data-cmback],[data-fvback],[data-lsnback]');
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())){ const v = n.nodeValue, tr = v.replace(/^\s+/, ""); if (!tr) continue; const ch = tr[0];
+      if ((ch === "←" || ch === "‹") && (back || tr.length > 2)) n.nodeValue = v.replace(ch, ch === "←" ? "→" : "›"); break; } }); } catch (e) {} }
+const _rtlA = rtlArrows; rtlArrows = function(root){ _rtlA(root); rtlBacks(root); };
+/* desk sheets live outside the page: fix their back arrows too */
+(() => { let on = null; const fix = () => { const el = document.getElementById("ds-sh"); if (lang === "ar" && el) rtlBacks(el); };
+  const hook = () => { const el = document.getElementById("ds-sh"); if (!el || on === el) return; on = el; new MutationObserver(fix).observe(el, {childList: true, subtree: true}); fix(); };
+  try { new MutationObserver(hook).observe(document.body, {childList: true}); } catch (e) {} })();
+/* ---------- v271: desk money (Option B): pay badge on every booking, tonight's money card, End my shift with drawer count (Step 146) ---------- */
+const DP = {day: {}, key: null, at: 0, sh: null, off: false, dep: null};
+const DP_L = {cash: ["💵", "Paid cash", "كاش"], wallet: ["👛", "Wallet", "محفظة"], deposit: ["🔒", "left", "باقي"], unpaid: ["⏳", "Unpaid", "ما اندفع"], app: ["📱", "Paid in app", "بالتطبيق"], pend: ["🔒", "Deposit to confirm", "عربون للتأكيد"], pack: ["🎟️", "Pack", "باقة"]};
+function dpLoad(force){ if (DP.off || !S.mClub || !S.mDay || !sb) return; const k = S.mClub + S.mDay;
+  if (!force && DP.key === k && Date.now() - DP.at < 6000) return; if (DP.key !== k) DP.day = {}; DP.key = k; DP.at = Date.now();
+  sb.rpc("desk_pay_day", {p_club: S.mClub, p_day: S.mDay}).then(r => { if (r.error){ if (/desk_pay_day|function|schema cache/i.test(r.error.message || "")){ DP.off = true; softRender(); } return; }
+    if (DP.key !== k) return; const was = JSON.stringify(DP.day); DP.day = r.data || {}; if (JSON.stringify(DP.day) !== was) softRender(); }).catch(() => {});
+  sb.rpc("desk_shift_now", {p_club: S.mClub}).then(r => { if (!r.error){ const was = JSON.stringify(DP.sh); DP.sh = r.data; if (JSON.stringify(DP.sh) !== was) softRender(); } }).catch(() => {}); }
+function dpState(b){ if (!b || b.status === "blocked" || b.status === "cancelled" || !(+b.price > 0)) return null;
+  if (b.status === "deposit_pending") return {h: "pend"}; if (b.pay_method && b.pay_method !== "club") return {h: "app"};
+  const x = DP.day[b.id]; if (x) return x; return {h: ((S.mData && S.mData.dp) || []).includes(b.id) ? "cash" : "unpaid"}; }
+function dpBadge(b){ if (DP.off) return ""; const s = dpState(b); if (!s) return ""; const L = DP_L[s.h] || DP_L.unpaid;
+  const txt = s.h === "deposit" ? `<bdi>${money(+b.price - (+s.d || 0))}</bdi> ${esc(kL(L[1], L[2]))}` : s.h === "unpaid" ? `${esc(kL(L[1], L[2]))} <bdi>${money(b.price)}</bdi>` : esc(kL(L[1], L[2]));
+  const tap = /^(cash|wallet|deposit|unpaid)$/.test(s.h);
+  return `<span class="dpb ${s.h}"${tap ? ` data-dspay="${b.id}" role="button"` : ""}>${L[0]} ${txt}</span>`; }
+function dpGot(b, s){ return s.h === "app" || s.h === "cash" || s.h === "wallet" || s.h === "pack" ? +b.price : s.h === "deposit" ? +s.d || 0 : 0; }
+
+/* the money card above the calendar */
+function shCard(club, live){ if (DP.off) return ""; dpLoad();
+  const rows = (live || []).map(b => [b, dpState(b)]).filter(x => x[1]);
+  let exp = 0, got = 0, cash = 0, wal = 0, app = 0, un = 0;
+  rows.forEach(([b, s]) => { exp += +b.price; const g = dpGot(b, s); got += g; if (s.h === "cash" || s.h === "deposit") cash += g; if (s.h === "wallet") wal += g; if (s.h === "app" || s.h === "pack") app += g; if (g < +b.price) un++; });
+  const left = Math.max(0, exp - got), pc = v => exp ? Math.round(v / exp * 100) : 0, tn = S.mDay === opToday();
+  const ttl = tn ? (localDate(new Date()) !== S.mDay ? kL("Tonight's money", "مصاري الليلة") : kL("Today's money", "مصاري اليوم")) : `${kL("Money", "المصاري")} · ${fmtDay(at(S.mDay, "12:00"))}`;
+  const me = DP.sh; const meTxt = me ? `${kL("My shift since", "شفتي من")} ${esc(fmtTime(new Date(me.from)))}: 💵 ${money(me.cash)} ${kL("cash", "كاش")}${+me.wallet ? ` · 👛 ${money(me.wallet)}` : ""}` : "";
+  return `<div class="card shc"><div class="shc-h"><b>💰 ${esc(ttl)}</b><button class="shc-end" data-dpend>🧾 ${kL("End my shift", "سكّر الشفت")}</button></div>
+   <div class="shc-k"><div><small>${kL("Expected", "المتوقع")}</small><b>${money(exp)}</b></div><div class="g"><small>${kL("Collected", "انقبض")}</small><b>${money(got)}</b></div><div class="o"><small>${kL("To collect", "للتحصيل")}</small><b>${money(left)}</b></div></div>
+   <div class="shc-bar"><i style="width:${pc(cash)}%;background:#18A866"></i><i style="width:${pc(wal)}%;background:#2B6EE8"></i><i style="width:${pc(app)}%;background:#7B4BE0"></i></div>
+   <div class="shc-n">💵 ${kL("Cash", "كاش")} ${money(cash)} · 👛 ${kL("Wallet", "محفظة")} ${money(wal)}${app ? ` · 📱 ${kL("App", "التطبيق")} ${money(app)}` : ""}${un ? ` · ⏳ ${un} ${kL("unpaid", "ما اندفع")}` : ""}</div>
+   ${meTxt ? `<div class="shc-me">${meTxt}</div>` : ""}</div>`; }
+
+/* tap a badge → small picker */
+function dpSheetHtml(b){ const s = dpState(b) || {h: "unpaid"}, cr = (S.courts.find(c => c.id === b.court_id) || {}).name || "";
+  const tile = (h, ic, en, ar, sub) => `<button class="dpb-t ${h}${s.h === h ? " on" : ""}" data-dpset="${h}|${b.id}"><i>${ic}</i><b>${kL(en, ar)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
+  const dep = DP.dep === b.id ? `<div class="dpb-dep"><b>${kL("How much did they pay now?", "قديش دفعوا هلأ؟")}</b><div class="dpb-dq">${[5, 10, Math.round(+b.price / 2)].filter((v, i, a) => v > 0 && v < +b.price && a.indexOf(v) === i).map(v => `<button class="chip" data-dpdep="${v}|${b.id}">${money(v)}</button>`).join("")}<input class="ds-in" id="dpf-dep" type="number" inputmode="decimal" min="1" placeholder="$"><button class="cta blue sm" data-dpdep="in|${b.id}">${kL("Save", "احفظ")}</button></div></div>` : "";
+  return `<div class="dpb-sh"><div class="dpb-hd"><b>${esc(b.who || kL("Walk-in", "زبون"))}</b><span>${esc(fmtTime(new Date(b.starts_at)))} · ${esc(cr)} · ${money(b.price)}</span></div>
+   <div class="dpb-g">${tile("cash", "💵", "Paid cash", "دفع كاش", kL("In the drawer", "بالدرج"))}${tile("wallet", "👛", "Paid wallet", "دفع محفظة", "ShamCash · Syriatel")}${tile("deposit", "🔒", "Deposit paid", "دفع عربون", s.h === "deposit" ? `${money(s.d)} · ${money(+b.price - s.d)} ${kL("left", "باقي")}` : kL("Part now", "جزء هلأ"))}${tile("unpaid", "⏳", "Unpaid", "ما دفع", kL("Collect later", "منحصّل بعدين"))}</div>
+   ${dep}${s.by ? `<p class="dpb-by">✓ ${kL("Marked by", "علّمه")} ${esc(s.by)}${s.at ? ` · ${esc(fmtTime(new Date(s.at)))}` : ""}</p>` : ""}</div>`; }
+const dpFind = id => ((S.mData && S.mData.day) || []).find(x => x.id === id);
+async function dpSet(id, h, amt){ const b = dpFind(id); if (!b) return; const was = DP.day[id];
+  DP.day[id] = Object.assign({}, was || {}, {id, h: h === "deposit" ? "deposit" : h, d: h === "deposit" ? amt : (h === "unpaid" ? null : (was && was.d) || null), by: (S.profile && S.profile.full_name) || "", at: new Date().toISOString()});
+  const dp = (S.mData && S.mData.dp) || []; if (S.mData){ S.mData.dp = dp.filter(x => x !== id); if (h === "cash" || h === "wallet") S.mData.dp.push(id); }
+  dsSheet(null); DP.dep = null; render();
+  const r = await sb.rpc("desk_pay_set", {p_booking: id, p_how: h, p_amount: amt == null ? null : amt});
+  if (r.error){ if (was) DP.day[id] = was; else delete DP.day[id]; if (S.mData) S.mData.dp = dp; render(); toast(errMsg(r.error)); return; }
+  DP.day[id] = r.data; toast(kL("Saved ✓", "انحفظ ✓")); dpLoad(true); }
+
+/* End my shift */
+function dpEndHtml(){ const d = DP.sh || {}, fl = +d.float || 0, ln = (a, b, c) => `<div class="dpe-ln${c ? " " + c : ""}"><span>${a}</span><b>${b}</b></div>`;
+  const live = ((S.mData && S.mData.day) || []).map(b => [b, dpState(b)]).filter(x => x[1]);
+  const unp = live.filter(([b, s]) => dpGot(b, s) < +b.price), unpAmt = unp.reduce((a, [b, s]) => a + +b.price - dpGot(b, s), 0);
+  const appAmt = live.filter(([b, s]) => s.h === "app").reduce((a, [b]) => a + +b.price, 0);
+  return `<div class="dpe"><b class="dpe-t">🧾 ${kL("End my shift", "سكّر الشفت")}</b><p class="dpe-s">${esc(d.name || "")} · ${d.from ? esc(fmtTime(new Date(d.from))) : ""} → ${esc(fmtTime(new Date()))}</p>
+   <h3>💵 ${kL("Cash drawer", "درج الكاش")}</h3>
+   <div class="dpe-ln"><span>${kL("Start cash (float)", "كاش البداية")}</span><input class="ds-in dpe-in" id="dpf-float" type="number" inputmode="decimal" min="0" value="${fl}"></div>
+   ${ln(`${kL("Court cash", "كاش الملاعب")} · ${+d.n_cash || 0}`, money(d.court_cash || 0))}${+d.deposits ? ln(`${kL("Deposits taken", "عربونات")} · ${+d.n_dep || 0}`, money(d.deposits)) : ""}${ln(kL("Desk items", "أغراض الكاونتر"), money(d.sales || 0))}${+d.packs || +d.fees ? ln(kL("Packs & fees", "باقات ورسوم"), money((+d.packs || 0) + (+d.fees || 0))) : ""}
+   <div class="dpe-ln tot"><span>${kL("Should be in drawer", "لازم يكون بالدرج")}</span><b id="dpf-exp">${money(fl + (+d.cash || 0))}</b></div>
+   <div class="dpe-cnt"><input class="ds-in" id="dpf-count" type="number" inputmode="decimal" min="0" placeholder="${kL("Count the drawer", "عدّ الدرج")}"><span class="dpe-diff" id="dpf-diff"></span></div>
+   <h3>${kL("Not in the drawer", "مش بالدرج")}</h3>
+   ${ln(`👛 ${kL("Wallet", "محفظة")} · ${+d.n_wallet || 0}`, money(d.wallet || 0))}${appAmt ? ln(`📱 ${kL("Paid in app", "مدفوع بالتطبيق")}`, money(appAmt)) : ""}${ln(`⏳ ${kL("Unpaid left", "ما اندفع")} · ${unp.length}`, money(unpAmt), unpAmt ? "warn" : "")}
+   ${unp.length ? `<label class="dpe-chk"><input type="checkbox" id="dpf-ho" checked> ${kL(`Hand the ${unp.length} unpaid over to the next shift`, `سلّم الـ${unp.length} يلي ما دفعوا للشفت الجاي`)}</label>` : ""}
+   <button class="cta blue wide dpe-go" data-dpclose>✓ ${kL("Close shift · send report", "سكّر الشفت · ابعت التقرير")}</button>
+   <p class="dpe-s" style="text-align:center">${kL("The manager gets the report in the app.", "المدير بيوصله التقرير عالتطبيق.")}</p></div>`; }
+function dpEndCalc(){ const d = DP.sh || {}, f = document.getElementById("dpf-float"), c = document.getElementById("dpf-count"), e = document.getElementById("dpf-exp"), x = document.getElementById("dpf-diff"); if (!f || !e) return;
+  const exp = (+f.value || 0) + (+d.cash || 0); e.textContent = money(exp);
+  if (x){ if (!c || c.value === ""){ x.textContent = ""; x.className = "dpe-diff"; return; } const df = Math.round(((+c.value || 0) - exp) * 100) / 100;
+    x.textContent = df === 0 ? kL("✓ Exact", "✓ مزبوط") : df < 0 ? `${money(-df)} ${kL("short", "ناقص")}` : `${money(df)} ${kL("over", "زايد")}`; x.className = "dpe-diff " + (df === 0 ? "ok" : "bad"); } }
+async function dpEndOpen(){ if (DP.off){ if (typeof kpShift === "function") kpShift(); return; }
+  dsSheet(`<div class="dpe"><p class="dpe-s">${kL("Counting your shift…", "عم نحسب شفتك…")}</p></div>`);
+  try { const r = await sb.rpc("desk_shift_now", {p_club: S.mClub}); if (r.error){ dsSheet(null); toast(errMsg(r.error)); return; } DP.sh = r.data; } catch (e) { dsSheet(null); toast(kL("No connection. Try again.", "ما في نت. جرّب كمان مرة.")); return; }
+  dsSheet(dpEndHtml()); dpEndCalc(); }
+document.addEventListener("input", e => { if (e.target && /^dpf-(float|count)$/.test(e.target.id)) dpEndCalc(); }, true);
+document.addEventListener("click", async e => {
+  const pay = e.target.closest && e.target.closest("[data-dspay]");
+  if (pay){ e.preventDefault(); e.stopPropagation(); const b = dpFind(pay.dataset.dspay); if (b){ DP.dep = null; dsSheet(dpSheetHtml(b)); } return; }
+  const set = e.target.closest && e.target.closest("[data-dpset]");
+  if (set){ e.preventDefault(); e.stopPropagation(); const [h, id] = set.dataset.dpset.split("|"); const b = dpFind(id); if (!b) return;
+    if (h === "deposit"){ DP.dep = id; dsSheet(dpSheetHtml(b)); setTimeout(() => { const i = document.getElementById("dpf-dep"); if (i && matchMedia("(pointer:fine)").matches) i.focus(); }, 50); return; }
+    dpSet(id, h); return; }
+  const dep = e.target.closest && e.target.closest("[data-dpdep]");
+  if (dep){ e.preventDefault(); e.stopPropagation(); const [v, id] = dep.dataset.dpdep.split("|"); const b = dpFind(id); if (!b) return;
+    const amt = v === "in" ? +((document.getElementById("dpf-dep") || {}).value || 0) : +v;
+    if (!(amt > 0) || amt >= +b.price){ toast(kL("The deposit must be less than the price.", "العربون لازم يكون أقل من السعر.")); return; } dpSet(id, "deposit", amt); return; }
+  const end = e.target.closest && e.target.closest("[data-dpend],[data-kpshift]");
+  if (end && !DP.off){ e.preventDefault(); e.stopPropagation(); dpEndOpen(); return; }
+  const cl = e.target.closest && e.target.closest("[data-dpclose]");
+  if (cl){ e.preventDefault(); e.stopPropagation(); const c = document.getElementById("dpf-count"); if (!c || c.value === ""){ toast(kL("Count the drawer first.", "عدّ الدرج أول.")); if (c) c.focus(); return; }
+    cl.disabled = true; const ho = document.getElementById("dpf-ho");
+    const r = await sb.rpc("desk_shift_end", {p_club: S.mClub, p_float: +((document.getElementById("dpf-float") || {}).value || 0), p_counted: +c.value, p_handover: ho ? ho.checked : true});
+    cl.disabled = false; if (r.error){ toast(errMsg(r.error)); return; }
+    dsSheet(null); const d = r.data || {}, df = +d.diff || 0;
+    toast(`${kL("Shift closed ✓ · report sent", "انسكّر الشفت ✓ · انبعت التقرير")}${df ? ` · ${df < 0 ? kL("short", "ناقص") : kL("over", "زايد")} ${money(Math.abs(df))}` : ""}`); DP.sh = null; dpLoad(true); }
+}, true);
+/* ---------- v272: one date for the booking screen ----------
+   S.day is the only date. Pills and the footer both read it, and every change goes through setDay():
+   set the day, clear the picked time, forget the old busy courts (reload them). */
+function setDay(d){ const t0 = opToday(); if (!d || d < t0) d = t0;
+  const ch = d !== S.day; if (ch){ S.busy = []; S.busyDay = null; } S.day = d; S.slot = null;
+  if (ch && S.club && sb) setTimeout(() => { if (S.busyDay !== S.day) loadBusy().then(() => render()).catch(() => {}); }, 0); return d; }
+/* busy courts belong to one day: an older answer can't land on a newer day */
+loadBusy = async function(){ if (!S.club) return; const day = S.day, club = S.club.id;
+  const r = await sb.rpc("busy_slots", {p_club: club, p_day: day});
+  if (S.day === day && S.club && S.club.id === club){ S.busy = r.data || []; S.busyDay = day; } };
+/* footer chip = a copy of the selected pill */
+function dayChip(){ const tn = S.day === opToday(); return `<span class="dchip${tn ? " tn" : ""}" data-dchip role="button"><i></i>${esc(bkDayLbl())}</span>`; }
+document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-dchip]"); if (!c) return; e.preventDefault(); e.stopPropagation();
+  const p = document.querySelector('.days .day[aria-pressed="true"]') || document.querySelector(".days"); if (p){ p.scrollIntoView({behavior: "smooth", block: "center", inline: "center"}); p.classList.remove("dflash"); void p.offsetWidth; p.classList.add("dflash"); } }, true);
+/* app reopened, or the clock passed midnight / closing time: move the day forward everywhere at once */
+let dayLast = opToday() + "|" + localDate(new Date());
+async function dayRoll(){ const now = opToday() + "|" + localDate(new Date()); if (now === dayLast) return; dayLast = now; const t0 = opToday();
+  if (S.fDay && S.fDay < t0){ S.fDay = t0; S.fBusy = {}; try { if (S.view === "clubs") await loadFindBusy(); } catch (e) {} }
+  if (S.day && S.day < t0){ setDay(t0); if (S.view === "club" || S.view === "checkout"){ if (S.view === "checkout") go("club"); try { await loadBusy(); } catch (e) {} } }
+  if (S.mDay && S.mDay < t0 && S.view === "manager"){ S.mDay = t0; try { await loadManager(); } catch (e) {} }
+  render(); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") dayRoll(); });
+setInterval(dayRoll, 60000);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
