@@ -3753,6 +3753,231 @@ html[dir=rtl] .ap-ok{font-style:normal}
 @keyframes pbUp{from{opacity:0;transform:translateY(14px)}}
 body.pb-on main{padding-bottom:180px}
 @media (prefers-reduced-motion:reduce){#pb *{animation:none!important}}
+/* v246 desk calendar */
+.ds{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 12px}
+.ds + .tl{display:none}
+.mgr-wrap:has(.ds) #addF{display:none}
+.ds-hint{font:700 12.5px var(--body);color:var(--ink-3);text-align:center}
+.ds-mvbar{display:flex;align-items:center;gap:8px;background:#2B6EE8;color:#fff;border-radius:12px;padding:8px 10px;font:700 13px var(--body)}
+.ds-mvbar button{margin-inline-start:auto;background:#fff;color:#0B1220;border:0;border-radius:10px;padding:6px 10px;font:800 12px var(--body)}
+.ds-head{display:grid;gap:6px;position:sticky;top:0;z-index:3;background:var(--card);padding:4px 0}
+.ds-head b{font:900 italic 16px var(--disp);text-transform:uppercase;text-align:center;padding:6px 0;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.ds-body{display:grid;gap:6px;position:relative}
+.ds-t{position:relative}
+.ds-t span{position:absolute;right:4px;transform:translateY(-50%);font:700 10.5px var(--body);color:var(--ink-3);white-space:nowrap}
+.ds-t span:first-child{transform:none}
+.ds-col{position:relative;border-radius:12px;cursor:copy;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--row) - 1px),var(--line) calc(var(--row) - 1px),var(--line) var(--row)),color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line)}
+.ds.moving .ds-col{outline:2px dashed #2B6EE8;outline-offset:-2px}
+.ds-now{position:absolute;left:52px;right:0;height:2px;background:#E5484D;z-index:2;pointer-events:none}
+.ds-now:before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#E5484D}
+.ds-b{position:absolute;left:3px;right:3px;border-radius:10px;padding:5px 7px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start;overflow:hidden;border:2px solid rgba(11,18,32,.85);color:#fff;font:inherit;cursor:pointer;z-index:1;touch-action:manipulation}
+.ds-b b{font:800 12.5px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ds-b small{font:600 11px var(--body);opacity:.85}
+.ds-b i{font:800 10.5px var(--body);font-style:normal;background:rgba(0,0,0,.25);border-radius:6px;padding:1px 5px;margin-top:2px}
+.ds-b.app{background:#2B6EE8}.ds-b.wlk{background:#4A5A78}.ds-b.opn{background:#1E9E62}.ds-b.cls{background:#7B3FE4}
+.ds-b.blk,.ds-b.mnt{background:repeating-linear-gradient(45deg,#3A4256 0 8px,#2E3547 8px 16px);color:#D5DCE8}
+.ds-b.cch{background:#6A3FC4}.ds-b.evt{background:#C79100;color:#0B1220}.ds-b.prv{background:#222A3B;color:#D5DCE8}
+.ds-b.mv{outline:3px solid #FFD21F;outline-offset:1px;animation:dsPulse 1s ease-in-out infinite}
+.ds-b.drag{opacity:.85;z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.4);cursor:grabbing}
+@keyframes dsPulse{50%{outline-color:transparent}}
+.ds-leg{display:flex;flex-wrap:wrap;gap:10px;font:700 11.5px var(--body);color:var(--ink-3)}
+.ds-leg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-inline-end:4px;vertical-align:-1px}
+.ds-leg i.app{background:#2B6EE8}.ds-leg i.wlk{background:#4A5A78}.ds-leg i.opn{background:#1E9E62}.ds-leg i.cls{background:#7B3FE4}.ds-leg i.blk{background:repeating-linear-gradient(45deg,#3A4256 0 3px,#2E3547 3px 6px)}
+#ds-sh{position:fixed;inset:0;z-index:300;display:none}
+#ds-sh.on{display:block}
+#ds-sh .ds-bg{position:absolute;inset:0;background:rgba(4,8,16,.55)}
+#ds-sh .ds-pane{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:dsUp .22s ease-out}
+@media(min-width:760px){#ds-sh .ds-pane{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:24px;animation:none}}
+@keyframes dsUp{from{transform:translate(-50%,40px);opacity:0}}
+.ds-hd{display:flex;flex-direction:column;gap:2px;position:relative;padding-inline-end:40px}
+.ds-hd small{font:800 11px var(--body);letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.ds-hd b{font:900 italic 22px/1.1 var(--disp);text-transform:uppercase}
+html[dir=rtl] .ds-hd b{font-style:normal}
+.ds-x{position:absolute;inset-inline-end:0;top:0;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 16px var(--body)}
+.ds-k{font:800 12px var(--body);color:var(--ink-3)}
+.ds-seg{display:flex;gap:6px}.ds-seg.wrap{flex-wrap:wrap}
+.ds-seg button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px var(--body);padding:0 8px}
+.ds-seg.big button{min-height:52px;font-size:15px}
+.ds-seg button.on{background:#2B6EE8;color:#fff;border-color:#0B1220;box-shadow:0 3px 0 #173F8F}
+.ds-in{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px var(--body);padding:0 12px}
+.ds-res{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.ds-res button{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 10px;text-align:start;font:inherit}
+.ds-res b,.ds-pl b{font:800 14px var(--body);display:block}.ds-res small,.ds-pl small{font:600 12px var(--body);color:var(--ink-3)}
+.ds-av{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#2B6EE8;color:#fff;font:900 italic 14px var(--disp)}
+.ds-pl{display:flex;align-items:center;gap:10px;border:2px solid #2B6EE8;border-radius:14px;padding:8px 10px}
+.ds-lk{margin-inline-start:auto;border:0;background:none;color:#2B6EE8;font:800 13px var(--body)}
+.ds-note{font:600 12.5px var(--body);color:var(--ink-3)}.ds-note.c{text-align:center}
+.ds-go{min-height:52px;border-radius:16px;border:2.5px solid #0B1220;background:#2B6EE8;color:#fff;font:900 italic 20px var(--disp);text-transform:uppercase;box-shadow:0 5px 0 #173F8F,0 5px 0 2.5px #0B1220;margin-top:4px}
+.ds-go:disabled{opacity:.45}
+html[dir=rtl] .ds-go{font-style:normal}
+.ds-tags{display:flex;flex-wrap:wrap;gap:6px}.ds-tags span{font:700 12.5px var(--body);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 9px}
+.ds-acts{display:flex;flex-direction:column;gap:10px}
+.ds-row{display:flex;gap:8px}.ds-row button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px var(--body)}
+.ds-cx{min-height:44px;border:0;background:none;color:#E5484D;font:800 14px var(--body)}
+#ds-undo{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:301;display:flex;align-items:center;gap:12px;background:#0B1220;color:#fff;border-radius:14px;padding:10px 14px;font:700 14px var(--body);box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.2s}
+#ds-undo.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#ds-undo button{border:0;background:#2B6EE8;color:#fff;border-radius:10px;padding:6px 12px;font:800 13px var(--body)}
+/* v247 dashboard */
+.mtabs.m3{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;overflow:visible}
+.mtabs.m3 button{height:auto;min-height:54px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 11.5px/1.15 var(--body);white-space:normal;text-align:center;border-radius:14px}
+.mtabs.m3 button::first-letter{font-size:20px}
+.mtabs.m3 button[aria-pressed="true"]{background:#2B6EE8;color:#fff;border-color:#0B1220;box-shadow:0 3px 0 #173F8F}
+.ds-days{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding-bottom:2px}
+.ds-days::-webkit-scrollbar{display:none}
+.ds-days .chip{flex:none;position:relative}
+.ds-days .chip.past{opacity:.7}
+.ds-spd{font-style:normal;font:800 10px var(--body);margin-inline-start:5px;padding:1px 5px;border-radius:6px;background:#FFD21F;color:#0B1220}
+.ds-spd.dn{background:#27D17F}.ds-spd.x{background:#E5484D;color:#fff}
+.ds-view{display:flex;align-items:center;gap:8px}
+.ds-view .ds-seg{flex:0 0 auto;width:200px}
+.ds-today{margin-inline-start:auto;border:0;background:none;color:#2B6EE8;font:800 13px var(--body)}
+.ds-spbar{background:#3A2E05;color:#FFD21F;border:1px solid #6B5608;border-radius:12px;padding:8px 12px;font:800 13px var(--body)}
+.ds-spbar.x{background:#3A0F12;color:#FF8A8D;border-color:#6B1F24}
+.ds-ppl{display:flex;flex-direction:column;gap:6px}
+.ds-pp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
+.ds-pp b{font:800 14px var(--body)}.ds-pp span{font:600 13px var(--body);color:var(--ink-3)}
+.ds-pp a{margin-inline-start:auto;text-decoration:none;font:800 13px var(--body);border-radius:10px;padding:7px 10px;border:2px solid #0B1220}
+.ds-pp a + a{margin-inline-start:0}
+.ds-call{background:#2B6EE8;color:#fff}.ds-wa{background:#25D366;color:#0B1220}
+.ds-grp{border-color:var(--g)!important;color:var(--ink)}
+/* week */
+.dsw-scroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.dsw-in{min-width:calc(52px + 7 * max(84px, calc(var(--n) * 30px)));}
+.dsw-head{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));gap:4px;position:sticky;top:0;z-index:3;background:var(--card);padding-bottom:4px}
+.dsw-d{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+.dsw-d b{font:800 12px var(--body)}.dsw-d small{font:700 10px var(--body);color:var(--ink-3)}
+.dsw-d.today{border-color:#2B6EE8;box-shadow:inset 0 0 0 1px #2B6EE8}
+.dsw-ct{display:flex;width:100%;justify-content:space-around;font-style:normal}.dsw-ct i{font:800 9px var(--body);color:var(--ink-3);font-style:normal}
+.dsw-body{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));gap:4px;position:relative}
+.dsw-day{display:flex;gap:2px}
+.ds-wl{flex:1;border-radius:6px}
+.ds-wl.shut{background:repeating-linear-gradient(45deg,rgba(229,72,77,.15) 0 6px,transparent 6px 12px)}
+.dsw .ds-b{left:1px;right:1px;padding:0;align-items:center;justify-content:center;border-width:1px;border-radius:5px}
+.dsw .ds-b b{font-size:10px}
+/* groups */
+.dg-intro{display:flex;flex-direction:column;gap:8px}
+.dg-f{display:flex;flex-direction:column;gap:10px}
+.dg-cols{display:flex;gap:8px}.dg-cols button{width:36px;height:36px;border-radius:50%;border:3px solid transparent}.dg-cols button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.dg-h{display:flex;align-items:center;gap:8px}.dg-h i{width:14px;height:14px;border-radius:50%}.dg-h b{font:800 16px var(--body)}
+.dg-m{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dg-m span{display:inline-flex;align-items:center;gap:4px;font:700 13px var(--body);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 10px}
+.dg-m button{width:24px;height:24px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font:800 11px var(--body)}
+.dg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dg-chips button{min-height:40px;border-radius:999px;border:2px solid var(--g);background:transparent;color:var(--ink);font:800 13px var(--body);padding:0 12px}
+.dg-chips button.on{background:var(--g);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+/* special days */
+.dsp{display:flex;flex-direction:column;gap:10px}
+.dsp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ds-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.ds-stats .stat{padding:8px 10px!important}
+.ds-stats .stat small{font-size:10.5px!important}
+.ds-stats .stat b{font-size:20px!important}
+/* v248 events, lessons, waiting list */
+.am-new{display:flex;flex-direction:column;gap:10px}
+.am-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.am-pick{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:14px;font:inherit;cursor:pointer}
+.am-pick span{font-size:26px}.am-pick b{font:900 italic 18px var(--disp);text-transform:uppercase}.am-pick small{font:600 12px/1.35 var(--body);color:var(--ink-3)}
+html[dir=rtl] .am-pick b{font-style:normal}
+.am-row{display:flex;align-items:center;gap:12px;text-align:start;width:100%;font:inherit;color:var(--ink);text-decoration:none;cursor:pointer}
+.am-row b{font:800 15px var(--body);display:block}.am-row small{font:600 12.5px var(--body);color:var(--ink-3)}
+.am-ic{font-size:24px}.am-n{margin-inline-start:auto;font:800 13px var(--body);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.am-n.live{background:#E5484D;color:#fff;border-color:#E5484D}
+.am-pub{display:flex;flex-direction:column;gap:10px}
+.am-f{display:flex;flex-direction:column;gap:10px}.am-h{font:900 italic 20px var(--disp);text-transform:uppercase}
+.am-hd{display:flex;flex-direction:column;gap:8px}.am-hd small{font:700 12px var(--body);color:var(--ink-3)}.am-hd b{font:900 italic 24px/1.1 var(--disp);text-transform:uppercase}
+html[dir=rtl] .am-hd b,html[dir=rtl] .am-h{font-style:normal}
+.am-st.live{background:#E5484D!important;color:#fff;border-color:#E5484D!important}
+.am-go{display:flex;flex-direction:column;gap:10px}
+.am-lb{display:grid;grid-template-columns:28px 1fr auto 44px;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.am-lb:last-child{border:0}.am-lb.me{background:rgba(43,110,232,.12);border-radius:10px;padding-inline:6px}
+.am-rk{font:900 italic 18px var(--disp);color:var(--ink-3)}.am-lb b{font:800 14px var(--body)}.am-lb small{font:600 11.5px var(--body);color:var(--ink-3)}
+.am-pt{font:900 italic 22px var(--disp);text-align:end}
+.am-r summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}.am-r summary b{font:800 15px var(--body)}.am-r summary small{font:700 12px var(--body);color:var(--ink-3)}
+.am-g{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px;display:flex;flex-direction:column;gap:4px}.am-g.me{border-color:#2B6EE8}
+.am-g>small{font:800 11px var(--body);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.am-tm{display:flex;align-items:center;gap:8px}.am-tm span{flex:1;font:700 14px var(--body)}.am-tm b{font:900 italic 20px var(--disp);min-width:34px;text-align:center}
+.am-tm input{width:58px;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 18px var(--body);text-align:center}
+.ch{display:flex;flex-direction:column;gap:8px}
+.ch-r{display:grid;grid-template-columns:56px 1fr auto 1fr auto;align-items:center;gap:6px}.ch-r b{font:800 13px var(--body)}
+.ch-r input{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px var(--body);padding:0 6px;width:100%}
+.lsn-t{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lsn-t button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px var(--body)}
+.fst.wl{border:1px dashed #2B6EE8;background:transparent;color:#2B6EE8;font:800 12px var(--body);border-radius:999px;padding:4px 10px;cursor:pointer}
+.fst.wl.on{border-style:solid;background:#2B6EE8;color:#fff}
+.am-row{flex-direction:row!important;align-items:center!important}
+.am-row>span:nth-child(2){flex:1;min-width:0}
+.am-n{flex:none;width:auto!important}
+/* v249 reports, invoices, messages */
+.an{display:flex;flex-direction:column;gap:10px}.an h2{font-size:17px;margin:0}
+.an-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.an-3>div{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}
+.an-3 b{font:900 italic 24px/1 var(--disp)}.an-3 small{font:700 11.5px var(--body);color:var(--ink-3)}
+.an-d{font:800 11.5px var(--body)}.an-d.up{color:#1FB866}.an-d.dn{color:#E5484D}
+.an-bar{display:grid;grid-template-columns:90px 1fr 42px 64px;align-items:center;gap:8px;font:700 13px var(--body)}
+.an-bar i{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:block}.an-bar em{display:block;height:100%;background:#2B6EE8;border-radius:6px}
+.an-bar small{color:var(--ink-3);text-align:end}
+.an-hrs,.an-dow{display:flex;align-items:flex-end;gap:3px;height:110px}
+.an-hrs>div,.an-dow>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.an-hrs i,.an-dow i{display:block;width:100%;background:#2B6EE8;border-radius:4px 4px 0 0;min-height:3px}.an-dow i{background:#E5484D}
+.an-hrs small,.an-dow small{font:700 9.5px var(--body);color:var(--ink-3)}
+.an-src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.an-src>div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}.an-src b{font:800 16px var(--body)}.an-src small{font:600 12px var(--body);color:var(--ink-3)}
+#inv-ov{position:fixed;inset:0;z-index:400;background:rgba(4,8,16,.7);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+#inv{width:min(560px,100%);display:flex;flex-direction:column;gap:10px}
+.inv-p{background:#fff;color:#0B1220;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;font:500 14px/1.4 var(--body)}
+.inv-h{display:flex;justify-content:space-between;gap:10px}.inv-h b{font:900 italic 24px var(--disp);text-transform:uppercase;display:block}.inv-h small{color:#5B6B82;display:block}
+.inv-no{text-align:end}.inv-no b{font:800 18px var(--body)}
+.inv-to{border-top:1px solid #E2E7EF;padding-top:10px;display:flex;flex-direction:column}.inv-to small{color:#5B6B82}.inv-to b{font:800 16px var(--body)}
+.inv-t{width:100%;border-collapse:collapse}.inv-t th{font:800 11px var(--body);color:#5B6B82;text-align:start;border-bottom:1px solid #E2E7EF;padding:6px 4px;text-transform:uppercase}
+.inv-t td{padding:8px 4px;border-bottom:1px solid #F0F3F7}.inv-t td:nth-child(n+2),.inv-t th:nth-child(n+2){text-align:end;white-space:nowrap}
+.inv-sum{display:flex;justify-content:space-between;font:900 22px var(--body)}
+.inv-pd{font:800 13px var(--body);color:#1E9E62}.inv-ft{font:600 12px var(--body);color:#5B6B82;text-align:center}
+.inv-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inv-act .ds-go{flex:1}
+@media print{body.inv-print>*:not(#inv-ov){display:none!important}body.inv-print #inv-ov{position:static;background:#fff;padding:0}body.inv-print .inv-act{display:none}body.inv-print .inv-p{border-radius:0}}
+.cm{display:flex;flex-direction:column;gap:10px}.cm-h{font:800 16px var(--body)}
+.cm-l{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow:auto;padding:4px}
+.cm-b{align-self:flex-start;max-width:82%;background:var(--bg);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.cm-b.me{align-self:flex-end;background:#2B6EE8;color:#fff;border-color:#2B6EE8;border-radius:16px 16px 4px 16px}
+.cm-b span{font:600 14px/1.4 var(--body);white-space:pre-wrap;word-break:break-word}.cm-b small{font:600 10.5px var(--body);opacity:.7}
+.cm-f{display:flex;gap:8px;align-items:flex-end}.cm-f textarea{flex:1;min-height:46px;max-height:140px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px var(--body);padding:10px 12px;resize:vertical}
+.cm-f .ds-go{min-width:56px;margin:0}
+.cm-th{display:flex;align-items:center;gap:10px;text-align:start;width:100%;font:inherit;color:var(--ink);cursor:pointer;flex-direction:row!important}
+.cm-th>span:nth-child(2){flex:1;min-width:0}.cm-th b{font:800 15px var(--body);display:block}.cm-th small{font:600 12.5px var(--body);color:var(--ink-3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-btn{margin:6px 0}
+/* v250 club signup, plan, lights & door */
+.cn-btn{margin-top:10px}
+.cn-hero{gap:6px;background:linear-gradient(135deg,rgba(37,99,235,.14),rgba(37,99,235,.04))}
+.cn-f{gap:10px}
+.cn-cts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ds-seg.wrap{flex-wrap:wrap}
+.pp{gap:6px}
+.pp-h{display:flex;align-items:baseline;gap:6px}
+.pp-h b{font:800 28px var(--display,inherit)}
+.pp-h span{opacity:.7}
+.pp-s{margin-inline-start:auto;font-style:normal;font:700 12px var(--body);padding:4px 10px;border-radius:99px;background:rgba(37,99,235,.14);color:#2563eb}
+.pp-s.active{background:rgba(22,163,74,.15);color:#16a34a}
+.pp-s.overdue{background:rgba(220,38,38,.15);color:#dc2626}
+.pp-s.due{background:rgba(234,179,8,.18);color:#a16207}
+.pp-b{gap:8px}
+.pp-wait{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(234,179,8,.15);font:600 13px/1.4 var(--body)}
+.acc{gap:10px}
+.lt{gap:6px}
+.lt-r{display:flex;align-items:center;gap:10px;font:600 13px var(--body)}
+.lt-r b{min-width:84px}
+.lt-r span{display:flex;flex-wrap:wrap;gap:6px}
+.lt-r i{font-style:normal;padding:3px 8px;border-radius:8px;background:rgba(127,127,127,.12)}
+.lt-r i.on{background:rgba(234,179,8,.25);color:#a16207}
+.lt-r i.done{opacity:.45;text-decoration:line-through}
+.ds-pin{background:rgba(37,99,235,.14)!important;color:#2563eb}
+.ds-pin b{letter-spacing:2px}
+.pin-c{margin-top:-4px;padding:10px 14px;font:700 14px var(--body);background:rgba(37,99,235,.1)}
+.pin-c b{font-size:18px;letter-spacing:3px;margin-inline-start:6px}
+.sc-pin{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:9px;background:rgba(37,99,235,.16);color:#2563eb;font:700 12px var(--body)}
+.sc-pin b{letter-spacing:2px;font-size:14px}
+.cn-hero,.pp,.pp-b,.acc,.lt{display:flex;flex-direction:column;text-align:start;align-items:stretch}
+.pp-t{font:800 15px var(--body)}
+.acc .ds-go,.cn-f .ds-go{width:100%;margin:4px 0 0}
+.acc .dsp-f,.cn-f .dsp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4009,7 +4234,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await fetch(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v245";
+const VERSION = "v250";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4089,7 +4314,7 @@ async function loadClubs(){
     c = await sb.from("clubs").select("id,slug,name,city,about,opens,closes,peak_from,late_from,usd_syp_rate,cancel_hours,area,photo,maps_url,phone,weekend_days,book_days,deal_pct,deal_hours").order("name");
     if (!c.error && c.data) c.data.forEach(x => { x.booking_on = true; }); }
   if (c.error) { S.err = t("loadErr"); return; }
-  S.err = null; S.clubs = clubSort(noHid(c.data || [])); S.courts = ct.data || []; S.prices = p.data || []; S.closures = cl.data || [];
+  S.err = null; S.clubs = clubSort(noHid(c.data || [])); if (typeof pendApply === "function") pendApply(); S.courts = ct.data || []; S.prices = p.data || []; S.closures = cl.data || [];
   if (!S.club && S.clubs.length) S.club = S.clubs[0];
 }
 async function afterAuth(silent){
@@ -4572,7 +4797,7 @@ V.events = () => { const tours = S.tours || [], leagues = S.leagues || [], admin
 
   ${admin ? `<div class="row" style="gap:8px;justify-content:flex-end"><button class="chip" data-evedit aria-pressed="${!!S.evEdit}">${S.evEdit ? "✓ " + t("evEditDone") : "🗑 " + t("evEdit")}</button></div>` : ""}
   ${showL && (upL.length || admin) ? `<div class="between"><h2>🏆 ${t("leagues")}</h2>${lgAdminBtn()}</div><div style="display:flex;flex-direction:column;gap:12px">${upL.map(l => lgCard(l) + evDel("league", l.id, l.name)).join("")}</div>` : ""}
-  ${showT ? `<h2>🔥 ${t("cmpOpen")}</h2>
+  ${showT ? amPubSec() + `<h2>🔥 ${t("cmpOpen")}</h2>
   ${canMakeTour() ? `<button class="cta wide twnew" data-twnew>🏆 ${t("twT")} →</button>` : ""}
   <div class="ev-fire" style="display:flex;flex-direction:column;gap:14px">${upT.map(x => evCard(x) + evDel("tour", x.slug, x.name)).join("")
    || `<div class="ev"><div class="in"><span class="tag l" style="align-self:flex-start">${t("evTag")}</span><div class="t">${t("evSoon")}</div><div class="sm">${t("evTxt")}</div></div></div>`}</div>` : ""}
@@ -4613,7 +4838,7 @@ V.me = () => { if (!S.user) return V.auth();
   <form id="pf" class="card" style="display:flex;flex-direction:column;gap:10px"><label class="fld"><span>${t("name")}</span><input id="p-name" value="${esc(p.full_name)}"></label><label class="fld"><span>${t("phone")}</span><input id="p-phone" value="${esc(p.phone)}" inputmode="tel" dir="ltr"></label><button class="ghost" type="submit">${t("save")}</button></form>
   <div class="card"><div class="set"><span>${t("dark")}</span><button class="tg" data-dark aria-pressed="${document.documentElement.dataset.theme === "dark"}" aria-label="${t("dark")}"></button></div></div>
   ${S.staff.length ? `<button class="cta wide" data-go="manager">${t("mgr")} · ${esc(S.staff.map(c => c.name).join(", "))} →</button>`
-   : `<form id="staffF" class="card" style="display:flex;flex-direction:column;gap:10px"><b>${t("staffQ")}</b><label class="fld"><span>${t("staffCode")}</span><input id="s-code" autocomplete="off" dir="ltr"></label><button class="ghost" type="submit">${t("staffJoin")}</button></form>`}
+   : `<form id="staffF" class="card" style="display:flex;flex-direction:column;gap:10px"><b>${t("staffQ")}</b><label class="fld"><span>${t("staffCode")}</span><input id="s-code" autocomplete="off" dir="ltr"></label><button class="ghost" type="submit">${t("staffJoin")}</button></form>${clubNewBtn()}`}
   ${adminCard()}
   ${adminPlayers()}
   ${installCard()}
@@ -4630,7 +4855,7 @@ V.reset = () => { if (!S.user) return V.auth();
 V.manager = () => { if (!S.user || !S.staff.length) return V.me();
  let club = S.clubs.find(c => c.id === S.mClub) || S.clubs.find(c => S.staff.some(x => x.id === c.id)); if (!club) return V.me(); if (S.mClub !== club.id){ S.mClub = club.id; }
  if (S.mTab && S.mTab !== "day") return mgrShell(club);
- const courts = S.courts.filter(x => x.club_id === club.id), days = nextDays(7), md = S.mData || {day:[], deps:[]};
+ const courts = S.courts.filter(x => x.club_id === club.id), days = dsDays(), md = S.mData || {day:[], deps:[]};
  const len = openLen(club), start = at(S.mDay, club.opens);
  const pos = d => Math.max(0, Math.min(100, (new Date(d) - start) / 60000 / len * 100));
  const hours = []; for (let m = 0; m <= len; m += 60) hours.push(addMin(start, m));
@@ -4645,10 +4870,9 @@ V.manager = () => { if (!S.user || !S.staff.length) return V.me();
   <div class="top"><div><div class="hello">${t("mgr")}</div><div class="logo">${esc(club.name)}</div></div><button class="pill" data-go="me">${t("back")}</button></div>
   ${mgrTabs()}
   <button class="cta wide ci-btn" data-ciopen>📷 ${t("fabCi")}</button><button class="linkbtn kp-shiftl" data-kpshift>🧾 ${kL("End my shift","سكّر الشفت")}</button>${kpSetup()}${kpTodo()}
-  ${todayCard(club)}
-  <div class="chips">${days.map(d => `<button class="chip" data-mday="${d}" aria-pressed="${S.mDay === d}">${esc(fmtDay(at(d,"12:00")))}</button>`).join("")}</div>
-  <div class="stats"><div class="card stat"><small>${t("mToday")}</small><b>${live.filter(b => b.status !== "blocked").length}</b></div><div class="card stat"><small>${t("filled")}</small><b>${fill}%</b></div><div class="card stat"><small>${t("cash")}</small><b>${money(cash)}</b></div><div class="card stat"><small>${t("deps")}</small><b>${md.deps.length}</b></div></div>
-  <div class="note live-dot">${t("autoUp")}</div>
+  ${dsDayChips(days)}
+  <div class="stats ds-stats"><div class="card stat"><small>${t("mToday")}</small><b>${live.filter(b => b.status !== "blocked").length}</b></div><div class="card stat"><small>${t("filled")}</small><b>${fill}%</b></div><div class="card stat"><small>${t("cash")}</small><b>${money(cash)}</b></div><div class="card stat"><small>${t("deps")}</small><b>${md.deps.length}</b></div></div>
+  <div class="note live-dot">${t("autoUp")}</div>${dsTop(club)}${S.dsWeekOn ? dsWeekGrid(club, courts) : deskGrid(club, courts, live, start, len)}${todayCard(club)}
   <div class="tl" dir="ltr"><div class="tl-in"><div class="tl-h"><span></span><div class="hrs">${hours.map(h => `<span style="left:${pos(h)}%">${esc(fmtTime(h).replace(":00",""))}</span>`).join("")}</div></div>
    ${courts.map(ct => `<div class="tl-r"><b>${esc(ct.name)}</b><div class="tl-track">${grid}${live.filter(b => b.court_id === ct.id).map(b => { const l = pos(b.starts_at), w = pos(b.ends_at) - l; const cls = b.status === "blocked" ? "blk" : b.status === "deposit_pending" ? "dep" : b.open_spots ? "open" : "paid"; return `<div class="bk ${cls}"${b.status === "blocked" ? "" : ` data-clbk="${b.id}"`} style="left:${l}%;width:${w}%" title="${esc(b.who)}">${b.checked_in ? "✓ " : ""}${esc(b.who || kL("Walk-in","زبون عالكاونتر"))} · ${esc(fmtTime(new Date(b.starts_at)))}</div>`; }).join("")}</div></div>`).join("")}
   </div></div>
@@ -5132,8 +5356,8 @@ Object.assign(S, {coaches:[], classes:[], plans:[], mems:[], myClasses:[], coach
 
 /* pricing helpers: weekend band, member discount, booking window */
 const memberOf = id => (S.mems || []).find(m => m.club_id === id && m.status === "active");
-const discFor = (c, s) => { const m = c && memberOf(c.id); return Math.max(m ? +m.discount || 0 : 0, dealOn(c, s) ? +c.deal_pct : 0); };
-const applyDisc = (c, p, s) => p == null ? null : Math.round(p * (100 - discFor(c, s))) / 100;
+const discFor = (c, s) => { const m = c && memberOf(c.id); return Math.max(m ? +m.discount || 0 : 0, dealOn(c, s) ? +c.deal_pct : 0, typeof grpDisc === "function" ? grpDisc(c) : 0); };
+const applyDisc = (c, p, s) => p == null ? null : Math.round(p * (100 - discFor(c, s)) * (typeof spMul === "function" ? spMul(c, s) : 1)) / 100;
 const bookDays = c => Math.min(30, Math.max(c.book_days || 7, (memberOf(c.id) || {}).book_days || 0));
 const dowOf = day => new Date(day + "T12:00:00+03:00").getUTCDay();
 const bandAt = (c, m) => { const b = bandOf(c, m); return b === "day" && (c.weekend_days || []).includes(dowOf(S.day)) ? "peak" : b; };
@@ -5238,10 +5462,10 @@ async function loadLeague(id, rnd){ const r = await sb.rpc("league_get", {p_leag
 
 /* ---------- manager: tabs ---------- */
 const clubSwitch = () => S.staff.length > 1 ? `<div class="chips mclubs">${S.staff.map(c => `<button class="chip" data-mclub="${c.id}" aria-pressed="${S.mClub === c.id}">${esc(c.name)}</button>`).join("")}</div>` : "";
-const mGroup = () => { const k = S.mTab || "day"; return ["mem","coach","packs","cust"].includes(k) ? "people" : ["stats","set","week","money","team","camp"].includes(k) ? "club" : "day"; };
+const mGroup = () => dashGroupOf(S.mTab || "day");
 const mgrTabs = () => { const g = mGroup(), sub = kpSubs(g);
   return clubSwitch() + `<div class="mtabs m3">${kpMains().map(([k, l]) => `<button data-mtab="${k}" aria-pressed="${g === k}">${t(l)}</button>`).join("")}</div>`
-   + (sub ? `<div class="seg sm">${sub.map(([k, l]) => `<button data-mtab="${k}" aria-pressed="${S.mTab === k}">${t(l)}</button>`).join("")}</div>` : "")
+   + (sub && sub.length > 1 ? `<div class="seg sm">${sub.map(([k, l]) => `<button data-mtab="${k}" aria-pressed="${S.mTab === k}">${t(l)}</button>`).join("")}</div>` : "")
    + (S.mTab === "post" ? `<button class="linkbtn" data-mtab="day" style="align-self:flex-start">← ${t("backToday")}</button>` : ""); };
 async function loadMgrTab(){ const id = S.mClub;
   if (S.mTab === "post"){ await loadMgrPosts(); }
@@ -5325,7 +5549,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
     tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|matches|level|rewards|home|events|admin|manager|help)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+const nLink = n => n.kind === "admin_msg" && n.data && n.data.agent === "cmsg" ? `data-cmclub="${esc(n.data.club || "")}"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsgc" ? `data-cmstaff="${esc((n.data.club || "") + "|" + (n.data.user || ""))}"` : n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|matches|level|rewards|home|events|admin|manager|help)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -5374,7 +5598,7 @@ function findStatus(c){
   const startM = after(c, S.fTime);
   const nxt = open.find(x => x.m > startM) || open[0];
   const why = hit ? tf("fFull", {t: lbl}) : tf("fClosed", {t: lbl});
-  return {rank: 2, slot: nxt, court: nxt && nxt.courts[0], html: `<span class="fst off">${why}</span>${nxt ? `<span class="fst nx">${tf("fNext", {n: ftime(nxt.d)})}</span>` : ""}`};
+  return {rank: 2, slot: nxt, court: nxt && nxt.courts[0], html: `<span class="fst off">${why}</span>${hit ? wlBtn(c, hit) : ""}${nxt ? `<span class="fst nx">${tf("fNext", {n: ftime(nxt.d)})}</span>` : ""}`};
 }
 function findBar(){
   const days = nextDays(7), times = findTimes();
@@ -5991,7 +6215,7 @@ app.addEventListener("click", async e => {
   if ("lgnext" in d){ if (!confirm(t("lgStartQ"))) return; const r = await sb.rpc("admin_league_next_round", {p_league: S.leagueId}); if (r.error){ toast(errMsg(r.error)); return; } toast("✓ " + tf("lgRunning", {r: r.data, d: ""})); await loadLeague(S.leagueId); render(); return; }
   if ("lgfinish" in d){ if (!confirm(t("lgFinishQ"))) return; const r = await sb.rpc("admin_league_finish", {p_league: S.leagueId}); if (r.error){ toast(errMsg(r.error)); return; } toast("🏆"); await loadLeague(S.leagueId); render(); return; }
   if (d.mclub){ S.mClub = d.mclub; S.planEdit = null; S.coachEdit = null; S.wkDraft = null; S.classOpen = null; S.stats = null; await Promise.all([loadManager(), loadMgrTab(), loadToday()]); render(); window.scrollTo(0, 0); return; }
-  if (d.mtab){ let mk = d.mtab; const kpP = kpSubs("people") || [["mem"]], kpC = kpSubs("club") || [["week"]]; if (mk === "people") mk = kpP.some(x => x[0] === S.mSubP) ? S.mSubP : kpP[0][0]; if (mk === "club") mk = kpC.some(x => x[0] === S.mSubC) ? S.mSubC : kpC[0][0]; if (["mem","coach","packs","cust"].includes(mk)) S.mSubP = mk; if (["stats","set","money","week","team","camp"].includes(mk)) S.mSubC = mk; S.mTab = mk; S.planEdit = null; S.coachEdit = null; S.wkDraft = null; S.classOpen = null; await loadMgrTab(); render(); window.scrollTo(0, 0); return; }
+  if (d.mtab){ let mk = dashTab(d.mtab); if (["mem","coach","packs","cust"].includes(mk)) S.mSubP = mk; if (["stats","set","money","week","team","camp"].includes(mk)) S.mSubC = mk; S.mTab = mk; S.planEdit = null; S.coachEdit = null; S.wkDraft = null; S.classOpen = null; await loadMgrTab(); render(); window.scrollTo(0, 0); return; }
   if (d.sdays){ S.statsDays = +d.sdays; await loadMgrTab(); render(); return; }
   if (d.mset){ const [mid, st] = d.mset.split("|"); const r = await sb.rpc("staff_member_set", {p_id: mid, p_status: st}); if (r.error){ toast(errMsg(r.error)); return; } toast("✓"); await loadMgrTab(); render(); return; }
   if (d.planedit){ S.planEdit = S.planEdit === d.planedit ? null : d.planedit; render(); return; }
@@ -7357,7 +7581,7 @@ V.me = () => { if (!S.user) return V.auth();
   ${S.profile && S.profile.level_set ? `<div class="st-k">${t("stkLvl")}</div>` + coachCard() : ""}<div class="st-k">${t("stkNot")}</div>${pushCard(false)}${alertCard()}
   <div class="st-k">${t("stkApp")}</div><div class="card"><div class="set"><span>${t("dark")}</span><button class="tg" data-dark aria-pressed="${document.documentElement.dataset.theme === "dark"}" aria-label="${t("dark")}"></button></div><div class="set"><span>🔊 ${t("sndT")}</span><button class="tg" data-snd aria-pressed="${ls.get("pl-snd") !== "0"}" aria-label="${t("sndT")}"></button></div><div class="set"><span>Language · اللغة</span><button class="pill" data-lang>${lang === "en" ? "عربي" : "English"}</button></div></div>
   ${S.staff.length ? `<button class="cta wide" data-go="manager">${t("mgr")} · ${esc(S.staff.map(c => c.name).join(", "))} →</button>`
-   : `<form id="staffF" class="card" style="display:flex;flex-direction:column;gap:10px"><b>${t("staffQ")}</b><label class="fld"><span>${t("staffCode")}</span><input id="s-code" autocomplete="off" dir="ltr"></label><button class="ghost" type="submit">${t("staffJoin")}</button></form>`}
+   : `<form id="staffF" class="card" style="display:flex;flex-direction:column;gap:10px"><b>${t("staffQ")}</b><label class="fld"><span>${t("staffCode")}</span><input id="s-code" autocomplete="off" dir="ltr"></label><button class="ghost" type="submit">${t("staffJoin")}</button></form>${clubNewBtn()}`}
   <button class="cta wide st-help" data-go="help">${t("hpBtn")}</button>
   <div class="st-k">${t("stkMore")}</div>${adminCard()}${adminPlayers()}${installCard()}
   <button class="ghost st-out" data-signout>${t("signout")}</button>
@@ -7472,8 +7696,8 @@ function twRR(z){ const a = Array.from({length: z % 2 ? z + 1 : z}, (_, i) => i 
 const TW_LV = ["E", "D", "X", "C", "B", "A"];
 const twOrd = tw => TW_LV.filter(c => tw.cats[c] > 0);
 const TW_THEME = c => /rox/i.test(c.name) ? ["night", "rox-logo.png"] : /trio/i.test(c.name) ? ["trio", "trio-logo.png"] : /ace/i.test(c.name) ? ["ace", "ace-logo.png"] : /let.?s/i.test(c.name) ? ["lets", "lets-logo.png"] : /core/i.test(c.name) ? ["night", "core-logo.png"] : ["night", ""];
-const twClubs = () => S.clubs;
-const canMakeTour = () => !!(S.user && S.profile && S.profile.is_admin);
+const twClubs = () => S.profile && S.profile.is_admin ? S.clubs : S.clubs.filter(c => (S.staff || []).some(x => x.id === c.id));
+const canMakeTour = () => !!(S.user && S.profile && (S.profile.is_admin || (S.staff || []).some(c => ["owner","manager"].includes((S.kpRoles || {})[c.id]))));
 function twInit(){
   const cs = twClubs(), c = cs[0]; const d = new Date(Date.now() + 14 * 864e5);
   const courts = c ? S.courts.filter(x => x.club_id === c.id) : [];
@@ -9733,7 +9957,7 @@ async function kpLoad(){ const id = S.mClub; if (!id) return; await kpRolesLoad(
   try {
     if (S.mTab === "money"){ const [a, b] = kpRange(); const r = await sb.rpc("club_money", {p_club: id, p_from: a, p_to: b}); S.kpMoney = r.error ? {err: errMsg(r.error)} : r.data; }
     if (S.mTab === "team"){ const [a, b] = await Promise.all([sb.rpc("club_team", {p_club: id}), sb.rpc("club_shifts_list", {p_club: id})]); S.kpTeam = a.error ? {err: errMsg(a.error)} : a.data; S.kpShifts = b.data || []; }
-    if (S.mTab === "cust"){ if (S.kpCustId){ const r = await sb.rpc("club_customer", {p_club: id, p_user: S.kpCustId}); S.kpCust1 = r.error ? {err: errMsg(r.error)} : r.data; }
+    if (S.mTab === "cust"){ if (S.kpCustId){ const r = await sb.rpc("club_customer2", {p_club: id, p_user: S.kpCustId}).then(r => r.error && /club_customer2|schema cache|does not exist/i.test(r.error.message || "") ? sb.rpc("club_customer", {p_club: id, p_user: S.kpCustId}) : r); S.kpCust1 = r.error ? {err: errMsg(r.error)} : r.data; }
       else { const r = await sb.rpc("club_customers", {p_club: id}); S.kpCusts = r.error ? {err: errMsg(r.error)} : r.data; } }
     if (S.mTab === "packs"){ const r = await sb.rpc("club_packs_get", {p_club: id}); S.kpPacks = r.error ? {err: errMsg(r.error)} : r.data; }
     if (S.mTab === "camp"){ const r = await sb.rpc("club_campaign_info", {p_club: id}); S.kpCamp = r.error ? {err: errMsg(r.error)} : r.data; }
@@ -9860,7 +10084,7 @@ function kpSheet(){ const B = S.kpBill; if (!B) return; let el = document.queryS
   const prods = (S.kpProds || []).filter(p => p.active);
   el.innerHTML = `<div class="kp-sh" role="dialog"><button class="kp-x" data-kpx aria-label="Close">✕</button>
    <small class="kp-k">${esc(B.court || "")} · ${esc(fmtDay(st))} ${esc(fmtTime(st))} · ${B.minutes} ${t("min")}${B.series ? " · 🔁" : ""}</small><h3>${esc(B.who || kL("Walk-in","زبون عالكاونتر"))}</h3>
-   ${S.kpReceipt ? `<div class="kp-rc"><pre>${esc(S.kpReceipt)}</pre></div><div class="kp-row"><a class="cta wa" href="https://wa.me/?text=${encodeURIComponent(S.kpReceipt)}" target="_blank" rel="noopener">📲 WhatsApp</a><button class="cta ghost" data-kpcopy>${kL("Copy","نسخ")}</button></div>
+   ${S.kpReceipt ? `<div class="kp-rc"><pre>${esc(S.kpReceipt)}</pre></div><div class="kp-row"><a class="cta wa" href="https://wa.me/?text=${encodeURIComponent(S.kpReceipt)}" target="_blank" rel="noopener">📲 WhatsApp</a><button class="cta ghost" data-invmk>🧾 PDF</button><button class="cta ghost" data-kpcopy>${kL("Copy","نسخ")}</button></div>
      <div class="note">✓ ${kL("Players with PlayPal also got the receipt in their notifications.","اللاعبين يلي معهن PlayPal وصلهن الإيصال كمان.")}</div>` : `
    <div class="kp-bill">${B.online ? `<div class="kp-li">${kL("Court · paid online","الملعب · مدفوع أونلاين")}<span class="sp"></span><b>✓</b></div>` : `<div class="kp-li">${kL("Court","الملعب")} ${B.minutes} ${t("min")}<span class="sp"></span><b>${B.paid ? (B.pay === "pack" ? "🎟️ " + kL("pack","باقة") : "✓ " + money(B.price)) : money(B.price)}</b></div>`}
     ${sales.map(s => `<div class="kp-li">${esc(s.emoji || "")} ${esc(s.name)}${s.qty > 1 ? ` ×${s.qty}` : ""}<span class="sp"></span><b>${s.paid ? "✓ " : ""}${money(s.qty * s.price)}</b>${s.paid ? "" : `<button class="kp-del" data-kpdel="${s.id}">✕</button>`}</div>`).join("")}
@@ -10377,6 +10601,637 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
   setInterval(sync, 300);
   window.__pb = () => ({mode, x: Math.round(x), y: Math.round(y), vx: Math.round(vx), vy: Math.round(vy), FLOOR, L, RT, raf: !!raf});
 })();
+/* ---------- v246: club desk calendar (Step 138): courts side by side, tap an empty time to book, tap a booking to bill / move / cancel ---------- */
+const DS = {x: {}, key: "", sel: null, move: null, q: "", res: [], busy: false};
+const DS_ROW = 34, DSW_ROW = 18, DS_BLK = {Maintenance: ["🔧", "mnt"], Coaching: ["🎓", "cch"], Event: ["🏆", "evt"], Private: ["🔒", "prv"]};
+const dsT = (en, ar) => kL(en, ar);
+async function dsLoadX(){ if (!S.mClub || !S.mDay) return; try { const r = await sb.rpc("desk_extra", {p_club: S.mClub, p_day: S.mDay});
+    DS.ok = !r.error; DS.x = {}; (r.data || []).forEach(o => { DS.x[o.id] = o; }); } catch (e) { DS.ok = false; } }
+if (typeof loadManager === "function"){ const _dsLM = loadManager; loadManager = async function(){ await _dsLM(); await dsLoadX(); }; }
+function dsKind(b){ const x = DS.x[b.id] || {};
+  if (b.status === "blocked"){ const k = DS_BLK[b.note] || ["⛔", "blk"]; return {c: k[1], ic: k[0], t: b.note || dsT("Blocked", "مسكّر")}; }
+  if (b.kind === "class") return {c: "cls", ic: "🎓", t: b.who || dsT("Class", "حصة")};
+  if (b.open_spots > 0 || x.posted) return {c: "opn", ic: "🎾", t: b.who || dsT("Open match", "ماتش مفتوح"), s: `${x.joined || 1}/4`};
+  if (x.player) return {c: "app", ic: "📱", t: b.who};
+  return {c: "wlk", ic: "🚶", t: b.who || dsT("Walk-in", "زبون")}; }
+function deskGrid(club, courts, live, start, len){
+  if (!DS.ok || !courts.length) return "";
+  const rows = Math.ceil(len / 30), H = rows * DS_ROW, now = new Date(), nowY = now > start && now < addMin(start, len) ? (now - start) / 60000 / 30 * DS_ROW : null;
+  const paid = new Set((S.mData && S.mData.dp) || []);
+  const labels = []; for (let i = 0; i <= rows; i += 2) labels.push(`<span style="top:${i * DS_ROW}px">${esc(fmtTime(addMin(start, i * 30)))}</span>`);
+  const col = ct => `<div class="ds-col" data-dscol="${ct.id}" style="height:${H}px">${live.filter(b => b.court_id === ct.id).map(b => {
+      const top = (new Date(b.starts_at) - start) / 60000 / 30 * DS_ROW, h = Math.max(DS_ROW - 4, b.minutes / 30 * DS_ROW - 4), k = dsKind(b), x = DS.x[b.id] || {};
+      const tags = [b.checked_in ? "✓ " + dsT("in", "وصل") : "", b.status !== "blocked" && b.pay_method === "club" && b.price ? (paid.has(b.id) ? dsT("paid", "مدفوع") : money(b.desk != null ? b.desk : b.price)) : "", x.series ? "🔁" : "", k.s || ""].filter(Boolean);
+      return `<button class="ds-b ${k.c}${DS.move && DS.move.id === b.id ? " mv" : ""}" data-dsb="${b.id}" style="top:${top + 2}px;height:${h}px"><b>${k.ic} ${esc(k.t || "")}</b>${h > 40 ? `<small>${esc(fmtTime(new Date(b.starts_at)))} · ${b.minutes}′</small>` : ""}${tags.length && h > 56 ? `<i>${tags.map(esc).join(" · ")}</i>` : ""}</button>`; }).join("")}</div>`;
+  return `<div class="ds${DS.move ? " moving" : ""}" dir="ltr">
+   ${DS.move ? `<div class="ds-mvbar">✋ ${dsT("Tap the new time for", "اكبس عالوقت الجديد لـ")} <b>${esc(DS.move.who)}</b><button data-dsmvx>${dsT("Cancel", "إلغاء")}</button></div>` : `<div class="ds-hint">👆 ${dsT("Tap an empty time to book · tap a booking to bill, move or cancel", "اكبس على وقت فاضي لتحجز · اكبس على حجز لتحاسب، تنقل أو تلغي")}</div>`}
+   <div class="ds-head" style="grid-template-columns:52px repeat(${courts.length},minmax(0,1fr))"><span></span>${courts.map(c => `<b>${esc(c.name)}</b>`).join("")}</div>
+   <div class="ds-body" style="grid-template-columns:52px repeat(${courts.length},minmax(0,1fr));height:${H}px;--row:${DS_ROW}px">
+    <div class="ds-t">${labels.join("")}</div>${courts.map(col).join("")}${nowY != null ? `<div class="ds-now" style="top:${nowY}px"></div>` : ""}</div>
+   <div class="ds-leg"><span><i class="app"></i>${dsT("App", "التطبيق")}</span><span><i class="wlk"></i>${dsT("Walk-in / phone", "زبون / تلفون")}</span><span><i class="opn"></i>${dsT("Open match", "ماتش مفتوح")}</span><span><i class="cls"></i>${dsT("Class", "حصة")}</span><span><i class="blk"></i>${dsT("Blocked", "مسكّر")}</span></div></div>`; }
+
+/* the sheet (lives outside #app so re-renders don't close it) */
+function dsSheet(html){ let el = document.getElementById("ds-sh"); if (!el){ el = document.createElement("div"); el.id = "ds-sh"; document.body.appendChild(el);
+    el.addEventListener("click", dsSheetClick); el.addEventListener("input", dsSheetInput); }
+  if (html == null){ el.classList.remove("on"); el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="ds-bg" data-dsx></div><div class="ds-pane" dir="${lang === "ar" ? "rtl" : "ltr"}">${html}</div>`; el.classList.add("on"); }
+const dsFind = id => ((S.mData && S.mData.day) || []).find(x => x.id === id) || ((S.dsWk && S.dsWk.items) || []).find(x => x.id === id);
+const dsCourt = id => (S.courts.find(c => c.id === id) || {}).name || "";
+const dsWhen = d => `${fmtDay(d)} · ${fmtTime(d)}`;
+function dsPrice(club, d, mins, day){ const ma = Math.round((d - at(day || S.mDay, club.opens)) / 60000), band = bandOf(club, ((ma % 1440) + 1440) % 1440);
+  const p = S.prices.find(x => x.club_id === club.id && x.band === band && x.minutes === mins); return p && p.price != null ? Math.round(+p.price * (typeof spMul === "function" ? spMul(club, d) : 1) * 100) / 100 : null; }
+function dsNewHtml(){ const s = DS.sel, club = S.clubs.find(c => c.id === S.mClub) || {}, pr = dsPrice(club, s.at, s.min, s.day);
+  const seg = (k, v, l) => `<button class="${s[k] === v ? "on" : ""}" data-dsset="${k}|${v}">${l}</button>`;
+  const p = s.player;
+  return `<div class="ds-hd"><small>${dsT("NEW BOOKING", "حجز جديد")}</small><b>${esc(dsCourt(s.court))} · ${esc(dsWhen(s.at))}</b><button class="ds-x" data-dsx aria-label="Close">✕</button></div>
+   <div class="ds-seg big">${seg("type", "player", "🎾 " + dsT("Player", "لاعب"))}${seg("type", "walkin", "🚶 " + dsT("Walk-in", "زبون"))}${seg("type", "block", "⛔ " + dsT("Block", "تسكير"))}</div>
+   ${s.type === "player" ? (p ? `<div class="ds-pl"><span class="ds-av">${esc((p.name || "?").split(" ").map(w => w[0]).join("").slice(0, 2))}</span><div><b>${esc(p.name)}</b><small>${p.level != null ? (+p.level).toFixed(2) + " · " : ""}${p.visits} ${dsT("visits", "زيارة")}${p.tail ? " · •••" + esc(p.tail) : ""}</small></div><button class="ds-lk" data-dsunpick>${dsT("Change", "غيّر")}</button></div>
+       <div class="ds-k">${dsT("Needs players? (open match in the app)", "بدو لاعبين؟ (ماتش مفتوح بالتطبيق)")}</div><div class="ds-seg">${[0, 1, 2, 3].map(n => seg("spots", n, n ? "+" + n : dsT("No", "لا"))).join("")}</div>
+       ${s.spots && p.level != null ? `<div class="ds-note">${dsT("Shown to players", "بيطلع للاعبين")} ${Math.max(1, p.level - .5).toFixed(1)}–${Math.min(7, p.level + .5).toFixed(1)}</div>` : ""}`
+     : `<input class="ds-in" id="ds-q" placeholder="🔍 ${dsT("Name or phone number", "الاسم أو رقم الموبايل")}" value="${esc(DS.q)}" autocomplete="off">
+       <div class="ds-res">${DS.res.map((r, i) => `<button data-dspick="${i}"><span class="ds-av">${esc((r.name || "?").split(" ").map(w => w[0]).join("").slice(0, 2))}</span><span><b>${esc(r.name)}</b><small>${r.level != null ? (+r.level).toFixed(2) + " · " : ""}${r.visits} ${dsT("visits", "زيارة")}${r.tail ? " · •••" + esc(r.tail) : ""}</small></span></button>`).join("") || (DS.q.length >= 2 && !DS.busy ? `<div class="ds-note">${dsT("Not on PlayPal yet? Book them as a walk-in.", "مو على PlayPal؟ احجزلو كزبون.")}</div>` : "")}</div>`) : ""}
+   ${s.type === "walkin" ? `<input class="ds-in" id="ds-nm" placeholder="${dsT("Name", "الاسم")}" value="${esc(s.name || "")}" autocomplete="off"><input class="ds-in" id="ds-ph" placeholder="${dsT("Phone (optional)", "الموبايل (اختياري)")}" value="${esc(s.phone || "")}" inputmode="tel" dir="ltr" autocomplete="off">` : ""}
+   ${s.type === "block" ? `<div class="ds-k">${dsT("Why?", "ليش؟")}</div><div class="ds-seg wrap">${Object.keys(DS_BLK).map(k => seg("why", k, DS_BLK[k][0] + " " + ({Maintenance: dsT("Maintenance", "صيانة"), Coaching: dsT("Coaching", "تدريب"), Event: dsT("Event", "فعالية"), Private: dsT("Private", "خاص")})[k])).join("")}</div>` : ""}
+   <div class="ds-k">${dsT("Length", "المدة")}</div><div class="ds-seg">${[60, 90, 120, 180].map(m => seg("min", m, m + "′")).join("")}</div>
+   <div class="ds-k">${dsT("Repeat", "تكرار")}</div><div class="ds-seg">${[[1, dsT("Once", "مرة")], [4, dsT("4 weeks", "4 أسابيع")], [8, dsT("8 weeks", "8 أسابيع")], [12, dsT("12 weeks", "12 أسبوع")]].map(([n, l]) => seg("weeks", n, l)).join("")}</div>
+   <button class="ds-go" data-dssave ${s.type === "player" && !p ? "disabled" : ""}>${s.type === "block" ? dsT("Block the court", "سكّر الملعب") : dsT("Book", "احجز") + (pr != null ? ` · ${money(pr)}` : "")}</button>
+   ${s.type !== "block" ? `<div class="ds-note c">${s.type === "player" ? dsT("The player gets it in the app + a reminder. Pay at the desk.", "اللاعب بيوصلو بالتطبيق + تذكير. الدفع عالكاونتر.") : dsT("Pay at the desk.", "الدفع عالكاونتر.")}</div>` : ""}`; }
+function dsOneHtml(b){ const k = dsKind(b), x = DS.x[b.id] || {}, d = new Date(b.starts_at), paid = new Set((S.mData && S.mData.dp) || []).has(b.id), blk = b.status === "blocked";
+  return `<div class="ds-hd"><small>${esc(dsCourt(b.court_id))} · ${esc(dsWhen(d))} · ${b.minutes}′</small><b>${k.ic} ${esc(k.t || "")}</b><button class="ds-x" data-dsx aria-label="Close">✕</button></div>
+   <div class="ds-tags">${[blk ? dsT("Blocked", "مسكّر") : b.checked_in ? "✓ " + dsT("Checked in", "وصل") : dsT("Not here yet", "ما وصل لسا"), !blk && b.price ? (paid ? dsT("Paid", "مدفوع") : dsT("To pay", "للدفع") + " " + money(b.desk != null ? b.desk : b.price)) : "", x.series ? "🔁 " + dsT("Every week", "كل أسبوع") : "", b.open_spots > 0 ? "🎾 " + dsT(`Open · ${x.joined || 1}/4`, `مفتوح · ${x.joined || 1}/4`) : "", b.note && !blk && !/^📞/.test(b.note) ? b.note : ""].filter(Boolean).map(t2 => `<span>${esc(t2)}</span>`).join("")}${(x.groups || []).map(g => `<span class="ds-grp" style="--g:${esc(g.color)}">🏷️ ${esc(g.name)}${g.pct ? ` −${g.pct}%` : ""}</span>`).join("")}</div>
+   ${dsPeople(b, x)}
+   <div class="ds-acts">${blk ? "" : `<button class="ds-go" data-dsbill="${b.id}">🧾 ${dsT("Bill & pay", "الفاتورة والدفع")}</button>`}
+    <div class="ds-row"><button data-dsmv="${b.id}">✋ ${dsT("Move", "انقل")}</button><button data-dslen="${b.id}|-30">− 30′</button><button data-dslen="${b.id}|30">+ 30′</button></div>
+    <button class="ds-cx" data-dscx="${b.id}">${blk ? dsT("Remove the block", "شيل التسكير") : dsT("Cancel this booking", "ألغي الحجز")}</button></div>`; }
+
+let dsQT = 0;
+function dsSheetInput(e){ const s = DS.sel; if (!s) return;
+  if (e.target.id === "ds-nm") s.name = e.target.value; if (e.target.id === "ds-ph") s.phone = e.target.value;
+  if (e.target.id === "ds-q"){ DS.q = e.target.value; clearTimeout(dsQT); dsQT = setTimeout(async () => { if (DS.q.trim().length < 2){ DS.res = []; dsRe(); return; } DS.busy = true;
+      const r = await sb.rpc("desk_find", {p_club: S.mClub, p_q: DS.q}); DS.busy = false; DS.res = r.error ? [] : (r.data || []); dsRe(); }, 280); } }
+function dsRe(){ const pane = document.querySelector("#ds-sh .ds-pane"); if (!pane || !DS.sel) return; const f = document.activeElement && document.activeElement.id, pos = f && document.activeElement.selectionStart;
+  pane.innerHTML = dsNewHtml(); if (f){ const el = document.getElementById(f); if (el){ el.focus(); try { el.setSelectionRange(pos, pos); } catch (x) {} } } }
+async function dsReload(){ await loadManager(); if (S.dsWeekOn) await dsWkLoad(); render(); }
+async function dsSheetClick(e){ const el = e.target.closest("[data-dsx],[data-dsset],[data-dspick],[data-dsunpick],[data-dssave],[data-dsbill],[data-dsmv],[data-dslen],[data-dscx]"); if (!el) return; const d = el.dataset;
+  if ("dsx" in d){ DS.sel = null; dsSheet(null); return; }
+  if (d.dsset){ const [k, v] = d.dsset.split("|"); DS.sel[k] = /^\d+$/.test(v) ? +v : v; if (k === "type" && v === "block" && !DS.sel.why) DS.sel.why = "Maintenance"; dsRe(); return; }
+  if (d.dspick){ DS.sel.player = DS.res[+d.dspick]; dsRe(); return; }
+  if ("dsunpick" in d){ DS.sel.player = null; DS.sel.spots = 0; dsRe(); return; }
+  if ("dssave" in d){ const s = DS.sel; el.disabled = true;
+    const lv = s.player && s.player.level != null ? +s.player.level : null;
+    const r = await sb.rpc("desk_book", {p_court: s.court, p_start: s.at.toISOString(), p_minutes: s.min, p_type: s.type,
+      p_player: s.type === "player" && s.player ? s.player.id : null, p_name: s.type === "walkin" ? (s.name || "").trim() || null : null,
+      p_note: s.type === "block" ? s.why : s.type === "walkin" && (s.phone || "").trim() ? "📞 " + s.phone.trim() : null, p_weeks: s.weeks,
+      p_spots: s.type === "player" ? s.spots : 0, p_lmin: s.spots && lv != null ? Math.max(1, +(lv - .5).toFixed(1)) : null, p_lmax: s.spots && lv != null ? Math.min(7, +(lv + .5).toFixed(1)) : null});
+    if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; }
+    const sk = (r.data && r.data.skipped) || []; DS.sel = null; dsSheet(null);
+    toast(sk.length ? dsT(`Booked ${r.data.made} ✓ · taken, skipped: ${sk.join(", ")}`, `انحجز ${r.data.made} ✓ · محجوز ومتخطّى: ${sk.join("، ")}`) : s.type === "block" ? dsT("Court blocked ✓", "انسكّر الملعب ✓") : dsT("Booked ✓", "انحجز ✓"));
+    dsReload(); return; }
+  const id = d.dsbill || d.dsmv || d.dscx || (d.dslen || "").split("|")[0], b = dsFind(id); if (!b) return;
+  if (d.dsbill){ dsSheet(null); if (S.dsWeekOn && b.day){ S.dsWeekOn = false; S.mDay = b.day; await loadManager(); render(); } kpOpen(id); return; }
+  if (d.dsmv){ DS.move = {id, who: dsKind(b).t || "", court: b.court_id, start: b.starts_at, min: b.minutes}; dsSheet(null); render(); try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} return; }
+  if (d.dslen){ const m = b.minutes + +d.dslen.split("|")[1]; el.disabled = true; const r = await sb.rpc("staff_move_booking", {p_booking: id, p_court: b.court_id, p_start: b.starts_at, p_minutes: m});
+    el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; } toast(`${m}′ ✓`); await loadManager(); const nb = dsFind(id); if (nb) dsSheet(dsOneHtml(nb)); render(); return; }
+  if (d.dscx){ if (!confirm(b.status === "blocked" ? dsT("Remove this block?", "تشيل التسكير؟") : dsT("Cancel this booking? The players will be told.", "تلغي الحجز؟ رح ينبلغ اللاعبين."))) return;
+    el.disabled = true; const r = await sb.rpc("staff_set_status", {p_booking: id, p_status: "cancelled"}); if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; }
+    dsSheet(null); toast(dsT("Done ✓", "تم ✓")); dsReload(); } }
+
+/* taps on the calendar */
+app.addEventListener("click", async e => {
+  if (e.target.closest("[data-dsmvx]")){ DS.move = null; render(); return; }
+  const bk = e.target.closest("[data-dsb]"), colEl = e.target.closest("[data-dscol]"); if (!bk && !colEl) return;
+  const club = S.clubs.find(c => c.id === S.mClub); if (!club) return; const cday = colEl && colEl.dataset.dsday || S.mDay, start = at(cday, club.opens), len = openLen(club);
+  if (bk && !DS.move){ const b = dsFind(bk.dataset.dsb); if (b) dsSheet(dsOneHtml(b)); return; }
+  if (!colEl) return;
+  const rh = colEl.dataset.dsday ? DSW_ROW : DS_ROW, r = colEl.getBoundingClientRect(), slot = Math.max(0, Math.min(Math.ceil(len / 30) - 1, Math.floor((e.clientY - r.top) / rh))), t0 = addMin(start, slot * 30);
+  if (DS.move){ const mv = DS.move; DS.move = null;
+    const q = await sb.rpc("staff_move_booking", {p_booking: mv.id, p_court: colEl.dataset.dscol, p_start: t0.toISOString(), p_minutes: mv.min});
+    if (q.error){ toast(errMsg(q.error)); render(); return; }
+    dsUndo(mv); dsReload(); return; }
+  if (t0 < addMin(new Date(), -30)){ toast(dsT("That time has passed.", "هالوقت راح.")); return; }
+  DS.q = ""; DS.res = []; DS.sel = {court: colEl.dataset.dscol, day: cday, at: t0, type: "player", min: 90, weeks: 1, spots: 0, why: "Maintenance", player: null};
+  dsSheet(dsNewHtml()); setTimeout(() => { const q = document.getElementById("ds-q"); if (q && matchMedia("(pointer:fine)").matches) q.focus(); }, 50); });
+function dsUndo(mv){ let el = document.getElementById("ds-undo"); if (!el){ el = document.createElement("div"); el.id = "ds-undo"; document.body.appendChild(el); }
+  el.innerHTML = `<span>${dsT("Moved ✓", "انتقل ✓")}</span><button>${dsT("Undo", "تراجع")}</button>`; el.classList.add("on");
+  el.querySelector("button").onclick = async () => { el.classList.remove("on"); const r = await sb.rpc("staff_move_booking", {p_booking: mv.id, p_court: mv.court, p_start: mv.start, p_minutes: mv.min}); if (r.error) toast(errMsg(r.error)); dsReload(); };
+  clearTimeout(dsUndo.t); dsUndo.t = setTimeout(() => el.classList.remove("on"), 6000); }
+/* computer: drag a booking with the mouse */
+app.addEventListener("pointerdown", e => { const bk = e.target.closest("[data-dsb]"); if (!bk || e.pointerType !== "mouse" || e.button || S.dsWeekOn) return;
+  const b = ((S.mData && S.mData.day) || []).find(x => x.id === bk.dataset.dsb); if (!b) return; const sy = e.clientY, sx = e.clientX; let on = false;
+  const mvf = ev => { if (!on && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6){ on = true; bk.classList.add("drag"); } if (on){ bk.style.transform = `translate(${ev.clientX - sx}px,${ev.clientY - sy}px)`; } };
+  const upf = async ev => { removeEventListener("pointermove", mvf); removeEventListener("pointerup", upf); if (!on) return; bk.style.pointerEvents = "none";
+    const under = document.elementFromPoint(ev.clientX, ev.clientY), colEl = under && under.closest("[data-dscol]"); bk.style.pointerEvents = ""; bk.classList.remove("drag"); bk.style.transform = "";
+    const blockClick = c => { c.stopPropagation(); c.preventDefault(); removeEventListener("click", blockClick, true); }; addEventListener("click", blockClick, true); setTimeout(() => removeEventListener("click", blockClick, true), 50);
+    if (!colEl) return; const club = S.clubs.find(c => c.id === S.mClub), start = at(S.mDay, club.opens), r = colEl.getBoundingClientRect();
+    const top = (new Date(b.starts_at) - start) / 60000 / 30 * DS_ROW + (ev.clientY - sy), slot = Math.max(0, Math.round(top / DS_ROW)), t0 = addMin(start, slot * 30);
+    if (colEl.dataset.dscol === b.court_id && +t0 === +new Date(b.starts_at)) return;
+    const q = await sb.rpc("staff_move_booking", {p_booking: b.id, p_court: colEl.dataset.dscol, p_start: t0.toISOString(), p_minutes: b.minutes});
+    if (q.error){ toast(errMsg(q.error)); return; } dsUndo({id: b.id, court: b.court_id, start: b.starts_at, min: b.minutes}); dsReload(); };
+  addEventListener("pointermove", mvf); addEventListener("pointerup", upf); });
+document.addEventListener("click", e => { if (e.target.closest("[data-mday],[data-mclub]")){ DS.move = null; } }, true);
+
+/* v247: people on a booking with Call / WhatsApp */
+function dsPeople(b, x){ const L = []; const ph = (b.phone || "").trim() || ((b.note || "").match(/^📞\s*(.+)$/) || [])[1];
+  if (ph) L.push([b.who || dsT("Booker", "الحاجز"), ph]); (x.others || []).forEach(o => { if (o.phone) L.push([o.name, o.phone]); });
+  if (!L.length) return "";
+  return `<div class="ds-ppl">${L.map(([n, p]) => `<div class="ds-pp"><b>${esc(n)}</b><span dir="ltr">${esc(p)}</span><a class="ds-call" href="tel:${esc(p.replace(/[^+\d]/g, ""))}">📞 ${dsT("Call", "اتصل")}</a><a class="ds-wa" href="${esc(waLink(p, ""))}" target="_blank" rel="noopener">WhatsApp</a></div>`).join("")}</div>`; }
+/* ---------- v247: club dashboard re-organised (5 sections), week view, special days, customer groups ---------- */
+Object.assign(W.en, {m5Cal:"📅 Calendar", m5Cust:"👥 Customers", m5Act:"🎾 Activities", m5Money:"💰 Money", m5Club:"⚙️ Club", kpTGrp:"🏷️ Groups", m5Stats:"📈 Reports", m5Coach:"🎓 Coaches & classes"});
+Object.assign(W.ar, {m5Cal:"📅 الجدول", m5Cust:"👥 الزباين", m5Act:"🎾 النشاطات", m5Money:"💰 المصاري", m5Club:"⚙️ النادي", kpTGrp:"🏷️ المجموعات", m5Stats:"📈 التقارير", m5Coach:"🎓 المدربين والحصص"});
+kpMains = function(){ const r = kpRole();
+  if (kpOwner()) return [["day","m5Cal"],["people","m5Cust"],["act","m5Act"],["money","m5Money"],["club","m5Club"]];
+  return r === "coach" ? [["day","m5Cal"],["act","m5Act"],["people","m5Cust"]] : [["day","m5Cal"],["people","m5Cust"]]; };
+kpSubs = function(g){ const o = kpOwner(), r = kpRole();
+  if (g === "people") return o ? [["cust","kpTCust"],["grp","kpTGrp"],["mem","mTabMem"],["packs","kpTPacks"],["camp","kpTCamp"]] : [["cust","kpTCust"],["packs","kpTPacks"]];
+  if (g === "act") return (o || r === "coach") ? [["coach","m5Coach"]] : null;
+  if (g === "money") return o ? [["money","kpTMoney"]] : null;
+  if (g === "club") return o ? [["stats","m5Stats"],["week","mTabWeek"],["team","kpTTeam"],["set","mTabSet"]] : null;
+  return null; };
+function dashGroupOf(k){ k = k || "day"; if (k === "day" || k === "post") return "day"; for (const g of ["people","act","money","club"]){ const L = kpSubs(g); if (L && L.some(x => x[0] === k)) return g; } return "day"; }
+function dashTab(mk){ const G = ["people","act","money","club"]; S.mSubG = S.mSubG || {};
+  if (G.includes(mk)){ const L = kpSubs(mk) || [["day"]]; mk = L.some(x => x[0] === S.mSubG[mk]) ? S.mSubG[mk] : L[0][0]; }
+  S.mSubG[dashGroupOf(mk)] = mk; return mk; }
+
+/* ----- calendar: days (7 back, 14 ahead), day / week switch, special-day banner ----- */
+function dsDays(){ const out = [], today = localDate(new Date()); for (let i = -7; i < 14; i++) out.push(localDate(addMin(at(today, "12:00"), i * 1440))); return out; }
+function dsSpecialOf(clubId, day){ const L = (S.dsSpec && S.dsSpec[clubId]) || []; return L.find(x => day >= x.day && day <= (x.to || x.day)); }
+function dsDayChips(days){ const today = localDate(new Date()), y = localDate(addMin(at(today, "12:00"), -1440));
+  const show = days.filter(d => S.dsPast || d >= y || d === S.mDay);
+  return `<div class="chips ds-days">${S.dsPast ? "" : `<button class="chip past" data-dspast>◀ ${kL("Earlier","قبل")}</button>`}${show.map(d => { const sp = dsSpecialOf(S.mClub, d);
+    return `<button class="chip${d < today ? " past" : ""}" data-mday="${d}" aria-pressed="${S.mDay === d}">${d === today ? kL("Today","اليوم") : d === y ? kL("Yesterday","مبارح") : esc(fmtDay(at(d, "12:00")))}${sp ? `<i class="ds-spd ${sp.closed ? "x" : sp.pct > 0 ? "up" : "dn"}">${sp.closed ? "✕" : (sp.pct > 0 ? "+" : "") + sp.pct + "%"}</i>` : ""}</button>`; }).join("")}</div>`; }
+function dsTop(club){ const sp = dsSpecialOf(club.id, S.mDay);
+  return `<div class="ds-view"><div class="ds-seg"><button class="${S.dsWeekOn ? "" : "on"}" data-dsview="day">${kL("Day","يوم")}</button><button class="${S.dsWeekOn ? "on" : ""}" data-dsview="week">${kL("Week","أسبوع")}</button></div>
+    ${S.mDay !== localDate(new Date()) ? `<button class="ds-today" data-mday="${localDate(new Date())}">${kL("Back to today","رجوع لليوم")}</button>` : ""}</div>
+    ${sp ? `<div class="ds-spbar ${sp.closed ? "x" : ""}">${sp.closed ? "⛔ " + kL("Closed", "مسكّر") : "⭐ " + esc(sp.label || kL("Special day","يوم خاص")) + ` · ${sp.pct > 0 ? "+" : ""}${sp.pct}% ${kL("on prices","عالأسعار")}`}${sp.closed && sp.label ? " · " + esc(sp.label) : ""}</div>` : ""}`; }
+async function dsWkLoad(){ const r = await sb.rpc("desk_week", {p_club: S.mClub, p_from: S.mDay}); S.dsWk = r.error ? {err: errMsg(r.error), items: []} : {from: S.mDay, club: S.mClub, items: r.data || []}; }
+function dsWeekGrid(club, courts){ const W2 = S.dsWk;
+  if (!W2 || W2.from !== S.mDay || W2.club !== club.id){ if (!S.dsWkBusy){ S.dsWkBusy = true; dsWkLoad().then(() => { S.dsWkBusy = false; render(); }); } return `<div class="ds"><div class="ds-hint">…</div></div>`; }
+  if (W2.err) return `<div class="card note">${esc(W2.err)} · Run Step 139 on the SQL page.</div>`;
+  const len = openLen(club), rows = Math.ceil(len / 30), H = rows * DSW_ROW, days = []; for (let i = 0; i < 7; i++) days.push(localDate(addMin(at(S.mDay, "12:00"), i * 1440)));
+  const today = localDate(new Date()), labels = []; for (let i = 0; i <= rows; i += 4) labels.push(`<span style="top:${i * DSW_ROW}px">${esc(fmtTime(addMin(at(S.mDay, club.opens), i * 30)))}</span>`);
+  const lane = (d, ct) => { const st = at(d, club.opens), sp = dsSpecialOf(club.id, d);
+    return `<div class="ds-col ds-wl${sp && sp.closed ? " shut" : ""}" data-dscol="${ct.id}" data-dsday="${d}" style="height:${H}px;--row:${DSW_ROW}px">${W2.items.filter(b => b.day === d && b.court_id === ct.id).map(b => {
+      const top = (new Date(b.starts_at) - st) / 60000 / 30 * DSW_ROW, h = Math.max(DSW_ROW - 2, b.minutes / 30 * DSW_ROW - 2), k = dsKind(b);
+      return `<button class="ds-b ${k.c}${DS.move && DS.move.id === b.id ? " mv" : ""}" data-dsb="${b.id}" style="top:${top + 1}px;height:${h}px" title="${esc((k.t || "") + " · " + fmtTime(new Date(b.starts_at)))}"><b>${esc(k.ic)}</b></button>`; }).join("")}</div>`; };
+  const busy = d => { const m = W2.items.filter(b => b.day === d && b.status !== "blocked").reduce((a, b) => a + b.minutes, 0); return courts.length ? Math.round(m / (len * courts.length) * 100) : 0; };
+  return `<div class="ds dsw${DS.move ? " moving" : ""}" dir="ltr">
+   ${DS.move ? `<div class="ds-mvbar">✋ ${kL("Tap the new time for", "اكبس عالوقت الجديد لـ")} <b>${esc(DS.move.who)}</b><button data-dsmvx>${kL("Cancel", "إلغاء")}</button></div>` : `<div class="ds-hint">👆 ${kL("Tap a day to open it · tap an empty spot to book", "اكبس على يوم لتفتحو · اكبس على مكان فاضي لتحجز")}</div>`}
+   <div class="dsw-scroll"><div class="dsw-in" style="--n:${courts.length}">
+    <div class="dsw-head"><span></span>${days.map(d => { const sp = dsSpecialOf(club.id, d); return `<button class="dsw-d${d === today ? " today" : ""}" data-mday="${d}" data-dsopenday><b>${esc(fmtDay(at(d, "12:00")))}</b><small>${busy(d)}% ${kL("full","محجوز")}${sp ? ` · ${sp.closed ? "✕" : (sp.pct > 0 ? "+" : "") + sp.pct + "%"}` : ""}</small><span class="dsw-ct">${courts.map(c => `<i>${esc(c.name.slice(0, 1))}</i>`).join("")}</span></button>`; }).join("")}</div>
+    <div class="dsw-body" style="height:${H}px"><div class="ds-t">${labels.join("")}</div>${days.map(d => `<div class="dsw-day">${courts.map(ct => lane(d, ct)).join("")}</div>`).join("")}</div>
+   </div></div>
+   <div class="ds-leg"><span><i class="app"></i>${kL("App","التطبيق")}</span><span><i class="wlk"></i>${kL("Walk-in / phone","زبون / تلفون")}</span><span><i class="opn"></i>${kL("Open match","ماتش مفتوح")}</span><span><i class="cls"></i>${kL("Class","حصة")}</span><span><i class="blk"></i>${kL("Blocked","مسكّر")}</span></div></div>`; }
+document.addEventListener("click", e => { if (e.target.closest("[data-dspast]")){ S.dsPast = true; render(); return; } const v = e.target.closest("[data-dsview]"); if (v){ S.dsWeekOn = v.dataset.dsview === "week"; DS.move = null; render(); return; }
+  if (e.target.closest("[data-dsopenday]")) S.dsWeekOn = false; }, true);
+
+/* ----- loading: special days for the calendar, groups for customers ----- */
+async function dsSpecLoad(id){ try { const r = await sb.rpc("club_special_days", {p_club: id}); if (!r.error){ S.dsSpec = S.dsSpec || {}; S.dsSpec[id] = r.data || []; } } catch (e) {} }
+async function dashGrpLoad(){ try { const r = await sb.rpc("club_groups_list", {p_club: S.mClub}); S.kpGrps = r.error ? {err: errMsg(r.error)} : (r.data || []); } catch (e) {} }
+if (typeof loadManager === "function"){ const _dLM = loadManager; loadManager = async function(){ await Promise.all([_dLM(), S.mClub ? dsSpecLoad(S.mClub) : null]); if (S.dsWeekOn) await dsWkLoad();
+  requestAnimationFrame(() => { const c = document.querySelector(".ds-days [aria-pressed=true]"); if (c && c.parentElement) c.parentElement.scrollLeft = c.offsetLeft - c.parentElement.clientWidth / 2 + c.offsetWidth / 2; }); }; }
+const _dKpLoad = kpLoad;
+kpLoad = async function(){ await _dKpLoad(); try {
+  if (S.mTab === "grp" || (S.mTab === "cust" && S.kpCustId && kpOwner())) await dashGrpLoad();
+  if (S.mTab === "set") await dsSpecLoad(S.mClub); } catch (e) {} };
+
+/* ----- views: Groups tab, special days card, groups on a customer ----- */
+const DG_COL = ["#2B6EE8","#1E9E62","#FFD21F","#FF8A2B","#E5484D","#7B3FE4"];
+function dashGrpV(){ const L = S.kpGrps; if (!L) return `<div class="card note">…</div>`; if (L.err) return `<div class="card note">${esc(L.err)} · Run Step 139 on the SQL page.</div>`;
+  const f = S.dgEdit;
+  const form = f ? `<form class="card dg-f" id="dgF"><b>${f.id ? kL("Edit group","عدّل المجموعة") : kL("New group","مجموعة جديدة")}</b>
+     <input class="ds-in" id="dg-n" value="${esc(f.name || "")}" placeholder="${kL("Name, e.g. VIP, Staff, Kids","الاسم، مثلاً VIP، موظفين، ولاد")}" maxlength="30">
+     <div class="ds-k">${kL("Discount on court price","حسم على سعر الملعب")}</div><div class="ds-seg wrap">${[0,5,10,15,20,25,50].map(n => `<button type="button" class="${+f.pct === n ? "on" : ""}" data-dgpct="${n}">${n ? n + "%" : kL("None","بلا")}</button>`).join("")}</div>
+     <div class="ds-k">${kL("Colour","اللون")}</div><div class="dg-cols">${DG_COL.map(c => `<button type="button" class="${f.color === c ? "on" : ""}" data-dgcol="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
+     <div class="ds-row"><button type="button" class="ds-lk" data-dgcancel>${kL("Cancel","إلغاء")}</button>${f.id ? `<button type="button" class="ds-cx" data-dgdel="${f.id}">${kL("Delete group","احذف المجموعة")}</button>` : ""}<button class="ds-go" type="submit" style="flex:1">${kL("Save","احفظ")}</button></div></form>` : "";
+  return `<div class="card dg-intro"><b>🏷️ ${kL("Customer groups","مجموعات الزباين")}</b><span class="note">${kL("Give regulars, staff or kids their own price. Add a player from Customers → tap the player → Groups.","اعطي الزباين الدايمين أو الموظفين أو الولاد سعر خاص. ضيف اللاعب من الزباين ← اكبس عاللاعب ← المجموعات.")}</span>
+    ${f ? "" : `<button class="ds-go" data-dgnew>+ ${kL("New group","مجموعة جديدة")}</button>`}</div>${form}
+   ${L.map(g => `<div class="card dg"><div class="dg-h"><i style="background:${esc(g.color)}"></i><b>${esc(g.name)}</b>${g.pct ? `<span class="kp-pill g">−${g.pct}%</span>` : ""}<span class="sp"></span><button class="ds-lk" data-dgedit="${g.id}">${kL("Edit","عدّل")}</button></div>
+     <div class="dg-m">${(g.members || []).map(m => `<span>${esc(m.name)}<button data-dgrm="${g.id}|${m.id}" aria-label="remove">✕</button></span>`).join("") || `<small class="note">${kL("No players yet","ما في لاعبين لسا")}</small>`}</div></div>`).join("")}`; }
+function dsSpecCard(club){ const L = (S.dsSpec && S.dsSpec[club.id]) || [], f = S.dsSpF || (S.dsSpF = {kind: "up", pct: 20});
+  return `<div class="card dsp"><h2 style="font-size:17px">⭐ ${kL("Special days","أيام خاصة")}</h2><span class="note" style="margin-top:-6px">${kL("Holidays, Eid, a quiet day: change prices for one date, or close.","أعياد، عيد، يوم هادي: غيّر الأسعار ليوم واحد، أو سكّر.")}</span>
+   ${L.map(x => `<div class="kp-li"><b>${esc(fmtDay(at(x.day, "12:00")))}${x.to && x.to !== x.day ? " → " + esc(fmtDay(at(x.to, "12:00"))) : ""}</b> · ${esc(x.label || "")}<span class="sp"></span><span class="kp-pill ${x.closed ? "r" : x.pct > 0 ? "y" : "g"}">${x.closed ? kL("Closed","مسكّر") : (x.pct > 0 ? "+" : "") + x.pct + "%"}</span><button class="ds-lk" data-dspdel="${x.day}" aria-label="delete">✕</button></div>`).join("")}
+   <div class="dsp-f"><input class="ds-in" type="date" id="dsp-d" value="${esc(f.day || "")}" min="${localDate(new Date())}"><input class="ds-in" id="dsp-l" value="${esc(f.label || "")}" placeholder="${kL("Name, e.g. Eid","الاسم، مثلاً العيد")}" maxlength="40"></div>
+   <div class="ds-seg">${[["up", kL("Price up","زيادة")], ["dn", kL("Price down","حسم")], ["x", kL("Closed","مسكّر")]].map(([k, l]) => `<button class="${f.kind === k ? "on" : ""}" data-dspk="${k}">${l}</button>`).join("")}</div>
+   ${f.kind !== "x" ? `<div class="ds-seg">${[10,20,30,50].map(n => `<button class="${+f.pct === n ? "on" : ""}" data-dspp="${n}">${f.kind === "up" ? "+" : "−"}${n}%</button>`).join("")}</div>` : ""}
+   <button class="ds-go" data-dspsave>${kL("Save special day","احفظ اليوم الخاص")}</button></div>`; }
+const _dKpBody = kpBody;
+kpBody = function(club){ const k = S.mTab;
+  if (k === "grp") return dashGrpV();
+  const o = _dKpBody(club);
+  if (k === "set" && o && kpOwner()){ const j = kpJumps(); return o.indexOf(j) === 0 ? j + dsSpecCard(club) + o.slice(j.length) : dsSpecCard(club) + o; }
+  return o; };
+const _dCust1 = kpCust1V;
+kpCust1V = function(club){ const o = _dCust1(club), C = S.kpCust1, G = S.kpGrps;
+  if (!C || C.err || !kpOwner() || !Array.isArray(G)) return o;
+  const mine = C.groups || [];
+  const card = `<div class="card dg-c"><small class="kp-k">🏷️ ${kL("Groups","المجموعات")}</small><div class="dg-chips">${G.map(g => `<button class="${mine.includes(g.id) ? "on" : ""}" data-dgtog="${g.id}" style="--g:${esc(g.color)}">${mine.includes(g.id) ? "✓ " : "+ "}${esc(g.name)}${g.pct ? ` −${g.pct}%` : ""}</button>`).join("") || `<span class="note">${kL("No groups yet. Make one in Customers → Groups.","ما في مجموعات لسا. اعمل وحدة من الزباين ← المجموعات.")}</span>`}</div></div>`;
+  const i = o.indexOf('<form id="kpNoteF"'); return i > 0 ? o.slice(0, i) + card + o.slice(i) : o + card; };
+KP_JUMP.push(["Special days","أيام خاصة",["special","خاصة"]]);
+
+document.addEventListener("click", async e => { const el = e.target.closest("[data-dgnew],[data-dgedit],[data-dgcancel],[data-dgpct],[data-dgcol],[data-dgdel],[data-dgrm],[data-dgtog],[data-dspk],[data-dspp],[data-dspsave],[data-dspdel]"); if (!el) return;
+  e.preventDefault(); const d = el.dataset, keep = () => { const n = document.getElementById("dg-n"); if (n && S.dgEdit) S.dgEdit.name = n.value; const sd = document.getElementById("dsp-d"), sl = document.getElementById("dsp-l"); if (S.dsSpF){ if (sd) S.dsSpF.day = sd.value; if (sl) S.dsSpF.label = sl.value; } };
+  keep();
+  if ("dgnew" in d){ S.dgEdit = {name: "", pct: 10, color: DG_COL[0]}; render(); return; }
+  if (d.dgedit){ const g = (S.kpGrps || []).find(x => x.id === d.dgedit); S.dgEdit = Object.assign({}, g); render(); return; }
+  if ("dgcancel" in d){ S.dgEdit = null; render(); return; }
+  if (d.dgpct){ S.dgEdit.pct = +d.dgpct; render(); return; }
+  if (d.dgcol){ S.dgEdit.color = d.dgcol; render(); return; }
+  if (d.dgdel){ if (!confirm(kL("Delete this group? Players keep everything else.","تحذف المجموعة؟ اللاعبين ما بيخسرو شي تاني."))) return; const r = await sb.rpc("staff_group_del", {p_club: S.mClub, p_id: d.dgdel}); if (r.error){ toast(errMsg(r.error)); return; } S.dgEdit = null; await dashGrpLoad(); render(); return; }
+  if (d.dgrm){ const [g, u] = d.dgrm.split("|"); const r = await sb.rpc("staff_group_member", {p_group: g, p_user: u, p_on: false}); if (r.error){ toast(errMsg(r.error)); return; } await dashGrpLoad(); render(); return; }
+  if (d.dgtog){ const C = S.kpCust1, on = !(C.groups || []).includes(d.dgtog); el.disabled = true; const r = await sb.rpc("staff_group_member", {p_group: d.dgtog, p_user: C.id, p_on: on}); el.disabled = false;
+    if (r.error){ toast(errMsg(r.error)); return; } C.groups = on ? (C.groups || []).concat(d.dgtog) : (C.groups || []).filter(x => x !== d.dgtog); toast(on ? kL("Added ✓","انضاف ✓") : kL("Removed","انشال")); render(); return; }
+  if (d.dspk){ S.dsSpF.kind = d.dspk; render(); return; }
+  if (d.dspp){ S.dsSpF.pct = +d.dspp; render(); return; }
+  if (d.dspdel){ if (!confirm(kL("Remove this special day?","تشيل اليوم الخاص؟"))) return; const r = await sb.rpc("staff_special_del", {p_club: S.mClub, p_day: d.dspdel}); if (r.error){ toast(errMsg(r.error)); return; } await dsSpecLoad(S.mClub); dashClosuresReload(); render(); return; }
+  if ("dspsave" in d){ const f = S.dsSpF; if (!f.day){ toast(kL("Pick a date.","اختار تاريخ.")); return; } el.disabled = true;
+    const r = await sb.rpc("staff_special_save", {p_club: S.mClub, p_day: f.day, p_label: f.label || "", p_pct: f.kind === "x" ? 0 : (f.kind === "up" ? 1 : -1) * (+f.pct || 0), p_closed: f.kind === "x"}); el.disabled = false;
+    if (r.error){ toast(errMsg(r.error)); return; } toast(kL("Saved ✓","انحفظ ✓")); S.dsSpF = {kind: "up", pct: 20}; await dsSpecLoad(S.mClub); dashClosuresReload(); dashSpecPub(); render(); return; } }, true);
+document.addEventListener("submit", async e => { if (e.target.id !== "dgF") return; e.preventDefault(); const f = S.dgEdit, n = document.getElementById("dg-n"); if (n) f.name = n.value;
+  const r = await sb.rpc("staff_group_save", {p_club: S.mClub, p_id: f.id || null, p_name: f.name, p_color: f.color, p_pct: +f.pct || 0}); if (r.error){ toast(errMsg(r.error)); return; }
+  S.dgEdit = null; toast(kL("Saved ✓","انحفظ ✓")); await dashGrpLoad(); render(); }, true);
+async function dashClosuresReload(){ try { const r = await sb.from("closures").select("*"); if (!r.error) S.closures = r.data || S.closures; } catch (e) {} }
+
+/* ----- players: prices shown include the special day and their group discount ----- */
+async function dashSpecPub(){ try { const r = await sb.from("club_specials").select("club_id,day,pct"); if (!r.error) S.specPub = r.data || []; } catch (e) {} }
+async function dashMyGrp(){ try { if (!S.user) return; const r = await sb.rpc("my_club_groups"); if (!r.error) S.myGrps = r.data || []; } catch (e) {} }
+function spMul(c, s){ if (!c || !s || !S.specPub) return 1; const d = localDate(addMin(new Date(s), -300)), x = S.specPub.find(z => z.club_id === c.id && z.day === d); return x ? (100 + +x.pct) / 100 : 1; }
+function grpDisc(c){ return c && S.myGrps ? Math.max(0, ...S.myGrps.filter(g => g.club_id === c.id).map(g => +g.pct || 0)) : 0; }
+setTimeout(() => { dashSpecPub(); dashMyGrp(); }, 1500);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !S.myGrps) dashMyGrp(); });
+/* ---------- v248: club events (tournaments + americano nights), coach hours + private lessons, waiting list (Step 140) ---------- */
+Object.assign(W.en, {m5Ev:"🏆 Events"}); Object.assign(W.ar, {m5Ev:"🏆 الفعاليات"});
+{ const _ks = kpSubs; kpSubs = function(g){ const L = _ks(g); if (g === "act" && kpOwner()) return [["ev","m5Ev"]].concat(L || []); return L; }; }
+const amL = (en, ar) => kL(en, ar);
+const AM = {};
+async function amClubLoad(){ const r = await sb.rpc("ev_list", {p_club: S.mClub}); S.amClub = r.error ? {err: errMsg(r.error)} : (r.data || []);
+  if (!S.tours){ try { const t2 = await sb.rpc("t_list"); if (!t2.error) S.tours = noHid(t2.data || []); } catch (e) {} } }
+async function amGet(id){ const r = await sb.rpc("ev_get", {p_id: id}); S.amEv = r.error ? {err: errMsg(r.error)} : r.data; }
+{ const _kl = kpLoad; kpLoad = async function(){ await _kl(); try { if (S.mTab === "ev"){ if (S.amId) await amGet(S.amId); else await amClubLoad(); } } catch (e) {} }; }
+{ const _kb = kpBody; kpBody = function(club){ if (S.mTab === "ev") return S.amId ? amManageV(club) : S.amForm ? amFormV(club) : amClubV(club); return _kb(club); }; }
+
+const amWhen = d => `${fmtDay(new Date(d))} · ${fmtTime(new Date(d))}`;
+const amLv = e => e.lmin != null || e.lmax != null ? `${e.lmin != null ? (+e.lmin).toFixed(1) : "…"}–${e.lmax != null ? (+e.lmax).toFixed(1) : "…"}` : amL("All levels","كل المستويات");
+function amClubV(club){ const L = S.amClub; if (!L) return `<div class="card note">…</div>`; if (L.err) return `<div class="card note">${esc(L.err)} · Run Step 140 on the SQL page.</div>`;
+  const tours = (S.tours || []).filter(x => x.club === club.name && !evPast(x));
+  return `<div class="card am-new"><b>🏆 ${amL("Make an event","اعمل فعالية")}</b><span class="note">${amL("Players see it in the app and sign up. The courts are blocked on your calendar.","اللاعبين بيشوفوها بالتطبيق وبيسجلو. الملاعب بتتسكّر بجدولك.")}</span>
+    <div class="am-2"><button class="am-pick" data-amnew><span>🎾</span><b>${amL("Americano night","سهرة أمريكانو")}</b><small>${amL("8–24 players, partners change every round, 2–3 hours","٨–٢٤ لاعب، الشريك بيتغير كل جولة، ٢–٣ ساعات")}</small></button>
+    <button class="am-pick" data-amtour><span>🏆</span><b>${amL("Tournament","بطولة")}</b><small>${amL("Teams, groups and knockouts, 1–5 days","فرق، مجموعات وإقصائيات، ١–٥ أيام")}</small></button></div></div>
+   <h2>${amL("Coming up","الجاي")}</h2>
+   ${L.map(e => `<button class="card am-row" data-amopen="${e.id}"><span class="am-ic">🎾</span><span><b>${esc(e.title)}</b><small>${esc(amWhen(e.starts_at))} · ${esc(amLv(e))}${e.fee ? " · " + money(e.fee) : ""}</small></span><span class="am-n ${e.status}">${e.status === "live" ? "▶ " + amL("Live","مباشر") : e.status === "done" ? amL("Done","خلص") : `${e.n}/${e.max}`}</span></button>`).join("")}
+   ${tours.map(x => `<a class="card am-row" href="t.html?${encodeURIComponent(x.slug)}"><span class="am-ic">🏆</span><span><b>${esc(x.name)}</b><small>${esc(x.starts_on || "")}</small></span><span class="am-n">→</span></a>`).join("")}
+   ${!L.length && !tours.length ? `<div class="card note">${amL("No events yet. Make your first one above.","ما في فعاليات لسا. اعمل أول وحدة فوق.")}</div>` : ""}`; }
+function amFormV(club){ const f = S.amForm, courts = S.courts.filter(x => x.club_id === club.id);
+  const seg = (k, opts) => `<div class="ds-seg wrap">${opts.map(([v, l]) => `<button type="button" class="${String(f[k]) === String(v) ? "on" : ""}" data-amset="${k}|${v}">${l}</button>`).join("")}</div>`;
+  return `<button class="linkbtn" data-amback style="align-self:flex-start">← ${amL("Events","الفعاليات")}</button>
+   <form class="card am-f" id="amF"><b class="am-h">🎾 ${f.id ? amL("Edit americano","عدّل الأمريكانو") : amL("New americano night","سهرة أمريكانو جديدة")}</b>
+    <input class="ds-in" id="am-t" value="${esc(f.title || "")}" placeholder="${amL("Name, e.g. Friday Americano","الاسم، مثلاً أمريكانو الجمعة")}" maxlength="50">
+    <div class="dsp-f"><input class="ds-in" type="date" id="am-d" value="${esc(f.day || "")}" min="${localDate(new Date())}"><input class="ds-in" type="time" id="am-h" value="${esc(f.time || "19:00")}" step="1800"></div>
+    <div class="ds-k">${amL("Length","المدة")}</div>${seg("minutes", [[120, "2h"], [150, "2½h"], [180, "3h"]])}
+    <div class="ds-k">${amL("Courts","الملاعب")}</div><div class="ds-seg wrap">${courts.map(c => `<button type="button" class="${(f.courts || []).includes(c.id) ? "on" : ""}" data-amct="${c.id}">${esc(c.name)}</button>`).join("")}</div>
+    <div class="ds-k">${amL("Players","اللاعبين")}</div>${seg("max", [8, 12, 16, 20, 24].map(n => [n, n]))}
+    <div class="ds-k">${amL("Level","المستوى")}</div>${seg("lv", [["", amL("All","الكل")], ["1-2.5", "1–2.5"], ["2.5-3.5", "2.5–3.5"], ["3.5-4.5", "3.5–4.5"], ["4.5-7", "4.5+"]])}
+    <div class="ds-k">${amL("Points per game","نقاط كل ماتش")}</div>${seg("points", [16, 21, 24, 32].map(n => [n, n]))}
+    <div class="ds-k">${amL("Entry fee per player ($, empty = free)","رسم الدخول للاعب ($، فاضي = مجاني)")}</div><input class="ds-in" id="am-fee" inputmode="decimal" value="${esc(f.fee == null ? "" : f.fee)}" placeholder="0">
+    <button class="ds-go" type="submit">${f.id ? amL("Save","احفظ") : amL("Create & open sign-up","اعمل وافتح التسجيل")}</button>
+    <span class="ds-note c">${amL("The courts are blocked on your calendar for this time.","الملاعب بتتسكّر بجدولك بهالوقت.")}</span></form>`; }
+const amName = (E, pid) => { const p = (E.players || []).find(x => String(x.pid) === String(pid)); return p ? p.name : "?"; };
+function amBoard(E){ const B = E.board || [], seen = new Set(B.map(x => String(x.pid))), rest = (E.players || []).filter(p => !seen.has(String(p.pid))).map(p => ({pid: p.pid, pts: 0, w: 0, n: 0}));
+  return B.concat(rest).map((x, i) => `<div class="am-lb${E.me && String(E.me) === String(x.pid) ? " me" : ""}"><span class="am-rk">${i + 1}</span><b>${esc(amName(E, x.pid))}</b><small>${x.w || 0}W · ${x.n || 0} ${amL("games","ماتش")}</small><span class="am-pt">${x.pts || 0}</span></div>`).join(""); }
+function amRounds(E, staff){ const S2 = E.schedule || [];
+  return S2.map((r, ri) => `<details class="card am-r"${ri === amCurRound(E) ? " open" : ""}><summary><b>${amL("Round","جولة")} ${ri + 1}</b><small>${(r.g || []).filter(g => g.sa != null).length}/${(r.g || []).length} ${amL("scored","مسجّل")}</small></summary>
+    ${(r.g || []).map((g, gi) => { const mine = E.me && [].concat(g.a, g.b).map(String).includes(String(E.me)), can = staff || (mine && E.status === "live");
+      return `<div class="am-g${mine ? " me" : ""}"><small>${esc(g.c || "")}</small><div class="am-tm"><span>${g.a.map(p => esc(amName(E, p))).join(" & ")}</span>${can ? `<input inputmode="numeric" id="am-s-${ri}-${gi}-a" value="${g.sa == null ? "" : g.sa}">` : `<b>${g.sa == null ? "–" : g.sa}</b>`}</div>
+       <div class="am-tm"><span>${g.b.map(p => esc(amName(E, p))).join(" & ")}</span>${can ? `<input inputmode="numeric" id="am-s-${ri}-${gi}-b" value="${g.sb == null ? "" : g.sb}">` : `<b>${g.sb == null ? "–" : g.sb}</b>`}</div>
+       ${can ? `<button class="ds-lk" data-amsc="${ri}|${gi}">${amL("Save score","احفظ النتيجة")}</button>` : ""}</div>`; }).join("")}
+    ${(r.rest || []).length ? `<small class="note">${amL("Resting","مرتاحين")}: ${r.rest.map(p => esc(amName(E, p))).join(", ")}</small>` : ""}</details>`).join(""); }
+function amCurRound(E){ const S2 = E.schedule || []; const i = S2.findIndex(r => (r.g || []).some(g => g.sa == null)); return i < 0 ? S2.length - 1 : i; }
+function amManageV(club){ const E = S.amEv, back = `<button class="linkbtn" data-amback style="align-self:flex-start">← ${amL("Events","الفعاليات")}</button>`;
+  if (!E) return back + `<div class="card note">…</div>`; if (E.err) return back + `<div class="card note">${esc(E.err)}</div>`;
+  const P = E.players || [], open = E.status === "open", live = E.status === "live";
+  return back + `<div class="card am-hd"><small>${esc(amWhen(E.starts_at))} · ${(E.courts || []).map(c => esc(c.name)).join(", ")} · ${esc(amLv(E))}${E.fee ? " · " + money(E.fee) : ""}</small><b>🎾 ${esc(E.title)}</b>
+    <div class="ds-tags"><span>${P.length}/${E.max} ${amL("players","لاعب")}</span><span>${E.points} ${amL("points a game","نقطة للماتش")}</span><span class="am-st ${E.status}">${open ? amL("Sign-up open","التسجيل مفتوح") : live ? "▶ " + amL("Live","مباشر") : E.status === "done" ? amL("Finished","خلص") : amL("Cancelled","ملغى")}</span></div></div>
+   ${open ? `<div class="card"><small class="kp-k">${amL("Add a player","ضيف لاعب")}</small><input class="ds-in" id="am-q" placeholder="🔍 ${amL("Name or phone, or a guest's name","الاسم أو الرقم، أو اسم ضيف")}" value="${esc(AM.q || "")}" autocomplete="off">
+      <div class="ds-res">${(AM.res || []).map((r, i) => `<button data-amaddp="${i}"><span class="ds-av">${esc(kpIni(r.name))}</span><span><b>${esc(r.name)}</b><small>${r.level != null ? (+r.level).toFixed(2) : ""}</small></span></button>`).join("")}${(AM.q || "").trim().length >= 2 ? `<button data-amaddg><span class="ds-av">+</span><span><b>${amL("Add as guest","ضيف كضيف")}: ${esc(AM.q.trim())}</b><small>${amL("Not on PlayPal","مو على PlayPal")}</small></span></button>` : ""}</div></div>` : ""}
+   <div class="card"><small class="kp-k">${amL("Players","اللاعبين")} · ${P.length}/${E.max}</small>${P.map(p => `<div class="kp-li"><span class="kp-av">${esc(kpIni(p.name))}</span>${esc(p.name)}${p.level != null ? ` <small>${(+p.level).toFixed(1)}</small>` : ""}<span class="sp"></span>
+      ${E.fee ? `<button class="kp-pill ${p.paid ? "g" : "r"}" data-ampaid="${p.pid}|${p.paid ? 0 : 1}">${p.paid ? amL("Paid","دفع") : amL("Not paid","ما دفع")}</button>` : ""}${open ? `<button class="ds-lk" data-amrm="${p.pid}" aria-label="remove">✕</button>` : ""}</div>`).join("") || `<div class="note">${amL("Nobody yet. Players join from the app, or add them here.","ما حدا لسا. اللاعبين بيسجلو من التطبيق، أو ضيفهن هون.")}</div>`}</div>
+   ${open ? `<div class="card am-go"><div class="ds-k">${amL("Rounds","الجولات")}</div><div class="ds-seg">${[4, 5, 6, 7, 8].map(n => `<button class="${(AM.rounds || amDefRounds(E)) === n ? "on" : ""}" data-amrounds="${n}">${n}</button>`).join("")}</div>
+      <button class="ds-go" data-amstart ${P.length < 4 ? "disabled" : ""}>▶ ${amL("Start: make the rounds","ابدأ: اعمل الجولات")}</button><span class="ds-note c">${amL("Partners change every round. Players with fewer games play first.","الشريك بيتغير كل جولة. اللي لعب أقل بيلعب أول.")}</span>
+      <div class="ds-row"><button data-amedit>✏️ ${amL("Edit","عدّل")}</button><button class="ds-cx" data-amcancel>${amL("Cancel event","ألغي الفعالية")}</button></div></div>` : ""}
+   ${live || E.status === "done" ? `<div class="card"><small class="kp-k">🏆 ${amL("Leaderboard","الترتيب")}</small>${amBoard(E)}</div>${amRounds(E, live)}
+     ${live ? `<button class="ds-go" data-amfinish>🏁 ${amL("Finish & send results","خلّص وابعت النتائج")}</button>` : ""}` : ""}`; }
+function amDefRounds(E){ return Math.max(4, Math.min(8, Math.floor((E.minutes || 120) / 20))); }
+function amMake(E, rounds){ const P = (E.players || []).map(p => p.pid), C = (E.courts || []).map(c => c.name), G = Math.max(1, Math.min(C.length, Math.floor(P.length / 4)));
+  const games = {}, part = {}, opp = {}, key = (a, b) => [a, b].sort().join("-"); P.forEach(p => games[p] = 0);
+  const out = [];
+  for (let r = 0; r < rounds; r++){
+    const order = P.slice().sort((a, b) => games[a] - games[b] || Math.random() - .5), play = order.slice(0, 4 * G), rest = order.slice(4 * G);
+    let best = null, bs = 1e9;
+    for (let t = 0; t < 80; t++){ const sh = play.slice().sort(() => Math.random() - .5); let sc = 0;
+      for (let g = 0; g < G; g++){ const [a, b, c2, d] = sh.slice(g * 4, g * 4 + 4); sc += 10 * ((part[key(a, b)] || 0) + (part[key(c2, d)] || 0)) + 2 * ((opp[key(a, c2)] || 0) + (opp[key(a, d)] || 0) + (opp[key(b, c2)] || 0) + (opp[key(b, d)] || 0)); }
+      if (sc < bs){ bs = sc; best = sh; } if (!sc) break; }
+    const gs = [];
+    for (let g = 0; g < G; g++){ const [a, b, c2, d] = best.slice(g * 4, g * 4 + 4); gs.push({c: C[g] || "", a: [a, b], b: [c2, d], sa: null, sb: null});
+      part[key(a, b)] = (part[key(a, b)] || 0) + 1; part[key(c2, d)] = (part[key(c2, d)] || 0) + 1; [[a, c2], [a, d], [b, c2], [b, d]].forEach(([x, y]) => opp[key(x, y)] = (opp[key(x, y)] || 0) + 1); [a, b, c2, d].forEach(x => games[x]++); }
+    out.push({r: r + 1, g: gs, rest}); }
+  return out; }
+
+/* manager clicks */
+let amQT = 0;
+app.addEventListener("input", e => { if (e.target.id !== "am-q") return; AM.q = e.target.value; clearTimeout(amQT);
+  amQT = setTimeout(async () => { if (AM.q.trim().length < 2){ AM.res = []; amRe(); return; } const r = await sb.rpc("desk_find", {p_club: S.mClub, p_q: AM.q}); AM.res = r.error ? [] : (r.data || []); amRe(); }, 280); });
+function amRe(){ const f = document.activeElement && document.activeElement.id, pos = f && document.activeElement.selectionStart; render(); if (f){ const el = document.getElementById(f); if (el){ el.focus(); try { el.setSelectionRange(pos, pos); } catch (x) {} } } }
+function amGrab(){ const v = id => (document.getElementById(id) || {}).value; const f = S.amForm; if (!f) return; const t2 = v("am-t"), d = v("am-d"), h = v("am-h"), fee = v("am-fee");
+  if (t2 != null) f.title = t2; if (d != null) f.day = d; if (h != null) f.time = h; if (fee != null) f.fee = fee; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-amnew],[data-amtour],[data-amopen],[data-amback],[data-amset],[data-amct],[data-amaddp],[data-amaddg],[data-amrm],[data-ampaid],[data-amrounds],[data-amstart],[data-amedit],[data-amcancel],[data-amsc],[data-amfinish]"); if (!el) return;
+  e.preventDefault(); const d = el.dataset; amGrab();
+  if ("amnew" in d){ const club = S.clubs.find(c => c.id === S.mClub); S.amForm = {title: "", day: "", time: "19:00", minutes: 120, courts: S.courts.filter(x => x.club_id === S.mClub).map(x => x.id), max: 8, lv: "", points: 24, fee: ""}; render(); scrollTo(0, 0); return; }
+  if ("amtour" in d){ twInit(); S.tw.club = S.mClub; S.tw.cn = S.courts.filter(x => x.club_id === S.mClub).map(x => x.name); S.tw.courts = Math.max(1, Math.min(4, S.tw.cn.length || 2)); S.twExists = false; go("tnew"); return; }
+  if (d.amopen){ S.amId = d.amopen; S.amEv = null; AM.q = ""; AM.res = []; AM.rounds = null; render(); await amGet(S.amId); render(); scrollTo(0, 0); return; }
+  if ("amback" in d){ S.amId = null; S.amForm = null; S.amClub = null; render(); await amClubLoad(); render(); return; }
+  if (d.amset){ const [k, v] = d.amset.split("|"); S.amForm[k] = /^\d+$/.test(v) ? +v : v; render(); return; }
+  if (d.amct){ const L = S.amForm.courts || []; S.amForm.courts = L.includes(d.amct) ? L.filter(x => x !== d.amct) : L.concat(d.amct); render(); return; }
+  const E = S.amEv;
+  if (d.amaddp || "amaddg" in d){ const p = d.amaddp != null ? AM.res[+d.amaddp] : null; const r = await sb.rpc("ev_add", {p_id: E.id, p_user: p ? p.id : null, p_name: p ? null : (AM.q || "").trim()});
+    if (r.error){ toast(errMsg(r.error)); return; } AM.q = ""; AM.res = []; await amGet(E.id); render(); return; }
+  if (d.amrm){ const r = await sb.rpc("ev_remove", {p_id: E.id, p_pid: +d.amrm}); if (r.error){ toast(errMsg(r.error)); return; } await amGet(E.id); render(); return; }
+  if (d.ampaid){ const [pid, v] = d.ampaid.split("|"); const r = await sb.rpc("ev_paid", {p_pid: +pid, p_paid: v === "1"}); if (r.error){ toast(errMsg(r.error)); return; } await amGet(E.id); render(); return; }
+  if (d.amrounds){ AM.rounds = +d.amrounds; render(); return; }
+  if ("amstart" in d){ if (!confirm(amL("Start now? Sign-up closes and the rounds are made.","تبلّش هلق؟ التسجيل بيسكّر والجولات بتنعمل."))) return; el.disabled = true;
+    const r = await sb.rpc("ev_start", {p_id: E.id, p_sched: amMake(E, AM.rounds || amDefRounds(E))}); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; } await amGet(E.id); render(); return; }
+  if ("amedit" in d){ const dt = new Date(E.starts_at); S.amForm = {id: E.id, title: E.title, day: localDate(dt), time: hm(dt), minutes: E.minutes, courts: (E.courts || []).map(c => c.id), max: E.max, lv: E.lmin != null ? `${E.lmin}-${E.lmax}` : "", points: E.points, fee: E.fee || ""}; S.amId = null; render(); return; }
+  if ("amcancel" in d){ if (!confirm(amL("Cancel this event? Players will be told.","تلغي الفعالية؟ رح ينبلغ اللاعبين."))) return; const r = await sb.rpc("ev_cancel", {p_id: E.id}); if (r.error){ toast(errMsg(r.error)); return; } S.amId = null; await amClubLoad(); render(); return; }
+  if (d.amsc){ const [ri, gi] = d.amsc.split("|"), a = (document.getElementById(`am-s-${ri}-${gi}-a`) || {}).value, b = (document.getElementById(`am-s-${ri}-${gi}-b`) || {}).value;
+    if (a === "" || b === ""){ toast(amL("Type both scores.","اكتب النتيجتين.")); return; } const r = await sb.rpc("ev_score", {p_id: E.id, p_round: +ri, p_game: +gi, p_a: +a, p_b: +b});
+    if (r.error){ toast(errMsg(r.error)); return; } S.amEv = r.data; toast(amL("Saved ✓","انحفظ ✓")); render(); return; }
+  if ("amfinish" in d){ if (!confirm(amL("Finish and send everyone their place?","تخلّص وتبعت لكل واحد ترتيبو؟"))) return; const r = await sb.rpc("ev_finish", {p_id: E.id}); if (r.error){ toast(errMsg(r.error)); return; } await amGet(E.id); render(); return; } });
+app.addEventListener("submit", async e => { if (e.target.id !== "amF") return; e.preventDefault(); amGrab(); const f = S.amForm;
+  if (!f.day){ toast(amL("Pick a date.","اختار تاريخ.")); return; } const [lmin, lmax] = f.lv ? String(f.lv).split("-").map(Number) : [null, null];
+  const r = await sb.rpc("ev_save", {p_club: S.mClub, p_id: f.id || null, p_title: f.title, p_start: at(f.day, f.time || "19:00").toISOString(), p_minutes: +f.minutes, p_courts: f.courts || [], p_max: +f.max,
+    p_lmin: lmin, p_lmax: lmax, p_fee: f.fee === "" || f.fee == null ? null : +f.fee, p_points: +f.points});
+  if (r.error){ toast(errMsg(r.error)); return; } toast(amL("Done ✓ Sign-up is open","تم ✓ التسجيل مفتوح")); S.amForm = null; S.amId = r.data; await amGet(r.data); render(); scrollTo(0, 0); });
+
+/* players: americano list in Events, event page, join / leave / own score */
+async function amPubLoad(){ try { const r = await sb.rpc("ev_list"); S.amPub = r.error ? [] : (r.data || []); } catch (e) { S.amPub = []; } }
+function amPubSec(){ if (S.amPub === undefined){ S.amPub = null; amPubLoad().then(render); } const L = S.amPub || []; if (!L.length) return "";
+  return `<h2>🎾 ${amL("Americano nights","سهرات أمريكانو")}</h2><div class="am-pub">${L.map(e => `<button class="card am-row" data-ampub="${e.id}"><span class="am-ic">🎾</span><span><b>${esc(e.title)}</b><small>${esc(e.club)} · ${esc(amWhen(e.starts_at))} · ${esc(amLv(e))}${e.fee ? " · " + money(e.fee) : ""}</small></span>
+    <span class="am-n ${e.status}">${e.me ? "✓ " + amL("In","مسجّل") : e.status === "live" ? "▶" : `${e.n}/${e.max}`}</span></button>`).join("")}</div>`; }
+V.amev = () => { const E = S.amEv;
+  if (!E) return `<main>${backBar(amL("Americano","أمريكانو"), "events")}<div class="card note">…</div></main>${nav("events")}`;
+  if (E.err) return `<main>${backBar(amL("Americano","أمريكانو"), "events")}<div class="card note">${esc(E.err)}</div></main>${nav("events")}`;
+  const P = E.players || [], full = P.length >= E.max, open = E.status === "open";
+  return `<main>${backBar(E.title, "events")}<div class="card am-hd"><small>${esc(E.club)} · ${esc(amWhen(E.starts_at))} · ${(E.courts || []).map(c => esc(c.name)).join(", ")}</small><b>🎾 ${esc(E.title)}</b>
+    <div class="ds-tags"><span>${esc(amLv(E))}</span><span>${P.length}/${E.max} ${amL("players","لاعب")}</span>${E.fee ? `<span>${money(E.fee)} ${amL("at the desk","عالكاونتر")}</span>` : `<span>${amL("Free","مجاني")}</span>`}<span>${E.points} ${amL("points a game","نقطة للماتش")}</span></div>
+    <span class="note">${amL("Everyone plays with a new partner every round. Your points add up; the most points wins.","كل جولة بتلعب مع شريك جديد. نقاطك بتنجمع؛ اللي عندو أكتر نقاط بيربح.")}</span>
+    ${open ? (E.me ? `<button class="ds-lk" data-amleave style="align-self:flex-start">${amL("Leave","انسحب")}</button>` : S.user ? `<button class="ds-go" data-amjoin ${full ? "disabled" : ""}>${full ? amL("Full","مكتمل") : amL("Join","سجّل")}</button>` : `<button class="ds-go" data-go="auth">${amL("Sign in to join","سجّل دخول لتنضم")}</button>`) : ""}</div>
+   ${E.status === "live" || E.status === "done" ? `<div class="card"><small class="kp-k">🏆 ${amL("Leaderboard","الترتيب")}</small>${amBoard(E)}</div>${amRounds(E, false)}` : `<div class="card"><small class="kp-k">${amL("Who's in","مين مسجّل")}</small><div class="dg-m">${P.map(p => `<span>${esc(p.name)}</span>`).join("") || `<small class="note">${amL("Be the first!","كون أول واحد!")}</small>`}</div></div>`}
+  </main>${nav("events")}`; };
+app.addEventListener("click", async e => { const el = e.target.closest("[data-ampub],[data-amjoin],[data-amleave]"); if (!el) return; e.preventDefault(); const d = el.dataset;
+  if (d.ampub){ S.amEv = null; go("amev"); await amGet(d.ampub); render(); return; }
+  const E = S.amEv; if (!E) return; el.disabled = true;
+  const r = await sb.rpc("amjoin" in d ? "ev_join" : "ev_leave", {p_id: E.id}); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; }
+  toast("amjoin" in d ? amL("You're in ✓ See you there!","انضفت ✓ منشوفك هنيك!") : amL("You left","انسحبت")); await amGet(E.id); S.amPub = undefined; render(); });
+
+/* coach hours (owner / coach) */
+const AM_DOW = [6, 0, 1, 2, 3, 4, 5];
+async function chLoad(){ try { const r = await sb.from("coach_hours").select("*"); if (!r.error) S.coachHours = r.data || []; } catch (e) {} }
+{ const _mc = mgrCoaching; mgrCoaching = function(club){ const o = _mc(club); const co = (S.mCoaches || []).filter(c => c.active !== false); if (!co.length) return o;
+  if (S.coachHours === undefined){ S.coachHours = null; chLoad().then(render); }
+  const sel = S.chSel && co.some(c => c.id === S.chSel) ? S.chSel : co[0].id, H = (S.coachHours || []).filter(h => h.coach_id === sel), dn = d => new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", {weekday: "short", timeZone: "UTC"}).format(new Date(Date.UTC(2024, 0, 7 + d)));
+  return `<div class="card ch"><h2 style="font-size:17px">🕒 ${amL("Coach hours (private lessons)","أوقات المدرّب (دروس خاصة)")}</h2><span class="note" style="margin-top:-6px">${amL("Players book a private lesson only in these hours. A coach can't be booked twice.","اللاعبين بيحجزو درس خاص بس بهالأوقات. ما بينحجز المدرّب مرتين.")}</span>
+    <div class="ds-seg wrap">${co.map(c => `<button class="${c.id === sel ? "on" : ""}" data-chsel="${c.id}">${esc(c.name)}</button>`).join("")}</div>
+    ${AM_DOW.map(d => { const h = H.find(x => +x.dow === d); return `<div class="ch-r"><b>${esc(dn(d))}</b><input type="time" step="1800" id="ch-f-${d}" value="${h ? h.t_from.slice(0, 5) : ""}"><span>→</span><input type="time" step="1800" id="ch-t-${d}" value="${h ? h.t_to.slice(0, 5) : ""}"><button class="ds-lk" data-chclr="${d}" aria-label="off">${amL("Off","عطلة")}</button></div>`; }).join("")}
+    <button class="ds-go" data-chsave="${sel}">${amL("Save hours","احفظ الأوقات")}</button></div>` + o; }; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-chsel],[data-chclr],[data-chsave]"); if (!el) return; e.preventDefault(); const d = el.dataset;
+  if (d.chsel){ S.chSel = d.chsel; render(); return; }
+  if (d.chclr){ ["f", "t"].forEach(k => { const x = document.getElementById(`ch-${k}-${d.chclr}`); if (x) x.value = ""; }); return; }
+  if (d.chsave){ const hrs = AM_DOW.map(w => ({dow: w, from: (document.getElementById(`ch-f-${w}`) || {}).value || null, to: (document.getElementById(`ch-t-${w}`) || {}).value || null})).filter(x => x.from && x.to);
+    el.disabled = true; const r = await sb.rpc("coach_hours_set", {p_coach: d.chsave, p_hours: hrs}); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; } toast(amL("Saved ✓","انحفظ ✓")); await chLoad(); render(); } });
+
+/* players: private lessons on the club page */
+{ const _ce = clubExtras; clubExtras = function(c){ const o = _ce(c); if (S.coachHours === undefined){ S.coachHours = null; chLoad().then(render); }
+  const co = (S.coaches || []).filter(x => (x.club_id == null || x.club_id === c.id) && x.active && (S.coachHours || []).some(h => h.coach_id === x.id)); if (!co.length) return o;
+  return `<h2>🎓 ${amL("Private lessons","دروس خاصة")}</h2>${co.map(x => `<div class="card coach"><span class="av">${esc(initials(x.name))}</span><div class="mid"><b>${esc(x.name)}</b>${x.bio ? `<span class="note">${esc(x.bio)}</span>` : ""}<span class="note"><b>$${+x.price_hour}</b>${t("perHr")} + ${amL("court","الملعب")}</span></div>
+    <div class="act"><button class="cta blue sm" data-lsn="${x.id}">${amL("Pick a time","اختار وقت")}</button></div></div>`).join("")}` + o; }; }
+async function lsnOpen(id, day){ const co = S.coaches.find(x => x.id === id); if (!co) return; S.lsn = {id, day: day || localDate(new Date()), list: null};
+  dsSheet(lsnHtml()); const r = await sb.rpc("coach_slots", {p_coach: id, p_day: S.lsn.day, p_minutes: 60}); if (!S.lsn) return; S.lsn.list = r.error ? [] : (r.data || []); dsSheet(lsnHtml()); }
+function lsnHtml(){ const L = S.lsn, co = S.coaches.find(x => x.id === L.id) || {}, days = nextDays(7);
+  return `<div class="ds-hd"><small>🎓 ${amL("PRIVATE LESSON · 60 MIN","درس خاص · ٦٠ دقيقة")}</small><b>${esc(co.name || "")}</b><button class="ds-x" data-dsx aria-label="Close">✕</button></div>
+   <div class="ds-seg wrap">${days.map(d => `<button class="${L.day === d ? "on" : ""}" data-lsnday="${d}">${esc(fmtDay(at(d, "12:00")))}</button>`).join("")}</div>
+   ${L.list == null ? `<div class="ds-note c">…</div>` : L.list.length ? `<div class="lsn-t">${L.list.map((s2, i) => `<button data-lsnpick="${i}">${esc(fmtTime(new Date(s2.at)))}</button>`).join("")}</div>` : `<div class="ds-note c">${amL("No free time this day. Try another day.","ما في وقت فاضي هاليوم. جرّب يوم تاني.")}</div>`}
+   <div class="ds-note c">${amL("You pay the coach + the court at the club.","بتدفع للمدرّب + الملعب بالنادي.")}</div>`; }
+document.addEventListener("click", async e => { const el = e.target.closest("[data-lsn],[data-lsnday],[data-lsnpick]"); if (!el) return; e.preventDefault(); e.stopPropagation(); const d = el.dataset;
+  if (d.lsn){ if (!S.user){ go("auth"); return; } lsnOpen(d.lsn); return; }
+  if (d.lsnday){ lsnOpen(S.lsn.id, d.lsnday); return; }
+  if (d.lsnpick != null){ const s2 = S.lsn.list[+d.lsnpick], at0 = new Date(s2.at); S.coach = S.lsn.id; S.openSpots = 0; S.day = S.lsn.day; S.court = s2.courts[0]; S.dur = 60; S.slot = at0.toISOString(); S.lsn = null; dsSheet(null); render();
+    setTimeout(() => { const b = document.querySelector(".bar"); if (b) b.scrollIntoView({block: "end", behavior: "smooth"}); }, 80); toast(amL("Lesson picked ✓ Tap Book to confirm.","اخترت الدرس ✓ اكبس احجز لتأكد.")); } }, true);
+
+/* waiting list: when a time is full in Find a Court */
+async function wlLoad(){ try { if (!S.user) return; const r = await sb.rpc("waitlist_mine"); if (!r.error) S.wl = r.data || []; } catch (e) {} }
+function wlBtn(c, hit){ const on = (S.wl || []).some(w => w.club_id === c.id && +new Date(w.at) === +new Date(hit.iso));
+  return `<button class="fst wl${on ? " on" : ""}" data-wladd="${c.id}|${hit.iso}">${on ? "🔔 " + amL("We'll tell you","رح نخبرك") : "🔔 " + amL("Tell me if it frees up","خبّرني إذا فضي")}</button>`; }
+document.addEventListener("click", async e => { const el = e.target.closest("[data-wladd]"); if (!el) return; e.preventDefault(); e.stopPropagation(); if (!S.user){ go("auth"); return; }
+  if (el.classList.contains("on")) return; const [cid, iso] = el.dataset.wladd.split("|"); const r = await sb.rpc("waitlist_add", {p_club: cid, p_start: iso, p_minutes: S.fDur || 90});
+  if (r.error){ toast(errMsg(r.error)); return; } toast(amL("Done ✓ If someone cancels, you'll get a notification.","تم ✓ إذا حدا لغى، بيوصلك إشعار.")); await wlLoad(); render(); }, true);
+setTimeout(wlLoad, 2500);
+/* ---------- v249: reports, invoices (PDF), club ↔ player messages (Step 141) ---------- */
+const mL = (en, ar) => kL(en, ar);
+Object.assign(W.en, {kpTMsg:"💬 Messages"}); Object.assign(W.ar, {kpTMsg:"💬 الرسائل"});
+{ const _ks = kpSubs; kpSubs = function(g){ const L = _ks(g); if (g === "people" && L){ const i = L.findIndex(x => x[0] === "cust"); const c = L.slice(); c.splice(i + 1, 0, ["msg","kpTMsg"]); return c; } return L; }; }
+function cmBadge(n){ W.en.kpTMsg = "💬 Messages" + (n ? ` · ${n}` : ""); W.ar.kpTMsg = "💬 الرسائل" + (n ? ` · ${n}` : ""); }
+async function cmUnread(){ try { if (!S.mClub) return; const r = await sb.rpc("cmsg_unread", {p_club: S.mClub}); if (!r.error){ S.cmUn = +r.data || 0; cmBadge(S.cmUn); } } catch (e) {} }
+{ const _kl = kpLoad; kpLoad = async function(){ await _kl(); try {
+    if (S.mTab === "stats"){ const r = await sb.rpc("club_analytics", {p_club: S.mClub, p_days: S.statsDays || 30}); S.anx = r.error ? {err: errMsg(r.error)} : r.data; }
+    if (S.mTab === "money" && kpOwner()){ const r = await sb.rpc("invoice_list", {p_club: S.mClub, p_days: 60}); S.invL = r.error ? null : (r.data || []); }
+    if (S.mTab === "msg"){ if (S.cmUser){ const r = await sb.rpc("cmsg_get", {p_club: S.mClub, p_user: S.cmUser}); S.cmT = r.error ? {err: errMsg(r.error)} : r.data; }
+      else { const r = await sb.rpc("cmsg_threads", {p_club: S.mClub}); S.cmL = r.error ? {err: errMsg(r.error)} : (r.data || []); } }
+    cmUnread(); } catch (e) {} }; }
+
+/* ----- reports ----- */
+const anPct = (a, b) => b ? Math.round((a - b) / b * 100) : null;
+const anDl = (a, b) => { const p = anPct(+a, +b); return p == null ? "" : `<span class="an-d ${p >= 0 ? "up" : "dn"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p)}%</span>`; };
+function anView(club){ const A = S.anx; if (!A) return `<div class="card note">…</div>`; if (A.err) return `<div class="card note">${esc(A.err)} · Run Step 141 on the SQL page.</div>`;
+  const M = A.month || {}, src = A.source || {}, sT = Math.max(1, (src.app || 0) + (src.desk || 0) + (src.lesson || 0) + (src.class || 0)), hrs = A.by_hour || [], hM = Math.max(1, ...hrs.map(x => +x.m));
+  const dn = d => new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", {weekday: "short", timeZone: "UTC"}).format(new Date(Date.UTC(2024, 0, 7 + d)));
+  const cd = A.cancel_dow || [], cM = Math.max(1, ...cd.map(x => +x.n)), C = A.cancel || {}, N = A.noshow || {};
+  return `<div class="card an"><h2>📈 ${mL("This month so far","هالشهر لهلق")}</h2><span class="note">${mL("Compared with the same days last month","مقارنة بنفس الأيام من الشهر الماضي")}</span>
+    <div class="an-3"><div><b>${money(M.rev || 0)}</b><small>${mL("Money in","المدخول")}</small>${anDl(M.rev, M.rev_prev)}</div><div><b>${M.bk || 0}</b><small>${mL("Bookings","الحجوزات")}</small>${anDl(M.bk, M.bk_prev)}</div><div><b>${M.pl || 0}</b><small>${mL("Players","اللاعبين")}</small>${anDl(M.pl, M.pl_prev)}</div></div></div>
+   <div class="card an"><h2>🎾 ${mL("How full each court is","قديش كل ملعب محجوز")}</h2><span class="note">${tf("stDays", {n: A.days})} · ${mL("all courts","كل الملاعب")} <b>${A.occ}%</b> ${anDl(A.occ, A.occ_prev)}</span>
+    ${(A.by_court || []).map(x => `<div class="an-bar"><span>${esc(x.court)}</span><i><em style="width:${Math.min(100, x.occ)}%"></em></i><b>${x.occ}%</b><small>${money(x.revenue)}</small></div>`).join("")}</div>
+   <div class="card an"><h2>🕒 ${mL("Busy hours","الساعات المزحومة")}</h2><div class="an-hrs">${hrs.map(x => `<div title="${x.h}:00"><i style="height:${Math.max(4, Math.round(x.m / hM * 100))}%"></i><small>${x.h}</small></div>`).join("")}</div>
+    <span class="note">${mL("Taller = more booked. Push deals in the short hours.","الأطول = محجوز أكتر. اعمل عروض بالساعات القصيرة.")}</span></div>
+   <div class="card an"><h2>📲 ${mL("Where bookings come from","منين بتجي الحجوزات")}</h2><div class="an-src">
+    ${[["app", "📱", mL("App","التطبيق")], ["desk", "🏢", mL("Desk / phone","الكاونتر / تلفون")], ["lesson", "🎓", mL("Lessons","دروس")], ["class", "👥", mL("Classes","حصص")]].map(([k, ic, l]) => `<div><b>${ic} ${Math.round(100 * (src[k] || 0) / sT)}%</b><small>${l} · ${src[k] || 0}</small></div>`).join("")}</div>
+    <span class="note">🎾 ${src.open || 0} ${mL("open matches filled by players","ماتش مفتوح عبّوه اللاعبين")}${A.lead_h != null ? ` · ${mL("booked","بيحجزو")} ~${A.lead_h}h ${mL("ahead","قبل")}` : ""}</span></div>
+   <div class="card an"><h2>🚫 ${mL("Cancellations & no-shows","الإلغاءات والغياب")}</h2>
+    <div class="an-3"><div><b>${C.n || 0}</b><small>${mL("Cancelled","انلغى")} · ${C.rate || 0}%</small></div><div><b>${C.late || 0}</b><small>${mL("Late cancels","إلغاء متأخر")}</small></div><div><b>${N.n || 0}</b><small>${mL("No-shows","غياب")} · ${money(N.owed || 0)}</small></div></div>
+    ${cd.length ? `<div class="an-dow">${[6, 0, 1, 2, 3, 4, 5].map(d => { const x = cd.find(y => +y.d === d); return `<div><i style="height:${x ? Math.max(8, Math.round(x.n / cM * 100)) : 4}%"></i><small>${esc(dn(d))}</small></div>`; }).join("")}</div><span class="note">${mL("Cancellations by day of the week","الإلغاءات حسب يوم الأسبوع")}</span>` : ""}</div>`; }
+{ const _ms = mgrStats; mgrStats = function(club){ return anView(club) + `<h2 style="margin-top:6px">${mL("More numbers","أرقام تانية")}</h2>` + _ms(club); }; }
+document.addEventListener("click", e => { if (e.target.closest("[data-sdays]")) S.anx = null; }, true);
+
+/* ----- invoices ----- */
+function invHtml(I){ const it = I.items || [], d = new Date(I.issued);
+  return `<div id="inv"><div class="inv-p"><div class="inv-h"><div><b>${esc(I.club)}</b><small>${esc(I.area || "")}${I.phone ? " · " + esc(I.phone) : ""}</small></div><div class="inv-no"><small>${mL("INVOICE","فاتورة")}</small><b>${esc(I.no)}</b><small>${esc(d.toLocaleDateString(lang === "ar" ? "ar-SY" : "en-GB", {timeZone: TZ}))}</small></div></div>
+    <div class="inv-to"><small>${mL("Bill to","إلى")}</small><b>${esc(I.bill_to || "")}</b><small>${mL("Booking","حجز")} #${esc(String(I.booking_no || ""))}</small></div>
+    <table class="inv-t"><thead><tr><th>${mL("Item","البند")}</th><th>${mL("Qty","العدد")}</th><th>${mL("Price","السعر")}</th><th>${mL("Total","المجموع")}</th></tr></thead>
+     <tbody>${it.map(x => `<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.qty * x.price)}</td></tr>`).join("")}</tbody></table>
+    <div class="inv-sum"><span>${mL("Total","المجموع")}</span><b>${money(I.total)}</b></div>
+    <div class="inv-pd">${I.paid ? `✓ ${mL("Paid","مدفوع")} · ${esc(I.how || "")}` : mL("Not paid yet","لسا ما اندفع")}</div>
+    <div class="inv-ft">${mL("Thank you for playing with us!","شكراً لأنك لعبت عنا!")} · PlayPal</div></div>
+   <div class="inv-act"><button class="ds-go" data-invprint>🖨️ ${mL("Print / Save PDF","اطبع / احفظ PDF")}</button><a class="cta wa" href="https://wa.me/?text=${encodeURIComponent(`${I.club} · ${I.no}\n${it.map(x => `${x.name} ×${x.qty} = ${money(x.qty * x.price)}`).join("\n")}\n${mL("Total","المجموع")}: ${money(I.total)}`)}" target="_blank" rel="noopener">📲 WhatsApp</a><button class="ds-lk" data-invx>${mL("Close","سكّر")}</button></div></div>`; }
+document.addEventListener("click", async e => { const el = e.target.closest("[data-invmk],[data-invprint],[data-invx],[data-invopen]"); if (!el) return; e.preventDefault(); e.stopPropagation(); const d = el.dataset;
+  if ("invprint" in d){ document.body.classList.add("inv-print"); setTimeout(() => { try { window.print(); } catch (x) {} setTimeout(() => document.body.classList.remove("inv-print"), 500); }, 50); return; }
+  if ("invx" in d){ const x = document.getElementById("inv-ov"); if (x) x.remove(); return; }
+  const bid = d.invopen || S.kpBillId; if (!bid) return; el.disabled = true; const r = await sb.rpc("invoice_make", {p_booking: bid}); el.disabled = false;
+  if (r.error){ toast(errMsg(r.error)); return; }
+  let ov = document.getElementById("inv-ov"); if (!ov){ ov = document.createElement("div"); ov.id = "inv-ov"; document.body.appendChild(ov); }
+  ov.innerHTML = invHtml(r.data); ov.setAttribute("dir", lang === "ar" ? "rtl" : "ltr"); }, true);
+{ const _kb = kpBody; kpBody = function(club){ const o = _kb(club);
+  if (S.mTab === "money" && kpOwner() && Array.isArray(S.invL) && o) return o + `<div class="card"><small class="kp-k">🧾 ${mL("Invoices · last 60 days","الفواتير · آخر ٦٠ يوم")}</small>${S.invL.slice(0, 30).map(x => `<div class="kp-li"><b>${esc(x.no)}</b> · ${esc(x.to || "")}<span class="sp"></span><small>${esc(fmtDay(new Date(x.at)))}</small><b class="kp-r">${money(x.total)}</b><button class="ds-lk" data-invopen="${x.booking}">${mL("Open","افتح")}</button></div>`).join("") || `<div class="note">${mL("No invoices yet. Make one from a bill: Bill → Invoice.","ما في فواتير لسا. اعمل وحدة من الفاتورة: الفاتورة ← فاتورة PDF.")}</div>`}</div>`;
+  if (S.mTab === "msg") return cmStaffV(club);
+  return o; }; }
+
+/* ----- messages: club side ----- */
+function cmBubbles(T){ return `<div class="cm-l" id="cm-l">${(T.msgs || []).map(m => `<div class="cm-b ${m.mine ? "me" : ""}"><span>${esc(m.body)}</span><small>${esc(fmtDay(new Date(m.at)))} ${esc(fmtTime(new Date(m.at)))}${m.mine && m.read ? " · ✓✓" : ""}</small></div>`).join("") || `<div class="note" style="text-align:center">${mL("No messages yet. Say hi 👋","ما في رسائل لسا. قول مرحبا 👋")}</div>`}</div>
+  <form class="cm-f" id="cmF"><textarea id="cm-in" rows="1" maxlength="1000" placeholder="${mL("Write a message…","اكتب رسالة…")}"></textarea><button class="ds-go" type="submit">➤</button></form>`; }
+function cmStaffV(club){ if (S.cmUser){ const T = S.cmT; const back = `<button class="linkbtn" data-cmback style="align-self:flex-start">← ${mL("All messages","كل الرسائل")}</button>`;
+    if (!T) return back + `<div class="card note">…</div>`; if (T.err) return back + `<div class="card note">${esc(T.err)}</div>`;
+    return back + `<div class="card cm"><b class="cm-h">💬 ${esc(T.name || "")}</b>${cmBubbles(T)}</div>`; }
+  const L = S.cmL; if (!L) return `<div class="card note">…</div>`; if (L.err) return `<div class="card note">${esc(L.err)} · Run Step 141 on the SQL page.</div>`;
+  return `<div class="card note">${mL("Write to any player who played here: open the player in Customers → 💬 Message. Players can write to you from your club page.","اكتب لأي لاعب لعب عندك: افتح اللاعب من الزباين ← 💬 رسالة. اللاعبين بيقدرو يكتبولك من صفحة ناديك.")}</div>
+   ${L.map(x => `<button class="card cm-th" data-cmuser="${x.user}"><span class="kp-av">${esc(kpIni(x.name))}</span><span><b>${esc(x.name)}</b><small>${esc(x.last || "")}</small></span>${+x.unread ? `<i class="nav-num">${x.unread}</i>` : `<small>${esc(fmtDay(new Date(x.at)))}</small>`}</button>`).join("")}`; }
+{ const _c1 = kpCust1V; kpCust1V = function(club){ const o = _c1(club), C = S.kpCust1; if (!C || C.err) return o;
+  return o.replace('<div class="kp-row">', `<div class="kp-row"><button class="cta ghost" data-cmuser="${C.id}">💬 ${mL("Message","رسالة")}</button>`); }; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-cmuser],[data-cmback]"); if (!el) return; e.preventDefault(); e.stopPropagation();
+  if ("cmback" in el.dataset){ S.cmUser = null; S.cmL = null; render(); await kpLoad(); render(); return; }
+  S.cmUser = el.dataset.cmuser; S.cmT = null; S.mTab = "msg"; S.mSubG = S.mSubG || {}; S.mSubG.people = "msg"; render(); await kpLoad(); render(); cmScroll(); scrollTo(0, 0); }, true);
+function cmScroll(){ requestAnimationFrame(() => { const l = document.getElementById("cm-l"); if (l) l.scrollTop = l.scrollHeight; }); }
+document.addEventListener("submit", async e => { if (e.target.id !== "cmF") return; e.preventDefault(); const t2 = document.getElementById("cm-in"), body = (t2 && t2.value || "").trim(); if (!body) return;
+  const staff = S.view === "manager", club = staff ? S.mClub : S.cmClub;
+  const r = await sb.rpc("cmsg_send", {p_club: club, p_user: staff ? S.cmUser : null, p_body: body}); if (r.error){ toast(errMsg(r.error)); return; }
+  if (staff){ await kpLoad(); } else { await cmPlayerLoad(); } render(); cmScroll(); }, true);
+
+/* ----- messages: player side ----- */
+async function cmPlayerLoad(){ const r = await sb.rpc("cmsg_get", {p_club: S.cmClub, p_user: null}); S.cmP = r.error ? {err: errMsg(r.error)} : r.data; }
+V.cmsg = () => { const T = S.cmP; return `<main>${backBar(T && T.club ? T.club : mL("Message the club","راسل النادي"), "clubs")}
+  ${!S.user ? `<div class="card note">${mL("Sign in to message the club.","سجّل دخول لتراسل النادي.")}</div>` : !T ? `<div class="card note">…</div>` : T.err ? `<div class="card note">${esc(T.err)}</div>` : `<div class="card cm">${cmBubbles(T)}</div><span class="note" style="text-align:center">${mL("The club's team answers here. You get a notification.","فريق النادي بيرد هون. بيوصلك إشعار.")}</span>`}</main>${nav("clubs")}`; };
+async function cmOpenClub(id){ S.cmClub = id; S.cmP = null; go("cmsg"); if (S.user){ await cmPlayerLoad(); render(); cmScroll(); } }
+{ const _ce = clubExtras; clubExtras = function(c){ return `<button class="cta ghost wide cm-btn" data-cmclub="${c.id}">💬 ${mL("Message the club","راسل النادي")}</button>` + _ce(c); }; }
+document.addEventListener("click", async e => { const el = e.target.closest("[data-cmclub],[data-cmstaff]"); if (!el) return; e.preventDefault(); e.stopPropagation();
+  if (el.dataset.cmclub){ cmOpenClub(el.dataset.cmclub); return; }
+  const [club, user] = el.dataset.cmstaff.split("|"); S.mClub = club; S.mTab = "msg"; S.mSubG = S.mSubG || {}; S.mSubG.people = "msg"; S.cmUser = user; S.cmT = null; go("manager"); await kpLoad(); render(); cmScroll(); }, true);
+setInterval(() => { if (document.hidden) return; if (S.view === "cmsg" && S.cmClub && S.user){ const n0 = S.cmP && S.cmP.msgs ? S.cmP.msgs.length : -1; cmPlayerLoad().then(() => { if (!S.cmP || !S.cmP.msgs || S.cmP.msgs.length !== n0){ render(); cmScroll(); } }); }
+  else if (S.view === "manager" && S.mTab === "msg" && S.cmUser) sb.rpc("cmsg_get", {p_club: S.mClub, p_user: S.cmUser}).then(r => { if (!r.error && S.cmUser){ const n = (r.data.msgs || []).length; if (!S.cmT || (S.cmT.msgs || []).length !== n){ S.cmT = r.data; render(); cmScroll(); } } }); }, 8000);
+/* ---------- v250: club self-signup + PlayPal plan (billing), lights & door (Step 142) ---------- */
+const cL = (en, ar) => kL(en, ar);
+/* hide clubs waiting for approval from players (their own staff and admins still see them) */
+const pendOk = id => (S.profile && S.profile.is_admin) || (S.staff || []).some(x => x.id === id);
+function pendHide(c){ return !!(c && S.pendIds && S.pendIds.includes(c.id) && !pendOk(c.id)); }
+function pendApply(){ if (!S.pendIds) return; S.clubsHid = S.clubsHid || []; const keep = [];
+  (S.clubs || []).forEach(c => { if (pendHide(c)){ if (!S.clubsHid.some(x => x.id === c.id)) S.clubsHid.push(c); } else keep.push(c); });
+  const back = S.clubsHid.filter(c => pendOk(c.id)); if (back.length){ S.clubsHid = S.clubsHid.filter(c => !pendOk(c.id)); back.forEach(c => { if (!keep.some(x => x.id === c.id)) keep.push(c); }); }
+  if (keep.length !== (S.clubs || []).length || back.length) { S.clubs = keep; return true; } return false; }
+async function pendLoad(n){ try { const r = await sb.from("club_signups").select("club_id").eq("status", "pending"); if (!r.error){ S.pendIds = (r.data || []).map(x => x.club_id); if (pendApply()) render(); } } catch (e) { if ((n || 0) < 20) setTimeout(() => pendLoad((n || 0) + 1), 300); } }
+setTimeout(pendLoad, 0);
+setInterval(() => { if (S.pendIds && pendApply()) render(); }, 1500);
+
+/* self-signup */
+function clubNewBtn(){ return S.user ? `<button class="cta ghost wide cn-btn" data-go="clubnew">🏟️ ${cL("Own a padel club? Put it on PlayPal","عندك نادي بادل؟ حطو على PlayPal")}</button>` : ""; }
+V.clubnew = () => { const f = S.cnF || (S.cnF = {name: "", city: "Damascus", area: "", n: 2, names: [], phone: ""});
+  return `<main>${backBar(cL("Add your club","ضيف ناديك"), "me")}
+   <div class="card cn-hero"><b>🏟️ ${cL("Your club on PlayPal","ناديك على PlayPal")}</b><span class="note">${cL("Bookings, open matches, a desk calendar, customers and reports. First month free, then a small monthly fee. Nothing per booking.","حجوزات، ماتشات مفتوحة، جدول للكاونتر، زباين وتقارير. أول شهر مجاني، وبعدين اشتراك شهري صغير. بلا عمولة عالحجز.")}</span></div>
+   <form class="card cn-f" id="cnF">
+    <label class="fld"><span>${cL("Club name","اسم النادي")}</span><input id="cn-n" value="${esc(f.name)}" maxlength="50" required></label>
+    <div class="dsp-f"><label class="fld"><span>${cL("City","المدينة")}</span><input id="cn-c" value="${esc(f.city)}" maxlength="40"></label><label class="fld"><span>${cL("Area","المنطقة")}</span><input id="cn-a" value="${esc(f.area)}" maxlength="40"></label></div>
+    <div class="ds-k">${cL("How many courts?","كم ملعب؟")}</div><div class="ds-seg wrap">${[1, 2, 3, 4, 5, 6, 8].map(n => `<button type="button" class="${+f.n === n ? "on" : ""}" data-cnn="${n}">${n}</button>`).join("")}</div>
+    <div class="cn-cts">${Array.from({length: +f.n}, (_, i) => `<input class="ds-in" id="cn-ct${i}" value="${esc(f.names[i] || `Court ${i + 1}`)}" maxlength="24">`).join("")}</div>
+    <label class="fld"><span>${cL("Club phone (for PlayPal)","رقم النادي (لـPlayPal)")}</span><input id="cn-p" value="${esc(f.phone)}" inputmode="tel" dir="ltr" maxlength="20"></label>
+    <button class="ds-go" type="submit">${cL("Add my club","ضيف ناديي")}</button>
+    <span class="ds-note c">${cL("You become the club manager. Players see your club after PlayPal checks it (usually the same day).","بتصير مدير النادي. اللاعبين بيشوفو ناديك بعد ما تتأكد PlayPal منو (عادة بنفس اليوم).")}</span></form></main>${nav("me")}`; };
+function cnGrab(){ const f = S.cnF, v = id => (document.getElementById(id) || {}).value; if (!f) return; const n = v("cn-n"), c = v("cn-c"), a = v("cn-a"), p = v("cn-p");
+  if (n != null) f.name = n; if (c != null) f.city = c; if (a != null) f.area = a; if (p != null) f.phone = p;
+  for (let i = 0; i < +f.n; i++){ const x = v("cn-ct" + i); if (x != null) f.names[i] = x; } }
+app.addEventListener("click", e => { const b = e.target.closest("[data-cnn]"); if (!b) return; e.preventDefault(); cnGrab(); S.cnF.n = +b.dataset.cnn; render(); });
+app.addEventListener("submit", async e => { if (e.target.id !== "cnF") return; e.preventDefault(); cnGrab(); const f = S.cnF;
+  const courts = Array.from({length: +f.n}, (_, i) => (f.names[i] || `Court ${i + 1}`).trim());
+  const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true;
+  const r = await sb.rpc("club_signup", {p_name: f.name, p_city: f.city, p_area: f.area, p_courts: courts, p_phone: f.phone}); btn.disabled = false;
+  if (r.error){ toast(errMsg(r.error)); return; }
+  try { sessionStorage.setItem("pl-after-signup", r.data.id); } catch (x) {} toast(cL("Your club is added ✓ Let's set it up","انضاف ناديك ✓ يلا نجهزو")); setTimeout(() => location.reload(), 900); });
+setTimeout(() => { let id = null; try { id = sessionStorage.getItem("pl-after-signup"); sessionStorage.removeItem("pl-after-signup"); } catch (x) {}
+  if (id){ const t0 = Date.now(), iv = setInterval(() => { if ((S.staff || []).some(x => x.id === id) || Date.now() - t0 > 8000){ clearInterval(iv); if ((S.staff || []).some(x => x.id === id)){ S.mClub = id; S.mTab = "day"; go("manager"); } } }, 400); } }, 800);
+
+/* PlayPal plan (Club → 💳 PlayPal plan) */
+Object.assign(W.en, {kpTPlan:"💳 PlayPal plan"}); Object.assign(W.ar, {kpTPlan:"💳 خطة PlayPal"});
+{ const _ks = kpSubs; kpSubs = function(g){ const L = _ks(g); if (g === "club" && L && kpOwner()) return L.concat([["plan","kpTPlan"]]); return L; }; }
+async function ppLoad(){ try { const r = await sb.rpc("club_plan", {p_club: S.mClub}); S.ppPlan = r.error ? {err: errMsg(r.error)} : Object.assign(r.data, {club: S.mClub}); } catch (e) {} }
+{ const _kl = kpLoad; kpLoad = async function(){ await _kl(); try { if (S.mTab === "plan") await ppLoad(); if (S.mTab === "set") await accLoad(); } catch (e) {} }; }
+if (typeof loadManager === "function"){ const _lm = loadManager; loadManager = async function(){ await _lm(); try { if (kpOwner() && (!S.ppPlan || S.ppPlan.club !== S.mClub)) await ppLoad(); await pinsLoad(); } catch (e) {} }; }
+function ppView(){ const P = S.ppPlan; if (!P) return `<div class="card note">…</div>`; if (P.err) return `<div class="card note">${esc(P.err)} · Run Step 142 on the SQL page.</div>`;
+  if (!P.has) return `<div class="card pp"><b>💳 ${cL("PlayPal plan","خطة PlayPal")}</b><span class="note">${cL("Your club is a PlayPal partner club. No bills for now.","ناديك شريك لـPlayPal. ما في فواتير هلق.")}</span></div>`;
+  const today = localDate(new Date()), trial = P.trial_until && P.trial_until >= today, left = trial ? Math.max(0, Math.round((new Date(P.trial_until + "T12:00:00+03:00") - new Date()) / 864e5)) : 0;
+  return `<div class="card pp"><b class="pp-t">💳 ${cL("Your PlayPal plan","خطتك مع PlayPal")}</b><div class="pp-h"><b>${money(P.price)}</b><span>/ ${cL("month","شهر")}</span><i class="pp-s ${P.status}">${trial ? cL("Free month","شهر مجاني") : P.status === "active" ? cL("Active","فعّال") : P.status === "overdue" ? cL("Late","متأخر") : cL("Bill due","فاتورة مستحقة")}</i></div>
+    <span class="note">${trial ? cL(`Free until ${fmtDay(new Date(P.trial_until + "T12:00:00+03:00"))} · ${left} days left`, `مجاني لـ${fmtDay(new Date(P.trial_until + "T12:00:00+03:00"))} · باقي ${left} يوم`) : P.paid_until ? cL(`Paid until ${fmtDay(new Date(P.paid_until + "T12:00:00+03:00"))}`, `مدفوع لـ${fmtDay(new Date(P.paid_until + "T12:00:00+03:00"))}`) : ""}</span>
+    <span class="note">✓ ${cL("Nothing per booking. Bookings, calendar, customers, events, reports, agents.","بلا عمولة عالحجز. حجوزات، جدول، زباين، فعاليات، تقارير، وكلاء.")}</span></div>
+   ${(P.bills || []).map(b => `<div class="card pp-b"><div class="kp-li" style="border:0"><b>${esc(b.no)}</b> · ${esc(fmtDay(new Date(b.from + "T12:00:00+03:00")))} → ${esc(fmtDay(new Date(b.to + "T12:00:00+03:00")))}<span class="sp"></span><b>${money(b.amount)}</b></div>
+     ${b.status === "paid" ? `<span class="kp-pill g" style="align-self:flex-start">✓ ${cL("Paid","مدفوع")}</span>` : b.status === "reported" ? `<span class="kp-pill y" style="align-self:flex-start">${cL("Waiting for PlayPal to confirm","ناطر تأكيد PlayPal")} · ${esc(b.ref || "")}</span>`
+       : `<span class="note">${cL("Due","مستحق")} ${esc(fmtDay(new Date(b.due + "T12:00:00+03:00")))} · ${esc(P.how || "")}</span><div class="ds-row"><input class="ds-in" id="pp-ref-${b.id}" placeholder="${cL("Transfer reference or \"cash\"","رقم التحويل أو \"كاش\"")}"><button class="ds-go" data-ppaid="${b.id}" style="margin:0">${cL("I paid","دفعت")}</button></div>`}</div>`).join("")}`; }
+{ const _kb = kpBody; kpBody = function(club){ if (S.mTab === "plan") return ppView(); const o = _kb(club); if (S.mTab === "set" && kpOwner() && o) return accCard(club) + o; return o; }; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-ppaid]"); if (!el) return; e.preventDefault(); const id = el.dataset.ppaid, ref = (document.getElementById("pp-ref-" + id) || {}).value || "";
+  el.disabled = true; const r = await sb.rpc("club_bill_paid", {p_bill: id, p_ref: ref}); el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; }
+  toast(cL("Thanks ✓ PlayPal will confirm soon","شكراً ✓ PlayPal رح يأكد قريباً")); await ppLoad(); render(); });
+/* waiting-for-approval banner on the calendar */
+{ const _dt = dsTop; dsTop = function(club){ const P = S.ppPlan; return (P && P.club === club.id && P.pending ? `<div class="pp-wait">⏳ ${cL("PlayPal is checking your club. Players will see it after approval. Meanwhile finish your setup (prices, map location, hours).","PlayPal عم يتأكد من ناديك. اللاعبين بيشوفوه بعد الموافقة. بهالوقت كمّل التجهيز (الأسعار، الموقع، الأوقات).")}</div>` : "") + _dt(club); }; }
+
+/* lights & door */
+async function accLoad(){ try { const r = await sb.rpc("club_access_get", {p_club: S.mClub}); S.acc = r.error ? null : Object.assign(r.data, {club: S.mClub}); } catch (e) {} }
+async function pinsLoad(){ try { if (!S.mClub || !S.mDay) return; if (!S.acc || S.acc.club !== S.mClub) await accLoad(); if (!S.acc || !S.acc.door){ S.pins = {}; return; } const r = await sb.rpc("desk_pins", {p_club: S.mClub, p_day: S.mDay}); S.pins = r.error ? {} : (r.data || {}); } catch (e) {} }
+function accCard(club){ const A = S.acc; if (!A) return "";
+  return `<div class="card acc"><h2 style="font-size:17px">💡 ${cL("Lights & door","الإضاءة والباب")}</h2><span class="note" style="margin-top:-6px">${cL("The desk sees when to switch each court's lights on and off. Players get a door code with their booking.","الكاونتر بيشوف إيمتى يشعل ويطفي ضو كل ملعب. اللاعبين بياخدو كود الباب مع الحجز.")}</span>
+    <div class="dsp-f"><label class="fld"><span>${cL("Lights on before (min)","الضو قبل (دقيقة)")}</span><input id="acc-b" inputmode="numeric" value="${A.before}"></label><label class="fld"><span>${cL("Lights off after (min)","الطفي بعد (دقيقة)")}</span><input id="acc-a" inputmode="numeric" value="${A.after}"></label></div>
+    <label class="row" style="gap:8px;font:700 14px var(--body)"><input type="checkbox" id="acc-d"${A.door ? " checked" : ""}> 🔑 ${cL("Door code for each booking","كود باب لكل حجز")}</label>
+    <label class="fld"><span>${cL("Code works from (min before)","الكود بيشتغل من (دقيقة قبل)")}</span><input id="acc-db" inputmode="numeric" value="${A.door_before}"></label>
+    <button class="ds-go" data-accsave>${cL("Save","احفظ")}</button>
+    <span class="note">${cL("To switch lights by itself later, PlayPal can connect smart switches (one per court).","لتشتغل الإضاءة لحالها لاحقاً، PlayPal بيقدر يوصل مفاتيح ذكية (واحد لكل ملعب).")}</span></div>`; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-accsave]"); if (!el) return; e.preventDefault(); const v = id => (document.getElementById(id) || {}).value;
+  const r = await sb.rpc("club_access_set", {p_club: S.mClub, p_before: +v("acc-b") || 0, p_after: +v("acc-a") || 0, p_door: !!(document.getElementById("acc-d") || {}).checked, p_door_before: +v("acc-db") || 15});
+  if (r.error){ toast(errMsg(r.error)); return; } toast(cL("Saved ✓","انحفظ ✓")); await accLoad(); await pinsLoad(); render(); });
+function lightsPlan(club, courts, live){ const A = S.acc || {before: 10, after: 5}, out = [];
+  courts.forEach(ct => { const iv = live.filter(b => b.court_id === ct.id && (b.status === "confirmed" || (b.status === "blocked" && !/^(Maintenance|Private)$/.test(b.note || ""))))
+      .map(b => [addMin(new Date(b.starts_at), -(+A.before || 0)), addMin(new Date(b.starts_at), b.minutes + (+A.after || 0))]).sort((a, b) => a[0] - b[0]);
+    const m = []; iv.forEach(x => { const l = m[m.length - 1]; if (l && x[0] <= l[1]) l[1] = new Date(Math.max(l[1], x[1])); else m.push([x[0], x[1]]); });
+    out.push([ct, m]); });
+  if (!out.some(x => x[1].length)) return "";
+  const now = new Date();
+  return `<div class="card lt"><small class="kp-k">💡 ${cL("Lights","الإضاءة")} · ${esc(fmtDay(at(S.mDay, "12:00")))}</small>${out.map(([ct, m]) => `<div class="lt-r"><b>${esc(ct.name)}</b><span>${m.map(([a, b]) => `<i class="${now >= a && now < b ? "on" : now >= b ? "done" : ""}">${esc(fmtTime(a))} → ${esc(fmtTime(b))}</i>`).join("") || `<small class="note">${cL("Off all day","مطفي كل اليوم")}</small>`}</span></div>`).join("")}</div>`; }
+{ const _tc = todayCard; todayCard = function(club){ const courts = S.courts.filter(x => x.club_id === club.id), live = ((S.mData && S.mData.day) || []).filter(b => b.status !== "cancelled");
+  return (S.dsWeekOn ? "" : lightsPlan(club, courts, live)) + _tc(club); }; }
+{ const _oh = dsOneHtml; dsOneHtml = function(b){ const o = _oh(b), pin = (S.pins || {})[b.id]; return pin ? o.replace('<div class="ds-tags">', `<div class="ds-tags"><span class="ds-pin">🔑 ${cL("Door code","كود الباب")} <b dir="ltr">${esc(pin)}</b></span>`) : o; }; }
+document.addEventListener("click", e => { if (e.target.closest("[data-mday]")) setTimeout(() => { pinsLoad().then(render); }, 400); }, true);
+
+/* players: door code on their booking (shown from the time it works) */
+async function myPinsLoad(){ try { if (!S.user) return; const r = await sb.rpc("my_door_pins"); if (!r.error){ S.myPins = r.data || {}; } } catch (e) {} }
+setTimeout(myPinsLoad, 3000); setInterval(() => { if (!document.hidden) myPinsLoad(); }, 300000);
+{ const _gr = gameRow; gameRow = function(b){ const o = _gr(b), p = (S.myPins || {})[b.id]; if (!p) return o; const live = new Date() >= new Date(p.from);
+  return o + `<div class="card pin-c">${live ? `🔑 ${cL("Door code","كود الباب")} <b dir="ltr">${esc(p.pin)}</b>` : `🔑 ${cL("Your door code shows here from","كود الباب بيطلع هون من")} ${esc(fmtTime(new Date(p.from)))}`}</div>`; }; }
+
+/* admin: new clubs and club payments in Approvals */
+async function apClubsLoad(){ try { const [a, b] = await Promise.all([sb.rpc("admin_club_pending"), sb.rpc("admin_billing")]); S.apClubs = {pend: a.error ? [] : (a.data || []), bill: b.error ? null : b.data}; } catch (e) { S.apClubs = {pend: []}; } }
+{ const _av = apView; apView = function(){ if (S.apClubs === undefined){ S.apClubs = null; apClubsLoad().then(render); } const C = S.apClubs || {pend: []}, B = C.bill || {};
+  const pend = (C.pend || []).map(x => `<div class="card ap-c hot"><div class="ap-h"><span class="ap-ic">🏟️</span>${cL("New club","نادي جديد")}<em>${esc(apAgo(x.at))}</em></div><b class="ap-t">${esc(x.name)} · ${x.courts} ${cL("courts","ملاعب")}</b>
+    <span class="ap-s">${esc([x.area, x.city].filter(Boolean).join(", "))} · ${esc(x.owner || "")}${x.phone ? " · " + esc(x.phone) : ""}</span><span class="ap-why">${x.setup && x.setup.geo ? "✓" : "✗"} ${cL("map location","الموقع")} · ${x.setup && x.setup.prices ? "✓" : "✗"} ${cL("prices","الأسعار")}</span>
+    <div class="ap-row"><button class="ap-ok" data-apclub="${x.id}|1">${cL("Approve","وافق")}</button><button class="ap-no warn" data-apclub="${x.id}|0">${cL("Reject","ارفض")}</button></div></div>`).join("");
+  const rep = (B.reported || []).map(x => `<div class="card ap-c"><div class="ap-h"><span class="ap-ic">💳</span>${cL("Club paid PlayPal","نادي دفع لـPlayPal")}<em>${esc(apAgo(x.at))}</em></div><b class="ap-t">${esc(x.club)} · ${money(x.amount)}</b><span class="ap-s">${cL("Reference","الرقم")}: ${esc(x.ref || "")}</span>
+    <div class="ap-row"><button class="ap-ok" data-apbill="${x.id}|1">${cL("Money received","وصلت المصاري")}</button><button class="ap-no warn" data-apbill="${x.id}|0">${cL("Not found","ما لقيتها")}</button></div></div>`).join("");
+  const od = (B.overdue || []).length ? `<div class="card ap-c"><div class="ap-h"><span class="ap-ic">⏰</span>${cL("Late club bills","فواتير أندية متأخرة")}</div>${B.overdue.map(x => `<div class="kp-li">${esc(x.club)}<span class="sp"></span>${money(x.amount)} · ${esc(x.due)}</div>`).join("")}</div>` : "";
+  const o = _av(); return pend || rep || od ? o.replace('<div class="card ap-y">', pend + rep + od + '<div class="card ap-y">') : o; }; }
+app.addEventListener("click", async e => { const el = e.target.closest("[data-apclub],[data-apbill]"); if (!el) return; e.preventDefault(); e.stopPropagation(); const [id, ok] = (el.dataset.apclub || el.dataset.apbill).split("|");
+  if (ok === "0" && !confirm(cL("Are you sure?","متأكد؟"))) return; el.disabled = true;
+  const r = el.dataset.apclub ? await sb.rpc("admin_club_decide", {p_club: id, p_ok: ok === "1"}) : await sb.rpc("admin_bill_confirm", {p_bill: id, p_ok: ok === "1"}); el.disabled = false;
+  if (r.error){ toast(errMsg(r.error)); return; } toast(cL("Done ✓","تم ✓")); await apClubsLoad(); if (el.dataset.apclub && ok === "1"){ S.pendIds = (S.pendIds || []).filter(x => x !== id); } render(); }, true);
+document.addEventListener("click", e => { if (e.target.closest("[data-admre],[data-apgo]")) S.apClubs = undefined; }, true);
+function pinChip(p){ const live = new Date() >= new Date(p.from); return `<span class="sc-pin">🔑 ${live ? `${cL("Door","الباب")} <b dir="ltr">${esc(p.pin)}</b>` : `${cL("Door code from","كود الباب من")} ${esc(fmtTime(new Date(p.from)))}`}</span>`; }
+{ const _ss = schedSec; schedSec = function(){ let o = _ss(); const P = S.myPins || {};
+  (S.schedView || []).forEach(x => { const p = x.kind === "book" && P[x.id]; if (p) o = o.replace(`<button data-match="${x.id}">`, pinChip(p) + `<button data-match="${x.id}">`); }); return o; }; }
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
