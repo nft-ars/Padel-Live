@@ -3757,7 +3757,7 @@ body.pb-on main{padding-bottom:180px}
 #pb .pb-ball::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:transparent}
 /* v246 desk calendar */
 .ds{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 12px}
-.ds + .tl{display:none}
+.ds + .tl,.ds ~ .tl{display:none}
 .mgr-wrap:has(.ds) #addF{display:none}
 .ds-hint{font:700 12.5px var(--body);color:var(--ink-3);text-align:center}
 .ds-mvbar{display:flex;align-items:center;gap:8px;background:#2B6EE8;color:#fff;border-radius:12px;padding:8px 10px;font:700 13px var(--body)}
@@ -3776,7 +3776,7 @@ body.pb-on main{padding-bottom:180px}
 .ds-b b{font:800 12.5px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .ds-b small{font:600 11px var(--body);opacity:.85}
 .ds-b i{font:800 10.5px var(--body);font-style:normal;background:rgba(0,0,0,.25);border-radius:6px;padding:1px 5px;margin-top:2px}
-.ds-b.app{background:#2B6EE8}.ds-b.wlk{background:#4A5A78}.ds-b.opn{background:#1E9E62}.ds-b.cls{background:#7B3FE4}
+.ds-b.dsapp{background:#2B6EE8}.ds-b.wlk{background:#4A5A78}.ds-b.opn{background:#1E9E62}.ds-b.cls{background:#7B3FE4}
 .ds-b.blk,.ds-b.mnt{background:repeating-linear-gradient(45deg,#3A4256 0 8px,#2E3547 8px 16px);color:#D5DCE8}
 .ds-b.cch{background:#6A3FC4}.ds-b.evt{background:#C79100;color:#0B1220}.ds-b.prv{background:#222A3B;color:#D5DCE8}
 .ds-b.mv{outline:3px solid #FFD21F;outline-offset:1px;animation:dsPulse 1s ease-in-out infinite}
@@ -3784,7 +3784,7 @@ body.pb-on main{padding-bottom:180px}
 @keyframes dsPulse{50%{outline-color:transparent}}
 .ds-leg{display:flex;flex-wrap:wrap;gap:10px;font:700 11.5px var(--body);color:var(--ink-3)}
 .ds-leg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-inline-end:4px;vertical-align:-1px}
-.ds-leg i.app{background:#2B6EE8}.ds-leg i.wlk{background:#4A5A78}.ds-leg i.opn{background:#1E9E62}.ds-leg i.cls{background:#7B3FE4}.ds-leg i.blk{background:repeating-linear-gradient(45deg,#3A4256 0 3px,#2E3547 3px 6px)}
+.ds-leg i.dsapp{background:#2B6EE8}.ds-leg i.wlk{background:#4A5A78}.ds-leg i.opn{background:#1E9E62}.ds-leg i.cls{background:#7B3FE4}.ds-leg i.blk{background:repeating-linear-gradient(45deg,#3A4256 0 3px,#2E3547 3px 6px)}
 #ds-sh{position:fixed;inset:0;z-index:300;display:none}
 #ds-sh.on{display:block}
 #ds-sh .ds-bg{position:absolute;inset:0;background:rgba(4,8,16,.55)}
@@ -3819,6 +3819,8 @@ html[dir=rtl] .ds-go{font-style:normal}
 #ds-undo{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:301;display:flex;align-items:center;gap:12px;background:#0B1220;color:#fff;border-radius:14px;padding:10px 14px;font:700 14px var(--body);box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.2s}
 #ds-undo.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #ds-undo button{border:0;background:#2B6EE8;color:#fff;border-radius:10px;padding:6px 12px;font:800 13px var(--body)}
+/* v260: with the desk calendar on, the old Add form and the Bookings list are hidden (same jobs as tapping the calendar); empty Deposits card hidden */
+.ds ~ #addF,.ds ~ .mg-bks{display:none!important}
 /* v247 dashboard */
 .mtabs.m3{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;overflow:visible}
 .mtabs.m3 button{height:auto;min-height:54px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 11.5px/1.15 var(--body);white-space:normal;text-align:center;border-radius:14px}
@@ -3984,6 +3986,14 @@ html[dir=rtl] .am-hd b,html[dir=rtl] .am-h{font-style:normal}
 body.mgr-font{--disp:"Oswald","Rubik","Arial Narrow",Arial,sans-serif;--body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif}
 html[dir="rtl"] body.mgr-font{--disp:"Rubik",Tahoma,sans-serif;--body:"Rubik",Tahoma,sans-serif}
 body.mgr-font #app main *,body.mgr-font #ds-sh *,body.mgr-font #inv-ov *{font-style:normal}
+/* v259: dashboard sub-tabs share the row evenly (2 = halves, 3+ = thirds, wrap), never cut; room under the last card for the + button */
+.mgr-wrap .seg.sm{display:flex;flex-wrap:wrap}
+.mgr-wrap .seg.sm button{flex:1 1 30%}
+body.mgr-font #app main{padding-bottom:110px}
+.ch-r{grid-template-columns:40px minmax(0,1fr) auto minmax(0,1fr) auto!important;gap:4px!important}
+.ch-r input{min-width:0;padding:0 4px!important;font-size:13px!important}
+.ch-r .ds-lk{padding:0 4px}
+.mgr-wrap .seg.sm button{white-space:normal;line-height:1.15;height:auto;min-height:34px;padding:2px 4px;text-overflow:clip}
 /* v254 settings sections */
 .st-sec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:10px;overflow:hidden}
 .st-sec>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 16px;cursor:pointer;font:700 15px var(--body);color:var(--ink)}
@@ -3999,6 +4009,23 @@ html[dir=rtl] .st-sec:not([open]) .st-chev{transform:rotate(45deg)}
 .st-in .cta,.st-in .ghost{margin:0}
 .st-mgr{margin-top:12px}
 .st-foot{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+/* v263: 3D blue + button and Quick actions sheet */
+.fab{width:58px!important;height:58px!important;border-radius:18px!important;background:#2B6EE8!important;border:3px solid #000!important;box-shadow:0 6px 0 #000!important;display:flex;align-items:center;justify-content:center;font-size:0!important;transition:transform .08s,box-shadow .08s}
+.fab::before{content:"";width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.fab:active{transform:translateY(4px);box-shadow:0 2px 0 #000!important}
+.qa-h{align-self:stretch;margin:2px 2px 4px}
+.qa-h b{font:800 22px/1.1 var(--disp);letter-spacing:.01em}
+.fab-it.qa-it{gap:14px;padding:12px 14px;min-height:68px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.qa-it>div{flex:1;min-width:0}
+.qa-it b{font:700 16px/1.25 var(--body)!important}
+.qa-it small{display:block;font:500 13.5px/1.35 var(--body)!important;color:var(--ink-2);margin-top:2px}
+.qa-ic{width:50px;height:50px;border-radius:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;border:1.5px solid var(--f);box-shadow:0 0 0 3px var(--g1),0 0 16px var(--g2);color:var(--c)}
+.qa-ic svg{filter:drop-shadow(0 0 3px var(--f))}
+[data-theme=dark] .qa-ic{background:#0B1322;border-color:var(--b);box-shadow:0 0 14px var(--g3),inset 0 0 10px var(--g4);color:var(--f)}
+[data-theme=dark] .qa-ic svg{filter:drop-shadow(0 0 4px var(--f))}
+.qa-it:active .qa-ic{transform:scale(.94)}
+.qa-chev{width:8px;height:8px;border-right:2px solid var(--ink-3);border-top:2px solid var(--ink-3);transform:rotate(45deg);flex:none;margin-inline-end:4px}
+html[dir=rtl] .qa-chev{transform:rotate(-135deg)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4255,7 +4282,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v257";
+const VERSION = "v265";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4897,9 +4924,9 @@ V.manager = () => { if (!S.user || !S.staff.length) return V.me();
   <div class="tl" dir="ltr"><div class="tl-in"><div class="tl-h"><span></span><div class="hrs">${hours.map(h => `<span style="left:${pos(h)}%">${esc(fmtTime(h).replace(":00",""))}</span>`).join("")}</div></div>
    ${courts.map(ct => `<div class="tl-r"><b>${esc(ct.name)}</b><div class="tl-track">${grid}${live.filter(b => b.court_id === ct.id).map(b => { const l = pos(b.starts_at), w = pos(b.ends_at) - l; const cls = b.status === "blocked" ? "blk" : b.status === "deposit_pending" ? "dep" : b.open_spots ? "open" : "paid"; return `<div class="bk ${cls}"${b.status === "blocked" ? "" : ` data-clbk="${b.id}"`} style="left:${l}%;width:${w}%" title="${esc(b.who)}">${b.checked_in ? "✓ " : ""}${esc(b.who || kL("Walk-in","زبون عالكاونتر"))} · ${esc(fmtTime(new Date(b.starts_at)))}</div>`; }).join("")}</div></div>`).join("")}
   </div></div>
-  <div class="card"><h2 style="font-size:17px">${t("deps")}</h2>${md.deps.length ? md.deps.map(d => `<div class="dep-row"><div class="who"><b>${esc(d.who)}${d.kind === "share" ? ` · ${t("share1")}` : ""}</b><small>${esc(fmtDay(new Date(d.starts_at)))} ${esc(fmtTime(new Date(d.starts_at)))} · ${esc(d.court_name)} · ${esc(payName(d.pay_method))} · ${money(d.price)}</small><small>Ref ${esc(d.pay_ref || "–")}${d.phone ? ` · ${esc(d.phone)}` : ""}</small></div>${d.player_id ? `<button class="sbtn ok" data-share="${d.id}|${d.player_id}|paid">${t("okBtn")}</button><button class="sbtn" data-share="${d.id}|${d.player_id}|unpaid">${t("rej")}</button>` : `<button class="sbtn ok" data-st="${d.id}" data-to="confirmed">${t("okBtn")}</button><button class="sbtn" data-st="${d.id}" data-to="cancelled">${t("rej")}</button>`}</div>`).join("") : `<p class="note" style="margin:6px 0 0">${t("noDeps")}</p>`}</div>
-  <div class="card"><h2 style="font-size:17px">${t("mToday")}</h2>${live.length ? live.map(b => `<div class="dep-row"><div class="who"><b>${esc(fmtTime(new Date(b.starts_at)))} · ${esc((courts.find(c => c.id === b.court_id) || {}).name || "")}</b><small>${esc(b.who || kL("Walk-in","زبون عالكاونتر"))}${b.phone ? ` · ${esc(b.phone)}` : ""} · ${b.minutes} ${t("min")} · ${b.status === "blocked" ? "Blocked" : money(b.price) + " · " + esc(b.pay_method)}${b.code ? ` · code ${esc(b.code)}` : ""}</small></div>${b.status === "deposit_pending" ? `<span class="tag pend">${t("pending")}</span>` : ""}${b.phone ? `<a class="sbtn wa" href="${esc(waLink(b.phone, `PlayPal · ${club.name}: your booking on ${fmtDay(new Date(b.starts_at))} at ${fmtTime(new Date(b.starts_at))} (${(courts.find(c => c.id === b.court_id) || {}).name || ""}) is ${b.status === "deposit_pending" ? "waiting for your deposit" : "confirmed"}.${b.code ? ` Code ${b.code}.` : ""}`))}" target="_blank" rel="noopener">${t("waConfirm")}</a>` : ""}${b.status === "blocked" ? "" : `<button class="sbtn" data-clbk="${b.id}">🧾 ${t("kpBill")}</button>`}${dpBtn(b)}<button class="sbtn" data-st="${b.id}" data-to="cancelled">${t("cancel")}</button></div>`).join("") : `<p class="note" style="margin:6px 0 0">${t("noBk")}</p>`}</div>
-  ${walletPendCard()}${nsCard(club)}<form id="addF" class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:17px">${t("add")}</h2>
+  <div class="card mg-deps${md.deps.length ? "" : " empty"}"><h2 style="font-size:17px">${t("deps")}</h2>${md.deps.length ? md.deps.map(d => `<div class="dep-row"><div class="who"><b>${esc(d.who)}${d.kind === "share" ? ` · ${t("share1")}` : ""}</b><small>${esc(fmtDay(new Date(d.starts_at)))} ${esc(fmtTime(new Date(d.starts_at)))} · ${esc(d.court_name)} · ${esc(payName(d.pay_method))} · ${money(d.price)}</small><small>Ref ${esc(d.pay_ref || "–")}${d.phone ? ` · ${esc(d.phone)}` : ""}</small></div>${d.player_id ? `<button class="sbtn ok" data-share="${d.id}|${d.player_id}|paid">${t("okBtn")}</button><button class="sbtn" data-share="${d.id}|${d.player_id}|unpaid">${t("rej")}</button>` : `<button class="sbtn ok" data-st="${d.id}" data-to="confirmed">${t("okBtn")}</button><button class="sbtn" data-st="${d.id}" data-to="cancelled">${t("rej")}</button>`}</div>`).join("") : `<p class="note" style="margin:6px 0 0">${t("noDeps")}</p>`}</div>
+  <div class="card mg-bks"><h2 style="font-size:17px">${t("mToday")}</h2>${live.length ? live.map(b => `<div class="dep-row"><div class="who"><b>${esc(fmtTime(new Date(b.starts_at)))} · ${esc((courts.find(c => c.id === b.court_id) || {}).name || "")}</b><small>${esc(b.who || kL("Walk-in","زبون عالكاونتر"))}${b.phone ? ` · ${esc(b.phone)}` : ""} · ${b.minutes} ${t("min")} · ${b.status === "blocked" ? "Blocked" : money(b.price) + " · " + esc(b.pay_method)}${b.code ? ` · code ${esc(b.code)}` : ""}</small></div>${b.status === "deposit_pending" ? `<span class="tag pend">${t("pending")}</span>` : ""}${b.phone ? `<a class="sbtn wa" href="${esc(waLink(b.phone, `PlayPal · ${club.name}: your booking on ${fmtDay(new Date(b.starts_at))} at ${fmtTime(new Date(b.starts_at))} (${(courts.find(c => c.id === b.court_id) || {}).name || ""}) is ${b.status === "deposit_pending" ? "waiting for your deposit" : "confirmed"}.${b.code ? ` Code ${b.code}.` : ""}`))}" target="_blank" rel="noopener">${t("waConfirm")}</a>` : ""}${b.status === "blocked" ? "" : `<button class="sbtn" data-clbk="${b.id}">🧾 ${t("kpBill")}</button>`}${dpBtn(b)}<button class="sbtn" data-st="${b.id}" data-to="cancelled">${t("cancel")}</button></div>`).join("") : `<p class="note" style="margin:6px 0 0">${t("noBk")}</p>`}</div>
+  ${walletPendCard()}${(nsCard(club), "")}<form id="addF" class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:17px">${t("add")}</h2>
    <div class="grid2"><label class="fld"><span>${t("court")}</span><select id="ad-court">${courts.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
    <label class="fld"><span>${t("time")}</span><select id="ad-time">${startOpts.map(d => `<option value="${d.toISOString()}">${esc(fmtTime(d))}</option>`).join("")}</select></label>
    <label class="fld"><span>${t("length")}</span><select id="ad-min">${[60,90,120,180,240].map(m => `<option value="${m}"${m === 90 ? " selected" : ""}>${m} ${t("min")}</option>`).join("")}</select></label>
@@ -7657,7 +7684,7 @@ function sheetHtml(){
   else if (S.sheet === "postok") inner = pmOkSheet();
   else if (S.sheet === "mffilt" && S.mfSheet) inner = S.mfSheet();
   else if (COM_SHEETS[S.sheet]) inner = COM_SHEETS[S.sheet]();
-  else if (S.sheet === "fab") inner = `<b style="align-self:flex-start">${t("fabT")}</b><button class="fab-it" data-ciopen><span>📷</span><div><b>${t("fabCi")}</b><small>${t("fabCiS")}</small></div></button><button class="fab-it" data-mwopen><span>💵</span><div><b>${t("fabW")}</b><small>${t("fabWS")}</small></div></button><button class="fab-it" data-mpopen><span>🪙</span><div><b>${t("fabP")}</b><small>${t("fabPS")}</small></div></button>${[["book", "📅", "fabBook", "fabBookS"], ...(S.profile && S.profile.is_admin ? [["post", "📣", "fabPost", "fabPostS"]] : []), ["deal", "🔥", "fabDeal", "fabDealS"]].map(([k, i, a, b]) => `<button class="fab-it" data-fabgo="${k}"><span>${i}</span><div><b>${t(a)}</b><small>${t(b)}</small></div></button>`).join("")}`;
+  else if (S.sheet === "fab") inner = qaSheet();
   return `<div class="sheet-bg" data-shx></div><div class="sheet" role="dialog">${inner}</div>`;
 }
 function maybeAsk(kind){
@@ -10045,7 +10072,7 @@ function kpPacksV(){ const P = S.kpPacks; if (!P) return `<div class="card note"
    <button class="cta blue" type="submit"${S.kpSellUser ? "" : " disabled"}>${kL("Sell · paid cash","بيع · مدفوع كاش")}</button></form>` : ""}
   <div class="card"><h2 style="font-size:17px">${kL("Players with packs","لاعبين معهن باقات")}</h2>${P.players.map(p => { const pc = Math.round(+p.left / +p.hours * 100), days = Math.round((new Date(p.ends + "T12:00:00+03:00") - Date.now()) / 864e5);
     return `<div class="kp-li"><span class="kp-av">${esc(p.name.split(" ").map(w => w[0]).join("").slice(0,2))}</span>${esc(p.name)}<span class="sp"></span><div style="width:120px"><div class="kp-bar sm"><i style="width:${pc}%;background:${pc <= 20 || days <= 3 ? "#D3363C" : pc <= 40 ? "#FFD23F" : ""}"></i></div><small>${+(+p.left).toFixed(1)} / ${+p.hours} h · ${days < 0 ? kL("expired","انتهت") : days <= 7 ? tf2(kL("{n} days left","باقي {n} يوم"), days) : esc(fmtDay(new Date(p.ends + "T12:00:00+03:00")))}</small></div></div>`; }).join("") || `<div class="note">–</div>`}
-   ${(P.members || []).length ? `<h2 style="font-size:15px;margin-top:10px">${kL("Members","الأعضاء")}</h2>${P.members.map(m => `<div class="kp-li">${esc(m.name)} <small>· ${esc(m.plan)}</small><span class="sp"></span><small>${kL("till","لـ")} ${esc(fmtDay(new Date(m.ends + "T12:00:00+03:00")))}</small></div>`).join("")}` : ""}</div>`; }
+   </div>`; }
 const tf2 = (s, n) => s.replace("{n}", n);
 
 /* 4 · bring players back */
@@ -10632,7 +10659,7 @@ function dsKind(b){ const x = DS.x[b.id] || {};
   if (b.status === "blocked"){ const k = DS_BLK[b.note] || ["⛔", "blk"]; return {c: k[1], ic: k[0], t: b.note || dsT("Blocked", "مسكّر")}; }
   if (b.kind === "class") return {c: "cls", ic: "🎓", t: b.who || dsT("Class", "حصة")};
   if (b.open_spots > 0 || x.posted) return {c: "opn", ic: "🎾", t: b.who || dsT("Open match", "ماتش مفتوح"), s: `${x.joined || 1}/4`};
-  if (x.player) return {c: "app", ic: "📱", t: b.who};
+  if (x.player) return {c: "dsapp", ic: "📱", t: b.who};
   return {c: "wlk", ic: "🚶", t: b.who || dsT("Walk-in", "زبون")}; }
 function deskGrid(club, courts, live, start, len){
   if (!DS.ok || !courts.length) return "";
@@ -10648,7 +10675,7 @@ function deskGrid(club, courts, live, start, len){
    <div class="ds-head" style="grid-template-columns:52px repeat(${courts.length},minmax(0,1fr))"><span></span>${courts.map(c => `<b>${esc(c.name)}</b>`).join("")}</div>
    <div class="ds-body" style="grid-template-columns:52px repeat(${courts.length},minmax(0,1fr));height:${H}px;--row:${DS_ROW}px">
     <div class="ds-t">${labels.join("")}</div>${courts.map(col).join("")}${nowY != null ? `<div class="ds-now" style="top:${nowY}px"></div>` : ""}</div>
-   <div class="ds-leg"><span><i class="app"></i>${dsT("App", "التطبيق")}</span><span><i class="wlk"></i>${dsT("Walk-in / phone", "زبون / تلفون")}</span><span><i class="opn"></i>${dsT("Open match", "ماتش مفتوح")}</span><span><i class="cls"></i>${dsT("Class", "حصة")}</span><span><i class="blk"></i>${dsT("Blocked", "مسكّر")}</span></div></div>`; }
+   <div class="ds-leg"><span><i class="dsapp"></i>${dsT("App", "التطبيق")}</span><span><i class="wlk"></i>${dsT("Walk-in / phone", "زبون / تلفون")}</span><span><i class="opn"></i>${dsT("Open match", "ماتش مفتوح")}</span><span><i class="cls"></i>${dsT("Class", "حصة")}</span><span><i class="blk"></i>${dsT("Blocked", "مسكّر")}</span></div></div>`; }
 
 /* the sheet (lives outside #app so re-renders don't close it) */
 function dsSheet(html){ let el = document.getElementById("ds-sh"); if (!el){ el = document.createElement("div"); el.id = "ds-sh"; document.body.appendChild(el);
@@ -10805,10 +10832,10 @@ function dsWeekGrid(club, courts){ const W2 = S.dsWk;
   return `<div class="ds dsw${DS.move ? " moving" : ""}" dir="ltr">
    ${DS.move ? `<div class="ds-mvbar">✋ ${kL("Tap the new time for", "اكبس عالوقت الجديد لـ")} <b>${esc(DS.move.who)}</b><button data-dsmvx>${kL("Cancel", "إلغاء")}</button></div>` : `<div class="ds-hint">👆 ${kL("Tap a day to open it · tap an empty spot to book", "اكبس على يوم لتفتحو · اكبس على مكان فاضي لتحجز")}</div>`}
    <div class="dsw-scroll"><div class="dsw-in" style="--n:${courts.length}">
-    <div class="dsw-head"><span></span>${days.map(d => { const sp = dsSpecialOf(club.id, d); return `<button class="dsw-d${d === today ? " today" : ""}" data-mday="${d}" data-dsopenday><b>${esc(fmtDay(at(d, "12:00")))}</b><small>${busy(d)}% ${kL("full","محجوز")}${sp ? ` · ${sp.closed ? "✕" : (sp.pct > 0 ? "+" : "") + sp.pct + "%"}` : ""}</small><span class="dsw-ct">${courts.map(c => `<i>${esc(c.name.slice(0, 1))}</i>`).join("")}</span></button>`; }).join("")}</div>
+    <div class="dsw-head"><span></span>${days.map(d => { const sp = dsSpecialOf(club.id, d); return `<button class="dsw-d${d === today ? " today" : ""}" data-mday="${d}" data-dsopenday><b>${esc(fmtDay(at(d, "12:00")))}</b><small>${busy(d)}% ${kL("full","محجوز")}${sp ? ` · ${sp.closed ? "✕" : (sp.pct > 0 ? "+" : "") + sp.pct + "%"}` : ""}</small><span class="dsw-ct">${courts.map(c => `<i title="${esc(c.name)}">${esc((c.name.match(/\d+/) || [c.name.trim().charAt(0).toUpperCase()])[0])}</i>`).join("")}</span></button>`; }).join("")}</div>
     <div class="dsw-body" style="height:${H}px"><div class="ds-t">${labels.join("")}</div>${days.map(d => `<div class="dsw-day">${courts.map(ct => lane(d, ct)).join("")}</div>`).join("")}</div>
    </div></div>
-   <div class="ds-leg"><span><i class="app"></i>${kL("App","التطبيق")}</span><span><i class="wlk"></i>${kL("Walk-in / phone","زبون / تلفون")}</span><span><i class="opn"></i>${kL("Open match","ماتش مفتوح")}</span><span><i class="cls"></i>${kL("Class","حصة")}</span><span><i class="blk"></i>${kL("Blocked","مسكّر")}</span></div></div>`; }
+   <div class="ds-leg"><span><i class="dsapp"></i>${kL("App","التطبيق")}</span><span><i class="wlk"></i>${kL("Walk-in / phone","زبون / تلفون")}</span><span><i class="opn"></i>${kL("Open match","ماتش مفتوح")}</span><span><i class="cls"></i>${kL("Class","حصة")}</span><span><i class="blk"></i>${kL("Blocked","مسكّر")}</span></div></div>`; }
 document.addEventListener("click", e => { if (e.target.closest("[data-dspast]")){ S.dsPast = true; render(); return; } const v = e.target.closest("[data-dsview]"); if (v){ S.dsWeekOn = v.dataset.dsview === "week"; DS.move = null; render(); return; }
   if (e.target.closest("[data-dsopenday]")) S.dsWeekOn = false; }, true);
 
@@ -11340,6 +11367,45 @@ setInterval(() => { if (S.view === "manager" && !document.hidden && S.loaded) po
 /* switching dashboard tabs: show the tab at once (saved data or a short "…"), the data fills in a moment later */
 app.addEventListener("click", e => { const b = e.target.closest("[data-mtab]"); if (!b || S.view !== "manager" || typeof dashTab !== "function") return;
   try { const mk = dashTab(b.dataset.mtab); if (["mem","coach","packs","cust"].includes(mk)) S.mSubP = mk; if (["stats","set","money","week","team","camp"].includes(mk)) S.mSubC = mk; S.mTab = mk; render(); } catch (x) {} }, true);
+/* ---------- v261: dashboard clean-up — no repeated sections ---------- */
+/* 1. "This week" merged into Reports */
+{ const _ks = kpSubs; kpSubs = function(g){ const L = _ks(g); if (S.mTab === "week") S.mTab = "stats"; if (S.mSubC === "week") S.mSubC = "stats"; return L && g === "club" ? L.filter(x => x[0] !== "week") : L; }; }
+function rpExtra(club){ if (!S.clWk || S.clWk.id !== club.id) clLoad(club.id); const D = S.clWk && S.clWk.data; if (!D || D.err) return "";
+  const H = D.heat || {}, blk = k => lang === "ar" ? CL_BLK_A[k] : CL_BLK[k];
+  const quiet = (H.quiet || []).length ? `<h2>${t("clQuiet")}</h2>${H.quiet.map(q => `<div class="cl-q"><span class="t"><b>${esc(clDay(q[0]))} ${esc(blk(q[1]))}${q[2] ? "" : lang === "ar" ? " · فاضي" : " · usually empty"}</b><small>${t("clQuietS")}</small></span><button class="ag-b" data-postm="${club.id}">${t("clPost")}</button></div>`).join("")}` : "";
+  const top = (D.top || []).length ? `<h2>${t("clTop")}</h2><div class="sp-dl">${D.top.map(x => `<div class="sp-r"><span class="t"><b>${esc(x.name)}</b><small>${esc(x.n == 1 ? (lang === "ar" ? "ماتش واحد" : "1 match") : tf("clMatchesN", {n: x.n}))}${x.cat ? " · " + esc(tierName(x.cat)) : ""}</small></span></div>`).join("")}</div>` : "";
+  return `<div class="cl">${quiet}${top}</div>`; }
+mgrStats = function(club){ return anView(club) + rpExtra(club); };
+/* 3. No-shows list lives in Customers (still counted in "To check" on the Calendar) */
+{ const _kb = kpBody; kpBody = function(club){ const o = _kb(club); if (S.mTab === "cust" && o != null) return nsCard(club) + o; return o; }; }
+document.addEventListener("click", e => { const b = e.target.closest('[data-kpgo=".nscard"]'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  S.mSubP = "cust"; S.mTab = "cust"; render(); window.scrollTo(0, 0); if (typeof loadMgrTab === "function") loadMgrTab(); }, true);
+/* 4. One "Cancel & no-show rules" card in Settings */
+{ const _cx = cxSettings, _kr = kpRulesV; kpRulesV = function(){ return ""; };
+  cxSettings = function(club){ const a = _cx(club).replace(`<h2 style="font-size:17px">${t("cxSetT")}</h2>`, `<h2 style="font-size:17px">${kL("Cancel & no-show rules","قوانين الإلغاء والغياب")}</h2><small class="kp-k">${kL("Free cancel","إلغاء مجاني")}</small>`);
+    if (!kpOwner()) return a; const r = _kr(club).replace(/^<div class="card kp-form"><h2 style="font-size:17px">[^<]*<\/h2>/, "").replace(/<\/div>$/, "");
+    return a.replace(/<\/div>$/, `<div class="kp-rules-in" style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:10px">${r}</div></div>`); }; }
+/* ---------- v263: Quick actions sheet with 3D colour icons ---------- */
+const QA_IC = {
+  ci: ["#3FD9F5", "#0A7389", '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM13 13h3v3h-3z"/>'],
+  book: ["#4C86F0", "#1F5BC9", '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>'],
+  wal: ["#2EDB72", "#0E7A38", '<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1V7z"/><path d="M4 7l11-3v3"/><path d="M15 12h5v4h-5a2 2 0 0 1 0-4z"/>'],
+  pts: ["#FFD23F", "#8A6A00", '<circle cx="12" cy="12" r="9"/><path d="M10 16.5V7.5h3a2.6 2.6 0 0 1 0 5.2h-3"/>'],
+  post: ["#A887F5", "#6A3FC4", '<path d="M3 10v4h3l9 5V5L6 10z"/><path d="M18 9a4 4 0 0 1 0 6M6 14l1.5 5h3l-1.5-5"/>'],
+  deal: ["#FF8A45", "#B0480F", '<path d="M12 3h8a1 1 0 0 1 1 1v8l-9 9-9-9z"/><circle cx="16.5" cy="7.5" r="1.4"/><path d="M9 15l5-5"/>'],
+};
+function qaIcon(k){ const d = QA_IC[k]; return `<span class="qa-ic" style="--f:${d[0]};--c:${d[1]};--g1:${d[0]}26;--g2:${d[0]}66;--g3:${d[0]}40;--g4:${d[0]}22;--b:${d[0]}88"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d[2]}</svg></span>`; }
+function qaRow(k, attr, a, b){ return `<button class="fab-it qa-it" ${attr}>${qaIcon(k)}<div><b>${t(a)}</b><small>${t(b)}</small></div><i class="qa-chev" aria-hidden="true"></i></button>`; }
+function qaSheet(){ return `<div class="qa-h"><b>${t("fabT")}</b></div>` + qaRow("ci", "data-ciopen", "fabCi", "fabCiS") + qaRow("book", 'data-fabgo="book"', "fabBook", "fabBookS") + qaRow("wal", "data-mwopen", "fabW", "fabWS") + qaRow("pts", "data-mpopen", "fabP", "fabPS")
+  + (S.profile && S.profile.is_admin ? qaRow("post", 'data-fabgo="post"', "fabPost", "fabPostS") : "") + qaRow("deal", 'data-fabgo="deal"', "fabDeal", "fabDealS"); }
+/* "New booking" opens the calendar's booking sheet at the next free half hour (old Add form is gone when the calendar is on) */
+app.addEventListener("click", e => { const b = e.target.closest('[data-fabgo="book"]'); if (!b || typeof DS === "undefined" || !DS.ok) return; e.preventDefault(); e.stopImmediatePropagation();
+  const club = S.clubs.find(c => c.id === S.mClub), courts = S.courts.filter(x => x.club_id === S.mClub); S.sheet = null; S.mTab = "day"; S.dsWeekOn = false; render(); if (!club || !courts.length) return;
+  const st = at(S.mDay, club.opens), end = addMin(st, openLen(club)), now = new Date(); let t0 = st;
+  if (now > st){ t0 = new Date(Math.ceil(now.getTime() / 18e5) * 18e5); } if (t0 >= end) t0 = addMin(end, -60);
+  const busy = (ct, a) => ((S.mData && S.mData.day) || []).some(x => x.court_id === ct && x.status !== "cancelled" && new Date(x.starts_at) < addMin(a, 60) && addMin(new Date(x.starts_at), x.minutes) > a);
+  const ct = (courts.find(c => !busy(c.id, t0)) || courts[0]).id;
+  DS.q = ""; DS.res = []; DS.sel = {court: ct, day: S.mDay, at: t0, type: "player", min: 90, weeks: 1, spots: 0, why: "Maintenance", player: null}; dsSheet(dsNewHtml()); }, true);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
