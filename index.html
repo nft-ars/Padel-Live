@@ -3753,6 +3753,8 @@ html[dir=rtl] .ap-ok{font-style:normal}
 @keyframes pbUp{from{opacity:0;transform:translateY(14px)}}
 body.pb-on main{padding-bottom:180px}
 @media (prefers-reduced-motion:reduce){#pb *{animation:none!important}}
+/* v257: slightly bigger touch area around the ball (invisible ring, 9px each side) */
+#pb .pb-ball::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:transparent}
 /* v246 desk calendar */
 .ds{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 12px}
 .ds + .tl{display:none}
@@ -3982,6 +3984,21 @@ html[dir=rtl] .am-hd b,html[dir=rtl] .am-h{font-style:normal}
 body.mgr-font{--disp:"Oswald","Rubik","Arial Narrow",Arial,sans-serif;--body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif}
 html[dir="rtl"] body.mgr-font{--disp:"Rubik",Tahoma,sans-serif;--body:"Rubik",Tahoma,sans-serif}
 body.mgr-font #app main *,body.mgr-font #ds-sh *,body.mgr-font #inv-ov *{font-style:normal}
+/* v254 settings sections */
+.st-sec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:10px;overflow:hidden}
+.st-sec>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 16px;cursor:pointer;font:700 15px var(--body);color:var(--ink)}
+.st-sec>summary::-webkit-details-marker{display:none}
+.st-sec>summary b{flex:1;font-weight:700}
+.st-ic{width:38px;height:38px;border-radius:12px;border:2px solid;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none;margin-bottom:3px}
+.st-sec>summary:active .st-ic{transform:translateY(2px);box-shadow:none!important}
+.st-chev{width:9px;height:9px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+.st-sec[open] .st-chev{transform:rotate(225deg);margin-top:4px}
+html[dir=rtl] .st-sec:not([open]) .st-chev{transform:rotate(45deg)}
+.st-in{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
+.st-in>.card{margin:0;border-color:var(--line)}
+.st-in .cta,.st-in .ghost{margin:0}
+.st-mgr{margin-top:12px}
+.st-foot{display:flex;flex-direction:column;gap:8px;margin-top:18px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4238,7 +4255,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v253";
+const VERSION = "v257";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -7581,15 +7598,14 @@ V.me = () => { if (!S.user) return V.auth();
     <h2>${t("myResults")}</h2><div class="glist" style="gap:8px">${leagueResults()}${(S.results || []).slice(0, 5).map(resultRow).join("") || ((S.myLgMatches || []).length ? "" : `<div class="card note">${t("noResults")}</div>`)}</div>
     ${(S.results || []).length > 5 ? `<details class="card pastg"><summary>${t("moreRes")} · ${S.results.length - 5}</summary><div class="glist" style="gap:8px">${S.results.slice(5).map(resultRow).join("")}</div></details>` : ""}
     ${past.filter(b => b.result !== "pending").length ? `<details class="card pastg"><summary>${t("pastG")} · ${past.filter(b => b.result !== "pending").length}</summary><div class="glist">${past.filter(b => b.result !== "pending").map(gameRow).join("")}</div></details>` : ""}`; }
- else body = `<div class="st-k">${t("stkAcc")}</div><form id="pf" class="card" style="display:flex;flex-direction:column;gap:10px"><label class="fld"><span>${t("name")}</span><input id="p-name" value="${esc(p.full_name)}"></label><label class="fld"><span>${t("phone")}</span><input id="p-phone" value="${esc(p.phone)}" inputmode="tel" dir="ltr"></label><span class="note">${esc(S.user.email || "")}</span><button class="ghost" type="submit">${t("save")}</button></form>
-  ${S.profile && S.profile.level_set ? `<div class="st-k">${t("stkLvl")}</div>` + coachCard() : ""}<div class="st-k">${t("stkNot")}</div>${pushCard(false)}${alertCard()}
-  <div class="st-k">${t("stkApp")}</div><div class="card"><div class="set"><span>${t("dark")}</span><button class="tg" data-dark aria-pressed="${document.documentElement.dataset.theme === "dark"}" aria-label="${t("dark")}"></button></div><div class="set"><span>🔊 ${t("sndT")}</span><button class="tg" data-snd aria-pressed="${ls.get("pl-snd") !== "0"}" aria-label="${t("sndT")}"></button></div><div class="set"><span>Language · اللغة</span><button class="pill" data-lang>${lang === "en" ? "عربي" : "English"}</button></div></div>
-  ${S.staff.length ? `<button class="cta wide" data-go="manager">${t("mgr")} · ${esc(S.staff.map(c => c.name).join(", "))} →</button>`
-   : `<form id="staffF" class="card" style="display:flex;flex-direction:column;gap:10px"><b>${t("staffQ")}</b><label class="fld"><span>${t("staffCode")}</span><input id="s-code" autocomplete="off" dir="ltr"></label><button class="ghost" type="submit">${t("staffJoin")}</button></form>${clubNewBtn()}`}
-  <button class="cta wide st-help" data-go="help">${t("hpBtn")}</button>
-  <div class="st-k">${t("stkMore")}</div>${adminCard()}${adminPlayers()}${installCard()}
-  <button class="ghost st-out" data-signout>${t("signout")}</button>
-  <button class="linkbtn" data-delacc style="color:var(--ink-3)">${t("delAcc")}</button>
+ else body = `${S.staff.length ? `<button class="cta wide st-mgr" data-go="manager">${t("mgr")} · ${esc(S.staff.map(c => c.name).join(", "))} →</button>` : ""}${stSec("acc", kL("Account","الحساب"), "👤", `<form id="pf" class="card" style="display:flex;flex-direction:column;gap:10px"><label class="fld"><span>${t("name")}</span><input id="p-name" value="${esc(p.full_name)}"></label><label class="fld"><span>${t("phone")}</span><input id="p-phone" value="${esc(p.phone)}" inputmode="tel" dir="ltr"></label><span class="note">${esc(S.user.email || "")}</span><button class="ghost" type="submit">${t("save")}</button></form>`)}
+  ${S.profile && S.profile.level_set ? stSec("lvl", kL("Your level","مستواك"), "📈", coachCard()) : ""}${stSec("not", kL("Notifications","الإشعارات"), "🔔", pushCard(false) + alertCard())}
+  ${stSec("app", kL("App","التطبيق"), "⚙️", `<div class="card"><div class="set"><span>${t("dark")}</span><button class="tg" data-dark aria-pressed="${document.documentElement.dataset.theme === "dark"}" aria-label="${t("dark")}"></button></div><div class="set"><span>🔊 ${t("sndT")}</span><button class="tg" data-snd aria-pressed="${ls.get("pl-snd") !== "0"}" aria-label="${t("sndT")}"></button></div><div class="set"><span>Language · اللغة</span><button class="pill" data-lang>${lang === "en" ? "عربي" : "English"}</button></div></div>`)}
+  ${S.staff.length ? "" : stSec("club", kL("Padel club staff","موظفين نادي بادل"), "🏟️", `<form id="staffF" class="card" style="display:flex;flex-direction:column;gap:10px"><b>${t("staffQ")}</b><label class="fld"><span>${t("staffCode")}</span><input id="s-code" autocomplete="off" dir="ltr"></label><button class="ghost" type="submit">${t("staffJoin")}</button></form>${clubNewBtn()}`)}
+  ${stSec("help", kL("Help","المساعدة"), "💬", `<button class="cta wide st-help" data-go="help">${t("hpBtn")}</button>`)}
+  ${stSec("more", kL("More","المزيد"), "➕", adminCard() + adminPlayers() + installCard())}
+  <div class="st-foot"><button class="ghost st-out" data-signout>${t("signout")}</button>
+  <button class="linkbtn" data-delacc style="color:var(--ink-3)">${t("delAcc")}</button></div>
   ${S.profile && S.profile.is_admin ? `<p class="note" style="text-align:center;font-size:12px;opacity:.7;margin:0">PlayPal ${VERSION} · only you see this (admin)</p>` : ""}`;
  return `<main>${head}${body}</main>${nav("me")}`; };
 
@@ -10675,6 +10691,8 @@ function dsSheetInput(e){ const s = DS.sel; if (!s) return;
       const r = await sb.rpc("desk_find", {p_club: S.mClub, p_q: DS.q}); DS.busy = false; DS.res = r.error ? [] : (r.data || []); dsRe(); }, 280); } }
 function dsRe(){ const pane = document.querySelector("#ds-sh .ds-pane"); if (!pane || !DS.sel) return; const f = document.activeElement && document.activeElement.id, pos = f && document.activeElement.selectionStart;
   pane.innerHTML = dsNewHtml(); if (f){ const el = document.getElementById(f); if (el){ el.focus(); try { el.setSelectionRange(pos, pos); } catch (x) {} } } }
+function dsOpt(b){ if (S.mData && S.mData.day) S.mData.day.push(b); return b; }
+function dsOptUndo(b){ if (S.mData && S.mData.day) S.mData.day = S.mData.day.filter(x => x !== b); render(); }
 async function dsReload(){ await loadManager(); if (S.dsWeekOn) await dsWkLoad(); render(); }
 async function dsSheetClick(e){ const el = e.target.closest("[data-dsx],[data-dsset],[data-dspick],[data-dsunpick],[data-dssave],[data-dsbill],[data-dsmv],[data-dslen],[data-dscx]"); if (!el) return; const d = el.dataset;
   if ("dsx" in d){ DS.sel = null; dsSheet(null); return; }
@@ -10682,23 +10700,28 @@ async function dsSheetClick(e){ const el = e.target.closest("[data-dsx],[data-ds
   if (d.dspick){ DS.sel.player = DS.res[+d.dspick]; dsRe(); return; }
   if ("dsunpick" in d){ DS.sel.player = null; DS.sel.spots = 0; dsRe(); return; }
   if ("dssave" in d){ const s = DS.sel; el.disabled = true;
+    const tmp = dsOpt({id: "tmp-" + Date.now(), court_id: s.court, starts_at: s.at.toISOString(), ends_at: addMin(s.at, s.min).toISOString(), minutes: s.min, status: s.type === "block" ? "blocked" : "confirmed",
+      who: s.type === "player" && s.player ? s.player.name || s.player.full_name || "" : s.type === "walkin" ? (s.name || "").trim() || dsT("Walk-in", "زبون") : "", note: s.type === "block" ? s.why : null, pay_method: "club", open_spots: s.type === "player" ? s.spots : 0, price: null, kind: "booking"});
+    DS.sel = null; dsSheet(null); render();
     const lv = s.player && s.player.level != null ? +s.player.level : null;
     const r = await sb.rpc("desk_book", {p_court: s.court, p_start: s.at.toISOString(), p_minutes: s.min, p_type: s.type,
       p_player: s.type === "player" && s.player ? s.player.id : null, p_name: s.type === "walkin" ? (s.name || "").trim() || null : null,
       p_note: s.type === "block" ? s.why : s.type === "walkin" && (s.phone || "").trim() ? "📞 " + s.phone.trim() : null, p_weeks: s.weeks,
       p_spots: s.type === "player" ? s.spots : 0, p_lmin: s.spots && lv != null ? Math.max(1, +(lv - .5).toFixed(1)) : null, p_lmax: s.spots && lv != null ? Math.min(7, +(lv + .5).toFixed(1)) : null});
-    if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; }
-    const sk = (r.data && r.data.skipped) || []; DS.sel = null; dsSheet(null);
+    if (r.error){ dsOptUndo(tmp); DS.sel = s; dsSheet(dsNewHtml()); toast(errMsg(r.error)); return; }
+    const sk = (r.data && r.data.skipped) || [];
     toast(sk.length ? dsT(`Booked ${r.data.made} ✓ · taken, skipped: ${sk.join(", ")}`, `انحجز ${r.data.made} ✓ · محجوز ومتخطّى: ${sk.join("، ")}`) : s.type === "block" ? dsT("Court blocked ✓", "انسكّر الملعب ✓") : dsT("Booked ✓", "انحجز ✓"));
     dsReload(); return; }
   const id = d.dsbill || d.dsmv || d.dscx || (d.dslen || "").split("|")[0], b = dsFind(id); if (!b) return;
   if (d.dsbill){ dsSheet(null); if (S.dsWeekOn && b.day){ S.dsWeekOn = false; S.mDay = b.day; await loadManager(); render(); } kpOpen(id); return; }
   if (d.dsmv){ DS.move = {id, who: dsKind(b).t || "", court: b.court_id, start: b.starts_at, min: b.minutes}; dsSheet(null); render(); try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} return; }
-  if (d.dslen){ const m = b.minutes + +d.dslen.split("|")[1]; el.disabled = true; const r = await sb.rpc("staff_move_booking", {p_booking: id, p_court: b.court_id, p_start: b.starts_at, p_minutes: m});
-    el.disabled = false; if (r.error){ toast(errMsg(r.error)); return; } toast(`${m}′ ✓`); await loadManager(); const nb = dsFind(id); if (nb) dsSheet(dsOneHtml(nb)); render(); return; }
+  if (d.dslen){ const m = b.minutes + +d.dslen.split("|")[1]; if (m < 30) return; const was = b.minutes; b.minutes = m; b.ends_at = addMin(new Date(b.starts_at), m).toISOString(); dsSheet(dsOneHtml(b)); render();
+    const r = await sb.rpc("staff_move_booking", {p_booking: id, p_court: b.court_id, p_start: b.starts_at, p_minutes: m});
+    if (r.error){ b.minutes = was; b.ends_at = addMin(new Date(b.starts_at), was).toISOString(); render(); toast(errMsg(r.error)); return; } toast(`${m}′ ✓`); await loadManager(); const nb = dsFind(id); if (nb && document.querySelector("#ds-sh.on, #ds-sh .ds-pane")) dsSheet(dsOneHtml(nb)); render(); return; }
   if (d.dscx){ if (!confirm(b.status === "blocked" ? dsT("Remove this block?", "تشيل التسكير؟") : dsT("Cancel this booking? The players will be told.", "تلغي الحجز؟ رح ينبلغ اللاعبين."))) return;
-    el.disabled = true; const r = await sb.rpc("staff_set_status", {p_booking: id, p_status: "cancelled"}); if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; }
-    dsSheet(null); toast(dsT("Done ✓", "تم ✓")); dsReload(); } }
+    const was = b.status; b.status = "cancelled"; dsSheet(null); render();
+    const r = await sb.rpc("staff_set_status", {p_booking: id, p_status: "cancelled"}); if (r.error){ b.status = was; render(); toast(errMsg(r.error)); return; }
+    toast(dsT("Done ✓", "تم ✓")); dsReload(); } }
 
 /* taps on the calendar */
 app.addEventListener("click", async e => {
@@ -10708,16 +10731,16 @@ app.addEventListener("click", async e => {
   if (bk && !DS.move){ const b = dsFind(bk.dataset.dsb); if (b) dsSheet(dsOneHtml(b)); return; }
   if (!colEl) return;
   const rh = colEl.dataset.dsday ? DSW_ROW : DS_ROW, r = colEl.getBoundingClientRect(), slot = Math.max(0, Math.min(Math.ceil(len / 30) - 1, Math.floor((e.clientY - r.top) / rh))), t0 = addMin(start, slot * 30);
-  if (DS.move){ const mv = DS.move; DS.move = null;
+  if (DS.move){ const mv = DS.move; DS.move = null; const mb = dsFind(mv.id); if (mb){ mb.court_id = colEl.dataset.dscol; mb.starts_at = t0.toISOString(); mb.ends_at = addMin(t0, mv.min).toISOString(); } render();
     const q = await sb.rpc("staff_move_booking", {p_booking: mv.id, p_court: colEl.dataset.dscol, p_start: t0.toISOString(), p_minutes: mv.min});
-    if (q.error){ toast(errMsg(q.error)); render(); return; }
+    if (q.error){ if (mb){ mb.court_id = mv.court; mb.starts_at = mv.start; mb.ends_at = addMin(new Date(mv.start), mv.min).toISOString(); } toast(errMsg(q.error)); render(); return; }
     dsUndo(mv); dsReload(); return; }
   if (t0 < addMin(new Date(), -30)){ toast(dsT("That time has passed.", "هالوقت راح.")); return; }
   DS.q = ""; DS.res = []; DS.sel = {court: colEl.dataset.dscol, day: cday, at: t0, type: "player", min: 90, weeks: 1, spots: 0, why: "Maintenance", player: null};
   dsSheet(dsNewHtml()); setTimeout(() => { const q = document.getElementById("ds-q"); if (q && matchMedia("(pointer:fine)").matches) q.focus(); }, 50); });
 function dsUndo(mv){ let el = document.getElementById("ds-undo"); if (!el){ el = document.createElement("div"); el.id = "ds-undo"; document.body.appendChild(el); }
   el.innerHTML = `<span>${dsT("Moved ✓", "انتقل ✓")}</span><button>${dsT("Undo", "تراجع")}</button>`; el.classList.add("on");
-  el.querySelector("button").onclick = async () => { el.classList.remove("on"); const r = await sb.rpc("staff_move_booking", {p_booking: mv.id, p_court: mv.court, p_start: mv.start, p_minutes: mv.min}); if (r.error) toast(errMsg(r.error)); dsReload(); };
+  el.querySelector("button").onclick = async () => { el.classList.remove("on"); const ub = dsFind(mv.id); if (ub){ ub.court_id = mv.court; ub.starts_at = mv.start; ub.ends_at = addMin(new Date(mv.start), mv.min).toISOString(); render(); } const r = await sb.rpc("staff_move_booking", {p_booking: mv.id, p_court: mv.court, p_start: mv.start, p_minutes: mv.min}); if (r.error) toast(errMsg(r.error)); dsReload(); };
   clearTimeout(dsUndo.t); dsUndo.t = setTimeout(() => el.classList.remove("on"), 6000); }
 /* computer: drag a booking with the mouse */
 app.addEventListener("pointerdown", e => { const bk = e.target.closest("[data-dsb]"); if (!bk || e.pointerType !== "mouse" || e.button || S.dsWeekOn) return;
@@ -10729,8 +10752,9 @@ app.addEventListener("pointerdown", e => { const bk = e.target.closest("[data-ds
     if (!colEl) return; const club = S.clubs.find(c => c.id === S.mClub), start = at(S.mDay, club.opens), r = colEl.getBoundingClientRect();
     const top = (new Date(b.starts_at) - start) / 60000 / 30 * DS_ROW + (ev.clientY - sy), slot = Math.max(0, Math.round(top / DS_ROW)), t0 = addMin(start, slot * 30);
     if (colEl.dataset.dscol === b.court_id && +t0 === +new Date(b.starts_at)) return;
+    const mv = {id: b.id, court: b.court_id, start: b.starts_at, min: b.minutes}; b.court_id = colEl.dataset.dscol; b.starts_at = t0.toISOString(); b.ends_at = addMin(t0, b.minutes).toISOString(); render();
     const q = await sb.rpc("staff_move_booking", {p_booking: b.id, p_court: colEl.dataset.dscol, p_start: t0.toISOString(), p_minutes: b.minutes});
-    if (q.error){ toast(errMsg(q.error)); return; } dsUndo({id: b.id, court: b.court_id, start: b.starts_at, min: b.minutes}); dsReload(); };
+    if (q.error){ b.court_id = mv.court; b.starts_at = mv.start; b.ends_at = addMin(new Date(mv.start), mv.min).toISOString(); render(); toast(errMsg(q.error)); return; } dsUndo(mv); dsReload(); };
   addEventListener("pointermove", mvf); addEventListener("pointerup", upf); });
 document.addEventListener("click", e => { if (e.target.closest("[data-mday],[data-mclub]")){ DS.move = null; } }, true);
 
@@ -11188,7 +11212,7 @@ app.addEventListener("click", async e => { const el = e.target.closest("[data-pp
 
 /* lights & door */
 async function accLoad(){ try { const r = await sb.rpc("club_access_get", {p_club: S.mClub}); S.acc = r.error ? null : Object.assign(r.data, {club: S.mClub}); } catch (e) {} }
-async function pinsLoad(){ try { if (!S.mClub || !S.mDay) return; if (!S.acc || S.acc.club !== S.mClub) await accLoad(); if (!S.acc || !S.acc.door){ S.pins = {}; return; } const r = await sb.rpc("desk_pins", {p_club: S.mClub, p_day: S.mDay}); S.pins = r.error ? {} : (r.data || {}); } catch (e) {} }
+async function pinsLoad(){ try { if (!S.mClub || !S.mDay) return; if (typeof DB !== "undefined" && !DB.off) return; if (!S.acc || S.acc.club !== S.mClub) await accLoad(); if (!S.acc || !S.acc.door){ S.pins = {}; return; } const r = await sb.rpc("desk_pins", {p_club: S.mClub, p_day: S.mDay}); S.pins = r.error ? {} : (r.data || {}); } catch (e) {} }
 function accCard(club){ const A = S.acc; if (!A) return "";
   return `<div class="card acc"><h2 style="font-size:17px">💡 ${cL("Lights & door","الإضاءة والباب")}</h2><span class="note" style="margin-top:-6px">${cL("The desk sees when to switch each court's lights on and off. Players get a door code with their booking.","الكاونتر بيشوف إيمتى يشعل ويطفي ضو كل ملعب. اللاعبين بياخدو كود الباب مع الحجز.")}</span>
     <div class="dsp-f"><label class="fld"><span>${cL("Lights on before (min)","الضو قبل (دقيقة)")}</span><input id="acc-b" inputmode="numeric" value="${A.before}"></label><label class="fld"><span>${cL("Lights off after (min)","الطفي بعد (دقيقة)")}</span><input id="acc-a" inputmode="numeric" value="${A.after}"></label></div>
@@ -11254,6 +11278,68 @@ const NETG = {t: null, names: [], msg: ""};
 (function(){ try { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap"; document.head.appendChild(l); } catch (e) {} })();
 function mgrFontSync(){ try { document.body.classList.toggle("mgr-font", S.view === "manager"); } catch (e) {} }
 { const _rd = render; render = function(){ mgrFontSync(); return _rd.apply(this, arguments); }; }
+/* ---------- v254–255: Profile → Settings in sections that open with a tap · v255: 3D colour icons (C1) ---------- */
+const ST_IC = {
+  acc: ["#4C86F0", "#2D57B5", "#F4F8FF", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'],
+  lvl: ["#FFD23F", "#B8901C", "#3A2A00", '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
+  not: ["#FF8A45", "#C2622B", "#3A1A05", '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>'],
+  app: ["#3FD9F5", "#1F9AB3", "#05313B", '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'],
+  club: ["#2EDB72", "#1E9A52", "#063A1C", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/>'],
+  help: ["#A887F5", "#7A5CC4", "#1F0E4A", '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4"/><path d="M12 14.2v.1"/>'],
+  more: ["#8592A6", "#5A6578", "#F4F8FF", '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>']
+};
+function stIcon(k){ const d = ST_IC[k] || ST_IC.more;
+  return `<span class="st-ic" style="background:${d[0]};border-color:${d[1]};box-shadow:0 3px 0 ${d[1]}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="${d[2]}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d[3]}</svg></span>`; }
+function stSec(k, title, ic, inner){ if (!inner || !String(inner).trim()) return ""; S.stOpen = S.stOpen || {};
+  return `<details class="st-sec" data-stsec="${k}"${S.stOpen[k] ? " open" : ""}><summary>${stIcon(k)}<b>${title}</b><i class="st-chev" aria-hidden="true"></i></summary><div class="st-in">${inner}</div></details>`; }
+document.addEventListener("toggle", e => { const d = e.target; if (!d || !d.dataset || !d.dataset.stsec) return; S.stOpen = S.stOpen || {}; S.stOpen[d.dataset.stsec] = d.open; }, true);
+/* ---------- v256: instant club dashboard: one call per day (Step 144), saved days, prefetch, no waiting on side data ---------- */
+const DB = {off: false, cache: {}, inflight: {}};
+const dbKey = (c, d) => c + "|" + d;
+async function dbFetch(club, day, fresh){ const k = dbKey(club, day); if (DB.inflight[k] && !fresh) return DB.inflight[k];
+  const p = (async () => { try { const r = await sb.rpc("desk_bundle", {p_club: club, p_day: day});
+      if (r.error){ if (/desk_bundle|schema cache|does not exist|PGRST202|404/i.test((r.error.message || "") + (r.error.code || ""))) DB.off = true; return null; }
+      DB.cache[k] = {at: Date.now(), d: r.data}; return r.data; } catch (e) { return null; } finally { if (DB.inflight[k] === p) delete DB.inflight[k]; } })();
+  DB.inflight[k] = p; return p; }
+function dbApply(club, day, x){ if (!x) return false;
+  S.mData = {day: x.day || [], deps: x.deps || [], dp: x.dp == null ? null : x.dp}; S.mKey = club + day;
+  if (x.extra){ DS.ok = true; DS.x = {}; (x.extra || []).forEach(o => { DS.x[o.id] = o; }); } else DS.ok = false;
+  if (x.spec){ S.dsSpec = S.dsSpec || {}; S.dsSpec[club] = x.spec; }
+  if (x.acc){ S.acc = Object.assign({}, x.acc, {club}); S.pins = x.acc.door ? (x.pins || {}) : {}; }
+  return true; }
+function dbFromCache(club, day){ const c = DB.cache[dbKey(club, day)]; return c && Date.now() - c.at < 10 * 60000 ? c.d : null; }
+function dbPrefetch(club, day){ if (DB.off || !club || !day) return; const base = new Date(day + "T12:00:00");
+  [1, 2, -1].forEach((n, i) => { const dd = new Date(base.getTime() + n * 864e5), k = localDate(dd); if (!dbFromCache(club, k)) setTimeout(() => dbFetch(club, k), 400 + i * 350); }); }
+{ const _old = loadManager; loadManager = async function(){ const club = S.mClub, day = S.mDay;
+    if (DB.off || !club || !day) return _old();
+    const x = await dbFetch(club, day, true); if (!x) return _old();
+    if (S.mClub === club && S.mDay === day) dbApply(club, day, x);
+    if (!S.kpRoles) await kpRolesLoad();
+    if (S.dsWeekOn) await dsWkLoad();
+    try { if (kpOwner() && (!S.ppPlan || S.ppPlan.club !== club)) ppLoad().then(() => { if (S.view === "manager") softRender(); }); } catch (e) {}
+    requestAnimationFrame(() => { const c = document.querySelector(".ds-days [aria-pressed=true]"); if (c && c.parentElement) c.parentElement.scrollLeft = c.offsetLeft - c.parentElement.clientWidth / 2 + c.offsetWidth / 2; });
+    dbPrefetch(club, day); }; }
+/* tapping a day or another club: show the saved copy at once, refresh right after */
+document.addEventListener("click", e => { const b = e.target.closest("[data-mday],[data-mclub]"); if (!b || S.view !== "manager") return;
+  const club = b.dataset.mclub || S.mClub, day = b.dataset.mday || S.mDay, x = dbFromCache(club, day); if (!x) return;
+  S.mClub = club; S.mDay = day; dbApply(club, day, x); render(); }, true);
+/* side data (tab data, today card, wallet) never holds the screen back: show now, fill in when it arrives */
+const dbSoon = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+{ const _t = loadMgrTab; loadMgrTab = function(){ const p = Promise.resolve().then(() => _t()).catch(() => {}); p.then(() => { if (S.view === "manager") softRender(); }); return dbSoon(p, 250); }; }
+{ const _t = loadToday; loadToday = function(){ const p = _t(); p.then(() => { if (S.view === "manager") softRender(); }); return dbSoon(p, 150); }; }
+{ const _t = loadWPend; loadWPend = function(){ const p = _t(); p.then(() => { if (S.view === "manager") softRender(); }); return dbSoon(p, 150); }; }
+/* opening the dashboard: if we already have today's copy, show it instantly */
+{ const _go = go; go = async function(v){ if (v === "manager" && S.staff && S.staff.length){ const club = S.mClub || S.staff[0].id, day = S.mDay || nextDays(1)[0], x = dbFromCache(club, day);
+      if (x){ S.mClub = club; S.mDay = day; dbApply(club, day, x); S.seen = S.seen || {}; S.seen.manager = 1; } }
+    return _go.apply(this, arguments); }; }
+/* staff: get today's calendar ready in the background, so the first open is instant too */
+setTimeout(function dbWarm(){ try { if (!S.loaded || !S.user){ setTimeout(dbWarm, 1500); return; } if (!S.staff || !S.staff.length || DB.off) return;
+  const club = S.mClub || S.staff[0].id, day = S.mDay || nextDays(1)[0]; if (!S.kpRoles) kpRolesLoad(); dbFetch(club, day).then(() => dbPrefetch(club, day)); } catch (e) {} }, 2500);
+/* while the dashboard is open, check for changes from other phones every 6 s (one small call) */
+setInterval(() => { if (S.view === "manager" && !document.hidden && S.loaded) poll(); }, 6000);
+/* switching dashboard tabs: show the tab at once (saved data or a short "…"), the data fills in a moment later */
+app.addEventListener("click", e => { const b = e.target.closest("[data-mtab]"); if (!b || S.view !== "manager" || typeof dashTab !== "function") return;
+  try { const mk = dashTab(b.dataset.mtab); if (["mem","coach","packs","cust"].includes(mk)) S.mSubP = mk; if (["stats","set","money","week","team","camp"].includes(mk)) S.mSubC = mk; S.mTab = mk; render(); } catch (x) {} }, true);
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
