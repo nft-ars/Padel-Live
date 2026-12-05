@@ -4424,6 +4424,38 @@ button.lq-e{cursor:pointer}button.lq-e .lq-plus{color:#3FD9F5}
 .lb-addt{display:flex;gap:6px}.lb-addt input{flex:1;background:#0B1424;border:2px solid #1F2B40;color:#fff;border-radius:11px;padding:8px 10px;font:600 13px var(--body)}
 .lb-load{padding:10px 16px}
 .lb-soon .chip{border-color:#F5B946;color:#F5B946}.lb-soon .chip.on{background:#F5B946;color:#05080E;border-color:#0B1220}
+.lb-swap{align-self:center;background:#0A1E2A;border:2px solid #145266;color:#3FD9F5;border-radius:12px;padding:8px 14px;font:800 13px var(--body);cursor:pointer;margin-top:-4px}
+.lb-clash{padding:10px 12px;border-radius:12px;background:#2A1A08;border:1px solid #7A4B00;color:#FFD08A;font:700 12.5px var(--body);line-height:1.4}
+.lb-sides{padding:12px;display:flex;flex-direction:column;gap:8px}
+.lb-sides .lb-frh small{font:600 11px var(--body);color:#8592A6}
+.lb-sr{display:flex;align-items:center;gap:6px}
+.lb-sr .lb-fra{width:30px;height:30px;border-radius:10px;color:#1A0E00;font-size:13px;flex:none}
+.lb-sn{flex:1;min-width:0;font:800 13px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-sc{border:2px solid #1F2B40;background:#0B1424;color:#8592A6;border-radius:9px;padding:6px 8px;font:800 11.5px var(--body);cursor:pointer}
+.lb-sc.on{background:#0A1E2A;border-color:#3FD9F5;color:#fff}
+.lb-sc[aria-disabled=true]{cursor:default;opacity:.75}.lb-sc[aria-disabled=true]:not(.on){opacity:.35}
+.lb-sw{width:32px;height:32px;border-radius:10px;border:2px solid #145266;background:#0A1E2A;color:#3FD9F5;font-weight:900;cursor:pointer;flex:none}
+.lb-sw0{width:32px;flex:none}
+.lb-sr .lq-bronze{background:linear-gradient(160deg,#F7A35C,#8A3E12)}.lb-sr .lq-silver{background:linear-gradient(160deg,#DDE6F2,#6A7A92)}.lb-sr .lq-gold{background:linear-gradient(160deg,#FFE27A,#B07A0E)}
+.lq-w{display:flex;flex-direction:column;align-items:stretch;gap:6px;position:relative}
+.lq-tap{all:unset;display:block;cursor:pointer}
+.lq-w.pick .lq-c{filter:drop-shadow(0 0 10px #3FD9F5)}
+.lq-swap-old{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#3FD9F5;color:#05080E;border:2px solid #05080E;border-radius:10px;padding:5px 8px;font:italic 900 14px "Barlow Condensed",var(--body);box-shadow:0 3px 0 #000;cursor:pointer;z-index:3;white-space:nowrap}
+.lq-w.pick{z-index:5}
+.lq-w.pick .lq-c{filter:drop-shadow(0 0 10px #3FD9F5)}
+.lq-dd{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:138px;background:linear-gradient(180deg,#0E1A2C,#070D18);border:2px solid #3FD9F5;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 12px 28px rgba(0,0,0,.6),0 0 18px rgba(63,217,245,.25);z-index:6;animation:lqDd .18s ease-out}
+.lq-dd:before{content:"";position:absolute;top:-8px;left:50%;width:12px;height:12px;background:#0E1A2C;border-left:2px solid #3FD9F5;border-top:2px solid #3FD9F5;transform:translateX(-50%) rotate(45deg)}
+.lq-dd.l{left:0;transform:none}.lq-dd.l:before{left:30px}
+.lq-dd.r{left:auto;right:0;transform:none}.lq-dd.r:before{left:auto;right:24px}
+[dir=rtl] .lq-dd.l{left:auto;right:0}[dir=rtl] .lq-dd.l:before{left:auto;right:24px}[dir=rtl] .lq-dd.r{right:auto;left:0}[dir=rtl] .lq-dd.r:before{right:auto;left:30px}
+@keyframes lqDd{from{opacity:0;margin-top:-6px}to{opacity:1;margin-top:0}}
+.lq-dd small{font:800 9.5px var(--body);letter-spacing:.14em;color:#8592A6;text-align:center;text-transform:uppercase;white-space:nowrap}
+.lq-di{border:0;border-radius:10px;background:#111A2B;color:#C6CDD9;padding:8px 10px;font:italic 900 19px "Barlow Condensed",var(--body);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.lq-di.on{background:#0A1E2A;color:#3FD9F5;box-shadow:inset 0 0 0 2px #3FD9F5}
+.lq-di.go{background:linear-gradient(135deg,#3FD9F5,#2B6EE8);color:#05080E;font-size:24px;letter-spacing:.1em;text-shadow:0 1px 0 rgba(255,255,255,.35);box-shadow:0 4px 0 #173F8F,0 0 16px rgba(63,217,245,.5)}
+.lq-di.go:active{transform:translateY(3px);box-shadow:0 1px 0 #173F8F}
+.lq-row{position:relative}
+.lb-body{overflow:visible}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4680,7 +4712,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v289-lobby1";
+const VERSION = "v289-lobby7";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -12943,13 +12975,29 @@ function lbTeams(m, big){
   const c = k => { const s = pos(k); return s ? lbCard({name: s.name, level: s.level, side: s.side, me: s.me, dim: s.state === "pending", tag: s.state === "pending" ? "⏳" : (m.status === "offered" ? "✓" : "")}) : lbCard(null, {q: true, sub: lbSideTxt(k[1])}); };
   return `<div class="lb-teams${big ? " big" : ""}"><div class="lb-tm"><h5>${lbL("TEAM A", "فريق A")}</h5><div class="lq-row2">${c("AL")}${c("AR")}</div></div><span class="lb-vs">VS</span><div class="lb-tm"><h5>${lbL("TEAM B", "فريق B")}</h5><div class="lq-row2">${c("BL")}${c("BR")}</div></div></div>`;
 }
+function lbSwapBtn(m){
+  const sl = m.slots || [], me = sl.find(x => x.me); if (!me || new Date(m.starts_at).getTime() <= lbNow()) return "";
+  const mate = sl.find(x => !x.me && x.team === me.team);
+  return `<button type="button" class="lb-swap" data-lb="swap|${m.id}">⇄ ${mate ? lbL(`Swap sides with ${mate.name}`, `بدّل الجهة مع ${mate.name}`) : (me.side === "L" ? lbL("Move to Right", "انتقل لليمين") : lbL("Move to Left", "انتقل لليسار"))}</button>`;
+}
+function lbSideClash(mem){ const ins = mem.filter(p => p.state === "in"), nl = ins.filter(p => p.side === "L").length, nr = ins.filter(p => p.side === "R").length; return (ins.length === 2 && (nl === 2 || nr === 2)) || nl > 2 || nr > 2 ? (nl >= nr ? "L" : "R") : ""; }
 /* ---------- screens ---------- */
 function lbLobby(){
   const d = LB.d, lb = d.lobby, me = lbMe(), dr = lbDraft();
   const mem = lb ? lb.members || [] : [{id: me, name: (S.profile && S.profile.full_name) || "", level: d.me.level, side: d.me.side || "E", state: "in"}];
   const lead = !lb || lb.leader === me, cards = [];
-  mem.forEach(p => cards.push(lbCard({name: p.name, level: p.level, side: p.side, me: p.id === me, dim: p.state === "invited", tag: p.state === "invited" ? lbL("INVITED", "معزوم") : ""})));
-  while (cards.length < 4) cards.push(lbCard(null, {btn: lead ? "inv" : ""}));
+  const meM = mem.find(p => p.id === me) || {}, busy = lb && lb.status !== "lobby";
+  mem.forEach((p, i) => { const c = lbCard({name: p.name, level: p.level, side: p.side, me: p.id === me, dim: p.state === "invited", tag: p.state === "invited" ? lbL("INVITED", "معزوم") : ""});
+    if (p.state !== "in" || busy || p.id !== me){ cards.push(`<div class="lq-w">${c}</div>`); return; }
+    const open = LB.swp === p.id, edge = i === 0 ? " l" : i === 3 ? " r" : "";
+    let dd = "";
+    if (open){
+      if (p.id === me){ const it = (v, l) => `<button type="button" class="lq-di${p.side === v ? " on" : ""}" data-lb="myside|${v}">${l}</button>`;
+        dd = `<div class="lq-dd${edge}"><small>${lbL("YOUR SIDE", "جهتك")}</small>${it("L", lbL("Left", "يسار"))}${it("R", lbL("Right", "يمين"))}${it("E", lbL("Either", "أي جهة"))}</div>`; }
+      else dd = `<div class="lq-dd${edge}"><small>${esc(p.name || "")} · ${lbSideTxt(p.side)}</small><button type="button" class="lq-di go" data-lb="lswap|${p.id}">⇄ ${lbL("Swap", "بدّل")}</button></div>`;
+    }
+    cards.push(`<div class="lq-w${open ? " pick" : ""}"><button type="button" class="lq-tap" data-lb="swpick|${p.id}" aria-expanded="${open}">${c}</button>${dd}</div>`); });
+  while (cards.length < 4) cards.push(`<div class="lq-w">${lbCard(null, {btn: lead ? "inv" : ""})}</div>`);
   const ins = mem.filter(p => p.state === "in"), avg = ins.length ? ins.reduce((a, p) => a + (+p.level || 0), 0) / ins.length : 0;
   const inv = (d.invites || []).map(x => `<div class="lb-inv"><span>🎾 <b>${esc(x.from)}</b> ${lbL("invited you to their lobby", "عزمك على اللوبي تبعه")}</span><button class="lb-b2 ok" data-lb="ans|${x.ticket}|1">${lbL("Join", "انضم")}</button><button class="lb-b2" data-lb="ans|${x.ticket}|0">${lbL("No", "لا")}</button></div>`).join("");
   const mine = (d.matches || []).map(lbMatchCard).join("");
@@ -12958,12 +13006,20 @@ function lbLobby(){
   return `${inv}${mine ? `<div class="sec-h lb-sh">${lbL("Your matches", "ماتشاتك")}</div>${mine}` : ""}
    <div class="sec-h lb-sh">${lbL("Your squad", "فريقك")} <span><bdi dir="ltr">${ins.length} / 4</bdi></span></div>
    <div class="lq-row">${cards.join("")}</div>
-   <div class="lb-avg"><span>${lead ? lbL("Tap + to invite friends", "اضغط + لتعزم رفقاتك") : lbL("You're in a friend's lobby", "إنت باللوبي تبع رفيقك")}${!lead || mem.length > 1 ? ` · <button class="lnk" data-lb="leavelobby">${lead ? "" : lbL("Leave", "اطلع")}</button>` : ""}</span><b>${lbL("AVG", "المعدل")} ${avg ? avg.toFixed(2) : "–"}</b></div>
+   <div class="lb-avg"><span>${meM.state === "in" && !busy ? (lead ? lbL("Tap your card for your side · + to invite", "اضغط كرتك لتختار جهتك · + لتعزم") : lbL("Tap your card to pick your side", "اضغط كرتك لتختار جهتك")) : lead ? lbL("Tap + to invite friends", "اضغط + لتعزم رفقاتك") : lbL("You're in a friend's lobby", "إنت باللوبي تبع رفيقك")}${!lead || mem.length > 1 ? ` · <button class="lnk" data-lb="leavelobby">${lead ? "" : lbL("Leave", "اطلع")}</button>` : ""}</span><b>${lbL("AVG", "المعدل")} ${avg ? avg.toFixed(2) : "–"}</b></div>
    ${fr}
+   ${lbSideClash(mem) ? `<div class="lb-clash">⚠️ ${lbSideClash(mem) === "L" ? lbL("You both picked Left.", "انتو التنين اخترتوا يسار.") : lbL("You both picked Right.", "انتو التنين اخترتوا يمين.")} ${lbL("Friends play on the same team, so one of you must switch side (or pick Either).", "الرفقات بيلعبوا بنفس الفريق، لازم واحد منكن يغيّر جهته (أو يختار أي جهة).")}</div>` : ""}
    ${lead ? lbFlood(dr.kind) : ""}
    ${lead ? `<button class="lb-cta" data-lb="step|prefs">${lbL("Next", "التالي")} →</button>` : `<p class="lb-note">${lbL("The lobby leader picks the game and starts the search.", "قائد اللوبي بيختار الماتش وبيبلّش البحث.")}</p>`}
    ${open ? `<div class="sec-h lb-sh">${lbL("Open matches · join in one tap", "ماتشات مفتوحة · انضم بضغطة")}</div>${open}` : ""}
    ${d.admin ? lbAdmin() : ""}`;
+}
+function lbSides(ins, lead, me){
+  const mine = ins.find(p => p.id === me) || {};
+  const row = p => { const can = lead || p.id === me, ch = (v, l) => `<button type="button" class="lb-sc${p.side === v ? " on" : ""}" ${can ? `data-lb="setside|${p.id}|${v}"` : 'aria-disabled="true"'} aria-pressed="${p.side === v}">${l}</button>`;
+    const sw = p.id !== me && mine.side && p.side !== mine.side ? `<button type="button" class="lb-sw" data-lb="lswap|${p.id}" aria-label="swap">⇄</button>` : `<span class="lb-sw0"></span>`;
+    return `<div class="lb-sr${p.id === me ? " me" : ""}"><span class="lb-fra lq-${lbTier(p.level)}">${esc(initials(p.name || "?"))}</span><span class="lb-sn">${p.id === me ? lbL("You", "إنت") : esc(p.name || "")}</span>${ch("L", lbL("Left", "يسار"))}${ch("R", lbL("Right", "يمين"))}${ch("E", "⇄ " + lbL("Any", "أي"))}${sw}</div>`; };
+  return `<div class="card lb-sides"><div class="lb-frh"><b>${lbL("Sides", "الجهات")}</b><small>${lead ? lbL("You can set everyone's side", "فيك تحدد جهة الكل") : lbL("Pick your side · ⇄ swaps with a friend", "اختار جهتك · ⇄ بتبدّل مع رفيقك")}</small></div>${ins.map(row).join("")}</div>`;
 }
 function lbFriends(){
   if (!LB.fr){ LB.fr = "loading"; sb.rpc("my_friends").then(r => { LB.fr = r.error ? [] : (r.data || []); render(); }); }
@@ -12972,13 +13028,17 @@ function lbFriends(){
   const L = LB.fr.filter(f => !inL.has(f.id));
   return `<div class="card lb-fr"><div class="lb-frh"><b>${lbL("Invite a friend", "اعزم رفيق")}</b><button class="lnk" data-lb="inv">${lbL("Close", "سكّر")}</button></div>${L.length ? L.map(f => `<div class="lb-frr"><span class="lb-fra">${esc(initials(f.name || "?"))}</span><span>${esc(f.name || "")}<small>${f.level != null ? (+f.level).toFixed(2) : ""}</small></span><button class="lb-b2 ok" data-lb="invite|${f.id}">${lbL("Invite", "اعزم")}</button></div>`).join("") : `<p class="lb-note">${lbL("No friends to invite yet. Add friends from Players.", "ما في رفقات لتعزمهم. ضيف رفقات من اللاعبين.")}</p>`}</div>`;
 }
+function lbSidePick(sd){
+  const seg = (v, l, ic) => `<button type="button" class="lb-seg${sd === v ? " on" : ""}" data-lb="side|${v}" aria-pressed="${sd === v}"><span class="lb-ct">${ic}</span>${l}</button>`;
+  return `<div class="lb-segs">${seg("L", lbL("Left", "يسار"), '<i class="l"></i>')}${seg("R", lbL("Right", "يمين"), '<i class="r"></i>')}${seg("E", lbL("Either", "أي جهة"), "⇄")}</div>`;
+}
 function lbPrefs(){
   const dr = lbDraft(), me = lbMe(), lb = LB.d.lobby, mine = lb ? (lb.members || []).find(m => m.id === me) : null, sd = mine ? mine.side : (LB.d.me.side || "E");
   const seg = (v, l, ic) => `<button type="button" class="lb-seg${sd === v ? " on" : ""}" data-lb="side|${v}" aria-pressed="${sd === v}"><span class="lb-ct">${ic}</span>${l}</button>`;
   const ch = (on, act, l) => `<button type="button" class="chip${on ? " on" : ""}" data-lb="${act}" aria-pressed="${on}">${l}</button>`;
   const lv = +LB.d.me.level || 0;
   return `<div class="sec-h lb-sh">${lbL("Your side", "جهتك")}</div>
-   <div class="lb-segs">${seg("L", lbL("Left", "يسار"), '<i class="l"></i>')}${seg("R", lbL("Right", "يمين"), '<i class="r"></i>')}${seg("E", lbL("Either", "أي جهة"), "⇄")}</div>
+   ${lbSidePick(sd)}
    <div class="sec-h lb-sh">${lbL("Who can join", "مين فيه ينضم")} · ${lbTypeTxt(dr.kind)}</div>
    <div class="card lb-who">${dr.kind === "comp" ? `
      <div class="lb-rng"><div class="lb-bar"><i style="left:${dr.rng > 0.3 ? 25 : 38}%;right:${dr.rng > 0.3 ? 25 : 38}%"></i></div><span class="lb-you">▼ ${lbL("you", "إنت")} ${lv ? lv.toFixed(2) : "–"}</span>
@@ -13056,7 +13116,7 @@ function lbOpenCard(m){
   return `<div class="lb-mc op"><div class="lb-mct"><b>${esc(m.club)} · ${esc(m.court.replace(/\s*court$/i, ""))} · ${fmtTime(new Date(m.starts_at))}</b><span class="lb-badge ${m.kind === "fr" ? "f" : "c"}">${lbTypeTxt(m.kind)}</span></div>
    <small>${fmtDay(new Date(m.starts_at))} · ${m.minutes} ${lbL("min", "د")}${m.lo != null ? ` · ${lbL("level", "مستوى")} ${(+m.lo).toFixed(2)}–${(+m.hi).toFixed(2)}` : ` · ${lbL("any level", "أي مستوى")}`}</small>
    <div class="lb-mcs">${(m.slots || []).map(s => `<span class="lb-av lq-${lbTier(s.level)}">${esc(initials(s.name))}</span>`).join("")}${need.map(x => `<span class="lb-av e">${x}</span>`).join("")}
-   <button class="lb-join" data-lb="join|${m.id}">${lbL("Join", "انضم")} · ${need.length} ${need.length === 1 ? lbL("spot", "مكان") : lbL("spots", "أماكن")}</button></div>
+   <button class="lb-join" data-lb="join|${m.id}">${lbL("Join", "انضم")} · ${nL && !nR ? lbL("Left", "يسار") : nR && !nL ? lbL("Right", "يمين") : need.length + " " + (need.length === 1 ? lbL("spot", "مكان") : lbL("spots", "أماكن"))}</button></div>
    <div class="lb-hold">⏳ ${lbL("Court held till", "الملعب محجوز لـ")} ${fmtTime(new Date(m.open_until))}${nL && !nR ? " · " + lbL("needs a Left player", "بدهن لاعب يسار") : nR && !nL ? " · " + lbL("needs a Right player", "بدهن لاعب يمين") : ""}</div></div>`;
 }
 function lbMatchView(m){
@@ -13121,6 +13181,7 @@ function lbPoll(){
     document.querySelectorAll("[data-lbdown]").forEach(el => { const ms = +el.dataset.lbdown - lbNow(); el.textContent = lbMMSS(ms); el.classList.toggle("lb-low", ms < 60000); if (ms <= 0 && !el.dataset.lbdone){ el.dataset.lbdone = 1; setTimeout(() => lbLoad(true), 1500); } });
   }, 1000);
 }
+document.addEventListener("click", e => { if (LB.swp && !(e.target.closest && e.target.closest(".lq-dd,.lq-tap"))){ LB.swp = null; render(); } }, true);
 document.addEventListener("change", e => { const s = e.target.closest && e.target.closest("[data-lbsel]"); if (!s) return; const dr = lbDraft(); dr[s.dataset.lbsel] = s.value; if (lbIdx(dr.to) < lbIdx(dr.from)) dr.to = dr.from; render(); }, true);
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-lb]"); if (!b) return;
@@ -13148,6 +13209,12 @@ document.addEventListener("click", e => {
     case "confirm": lbCall("lb_confirm", {p_match: x, p_yes: y === "1"}); break;
     case "join": lbCall("lb_join", {p_match: x}); break;
     case "view": LB.view = x || null; window.scrollTo(0, 0); render(); break;
+    case "setside": lbCall("lb_set_side", {p_player: x, p_side: y}); break;
+    case "lswap": { LB.swp = null; const mm = ((LB.d.lobby || {}).members || []), a = (mm.find(m => m.id === lbMe()) || {}).side, o = (mm.find(m => m.id === x) || {}).side;
+      if (a === o && (a === "L" || a === "R")) lbCall("lb_side", {p_side: a === "L" ? "R" : "L"}); else lbCall("lb_lobby_swap", {p_other: x}); break; }
+    case "swpick": LB.swp = LB.swp === x ? null : x; render(); break;
+    case "myside": LB.swp = null; lbCall("lb_side", {p_side: x}); break;
+    case "swap": lbCall("lb_swap", {p_match: x}); break;
     case "leave": if (b.dataset.sure !== "1"){ b.dataset.sure = "1"; b.textContent = lbL("Tap again to leave", "اضغط كمان مرة لتطلع"); setTimeout(() => { if (b.isConnected){ b.dataset.sure = ""; b.textContent = lbL("Leave this match", "اطلع من الماتش"); } }, 4000); return; }
       lbCall("lb_leave", {p_match: x}, () => { LB.view = null; }); break;
     case "share": { const url = b.dataset.lb.slice(6), txt = lbL("Join my padel match on PlayPal 🎾", "انضم لماتش البادل تبعي على PlayPal 🎾");
