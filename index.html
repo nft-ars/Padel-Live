@@ -4133,6 +4133,88 @@ html[dir=rtl] [aria-label="Back"] > svg,html[dir=rtl] [data-back] > svg{transfor
 .sl-load{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .sl-load i{height:54px;border-radius:10px;background:var(--chip);animation:slLd 1s infinite alternate}
 @keyframes slLd{to{opacity:.45}}
+.bar .sum .dchip{flex:0 0 auto!important;width:auto!important;max-width:max-content!important;display:inline-flex!important}
+.hrs-c{display:flex;flex-direction:column;gap:10px}
+.hrs-ls{display:flex;flex-direction:column;gap:4px;font:700 12.5px var(--body);color:var(--ink-2)}.hrs-ls input{width:100%;box-sizing:border-box;min-height:42px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px var(--body);padding:0 6px}.hrs-ls small{font-weight:600;color:var(--ink-3)}
+.hrs-c .kp-hr{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.hrs-c .kp-hr label{display:flex;flex-direction:column;gap:4px;min-width:0;font:700 12.5px var(--body);color:var(--ink-2)}
+.hrs-c .kp-hr label:last-child{grid-column:1/-1}
+.hrs-c input[type=time]{width:100%;min-width:0;box-sizing:border-box}
+/* v280 game type buttons: graffiti (sprayed paint, drips, outlined tag letters), spaced out, glowing */
+.gt3-c{display:flex;flex-direction:column;gap:12px}
+.gt3-row{display:flex;flex-wrap:wrap;gap:30px 26px;padding:8px 6px 22px}
+.gt3{--c:#E0474B;--d:#8E1E22;--t:#fff;position:relative;display:inline-flex;align-items:center;gap:8px;padding:11px 18px 12px 13px;
+  border:3px solid #0B1220;border-radius:7px 16px 5px 18px / 14px 6px 17px 7px;
+  background:radial-gradient(circle at 12% 28%,rgba(255,255,255,.22) 0 1.2px,transparent 1.8px) 0 0/9px 8px,
+    radial-gradient(circle at 70% 60%,rgba(0,0,0,.18) 0 1px,transparent 1.6px) 0 0/7px 9px,
+    radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--c) 80%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 75%,#000) 100%);
+  color:var(--t);font:italic 900 15px "Barlow Condensed",var(--disp,var(--body));letter-spacing:.05em;text-transform:uppercase;
+  text-shadow:-1px -1px 0 #0B1220,1px -1px 0 #0B1220,-1px 1px 0 #0B1220,1px 1px 0 #0B1220,3px 3px 0 #0B1220;
+  transform:rotate(-2deg);cursor:pointer;
+  box-shadow:3px 4px 0 #0B1220,0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent),0 8px 22px color-mix(in srgb,var(--c) 40%,transparent);
+  transition:transform .15s cubic-bezier(.3,1.7,.5,1),box-shadow .15s,filter .15s}
+.gt3:nth-child(2){transform:rotate(1.8deg)}
+.gt3:nth-child(3){transform:rotate(-1deg)}
+/* paint drips */
+.gt3::before{content:"";position:absolute;left:18%;top:calc(100% - 1px);width:6px;height:11px;background:var(--c);border-radius:0 0 5px 5px;
+  box-shadow:28px -4px 0 -1px var(--c),62px 3px 0 0 var(--c),90px -5px 0 -2px var(--c);z-index:-1;filter:brightness(.92)}
+.gt3::after{content:"";position:absolute;inset:-7px;border-radius:inherit;background:radial-gradient(circle,color-mix(in srgb,var(--c) 45%,transparent) 0 1px,transparent 1.6px) 0 0/6px 6px;
+  -webkit-mask:radial-gradient(closest-side,transparent 72%,#000 80%,transparent 100%);mask:radial-gradient(closest-side,transparent 72%,#000 80%,transparent 100%);pointer-events:none;opacity:.8}
+.gt3 i{font-style:normal;font-size:18px;text-shadow:none;filter:drop-shadow(2px 2px 0 #0B1220)}
+.gt3 b{font:inherit}
+.gt3 small{font:800 11px var(--body);font-style:normal;letter-spacing:0;text-transform:none;text-shadow:none;background:#0B1220;color:#fff;border-radius:3px;padding:2px 6px;transform:rotate(3deg)}
+.gt3.fr{--c:#454C59;--d:#20252D}
+.gt3.lsn{--c:#9466F0;--d:#4E2BB0}
+.gt3:not(.on){filter:saturate(.5) brightness(.95);opacity:.88}
+.gt3.on{transform:rotate(-3deg) scale(1.08) translateY(-3px);z-index:1;
+  box-shadow:5px 7px 0 #0B1220,0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent),0 0 26px 6px color-mix(in srgb,var(--c) 55%,transparent),0 14px 30px color-mix(in srgb,var(--c) 45%,transparent);
+  animation:gtSpray .35s cubic-bezier(.2,1.8,.4,1)}
+.gt3.on:nth-child(2){transform:rotate(2.5deg) scale(1.08) translateY(-3px)}
+.gt3:active{transform:rotate(0) scale(.96)}
+@keyframes gtSpray{0%{transform:rotate(0) scale(.85);filter:blur(1.5px)}100%{filter:none}}
+[data-theme=dark] .gt3.on{box-shadow:5px 7px 0 #000,0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 0 30px 8px color-mix(in srgb,var(--c) 65%,transparent),0 14px 34px color-mix(in srgb,var(--c) 55%,transparent)}
+.gt3-av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#2B6EE8,#18A866);border:2px solid #fff;color:#fff;font:900 9px var(--body);font-style:normal;display:grid;place-items:center;letter-spacing:0;text-shadow:none;box-shadow:2px 2px 0 #0B1220}
+.gt3-av.big{width:44px;height:44px;font-size:14px;flex:none;box-shadow:0 0 0 2px #9466F0}
+.gt3-co{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,#9466F0 14%,var(--card));border-radius:10px;padding:10px;border-left:4px solid #9466F0}
+.gt3-co b{display:block;font:800 14px var(--body)}.gt3-co span{font:600 12px var(--body);color:var(--ink-2)}
+.gt3-co .gt3-av{color:#fff!important;font:900 14px var(--body)!important}
+.gt3-n{margin:0;font:600 12.5px var(--body);color:var(--ink-2);line-height:1.4}
+.bar .cta.lsn-go{background:#9466F0;color:#fff;border:3px solid #0B1220;border-radius:7px 16px 5px 18px / 14px 6px 17px 7px;box-shadow:3px 4px 0 #0B1220,0 0 20px rgba(148,102,240,.5);font-style:italic;text-transform:uppercase;letter-spacing:.04em}
+html[dir=rtl] .gt3{font-family:var(--body);font-style:normal}
+/* v281: snappy, intentional press on every pill */
+.chip,.day,.seg button,.pill,.ch,.cp-t button,.ds-seg button,.slot,.dpb-t,button[aria-pressed],[data-mtab],[data-kpsub]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .1s cubic-bezier(.3,.7,.4,1),background-color .12s,color .12s,border-color .12s,box-shadow .12s}
+.prs:not(.gt3):not(.dpb){transform:translateY(1px) scale(.93)!important;filter:brightness(.96)}
+.dpb.prs{transform:translateY(1px) scale(.94)}
+.gt3.prs{transform:rotate(0) scale(.95)!important}
+@media (prefers-reduced-motion:reduce){.prs{transform:none!important}}
+/* v282 floodlights game type */
+.fl-c{display:flex;flex-direction:column;gap:12px}
+.fl-st{position:relative;background:radial-gradient(120% 80% at 50% 120%,#0f1a2e 0%,#060a12 70%);border-radius:16px;padding:14px 12px 14px;overflow:hidden;border:1px solid #1b2436}
+.fl-st::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 26px),linear-gradient(180deg,transparent,rgba(43,110,232,.10));pointer-events:none}
+.fl-row{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;z-index:1}
+.fl-col{display:flex;flex-direction:column;align-items:center;gap:0}
+.fl-lamp{display:flex;gap:3px;padding:3px 4px;border-radius:4px;background:#1a2232;border:1px solid #2a3448;position:relative;z-index:2}
+.fl-lamp i{width:9px;height:7px;border-radius:2px;background:#2c3547}
+.fl-pole{width:2px;height:8px;background:#2a3448}
+.fl-beam{width:100%;height:78px;margin-top:-6px;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,244,214,.0),rgba(255,244,214,0));transition:background .3s}
+.fl-pad{width:100%;margin-top:-2px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 9px;border-radius:12px;border:2px solid #263046;background:#121a29;color:#5d6880;font:italic 900 15px "Barlow Condensed",var(--body);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transition:all .25s}
+.fl-pad svg{width:18px;height:18px}
+.fl-pad small{font:700 10.5px var(--body);font-style:normal;text-transform:none;letter-spacing:0;color:#4a5469}
+.fl-col.on .fl-lamp{background:#2b2b20;border-color:#6b6440;box-shadow:0 0 14px rgba(255,236,170,.55)}
+.fl-col.on .fl-lamp i{background:#fff6d8;box-shadow:0 0 6px #fff1c0,0 0 12px rgba(255,236,170,.9)}
+.fl-col.on .fl-beam{background:linear-gradient(180deg,rgba(255,246,220,.55),rgba(255,246,220,.12) 70%,rgba(255,246,220,.04));animation:flOn .6s steps(1,end)}
+@keyframes flOn{0%{opacity:0}15%{opacity:1}25%{opacity:.2}40%{opacity:1}55%{opacity:.6}70%{opacity:1}}
+.fl-col.on .fl-pad{background:var(--c);border-color:#0B1220;color:#fff;box-shadow:0 4px 0 var(--d),0 0 22px color-mix(in srgb,var(--c) 70%,transparent),0 -8px 30px rgba(255,246,220,.25);transform:translateY(-2px);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.fl-col.on .fl-pad small{color:rgba(255,255,255,.85)}
+.fl-col.comp{--c:#E0474B;--d:#8E1E22}.fl-col.fr{--c:#5B6474;--d:#2C323D}.fl-col.lsn{--c:#8A5CF0;--d:#4E2BB0}
+.fl-col.lsn .fl-pad .av{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#2B6EE8,#18A866);color:#fff;font:900 8px var(--body);font-style:normal;display:grid;place-items:center;border:1.5px solid #fff}
+.fl-co{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,#8A5CF0 14%,var(--card));border-radius:12px;padding:10px;border-left:4px solid #8A5CF0}
+.fl-co .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2B6EE8,#18A866);color:#fff;font:900 14px var(--body);display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px #8A5CF0}
+.fl-co b{display:block;font:800 14px var(--body)}.fl-co span{font:600 12px var(--body);color:var(--ink-2)}
+.fl-n{margin:0;font:600 12.5px var(--body);color:var(--ink-2);line-height:1.4}
+.bar .cta.lsn-go{background:#8A5CF0!important;box-shadow:0 4px 0 #4E2BB0,0 0 18px rgba(138,92,240,.5)}
+
+.fl-pad{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.fl-pad.prs{transform:scale(.94)!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4389,7 +4471,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v272";
+const VERSION = "v282";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -4855,7 +4937,6 @@ V.checkout = () => { const c = S.club; const sl = c && slotsFor(c).list.find(x =
  const opt = (k, a, b) => `<button class="opt" data-pay="${k}" aria-pressed="${S.pay === k}"><i></i><span><b>${t(a)}</b><span>${t(b)}</span></span></button>`;
  return `<main>${backBar(t("checkout"), "club")}
   <div class="card"><b>${esc(c.name)} · ${esc(ct.name)}</b><div class="note">${esc(opDayLbl(sl.d))} · ${esc(fmtTime(sl.d))}–${esc(fmtTime(addMin(sl.d, S.dur)))} · ${S.dur} ${t("min")}</div></div>
-  ${coachSel() ? `<div class="card"><b>🎾 ${t("lesson")} · ${esc(coachSel().name)}</b><div class="note">$${+coachSel().price_hour}${t("perHr")}</div></div>` : ""}
   <div class="card" style="display:${coachSel() ? "none" : "flex"};flex-direction:column;gap:10px"><b>${t("openSpots")}</b><span class="note" style="margin-top:-6px">${t("openSpotsS")}</span>
    <div class="chips" style="flex-wrap:wrap">${[0,1,2,3].map(n => `<button class="chip" data-spots="${n}" aria-pressed="${S.openSpots === n}">${t("spots" + n)}</button>`).join("")}</div>
    ${S.openSpots && !coachSel() ? `<b>${t("sdWhere")}</b><span class="note" style="margin-top:-6px">${t("sdWhereN")}</span><div class="sidepick">${[["L", "⬅️", "sdLeft", "sdLeftS"], ["R", "➡️", "sdRight", "sdRightS"], ["E", "🔄", "sdEither", "sdEitherS"]].map(([k, ic, l, s]) => `<button type="button" class="${(S.mySide || (S.profile && S.profile.side) || "E") === k ? "sel" : ""}" data-myside="${k}">${ic} ${t(l)}<small>${t(s)}</small></button>`).join("")}</div>
@@ -4864,13 +4945,13 @@ V.checkout = () => { const c = S.club; const sl = c && slotsFor(c).list.find(x =
    ${S.openSpots && (S.vis || "public") === "public" ? `<b>${t("lvRange")}</b>${myLevel() == null ? `<span class="note">${t("setLvFirst")}</span>` : `<div class="chips" style="flex-wrap:wrap">${[["any", t("anyLvl")], ["0.5", `${t("aroundMe")} ±0.5`], ["1", `${t("aroundMe")} ±1`]].map(([k, l]) => `<button class="chip" data-lvr="${k}" aria-pressed="${S.lvRange === k}">${esc(l)}</button>`).join("")}</div>${S.lvRange !== "any" ? `<span class="note">${t("lvl")} ${lvl2(Math.max(0.5, myLevel() - +S.lvRange))}–${lvl2(Math.min(7, myLevel() + +S.lvRange))}</span>` : ""}`}
    ` : ""}
    ${S.openSpots ? `<b>${t("payWho")}</b><div class="chips"><button class="chip" data-split="0" aria-pressed="${!S.split}">${t("payAll")}</button><button class="chip" data-split="1" aria-pressed="${S.split}">${t("payShare")}</button></div>` : ""}</div>
-  ${coachSel() ? "" : `<div class="card gtype"><b>${t("gtT")}</b><div class="chips"><button class="chip" data-gtype="c" aria-pressed="${!S.friendly}">${t("gtComp")}</button><button class="chip" data-gtype="f" aria-pressed="${!!S.friendly}">${t("gtFr")}</button></div><span class="note">${S.friendly ? t("gtFrS") : t("gtCompS")}</span></div>`}
+  ${gtCard(c, sl)}
   <h2>${t("how")}</h2>
   <div style="display:flex;flex-direction:column;gap:8px">${walletOpt(c, S.split && S.openSpots ? sl.price / 4 : sl.price + coachFee(), S.pay)}${opt("club","p1","p1s")}${opt("shamcash","p2","p2s")}${opt("syriatel","p3","p3s")}</div>
   ${S.pay !== "club" && S.pay !== "wallet" ? `<label class="fld"><span>${t("ref")}</span><input id="ref" inputmode="numeric" autocomplete="off" value="${esc(S.ref)}"></label>` : ""}
   <div class="card lines"><div><span>${t("court")} · ${S.dur} ${t("min")}${discFor(c, sl.d) ? ` · ${t("discount")} ${discFor(c, sl.d)}%` : ""}</span><span>${money(sl.price)}</span></div>${coachSel() ? `<div><span>${t("coachFee")} · ${esc(coachSel().name)}</span><span>${money(coachFee())}</span></div>` : `<div><span>${t("each")} (÷4)</span><span>${money(sl.price / 4)}</span></div>`}<div class="tot"><span>${S.split && S.openSpots ? t("yourShare") : t("total")}</span><span>${money(S.split && S.openSpots ? sl.price / 4 : sl.price + coachFee())}</span></div></div>
   <p class="note" style="margin:0">${esc(cxText(c, sl.d))}</p>
- </main><div class="bar"><div class="sum"><small>${S.split && S.openSpots ? t("payNow") : t("total")}</small><b>${money(S.split && S.openSpots ? sl.price / 4 : sl.price + coachFee())}</b></div><button class="cta blue" data-confirm${S.busyOp ? " disabled" : ""}>${S.busyOp ? "…" : t("confirm")}</button></div>`; };
+ </main><div class="bar"><div class="sum"><small>${S.split && S.openSpots ? t("payNow") : t("total")}</small><b>${money(S.split && S.openSpots ? sl.price / 4 : sl.price + coachFee())}</b></div><button class="cta blue${coachSel() ? " lsn-go" : ""}" data-confirm${S.busyOp ? " disabled" : ""}>${S.busyOp ? "…" : coachSel() ? (lang === "ar" ? "احجز الدرس" : "Book lesson") : t("confirm")}</button></div>`; };
 
 V.done = () => { const b = S.last; if (!b) return V.home();
  const ct = S.courts.find(x => x.id === b.court_id) || {}, d = new Date(b.starts_at);
@@ -6182,7 +6263,7 @@ async function goLoad(v){
   if (v === "inbox" && S.user){ await loadInbox(); }
   if (v === "match"){ if (S.matchId) await loadMatch(S.matchId); }
   if (v === "level"){ S.quiz = S.quiz || {}; if (S.user && S.profile && S.profile.level_set && !S.lvInfo){ try { const r = await sb.rpc("level_info"); if (!r.error) S.lvInfo = r.data; } catch (e) {} } }
-  if (v === "manager"){ if (!S.mClub && S.staff[0]) S.mClub = S.staff[0].id; if (!S.mDay) S.mDay = nextDays(1)[0]; await Promise.all([loadManager(), loadMgrTab(), loadToday(), loadWPend()]); }
+  if (v === "manager"){ if (!S.mClub && S.staff[0]) S.mClub = S.staff[0].id; if (!S.mDay) S.mDay = opToday(); await Promise.all([loadManager(), loadMgrTab(), loadToday(), loadWPend()]); }
   await side;
   snapSave();
 }
@@ -6381,7 +6462,7 @@ app.addEventListener("click", async e => {
   if (d.wk !== undefined && "wk" in d){ const club = S.clubs.find(c => c.id === S.mClub) || {}; const bd = document.getElementById("bk-days"); if (bd) S.bkDraft = bd.value; const a = S.wkDraft || (club.weekend_days || []).slice(), v = +d.wk; S.wkDraft = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); render(); const b2 = document.getElementById("bk-days"); if (b2 && S.bkDraft) b2.value = S.bkDraft; return; }
   if ("saverules" in d){ const club = S.clubs.find(c => c.id === S.mClub) || {}; const r = await sb.rpc("staff_set_rules", {p_club: S.mClub, p_weekend: S.wkDraft || club.weekend_days || [], p_book_days: +document.getElementById("bk-days").value || 7});
     if (r.error){ toast(errMsg(r.error)); return; } toast(t("saved")); S.wkDraft = null; S.bkDraft = null; await loadClubs(); render(); return; }
-  if (d.day){ setDay(d.day); await loadBusy(); render(); return; }
+  if (d.day){ setDay(d.day); render(); await loadBusy(); render(); return; }
   if (d.court){ S.court = d.court; render(); return; }
   if (d.dur){ S.dur = +d.dur; render(); return; }
   if (d.slot){ S.slot = d.slot; render(); return; }
@@ -10922,7 +11003,7 @@ function dsSpecialOf(clubId, day){ const L = (S.dsSpec && S.dsSpec[clubId]) || [
 function dsDayChips(days){ const today = opToday(), y = localDate(addMin(at(today, "12:00"), -1440));
   const show = days.filter(d => S.dsPast || d >= y || d === S.mDay);
   return `<div class="chips ds-days">${S.dsPast ? "" : `<button class="chip past" data-dspast>◀ ${kL("Earlier","قبل")}</button>`}${show.map(d => { const sp = dsSpecialOf(S.mClub, d);
-    return `<button class="chip${d < today ? " past" : ""}" data-mday="${d}" aria-pressed="${S.mDay === d}">${d === today ? (localDate(new Date()) !== today ? kL("Tonight","الليلة") : kL("Today","اليوم")) : d === y ? kL("Yesterday","مبارح") : esc(fmtDay(at(d, "12:00")))}${sp ? `<i class="ds-spd ${sp.closed ? "x" : sp.pct > 0 ? "up" : "dn"}">${sp.closed ? "✕" : (sp.pct > 0 ? "+" : "") + sp.pct + "%"}</i>` : ""}</button>`; }).join("")}</div>`; }
+    return `<button class="chip${d < today ? " past" : ""}" data-mday="${d}" aria-pressed="${S.mDay === d}">${d === today ? kL("Today","اليوم") : d === y ? kL("Yesterday","مبارح") : esc(fmtDay(at(d, "12:00")))}${sp ? `<i class="ds-spd ${sp.closed ? "x" : sp.pct > 0 ? "up" : "dn"}">${sp.closed ? "✕" : (sp.pct > 0 ? "+" : "") + sp.pct + "%"}</i>` : ""}</button>`; }).join("")}</div>`; }
 function dsTop(club){ const sp = dsSpecialOf(club.id, S.mDay);
   return `<div class="ds-view"><div class="ds-seg"><button class="${S.dsWeekOn ? "" : "on"}" data-dsview="day">${kL("Day","يوم")}</button><button class="${S.dsWeekOn ? "on" : ""}" data-dsview="week">${kL("Week","أسبوع")}</button></div>
     ${S.mDay !== opToday() ? `<button class="ds-today" data-mday="${opToday()}">${kL("Back to today","رجوع لليوم")}</button>` : ""}</div>
@@ -10931,7 +11012,7 @@ async function dsWkLoad(){ const r = await sb.rpc("desk_week", {p_club: S.mClub,
 function dsWeekGrid(club, courts){ const W2 = S.dsWk;
   if (!W2 || W2.from !== S.mDay || W2.club !== club.id){ if (!S.dsWkBusy){ S.dsWkBusy = true; dsWkLoad().then(() => { S.dsWkBusy = false; render(); }); } return `<div class="ds"><div class="ds-hint">…</div></div>`; }
   if (W2.err) return `<div class="card note">${esc(W2.err)} · Run Step 139 on the SQL page.</div>`;
-  const len = openLen(club), rows = Math.ceil(len / 30), H = rows * DSW_ROW, days = []; for (let i = 0; i < 7; i++) days.push(localDate(addMin(at(S.mDay, "12:00"), i * 1440)));
+  const len = typeof dsLen === "function" ? dsLen(club, (W2.items || []).filter(b => b.day), null) : openLen(club), rows = Math.ceil(len / 30), H = rows * DSW_ROW, days = []; for (let i = 0; i < 7; i++) days.push(localDate(addMin(at(S.mDay, "12:00"), i * 1440)));
   const today = opToday(), labels = []; for (let i = 0; i <= rows; i += 4) labels.push(`<span style="top:${i * DSW_ROW}px">${esc(fmtTime(addMin(at(S.mDay, club.opens), i * 30)))}</span>`);
   const lane = (d, ct) => { const st = at(d, club.opens), sp = dsSpecialOf(club.id, d);
     return `<div class="ds-col ds-wl${sp && sp.closed ? " shut" : ""}" data-dscol="${ct.id}" data-dsday="${d}" style="height:${H}px;--row:${DSW_ROW}px">${W2.items.filter(b => b.day === d && b.court_id === ct.id).map(b => {
@@ -11173,7 +11254,7 @@ app.addEventListener("click", async e => { const el = e.target.closest("[data-ch
 
 /* players: private lessons on the club page */
 { const _ce = clubExtras; clubExtras = function(c){ const o = _ce(c); if (S.coachHours === undefined){ S.coachHours = null; chLoad().then(render); }
-  const co = (S.coaches || []).filter(x => (x.club_id == null || x.club_id === c.id) && x.active && (S.coachHours || []).some(h => h.coach_id === x.id)); if (!co.length) return o;
+  const co = (S.coaches || []).filter(x => (x.club_id == null || x.club_id === c.id) && x.active && (S.coachHours || []).some(h => h.coach_id === x.id)); if (!co.length || typeof gtCard === "function") return o;
   return `<h2>🎓 ${amL("Private lessons","دروس خاصة")}</h2>${co.map(x => `<div class="card coach"><span class="av">${esc(initials(x.name))}</span><div class="mid"><b>${esc(x.name)}</b>${x.bio ? `<span class="note">${esc(x.bio)}</span>` : ""}<span class="note"><b>$${+x.price_hour}</b>${t("perHr")}</span></div>
     <div class="act"><button class="cta blue sm" data-lsn="${x.id}">${amL("Pick a time","اختار وقت")}</button></div></div>`).join("")}` + o; }; }
 async function lsnOpen(id, day){ const co = S.coaches.find(x => x.id === id); if (!co) return; S.lsn = {id, day: day || opToday(), list: null};
@@ -11532,7 +11613,9 @@ app.addEventListener("click", e => { const b = e.target.closest('[data-fabgo="bo
 const nL = (en, ar) => lang === "ar" ? ar : en;
 function opCut(){ let m = 0; (S.clubs || []).forEach(c => { if (c && c.opens && c.closes && tmin(c.closes) < tmin(c.opens)) m = Math.max(m, tmin(c.closes)); }); return Math.min(m, 360); }
 function opToday(){ return localDate(addMin(new Date(), -opCut())); }
-nextDays = function(n){ const out = [], today = opToday(); for (let i = 0; i < n; i++) out.push(localDate(addMin(at(today, "12:00"), i * 1440))); return out; };
+/* players: "today" for booking moves on once the last start of the night has passed (v275 sets it per club) */
+function bkToday(){ return opToday(); }
+nextDays = function(n){ const out = [], today = bkToday(); for (let i = 0; i < n; i++) out.push(localDate(addMin(at(today, "12:00"), i * 1440))); return out; };
 /* label a time by its club night: 1:00 AM Saturday shows as "Fri 4 Dec (night)" */
 function opDayLbl(d){ const k = localDate(addMin(d, -opCut())); return k === localDate(d) ? fmtDay(d) : fmtDay(at(k, "12:00")) + " " + nL("(night)", "(بالليل)"); }
 const afterMid = d => localDate(d) !== S.day;
@@ -11543,8 +11626,8 @@ function clubDays(c){ const n = bookDays(c); let d = nextDays(n + 1);
   if (S.day && !d.includes(S.day) && !S.dayFix){ S.dayFix = 1; setDay(d[0]);
     setTimeout(() => loadBusy().then(() => { S.dayFix = 0; render(); }).catch(() => { S.dayFix = 0; }), 0); }
   return d; }
-function bkDayLbl(){ const lbl = fmtDay(at(S.day, "12:00")); return S.day === opToday() ? (localDate(new Date()) !== S.day ? nL("Tonight", "الليلة") : nL("Today", "اليوم")) + " · " + lbl : lbl; }
-function dChipLbl(d, dd){ if (d === opToday()) return localDate(new Date()) !== d ? nL("Tonight", "الليلة") : nL("Today", "اليوم");
+function bkDayLbl(){ const lbl = fmtDay(at(S.day, "12:00")); return S.day === bkToday() ? nL("Today", "اليوم") + " · " + lbl : lbl; }
+function dChipLbl(d, dd){ if (d === bkToday()) return nL("Today", "اليوم");
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", {timeZone: TZ, weekday: "short"}).format(dd); }
 
 /* ---------- court slots: Available / Selected / Booked (red X), and the length always fits ---------- */
@@ -11615,7 +11698,7 @@ function shCard(club, live){ if (DP.off) return ""; dpLoad();
   let exp = 0, got = 0, cash = 0, wal = 0, app = 0, un = 0;
   rows.forEach(([b, s]) => { exp += +b.price; const g = dpGot(b, s); got += g; if (s.h === "cash" || s.h === "deposit") cash += g; if (s.h === "wallet") wal += g; if (s.h === "app" || s.h === "pack") app += g; if (g < +b.price) un++; });
   const left = Math.max(0, exp - got), pc = v => exp ? Math.round(v / exp * 100) : 0, tn = S.mDay === opToday();
-  const ttl = tn ? (localDate(new Date()) !== S.mDay ? kL("Tonight's money", "مصاري الليلة") : kL("Today's money", "مصاري اليوم")) : `${kL("Money", "المصاري")} · ${fmtDay(at(S.mDay, "12:00"))}`;
+  const ttl = tn ? kL("Today's money", "مصاري اليوم") : `${kL("Money", "المصاري")} · ${fmtDay(at(S.mDay, "12:00"))}`;
   const me = DP.sh; const meTxt = me ? `${kL("My shift since", "شفتي من")} ${esc(fmtTime(new Date(me.from)))}: 💵 ${money(me.cash)} ${kL("cash", "كاش")}${+me.wallet ? ` · 👛 ${money(me.wallet)}` : ""}` : "";
   return `<div class="card shc"><div class="shc-h"><b>💰 ${esc(ttl)}</b><button class="shc-end" data-dpend>🧾 ${kL("End my shift", "سكّر الشفت")}</button></div>
    <div class="shc-k"><div><small>${kL("Expected", "المتوقع")}</small><b>${money(exp)}</b></div><div class="g"><small>${kL("Collected", "انقبض")}</small><b>${money(got)}</b></div><div class="o"><small>${kL("To collect", "للتحصيل")}</small><b>${money(left)}</b></div></div>
@@ -11688,7 +11771,7 @@ document.addEventListener("click", async e => {
 /* ---------- v272: one date for the booking screen ----------
    S.day is the only date. Pills and the footer both read it, and every change goes through setDay():
    set the day, clear the picked time, forget the old busy courts (reload them). */
-function setDay(d){ const t0 = opToday(); if (!d || d < t0) d = t0;
+function setDay(d){ const t0 = bkToday(); if (!d || d < t0) d = t0;
   const ch = d !== S.day; if (ch){ S.busy = []; S.busyDay = null; } S.day = d; S.slot = null;
   if (ch && S.club && sb) setTimeout(() => { if (S.busyDay !== S.day) loadBusy().then(() => render()).catch(() => {}); }, 0); return d; }
 /* busy courts belong to one day: an older answer can't land on a newer day */
@@ -11696,18 +11779,113 @@ loadBusy = async function(){ if (!S.club) return; const day = S.day, club = S.cl
   const r = await sb.rpc("busy_slots", {p_club: club, p_day: day});
   if (S.day === day && S.club && S.club.id === club){ S.busy = r.data || []; S.busyDay = day; } };
 /* footer chip = a copy of the selected pill */
-function dayChip(){ const tn = S.day === opToday(); return `<span class="dchip${tn ? " tn" : ""}" data-dchip role="button"><i></i>${esc(bkDayLbl())}</span>`; }
+function dayChip(){ const tn = S.day === bkToday(); return `<span class="dchip${tn ? " tn" : ""}" data-dchip role="button"><i></i>${esc(bkDayLbl())}</span>`; }
 document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-dchip]"); if (!c) return; e.preventDefault(); e.stopPropagation();
   const p = document.querySelector('.days .day[aria-pressed="true"]') || document.querySelector(".days"); if (p){ p.scrollIntoView({behavior: "smooth", block: "center", inline: "center"}); p.classList.remove("dflash"); void p.offsetWidth; p.classList.add("dflash"); } }, true);
 /* app reopened, or the clock passed midnight / closing time: move the day forward everywhere at once */
-let dayLast = opToday() + "|" + localDate(new Date());
-async function dayRoll(){ const now = opToday() + "|" + localDate(new Date()); if (now === dayLast) return; dayLast = now; const t0 = opToday();
+let dayLast = opToday() + "|" + bkToday() + "|" + localDate(new Date());
+async function dayRoll(){ const now = opToday() + "|" + bkToday() + "|" + localDate(new Date()); if (now === dayLast) return; dayLast = now; const t0 = bkToday();
   if (S.fDay && S.fDay < t0){ S.fDay = t0; S.fBusy = {}; try { if (S.view === "clubs") await loadFindBusy(); } catch (e) {} }
   if (S.day && S.day < t0){ setDay(t0); if (S.view === "club" || S.view === "checkout"){ if (S.view === "checkout") go("club"); try { await loadBusy(); } catch (e) {} } }
-  if (S.mDay && S.mDay < t0 && S.view === "manager"){ S.mDay = t0; try { await loadManager(); } catch (e) {} }
+  if (S.mDay && S.mDay < opToday() && S.view === "manager"){ S.mDay = opToday(); try { await loadManager(); } catch (e) {} }
   render(); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") dayRoll(); });
 setInterval(dayRoll, 60000);
+/* ---------- v273: opening hours always in Club → Settings (not only in the first setup list) ---------- */
+function hrsCard(club){ const c = (S.clubs || []).find(x => x.id === (club && club.id || S.mClub)) || club || {}; const h = s => String(s || "").slice(0, 5);
+  const ov = c.opens && c.closes && tmin(c.closes) <= tmin(c.opens);
+  return `<div class="card hrs-c"><h2 style="font-size:17px">🕙 ${kL("Opening hours","أوقات الدوام")}</h2>
+   <p class="note" style="margin:0">${kL("The calendar and the booking times follow these hours. Closing after midnight (e.g. 04:00) counts as the same night.","التقويم وأوقات الحجز بيمشوا على هالأوقات. السكّرة بعد نص الليل (مثلاً ٤:٠٠) بتنحسب من نفس الليلة.")}</p>
+   <div class="kp-hr"><label>${kL("Opens","بيفتح")}<input type="time" id="hr-o" value="${esc(h(c.opens) || "10:00")}"></label><label>${kL("Closes","بيسكر")}<input type="time" id="hr-c" value="${esc(h(c.closes) || "04:00")}"></label><label>${kL("Evening price from","سعر المسا من")}<input type="time" id="hr-p" value="${esc(h(c.peak_from) || "19:00")}"></label></div>
+   <p class="note" style="margin:0">${kL("Now","هلأ")}: ${esc(h(c.opens))} → ${esc(h(c.closes))}${ov ? " 🌙" : ""}</p>
+   <button class="cta blue wide" data-hrsave>${kL("Save hours","احفظ الأوقات")}</button></div>`; }
+{ const _kb2 = kpBody; kpBody = function(club){ const o = _kb2(club); if (S.mTab === "set" && kpOwner() && o) return hrsCard(club) + o; return o; }; }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-hrsave]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const v = id => (document.getElementById(id) || {}).value || null, o = v("hr-o"), c = v("hr-c"), pk = v("hr-p"), id = S.mClub;
+  if (!o || !c){ toast(kL("Choose opening and closing times.","اختار وقت الفتح والسكّرة.")); return; }
+  b.disabled = true; const r = await sb.rpc("staff_set_hours", {p_club: id, p_opens: o, p_closes: c, p_peak: pk}); b.disabled = false;
+  if (r.error){ toast(errMsg(r.error)); return; }
+  const k = (S.clubs || []).find(x => x.id === id); if (k){ k.opens = o + ":00"; k.closes = c + ":00"; if (pk) k.peak_from = pk + ":00"; }
+  try { if (typeof DB !== "undefined" && DB.cache) DB.cache = {}; } catch (x) {}
+  toast(kL("Hours saved ✓ The calendar now runs ","انحفظت الأوقات ✓ التقويم صار من ") + o + " → " + c); try { await loadManager(); } catch (x) {} render(); }, true);
+/* ---------- v274: "last booking starts at" per club (Step 147). Core: last match 2:00 AM, closes 4:00 AM ---------- */
+const LS = {m: {}, done: false};
+function lsLoad(){ if (LS.done || !sb) return; LS.done = true; sb.rpc("club_last_starts").then(r => { if (!r.error && r.data){ LS.m = r.data; try { dayRoll(); } catch (e) {} render(); } }).catch(() => { LS.done = false; }); }
+/* minutes after opening of the last start, or null = until closing */
+function lastAfter(c){ lsLoad(); const v = c && LS.m[c.id]; if (!v) return null; const a = after(c, v); return a < openLen(c) ? a : null; }
+/* players: no start after the last booking time */
+{ const _sf = slotsFor; slotsFor = function(c){ const r = _sf(c), L = lastAfter(c); if (L == null || !r || r.closed) return r; const st = at(S.day, c.opens);
+    return Object.assign({}, r, {list: r.list.filter(x => (x.d - st) / 60000 <= L)}); }; }
+{ const _cf = clubFree; clubFree = function(c, day, dur){ const r = _cf(c, day, dur), L = lastAfter(c); if (L == null || !r || !r.list) return r; return Object.assign({}, r, {list: r.list.filter(x => x.m <= L)}); }; }
+/* desk calendar: rows end half an hour after the last start, longer only when a booking runs later */
+function dsLen(club, items, start){ const len = openLen(club), L = lastAfter(club); if (L == null) return len;
+  let end = L + 30; (items || []).forEach(b => { if (b.status === "cancelled") return; const st = start || at(b.day || S.mDay, club.opens); const e = (new Date(b.starts_at) - st) / 60000 + (+b.minutes || 0); if (e > end) end = e; });
+  return Math.min(len, Math.ceil(end / 30) * 30); }
+{ const _dg = deskGrid; deskGrid = function(club, courts, live, start, len){ return _dg(club, courts, live, start, Math.min(len, dsLen(club, live, start))); }; }
+/* Settings: last booking time next to the opening hours */
+{ const _hc = hrsCard; hrsCard = function(club){ const h = _hc(club), id = (club && club.id) || S.mClub, v = LS.m[id] || "";
+  return h.replace('<p class="note" style="margin:0">' + kL("Now","هلأ"), `<label class="hrs-ls">${kL("Last booking starts at","آخر حجز بيبلش الساعة")}<input type="time" id="hr-l" value="${esc(v)}"><small>${kL("Empty = bookings until closing","فاضي = حجوزات لوقت السكّرة")}</small></label><p class="note" style="margin:0">${kL("Now","هلأ")}`).replace(/(→ [0-9:]+)( 🌙)?<\/p>/, `$1$2${v ? ` · ${kL("last start","آخر حجز")} ${esc(v)}` : ""}</p>`); }; }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-hrsave]"); if (!b) return; const id = S.mClub, el = document.getElementById("hr-l"); if (!el) return;
+  const v = el.value || null; if ((LS.m[id] || null) === v) return;
+  const r = await sb.rpc("club_last_start_set", {p_club: id, p_time: v}); if (r.error){ toast(errMsg(r.error)); return; }
+  if (v) LS.m[id] = v; else delete LS.m[id]; render(); }, true);
+/* v275: for players the night ends at the last start (Core 2:00 AM), not at closing: after it, booking shows the next day */
+function bkCut(){ let m = 0; (S.clubs || []).forEach(c => { if (!c || !c.opens || !c.closes || tmin(c.closes) >= tmin(c.opens)) return; const v = LS.m[c.id];
+    const e = v ? (tmin(v) < tmin(c.opens) ? tmin(v) + 1 : 0) : tmin(c.closes) - 59; if (e > m) m = e; }); return Math.min(Math.max(m, 0), 360); }
+bkToday = function(){ return localDate(addMin(new Date(), -bkCut())); };
+/* ---------- v277: coach lesson inside checkout · Game type = 3D game buttons: red Competitive, grey Friendly, purple Lesson ---------- */
+const CG = {free: {}};
+const cgL = (en, ar) => lang === "ar" ? ar : en;
+function cgCoaches(c){ return (S.coaches || []).filter(x => (x.club_id == null || x.club_id === c.id) && x.active && (S.coachHours || []).some(h => h.coach_id === x.id)); }
+/* is this coach free at the picked time on the picked court? (coach_slots, cached) */
+function cgFree(co, sl){ const k = co.id + "|" + S.day + "|" + S.dur, L = CG.free[k];
+  if (L === undefined){ CG.free[k] = null; sb.rpc("coach_slots", {p_coach: co.id, p_day: S.day, p_minutes: S.dur}).then(r => { CG.free[k] = r.error ? [] : (r.data || []); render(); }).catch(() => { CG.free[k] = []; render(); }); return null; }
+  if (L === null) return null;
+  return L.some(x => Math.abs(new Date(x.at) - sl.d) < 60000 && (x.courts || []).includes(S.court)); }
+function cgHours(co){ const dow = new Date(at(S.day, "12:00")).getUTCDay(), h = (S.coachHours || []).find(x => x.coach_id === co.id && +x.dow === dow); if (!h) return "";
+  const f = s => fmtTime(at(S.day, String(s).slice(0, 5))).replace(/:00/, ""); return `${f(h.t_from)}–${f(h.t_to)}`; }
+const cgFee = co => Math.round(+co.price_hour * S.dur / 60 * 100) / 100;
+function gtCard(c, sl){ if (S.coachHours === undefined){ S.coachHours = null; chLoad().then(render); }
+  const cos = cgCoaches(c), free = cos.map(co => [co, cgFree(co, sl)]), sel = coachSel();
+  if (sel && !free.some(([co, f]) => co.id === sel.id && f !== false)) { S.coach = null; }
+  const cur = coachSel();
+  const btn = (k, cls, ic, txt, sub, on) => `<button type="button" class="gt3 ${cls}${on ? " on" : ""}" data-gt3="${k}"><i>${ic}</i><b>${txt}</b>${sub ? `<small>${sub}</small>` : ""}</button>`;
+  const lessons = free.filter(([, f]) => f === true).map(([co]) => btn(co.id, "lsn", `<span class="gt3-av">${esc(initials(co.name))}</span>`, `${cgL("Lesson", "درس")} · ${esc(co.name.replace(/^coach\s+/i, ""))}`, `<bdi dir="ltr">+${money(cgFee(co))}</bdi>`, cur && cur.id === co.id)).join("");
+  const off = free.filter(([, f]) => f === false).map(([co]) => { const h = cgHours(co); return `<p class="gt3-n">🎓 ${esc(co.name)} ${h ? cgL(`is free ${h}. Pick a time then to add a lesson.`, `فاضي ${h}. اختار وقت وقتها لتضيف درس.`) : cgL("isn't free at this time.", "مش فاضي بهالوقت.")}</p>`; }).join("");
+  const desc = cur ? `<div class="gt3-co"><span class="gt3-av big">${esc(initials(cur.name))}</span><div><b>${esc(cur.name)}${cur.bio ? ` · ${esc(cur.bio)}` : ""}</b><span>$${+cur.price_hour}${t("perHr")}${cgHours(cur) ? ` · ${cgL("free", "فاضي")} ${cgHours(cur)}` : ""}</span></div></div><p class="gt3-n">${cgL("Lessons don't change your level. Bring up to 3 friends, same price.", "الدروس ما بتغيّر مستواك. فيك تجيب لـ٣ رفقات بنفس السعر.")}</p>`
+    : `<p class="gt3-n">${S.friendly ? t("gtFrS") : t("gtCompS")}</p>`;
+  return `<div class="card gtype gt3-c"><b>${t("gtT")}</b><div class="gt3-row">${btn("c", "comp", "🏆", t("gtComp").replace(/^\S+\s/, ""), "", !cur && !S.friendly)}${btn("f", "fr", "🤝", t("gtFr").replace(/^\S+\s/, ""), "", !cur && !!S.friendly)}${lessons}</div>${desc}${cur ? "" : off}</div>`; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-gt3]"); if (!b) return; e.preventDefault(); e.stopPropagation(); const k = b.dataset.gt3;
+  if (k === "c" || k === "f"){ S.coach = null; S.friendly = k === "f"; } else { S.coach = k; S.openSpots = 0; S.split = false; }
+  b.classList.add("pop"); render(); }, true);
+/* ---------- v281: every pill / chip answers the finger at once ----------
+   1) it presses in the moment the finger touches (not after the screen updates)
+   2) in a one-choice row the new pill lights up right away, even while data is still loading */
+(function(){
+  const SEL = ".fl-pad,.chip,.day,.seg button,.pill,.ch,.cp-t button,.ds-seg button,.slot,.gt3,.dpb-t,.dpb[data-dspay],button[aria-pressed],[data-mtab],[data-kpsub]";
+  try { document.addEventListener("touchstart", () => {}, {passive: true}); } catch (e) {}
+  let cur = null;
+  const off = () => { if (!cur) return; const b = cur; cur = null; setTimeout(() => b.classList.remove("prs"), 110); };
+  addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest(SEL); if (!b || b.disabled || b.getAttribute("aria-disabled") === "true" && !b.matches(".slot")) return; cur = b; b.classList.add("prs"); }, {passive: true, capture: true});
+  addEventListener("pointerup", off, true); addEventListener("pointercancel", off, true); addEventListener("scroll", off, {passive: true, capture: true});
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("button[aria-pressed]"); if (!b || b.disabled) return; const p = b.parentElement; if (!p) return;
+    const sib = [...p.children].filter(x => x.hasAttribute("aria-pressed")); if (sib.length < 2 || sib.filter(x => x.getAttribute("aria-pressed") === "true").length > 1) return;
+    sib.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); }, true);
+})();
+/* ---------- v282: Game type = floodlights over a night court (red Competitive, grey Friendly, purple Lesson) ---------- */
+{
+ const IC = {comp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>',
+  fr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><path d="M8 12v9M16 12v9"/></svg>'};
+ gtCard = function(c, sl){ if (S.coachHours === undefined){ S.coachHours = null; chLoad().then(render); }
+  const cos = cgCoaches(c), free = cos.map(co => [co, cgFree(co, sl)]), cur = coachSel();
+  const lam = '<div class="fl-lamp"><i></i><i></i><i></i><i></i></div><div class="fl-pole"></div><div class="fl-beam"></div>';
+  const col = (k, cls, ic, name, sub, on) => `<div class="fl-col ${cls}${on ? " on" : ""}">${lam}<button type="button" class="fl-pad" data-gt3="${k}">${ic}<span>${name}</span><small>${sub}</small></button></div>`;
+  const cols = [col("c","comp",IC.comp,(lang==="ar"?"تنافسية":"Competitive"),(lang==="ar"?"بتغيّر المستوى":"±Level"),!cur&&!S.friendly), col("f","fr",IC.fr,(lang==="ar"?"ودية":"Friendly"),(lang==="ar"?"للمتعة":"Just fun"),!cur&&!!S.friendly)];
+  free.filter(([,f])=>f===true).forEach(([co]) => cols.push(col(co.id,"lsn",`<span class="av">${esc(initials(co.name))}</span>`,(lang==="ar"?"درس":"Lesson"),esc(co.name.replace(/^coach\s+/i,""))+` · <bdi dir="ltr">+${money(cgFee(co))}</bdi>`,cur&&cur.id===co.id)));
+  const off = free.filter(([,f])=>f===false).map(([co]) => `<p class="fl-n">🎓 ${esc(co.name)} ${cgL(`is free ${cgHours(co)}. Pick a time then to add a lesson.`, `فاضي ${cgHours(co)}. اختار وقت وقتها لتضيف درس.`)}</p>`).join("");
+  const desc = cur ? `<div class="fl-co"><span class="av">${esc(initials(cur.name))}</span><div><b>${esc(cur.name)}${cur.bio?` · ${esc(cur.bio)}`:""}</b><span>$${+cur.price_hour}${cgL("/h + court · free ","/ساعة + الملعب · فاضي ")}${cgHours(cur)}</span></div></div><p class="fl-n">${cgL("Lessons don't change your level. Bring up to 3 friends, same price.","الدروس ما بتغيّر مستواك. فيك تجيب لـ٣ رفقات بنفس السعر.")}</p>` : `<p class="fl-n">${S.friendly ? t("gtFrS") : t("gtCompS")}</p>`;
+  return `<div class="card gtype fl-c"><b>${t("gtT")}</b><div class="fl-st"><div class="fl-row" style="--n:${cols.length}">${cols.join("")}</div></div>${desc}${cur ? "" : off}</div>`; };
+ }
 /* ---------- PlayPal Pass: XP straight from activity, 20-level road, looks, PlayPal Box ---------- */
 Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppNext:"Next: {r}", ppXp:"{a}/{b} XP", ppToGo:"{x} XP to go · about {n} matches", ppToGo1:"{x} XP to go · about 1 match",
   ppMax:"Road complete! You finished the season.", ppPend:"+{x} XP on the way · posted matches count 48h after the score is confirmed",
