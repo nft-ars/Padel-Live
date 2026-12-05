@@ -4456,6 +4456,7 @@ button.lq-e{cursor:pointer}button.lq-e .lq-plus{color:#3FD9F5}
 .lq-di.go:active{transform:translateY(3px);box-shadow:0 1px 0 #173F8F}
 .lq-row{position:relative}
 .lb-body{overflow:visible}
+.lb-sinfo{padding:10px 12px;border-radius:12px;background:#0A1E2A;border:1px solid #145266;color:#BFEFFA;font:600 12.5px var(--body);line-height:1.45}.lb-sinfo b{color:#3FD9F5}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4712,7 +4713,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v289-lobby7";
+const VERSION = "v289-lobby8";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -12980,7 +12981,13 @@ function lbSwapBtn(m){
   const mate = sl.find(x => !x.me && x.team === me.team);
   return `<button type="button" class="lb-swap" data-lb="swap|${m.id}">⇄ ${mate ? lbL(`Swap sides with ${mate.name}`, `بدّل الجهة مع ${mate.name}`) : (me.side === "L" ? lbL("Move to Right", "انتقل لليمين") : lbL("Move to Left", "انتقل لليسار"))}</button>`;
 }
-function lbSideClash(mem){ const ins = mem.filter(p => p.state === "in"), nl = ins.filter(p => p.side === "L").length, nr = ins.filter(p => p.side === "R").length; return (ins.length === 2 && (nl === 2 || nr === 2)) || nl > 2 || nr > 2 ? (nl >= nr ? "L" : "R") : ""; }
+function lbSideClash(mem){ const ins = mem.filter(p => p.state === "in"), nl = ins.filter(p => p.side === "L").length, nr = ins.filter(p => p.side === "R").length; return nl > 2 || nr > 2 ? (nl > 2 ? "L" : "R") : ""; }
+function lbSideInfo(mem){ const ins = mem.filter(p => p.state === "in"); if (ins.length < 2) return "";
+  const nl = ins.filter(p => p.side === "L").length, nr = ins.filter(p => p.side === "R").length, ne = ins.length - nl - nr, needL = Math.max(0, 2 - nl - ne), needR = Math.max(0, 2 - nr - ne);
+  if (nl > 2 || nr > 2) return "";
+  const team = ins.length === 2 && nl === 1 && nr === 1, opp = ins.length === 2 && (nl === 2 || nr === 2);
+  const want = [needL && (needL + " " + lbL(needL === 1 ? "Left player" : "Left players", "يسار")), needR && (needR + " " + lbL(needR === 1 ? "Right player" : "Right players", "يمين"))].filter(Boolean).join(lbL(" + ", " + "));
+  return `<div class="lb-sinfo">${team ? "🤝 " + lbL("Left + Right: you play as a team.", "يسار + يمين: انتو فريق واحد.") : opp ? "⚔️ " + lbL(`You're both ${nl === 2 ? "Left" : "Right"}: you'll play on opposite teams.`, `انتو التنين ${nl === 2 ? "يسار" : "يمين"}: رح تلعبوا ضد بعض.`) : ""} ${want ? lbL("We'll look for ", "رح ندوّر على ") + `<b>${want}</b>.` : ""}</div>`; }
 /* ---------- screens ---------- */
 function lbLobby(){
   const d = LB.d, lb = d.lobby, me = lbMe(), dr = lbDraft();
@@ -13008,7 +13015,7 @@ function lbLobby(){
    <div class="lq-row">${cards.join("")}</div>
    <div class="lb-avg"><span>${meM.state === "in" && !busy ? (lead ? lbL("Tap your card for your side · + to invite", "اضغط كرتك لتختار جهتك · + لتعزم") : lbL("Tap your card to pick your side", "اضغط كرتك لتختار جهتك")) : lead ? lbL("Tap + to invite friends", "اضغط + لتعزم رفقاتك") : lbL("You're in a friend's lobby", "إنت باللوبي تبع رفيقك")}${!lead || mem.length > 1 ? ` · <button class="lnk" data-lb="leavelobby">${lead ? "" : lbL("Leave", "اطلع")}</button>` : ""}</span><b>${lbL("AVG", "المعدل")} ${avg ? avg.toFixed(2) : "–"}</b></div>
    ${fr}
-   ${lbSideClash(mem) ? `<div class="lb-clash">⚠️ ${lbSideClash(mem) === "L" ? lbL("You both picked Left.", "انتو التنين اخترتوا يسار.") : lbL("You both picked Right.", "انتو التنين اخترتوا يمين.")} ${lbL("Friends play on the same team, so one of you must switch side (or pick Either).", "الرفقات بيلعبوا بنفس الفريق، لازم واحد منكن يغيّر جهته (أو يختار أي جهة).")}</div>` : ""}
+   ${lbSideClash(mem) ? `<div class="lb-clash">⚠️ ${lbSideClash(mem) === "L" ? lbL("Only 2 players can play Left.", "بس ٢ بيلعبوا يسار.") : lbL("Only 2 players can play Right.", "بس ٢ بيلعبوا يمين.")} ${lbL("One of you must switch side (or pick Either).", "لازم واحد منكن يغيّر جهته (أو يختار أي جهة).")}</div>` : lbSideInfo(mem)}
    ${lead ? lbFlood(dr.kind) : ""}
    ${lead ? `<button class="lb-cta" data-lb="step|prefs">${lbL("Next", "التالي")} →</button>` : `<p class="lb-note">${lbL("The lobby leader picks the game and starts the search.", "قائد اللوبي بيختار الماتش وبيبلّش البحث.")}</p>`}
    ${open ? `<div class="sec-h lb-sh">${lbL("Open matches · join in one tap", "ماتشات مفتوحة · انضم بضغطة")}</div>${open}` : ""}
@@ -13087,7 +13094,7 @@ function lbSearching(){
   const st = new Date(lb.search_from).getTime(), lv = d.live || {};
   return `<div class="lb-board"><div class="lb-bt"><span>${lbTypeTxt(lb.kind)} · ${lb.kind === "comp" ? "±" + (+lb.rng).toFixed(2) : (lb.fr_ok || []).includes("any") ? lbL("any level", "أي مستوى") : (lb.fr_ok || []).map(k => k === "lower" ? lbL("lower", "أقل") : k === "higher" ? lbL("higher", "أعلى") : lbL("same", "نفس")).join(" + ")}</span><span>${fmtTime(new Date(lb.w_from))}–${fmtTime(new Date(lb.w_to))}</span></div>
      <div class="lb-clock" data-lbup="${st}">${lbMMSS(lbNow() - st)}</div><div class="lb-bt"><span>${lbL("SEARCHING", "عم ندوّر")}</span><b><bdi dir="ltr">${mem.length} / 4</bdi></b></div></div>
-   <div class="lq-row lq-pulse">${cards.join("")}</div>
+   <div class="lq-row lq-pulse">${cards.join("")}</div>${lbSideInfo(mem)}
    <div class="lb-live"><i></i><span><b>${lv.searching || 0}</b> ${lbL("players searching now", "لاعبين عم يدوّروا هلق")} · <b>${lv.forming || 0}</b> ${lbL("forming", "عم تتشكّل")} · <b>${lv.open || 0}</b> ${lbL("open", "مفتوحة")}</span></div>
    <div class="card lb-ends"><div><span>${lbL("Search ends", "البحث بيخلص")}</span><b>${fmtTime(new Date(lb.ends_at))}</b></div><p class="lb-note">${lbL("Close the app if you like: we'll send a notification when we find your match. If we only find 2 or 3, you can open the match to everyone.", "فيك تسكّر التطبيق: منبعتلك إشعار لما نلاقي ماتش. إذا لقينا ٢ أو ٣ بس، فيك تفتح الماتش للكل.")}</p></div>
    <button class="lb-cta lb-ghost" data-lb="stop">${lb.leader === me ? lbL("Cancel search", "وقّف البحث") : lbL("Leave the search", "اطلع من البحث")}</button>`;
