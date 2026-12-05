@@ -4219,6 +4219,62 @@ html[dir=rtl] .gt3{font-family:var(--body);font-style:normal}
 .np-c{transition:max-height .32s cubic-bezier(.4,0,.2,1),opacity .22s ease,padding .32s,margin .32s,border-width .32s;max-height:1200px;overflow:hidden;overflow-anchor:none}
 .np-c.np-off{max-height:0;opacity:0;padding-top:0!important;padding-bottom:0!important;margin-top:-16px;border-width:0;pointer-events:none}
 .fl-c{overflow-anchor:auto}
+/* v285: switching days on Book a court = smooth and intentional */
+.slot.sl-wait{background:var(--chip);border:1.5px solid var(--line);color:var(--ink-3);box-shadow:none;animation:slWait .9s ease-in-out infinite alternate}
+.slot.sl-wait small{color:var(--ink-3);letter-spacing:.2em}
+@keyframes slWait{to{opacity:.55}}
+.sl-g .slot{transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,transform .1s}
+.sl-in-r{animation:slInR .32s cubic-bezier(.2,.8,.3,1) both}
+.sl-in-l{animation:slInL .32s cubic-bezier(.2,.8,.3,1) both}
+html[dir=rtl] .sl-in-r{animation-name:slInL}html[dir=rtl] .sl-in-l{animation-name:slInR}
+@keyframes slInR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes slInL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.dchip.dflip{animation:dFlip .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes dFlip{from{opacity:.25;transform:translateY(5px) scale(.96)}to{opacity:1;transform:none}}
+.days .day{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .12s cubic-bezier(.3,1.6,.5,1)}
+.days .day[aria-pressed="true"]{transform:translateY(-2px)}
+.days .day[aria-pressed="true"]::after{animation:dotIn .3s cubic-bezier(.3,1.8,.5,1)}
+@keyframes dotIn{from{transform:scale(0)}to{transform:scale(1)}}
+.days{scroll-behavior:smooth}
+.sl-x{animation-duration:.35s}
+@media (prefers-reduced-motion:reduce){.sl-in-r,.sl-in-l,.dchip.dflip{animation:none}}
+.slot.sl-wait,.slot.sl-wait *{pointer-events:none;text-decoration:none!important;opacity:1}
+/* ===== Court filler (Step 148) ===== */
+.cfl-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.cfl-card>b,.cfl-top b,.cfl-ttl{font-weight:700;font-size:16px;color:var(--ink)}
+.cfl-top{display:flex;gap:12px;align-items:flex-start}.cfl-top>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cfl-s{display:block;margin:0;font-size:13px;line-height:18px;color:var(--ink-2)}
+.cfl-lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+.cfl-pills{display:flex;gap:8px;flex-wrap:wrap}
+.cfl-pill{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:13.5px;cursor:pointer}
+.cfl-pill.on{background:#2B6EE8;border-color:#173F8F;color:#fff;box-shadow:0 3px 0 #173F8F}
+.cfl-r{display:flex;align-items:center;gap:12px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.cfl-r>span:first-child{flex:1;min-width:160px;display:flex;flex-direction:column}.cfl-r b{font-size:14.5px;color:var(--ink)}.cfl-r small{font-size:12.5px;color:var(--ink-3)}
+.cfl-sw{flex:none;width:48px;height:28px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer}
+.cfl-sw i{position:absolute;top:4px;inset-inline-start:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.cfl-sw.on{background:#2EDB72}.cfl-sw.on i{inset-inline-start:24px}
+.cfl-warn{margin:0;border:1px solid rgba(255,138,69,.5);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--ink)}
+.cfl-h{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.cfl-h>span:first-child{flex:1;min-width:180px;display:flex;flex-direction:column;gap:3px}.cfl-h b{font-size:14px;color:var(--ink)}.cfl-h small{font-size:12.5px;color:var(--ink-3)}
+.cfl-hb{display:flex;gap:6px}
+.cfl-cat{display:inline-block;color:#fff;background:#2C5FAE;font-weight:800;font-size:11.5px;padding:2px 8px;border-radius:99px}
+.cfl-cD{background:#3FA34D}.cfl-cB{background:#FFD23F;color:#3A2E00}.cfl-cE{background:#7C5CD6}.cfl-cA{background:#0A7389}
+.cfl-hd{display:flex}.cfl-dl{display:inline-flex;align-items:center;gap:6px;background:#D3363C;color:#fff;font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:99px}
+.cfl-dl i{width:6px;height:6px;border-radius:50%;background:#fff}
+.cfl-row{display:flex;align-items:center;gap:8px}.cfl-x2{margin-inline-start:auto;font-weight:700;font-size:12.5px;color:#0E7A38}
+:root[data-theme="dark"] .cfl-x2{color:#4BE38A}
+.cfl-big{font-size:22px;font-weight:800;color:var(--ink)}
+.cfl-pls{border-top:1px solid var(--line);padding-top:4px}
+.cfl-pl{display:flex;align-items:center;gap:10px;padding:7px 0}.cfl-pl b{display:block;font-size:14.5px;color:var(--ink)}.cfl-pl small{font-size:12.5px;color:var(--ink-3)}
+.cfl-av{width:36px;height:36px;flex:none;border-radius:99px;background:rgba(43,110,232,.12);color:#1F5BC9;font-weight:800;font-size:13px;display:grid;place-items:center}
+:root[data-theme="dark"] .cfl-av{color:#7AAEFF}
+.cfl-me .cfl-av{background:transparent;border:2px dashed #2B6EE8}.cfl-me b{color:#1F5BC9}
+.cfl-tip{margin:0;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:17px;color:var(--ink-2)}
+.cfl-strip{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:16px;border:2px dashed #2B6EE8;background:rgba(43,110,232,.08);color:var(--ink);text-align:start;cursor:pointer;flex-wrap:wrap}
+.cfl-strip b{font-size:14.5px}.cfl-strip small{font-size:12.5px;color:var(--ink-2)}.cfl-strip em{margin-inline-start:auto;font-style:normal;font-weight:700;color:#1F5BC9}
+.cfl-dot{width:8px;height:8px;border-radius:50%;background:#D3363C;flex:none}
+.cfl-ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cfl-k{border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.cfl-k b{display:block;font-size:24px;line-height:26px;font-weight:700;color:var(--ink)}.cfl-k small{font-size:12px;color:var(--ink-3)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4475,7 +4531,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v284";
+const VERSION = "v286";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -5789,7 +5845,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
     tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => n.kind === "admin_msg" && n.data && n.data.agent === "cmsg" ? `data-cmclub="${esc(n.data.club || "")}"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsgc" ? `data-cmstaff="${esc((n.data.club || "") + "|" + (n.data.user || ""))}"` : n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|matches|level|rewards|home|events|admin|manager|help|clubs|season|wallet|community)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|friend_ok|friend_req|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "admin_msg" && n.data && n.data.agent === "club" && !n.data.go ? `data-go="events"` : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) || n.kind === "pass_ban" ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+const nLink = n => n.kind === "admin_msg" && n.data && n.data.agent === "cmsg" ? `data-cmclub="${esc(n.data.club || "")}"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsgc" ? `data-cmstaff="${esc((n.data.club || "") + "|" + (n.data.user || ""))}"` : n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|cf|matches|level|rewards|home|events|admin|manager|help|clubs|season|wallet|community)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|friend_ok|friend_req|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "admin_msg" && n.data && n.data.agent === "club" && !n.data.go ? `data-go="events"` : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) || n.kind === "pass_ban" ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -6466,7 +6522,7 @@ app.addEventListener("click", async e => {
   if (d.wk !== undefined && "wk" in d){ const club = S.clubs.find(c => c.id === S.mClub) || {}; const bd = document.getElementById("bk-days"); if (bd) S.bkDraft = bd.value; const a = S.wkDraft || (club.weekend_days || []).slice(), v = +d.wk; S.wkDraft = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); render(); const b2 = document.getElementById("bk-days"); if (b2 && S.bkDraft) b2.value = S.bkDraft; return; }
   if ("saverules" in d){ const club = S.clubs.find(c => c.id === S.mClub) || {}; const r = await sb.rpc("staff_set_rules", {p_club: S.mClub, p_weekend: S.wkDraft || club.weekend_days || [], p_book_days: +document.getElementById("bk-days").value || 7});
     if (r.error){ toast(errMsg(r.error)); return; } toast(t("saved")); S.wkDraft = null; S.bkDraft = null; await loadClubs(); render(); return; }
-  if (d.day){ setDay(d.day); render(); await loadBusy(); render(); return; }
+  if (d.day){ S.dayAnim = {day: d.day, dir: d.day > S.day ? 1 : -1, t: Date.now()}; setDay(d.day); render(); try { const el = document.querySelector(`.days .day[data-day="${d.day}"]`); if (el && el.scrollIntoView) el.scrollIntoView({behavior: "smooth", block: "nearest", inline: "nearest"}); } catch (x) {} await loadBusy(); render(); return; }
   if (d.court){ S.court = d.court; render(); return; }
   if (d.dur){ S.dur = +d.dur; render(); return; }
   if (d.slot){ S.slot = d.slot; render(); return; }
@@ -11639,7 +11695,12 @@ function slFits(c, s, m){ const e = addMin(s, m), end = addMin(at(S.day, c.opens
   if (e > end) return false;
   if (!S.prices.some(p => p.club_id === c.id && p.minutes === m && p.price != null)) return false;
   return !(S.busy || []).some(b => b.court_id === S.court && new Date(b.starts_at) < e && new Date(b.ends_at) > s); }
-function slGrid(c, sl){ if (typeof setDay === "function" && S.busyDay !== S.day) return `<div class="sl-load">${"<i></i>".repeat(8)}</div>`; const now = new Date(), bz = (S.busy || []).filter(b => b.court_id === S.court).map(b => [new Date(b.starts_at), new Date(b.ends_at)]);
+function slAnim(){ const a = S.dayAnim; return a && a.day === S.day && Date.now() - a.t < 600 ? (a.dir > 0 ? " sl-in-r" : " sl-in-l") : ""; }
+function slGrid(c, sl){ if (typeof setDay === "function" && S.busyDay !== S.day){ const now0 = new Date(); let mid0 = false; const cells0 = [];
+    sl.list.forEach(x => { if (x.d < now0) return; if (!mid0 && afterMid(x.d)){ mid0 = true; cells0.push(`<div class="sl-mid"><span>🌙 ${nL("After midnight", "بعد نص الليل")}</span><small>&nbsp;</small></div>`); }
+      cells0.push(`<button class="slot sl-wait" aria-disabled="true" tabindex="-1"><b>${esc(fmtTime(x.d).replace(/\s?(am|pm)$/i, ""))}</b><small>···</small></button>`); });
+    return `<div class="sl-lg"><span><i class="ok"></i>${nL("Available", "متاح")}</span><span><i class="sel"></i>${nL("Selected", "مختار")}</span><span><i class="bk"></i>${nL("Booked", "محجوز")}</span></div><div class="slots sl-g${slAnim()}">${cells0.join("")}</div>`; }
+  const now = new Date(), bz = (S.busy || []).filter(b => b.court_id === S.court).map(b => [new Date(b.starts_at), new Date(b.ends_at)]);
   const pick = sl.list.find(x => x.iso === S.slot && !x.off), pe = pick ? addMin(pick.d, S.dur) : null;
   const want = S.slot && !pick ? sl.list.find(x => x.iso === S.slot) : null;
   const tm = d => esc(fmtTime(d).replace(/\s?(am|pm)$/i, ""));
@@ -11655,7 +11716,7 @@ function slGrid(c, sl){ if (typeof setDay === "function" && S.busyDay !== S.day)
   const legend = `<div class="sl-lg"><span><i class="ok"></i>${nL("Available", "متاح")}</span><span><i class="sel"></i>${nL("Selected", "مختار")}</span><span><i class="bk"></i>${nL("Booked", "محجوز")}</span></div>`;
   const warn = want ? `<div class="sl-warn">⚠️ ${esc(nL(`${S.dur} min doesn't fit at ${fmtTime(want.d)}. Pick another time or a shorter length.`, `${S.dur} دقيقة ما بتزبط الساعة ${fmtTime(want.d)}. اختار وقت تاني أو مدة أقصر.`))}</div>` : "";
   if (!shown) return `<div class="notice">${nL("No times left for this night. Pick another day.", "ما ضل أوقات لهالليلة. اختار يوم تاني.")}</div>`;
-  return legend + warn + `<div class="slots sl-g">${cells.join("")}</div>`; }
+  return legend + warn + `<div class="slots sl-g${slAnim()}">${cells.join("")}</div>`; }
 /* tap on a booked / too-short slot: shake + say why */
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-slotx]"); if (!b) return;
   e.preventDefault(); e.stopPropagation(); if (b.getAttribute("data-slotx") === "span") return; b.classList.remove("sl-shk"); void b.offsetWidth; b.classList.add("sl-shk");
@@ -11783,7 +11844,7 @@ loadBusy = async function(){ if (!S.club) return; const day = S.day, club = S.cl
   const r = await sb.rpc("busy_slots", {p_club: club, p_day: day});
   if (S.day === day && S.club && S.club.id === club){ S.busy = r.data || []; S.busyDay = day; } };
 /* footer chip = a copy of the selected pill */
-function dayChip(){ const tn = S.day === bkToday(); return `<span class="dchip${tn ? " tn" : ""}" data-dchip role="button"><i></i>${esc(bkDayLbl())}</span>`; }
+function dayChip(){ const tn = S.day === bkToday(); const fl = S.dayAnim && S.dayAnim.day === S.day && Date.now() - S.dayAnim.t < 600 ? " dflip" : ""; return `<span class="dchip${tn ? " tn" : ""}${fl}" data-dchip role="button"><i></i>${esc(bkDayLbl())}</span>`; }
 document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-dchip]"); if (!c) return; e.preventDefault(); e.stopPropagation();
   const p = document.querySelector('.days .day[aria-pressed="true"]') || document.querySelector(".days"); if (p){ p.scrollIntoView({behavior: "smooth", block: "center", inline: "center"}); p.classList.remove("dflash"); void p.offsetWidth; p.classList.add("dflash"); } }, true);
 /* app reopened, or the clock passed midnight / closing time: move the day forward everywhere at once */
@@ -12564,6 +12625,102 @@ V.home = () => { const name = S.profile && S.profile.full_name ? first(S.profile
   ${hNews()}
  </main>${nav("home")}`; };
 fvHook();
+/* ===== Court filler (Agent 13) · players: "Held for you" · club: Settings card + Analytics card · needs SQL Step 148 ===== */
+Object.assign(W.en, {cfT:"Held for you", cfK:"PlayPal · Find a game", cfStrip:"{n} court held for you", cfStripN:"{n} courts held for you", cfOpen:"See",
+  cfUntil:"Held until {t}", cfIn:"{n} of 4 in", cfJoin:"Join", cfJoinLast:"Join · last spot", cfNo:"Not for me", cfLeave:"Leave", cfYou:"You're in ✓ Waiting for {n} more.",
+  cfWait:"4 of 4 ✓ Waiting for the club's OK.", cfBooked:"Booked ✓ Pay at the desk.", cfOpenM:"Open the match", cfPay:"Court is held for you · pay at the desk",
+  cfWhy:"Picked for you: same level, and this time suits how you play.", cfNone:"Nothing held for you right now. We'll tell you when a court is free at your level.",
+  cfSpot:"Your spot", cfSet:"Court filler", cfSetS:"PlayPal holds a free slot, invites players at the same level, and books it for you when 4 are in.",
+  cfBkOff:"Turn on PlayPal booking for this club first.", cfCourts:"Courts", cfAllC:"All courts", cfWhen:"When", cfQuiet:"Quiet hours", cfAll:"Any free slot",
+  cfQuietS:"Sun–Thu 10:00–17:00 and after midnight.", cfAllS:"Any free slot in the next 48 hours.", cfHold:"Hold a court until", cfHoldS:"Not full by then? It goes back on sale.",
+  cfHb:"{n} h before", cfMax:"Most courts held at once", cfMaxS:"The rest stay open for your customers.", cfAsk:"Ask me before booking", cfAskS:"Off: full matches go straight into the calendar.",
+  cfPrice:"Price: your normal court price, paid at the desk.", cfHeld:"Held now", cfRel:"Release now", cfKeep:"Keep 1 h more", cfOk:"Approve", cfDecl:"No",
+  cfNeeds:"needs your OK", cfBack:"back on sale {t}", cfRep:"Filled by PlayPal", cfRepS:"Courts that would have stayed empty, booked through PlayPal and paid at your desk.",
+  cfRb:"courts booked", cfRh:"court time sold", cfRp:"players came", cfRf:"first time here", cfRm:"brought in", cfRr:"held, then released"});
+Object.assign(W.ar, {cfT:"محجوزلك", cfK:"PlayPal · لاقي ماتش", cfStrip:"في ملعب {n} محجوزلك", cfStripN:"في {n} ملاعب محجوزتلك", cfOpen:"شوف",
+  cfUntil:"محجوز لحد {t}", cfIn:"{n} من 4 جوّا", cfJoin:"انضم", cfJoinLast:"انضم · آخر مكان", cfNo:"مو إلي", cfLeave:"اطلع", cfYou:"إنت جوّا ✓ ناطرين {n} كمان.",
+  cfWait:"4 من 4 ✓ ناطرين موافقة النادي.", cfBooked:"انحجز ✓ الدفع عالمكتب.", cfOpenM:"افتح الماتش", cfPay:"الملعب محجوزلك · الدفع عالمكتب",
+  cfWhy:"اخترناك: نفس المستوى، وهالوقت بيناسب لعبك.", cfNone:"ما في شي محجوزلك هلق. منقلك لما يفضى ملعب على قد مستواك.",
+  cfSpot:"مكانك", cfSet:"مالي الملاعب", cfSetS:"PlayPal بيحجز وقت فاضي، بيعزم لاعبين بنفس المستوى، وبيثبّت الحجز لما يصيروا 4.",
+  cfBkOff:"شغّل حجز PlayPal لهالنادي أول.", cfCourts:"الملاعب", cfAllC:"كل الملاعب", cfWhen:"إيمتى", cfQuiet:"الساعات الهادية", cfAll:"أي وقت فاضي",
+  cfQuietS:"الأحد–الخميس 10:00–17:00 وبعد نص الليل.", cfAllS:"أي وقت فاضي بالـ48 ساعة الجاية.", cfHold:"احجز الملعب لحد", cfHoldS:"إذا ما اكتمل، بيرجع للبيع.",
+  cfHb:"قبل بـ{n} ساعات", cfMax:"أكتر عدد ملاعب محجوزة سوا", cfMaxS:"الباقي بيضل مفتوح لزبائنك.", cfAsk:"اسألني قبل الحجز", cfAskS:"مطفّى: الماتش المكتمل بيدخل عالتقويم مباشرة.",
+  cfPrice:"السعر: سعر ملعبك العادي، والدفع عالمكتب.", cfHeld:"محجوز هلق", cfRel:"فك الحجز", cfKeep:"خليه ساعة كمان", cfOk:"موافق", cfDecl:"لا",
+  cfNeeds:"بدها موافقتك", cfBack:"بيرجع للبيع {t}", cfRep:"عبّاه PlayPal", cfRepS:"ملاعب كانت رح تضل فاضية، انحجزت عن طريق PlayPal وندفعت عالمكتب.",
+  cfRb:"ملاعب انحجزت", cfRh:"ساعات انباعت", cfRp:"لاعب إجا", cfRf:"أول مرة عندك", cfRm:"دخل", cfRr:"انحجزت ورجعت"});
+KICKV.cf = "PLAYPAL";
+const cfWhen = iso => { try { const d = new Date(iso); return fmtDay(d) + " · " + fmtTime(d); } catch (e) { return ""; } };
+const cfCat = c => `<span class="cfl-cat cfl-c${esc(c || "")}">${esc(c || "")}</span>`;
+async function cfLoad(){ if (!S.user) return; try { const r = await sb.rpc("cf_state"); if (!r.error) S.cf = r.data || []; } catch (e) {} }
+const _goLoadCF = goLoad;
+goLoad = async function(v){ if (S.user && (v === "cf" || v === "matches")){ const p = cfLoad(); if (v === "cf") await p; else p.then(() => { if (S.view === "matches") softRender(); }); } return _goLoadCF(v); };
+function cfCard(h){ const ps = h.players || [], left = 4 - (+h.joined || 0);
+  const rows = ps.map(p => `<div class="cfl-pl"><span class="cfl-av">${esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${lvl2(p.level)}</small></span></div>`).join("")
+    + (h.in || h.status !== "held" ? "" : `<div class="cfl-pl cfl-me"><span class="cfl-av">+</span><span><b>${t("cfSpot")}</b><small>${esc(S.profile ? S.profile.full_name : "")}</small></span></div>`);
+  let act = "";
+  if (h.status === "booked") act = h.booking ? `<button class="cta blue" data-match="${esc(h.booking)}">${t("cfOpenM")}</button>` : "";
+  else if (h.in) act = `<p class="cfl-s">${esc(h.status === "waiting" ? t("cfWait") : tf("cfYou", {n: left}))}</p><button class="ghost" data-cfleave="${esc(h.id)}">${t("cfLeave")}</button>`;
+  else act = `<button class="cta blue" data-cfjoin="${esc(h.id)}">${left === 1 ? t("cfJoinLast") : t("cfJoin")}</button><button class="ghost" data-cfno="${esc(h.id)}">${t("cfNo")}</button>`;
+  return `<div class="cfl-card"><div class="cfl-hd"><span class="cfl-dl"><i></i>${h.status === "booked" ? t("cfBooked") : esc(tf("cfUntil", {t: fmtTime(new Date(h.release))}))}</span></div>
+    <div class="cfl-row">${cfCat(h.cat)}<span class="cfl-x2">${esc(tf("cfIn", {n: +h.joined || 0}))}</span></div>
+    <b class="cfl-big">${esc(cfWhen(h.starts))}</b><small class="cfl-s">${esc(h.club)} · ${esc(h.court)} · ${h.minutes} ${t("min")} · ${t("cfPay")}</small>
+    ${rows ? `<div class="cfl-pls">${rows}</div>` : ""}<p class="cfl-tip">${t("cfWhy")}</p>${act}</div>`; }
+V.cf = () => { if (!S.user) return V.auth(); const L = S.cf || [];
+  return `<main class="cfl-pg">${kHead(t("khPlay"), t("cfT"), "", "matches")}${L.length ? L.map(cfCard).join("") : `<div class="card note">${t("cfNone")}</div>`}</main>${nav("home")}`; };
+const _vmCF = V.matches;
+V.matches = () => { const h = _vmCF(), L = (S.cf || []).filter(x => x.status !== "booked" && !x.in); if (!L.length) return h;
+  const strip = `<button class="cfl-strip" data-go="cf"><span class="cfl-dot"></span><b>${esc(L.length === 1 ? tf("cfStrip", {n: 1}) : tf("cfStripN", {n: L.length}))}</b><small>${esc(cfWhen(L[0].starts))} · ${esc(L[0].club)}</small><em>${t("cfOpen")} ›</em></button>`;
+  const re = /(<div class="top kh">[\s\S]*?<div class="kh-t">[\s\S]*?<\/div>(?:<span class="kh-ctr"[\s\S]*?<\/span>)?<\/div>)/;
+  return re.test(h) ? h.replace(re, "$1" + strip) : h.replace(/(<main[^>]*>)/, "$1" + strip); };
+/* club: Settings card + Analytics card */
+function cfClubLoad(id, force){ S.cfClub = S.cfClub || {}; if (S.cfClub[id] !== undefined && !force) return; S.cfClub[id] = S.cfClub[id] || null;
+  sb.rpc("staff_cf_get", {p_club: id}).then(r => { S.cfClub[id] = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "manager") render(); }).catch(() => {}); }
+function cfRepLoad(id){ S.cfRep = S.cfRep || {}; if (S.cfRep[id] !== undefined) return; S.cfRep[id] = null;
+  sb.rpc("staff_cf_report", {p_club: id, p_days: S.statsDays || 30}).then(r => { S.cfRep[id] = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "manager") render(); }).catch(() => {}); }
+function cfSettings(club){ cfClubLoad(club.id); const d = S.cfClub && S.cfClub[club.id];
+  if (!d) return `<div class="cfl-card"><b>${t("cfSet")}</b><small class="cfl-s">…</small></div>`;
+  if (d.err) return /staff_cf_get|schema cache|does not exist/.test(d.err) ? "" : `<div class="card note">${esc(d.err)}</div>`;
+  const sw = (on, k) => `<button class="cfl-sw${on ? " on" : ""}" data-cfset="${k}" aria-pressed="${!!on}" aria-label="${k}"><i></i></button>`;
+  const courts = S.courts.filter(c => c.club_id === club.id), sel = d.courts || [];
+  const chip = (on, attr, l) => `<button class="cfl-pill${on ? " on" : ""}" ${attr} aria-pressed="${!!on}">${l}</button>`;
+  const holds = (d.holds || []).map(h => `<div class="cfl-h"><span><b>${esc(h.court)} · ${esc(cfWhen(h.starts))}</b><small>${cfCat(h.cat)} ${+h.joined}/4${(h.names || []).length ? " · " + esc(h.names.join(", ")) : ""} · ${h.status === "waiting" ? t("cfNeeds") : esc(tf("cfBack", {t: fmtTime(new Date(h.release))}))}</small></span>
+     <span class="cfl-hb">${h.status === "waiting" ? `<button class="cta blue sm" data-cfact="approve|${esc(h.id)}">${t("cfOk")}</button><button class="ghost sm" data-cfact="decline|${esc(h.id)}">${t("cfDecl")}</button>`
+       : `<button class="ghost sm" data-cfact="keep|${esc(h.id)}">${t("cfKeep")}</button><button class="ghost sm" data-cfact="release|${esc(h.id)}">${t("cfRel")}</button>`}</span></div>`).join("");
+  return `<div class="cfl-card"><div class="cfl-top"><span><b>${t("cfSet")}</b><small class="cfl-s">${t("cfSetS")}</small></span>${sw(d.on, "on")}</div>
+   ${!d.booking_on ? `<p class="cfl-warn">${t("cfBkOff")}</p>` : ""}
+   ${d.on ? `<span class="cfl-lab">${t("cfCourts")}</span><div class="cfl-pills">${chip(!sel.length, 'data-cfcourt=""', t("cfAllC"))}${courts.map(c => chip(sel.includes(c.id), `data-cfcourt="${esc(c.id)}"`, esc(c.name))).join("")}</div>
+   <span class="cfl-lab">${t("cfWhen")}</span><div class="cfl-pills">${chip(d.mode === "quiet", 'data-cfmode="quiet"', t("cfQuiet"))}${chip(d.mode === "all", 'data-cfmode="all"', t("cfAll"))}</div>
+   <small class="cfl-s">${d.mode === "all" ? t("cfAllS") : d.mode === "quiet" ? t("cfQuietS") : ""}</small>
+   <div class="cfl-r"><span><b>${t("cfHold")}</b><small>${t("cfHoldS")}</small></span><span class="cfl-pills">${[2, 3, 4, 6].map(n => chip(+d.hold_hours === n, `data-cfhold="${n}"`, esc(tf("cfHb", {n})))).join("")}</span></div>
+   <div class="cfl-r"><span><b>${t("cfMax")}</b><small>${t("cfMaxS")}</small></span><span class="cfl-pills">${[1, 2, 3].map(n => chip(+d.max_held === n, `data-cfmax="${n}"`, String(n))).join("")}</span></div>
+   <div class="cfl-r"><span><b>${t("cfAsk")}</b><small>${t("cfAskS")}</small></span>${sw(d.ask, "ask")}</div>
+   <small class="cfl-s">${t("cfPrice")}</small>
+   ${holds ? `<span class="cfl-lab">${t("cfHeld")}</span>${holds}` : ""}` : ""}</div>`; }
+function cfReport(club){ cfRepLoad(club.id); const r = S.cfRep && S.cfRep[club.id]; if (!r || r.err || !(+r.booked || +r.released)) return "";
+  const k = (v, l) => `<div class="cfl-k"><b>${v}</b><small>${l}</small></div>`;
+  return `<div class="cfl-card cfl-rep"><b class="cfl-ttl">${t("cfRep")}</b><small class="cfl-s">${t("cfRepS")}</small><div class="cfl-ks">${k(+r.booked, t("cfRb"))}${k((+r.hours || 0).toFixed(1).replace(/\.0$/, "") + " h", t("cfRh"))}${k(+r.players, t("cfRp"))}${k(+r.first_time, t("cfRf"))}</div>
+    <small class="cfl-s"><bdi>$${(+r.money || 0).toFixed(0)}</bdi> ${t("cfRm")} · ${+r.released} ${t("cfRr")}</small></div>`; }
+{ const _kb = kpBody; kpBody = function(club){ const o = _kb(club); if (o == null || !club) return o;
+  if (S.mTab === "set") return cfSettings(club) + o;
+  if (S.mTab === "stats" && !String(o).includes("cfl-rep")) return cfReport(club) + o;
+  return o; }; }
+{ const _msCF = mgrStats; mgrStats = function(club){ const o = _msCF(club); return String(o).includes("cfl-rep") ? o : cfReport(club) + o; }; }
+app.addEventListener("click", async e => { const b = e.target.closest("[data-cfjoin],[data-cfno],[data-cfleave],[data-cfset],[data-cfcourt],[data-cfmode],[data-cfhold],[data-cfmax],[data-cfact]"); if (!b) return;
+  const d = b.dataset; e.preventDefault(); e.stopPropagation(); if (S.cfBusy) return;
+  const run = async (fn, args) => { S.cfBusy = true; let r; try { r = await sb.rpc(fn, args); } catch (x) { r = {error: x}; } S.cfBusy = false; if (r.error){ toast(errMsg(r.error)); return null; } return r; };
+  if (d.cfjoin || d.cfno || d.cfleave){ const r = d.cfjoin ? await run("cf_join", {p_hold: d.cfjoin}) : await run("cf_leave", {p_hold: d.cfno || d.cfleave, p_no: !!d.cfno});
+    if (r){ S.cf = r.data || []; if (d.cfjoin) toast("✓"); render(); } return; }
+  const id = S.mClub, cur = S.cfClub && S.cfClub[id]; if (!id || !cur || cur.err) return;
+  if (d.cfact){ const [act, hid] = d.cfact.split("|"); const r = await run("staff_cf_act", {p_hold: hid, p_act: act}); if (r){ S.cfClub[id] = r.data; toast("✓"); render(); } return; }
+  const n = Object.assign({}, cur);
+  if (d.cfset === "on") n.on = !cur.on; else if (d.cfset === "ask") n.ask = !cur.ask;
+  else if ("cfcourt" in d){ const s = (cur.courts || []).slice(); if (!d.cfcourt) n.courts = []; else { const i = s.indexOf(d.cfcourt); if (i >= 0) s.splice(i, 1); else s.push(d.cfcourt); n.courts = s; } }
+  else if (d.cfmode) n.mode = d.cfmode; else if (d.cfhold) n.hold_hours = +d.cfhold; else if (d.cfmax) n.max_held = +d.cfmax;
+  S.cfClub[id] = Object.assign({}, cur, n); render();
+  const r = await run("staff_cf_set", {p_club: id, p_on: !!n.on, p_mode: n.mode || "quiet", p_courts: n.courts && n.courts.length ? n.courts : null, p_hold: +n.hold_hours || 3, p_max: +n.max_held || 2, p_ask: !!n.ask});
+  S.cfClub[id] = r ? r.data : cur; render();
+}, true);
+
 render();
 boot();
 
