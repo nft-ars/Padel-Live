@@ -4302,6 +4302,17 @@ html[dir=rtl] .sl-in-r{animation-name:slInL}html[dir=rtl] .sl-in-l{animation-nam
 .cfl-k b{display:block;font-size:24px;line-height:26px;font-weight:700;color:var(--ink)}.cfl-k small{font-size:12px;color:var(--ink-3)}
 /* v288: Post a match hidden */
 .fm-post,[data-pmpick]{display:none!important}
+
+/* ===== v292 · Home buttons glow (light + dark) · Collect text in light ===== */
+.hneon .hn:nth-child(1){--g:#3D86FF}.hneon .hn:nth-child(2){--g:#FFD23F}.hneon .hn:nth-child(3){--g:#2EDB72}
+.hneon{padding-top:14px;padding-bottom:14px}
+.hneon .hn:not(.off){box-shadow:0 6px 0 var(--he,#0B1220),0 0 0 2px color-mix(in srgb,var(--g) 45%,transparent),0 0 22px 3px color-mix(in srgb,var(--g) 60%,transparent),inset 0 0 18px color-mix(in srgb,var(--g) 30%,transparent)}
+:root[data-theme=dark] .hneon .hn:not(.off){border-color:var(--g);box-shadow:0 6px 0 #000,0 0 26px 4px color-mix(in srgb,var(--g) 65%,transparent),inset 0 0 22px color-mix(in srgb,var(--g) 35%,transparent)}
+.hneon .hn:not(.off) svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--g) 80%,transparent))}
+.hneon .hn:not(.off) span{text-shadow:0 0 10px color-mix(in srgb,var(--g) 90%,transparent),0 2px 0 rgba(0,0,0,.35)}
+.hneon .hn:not(.off):active{box-shadow:0 2px 0 var(--he,#0B1220),0 0 14px 2px color-mix(in srgb,var(--g) 55%,transparent)}
+:root[data-theme=dark] .hneon .hn:not(.off):active{box-shadow:0 2px 0 #000,0 0 16px 2px color-mix(in srgb,var(--g) 60%,transparent)}
+.ptbar .btn{color:#FFD23F}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -4558,7 +4569,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v291";
+const VERSION = "v292";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -12657,10 +12668,10 @@ V.home = () => { const name = S.profile && S.profile.full_name ? first(S.profile
  return `<main class="h3">
   ${hmBar()}
   ${homeInstall()}
-  ${(HOME_TOP.html = smartCard())}
+  ${(HM_RK = false, HOME_TOP.html = smartCard(), "")}${HM_RK ? hNeon() : HOME_TOP.html}
   ${hMM()}
   ${ptClaimBar()}
-  ${hNeon()}
+  ${HM_RK ? HOME_TOP.html : hNeon()}
   ${hPass()}
   ${hSug()}
   ${hNews()}
@@ -12904,6 +12915,11 @@ AF_SRC.push(["bk", "Court bookings"]);
   AF_AG.splice(at("cl"), 0, {id:"bl", c:"BL", n:"Club billing", col:"#94A3B8", in:["club","pay"], out:["staff","you"], does:"Club bills → reminders → you confirm", tab:"ops", at:[620]}); }
 { const _afSubN = afSub, W8 = {cf: "Checks every 10 min", ns: "Checks every 10 min", lb: "Checks every minute", mc: "Checks every nudge"};
   afSub = function(a, x){ return x.st === "watch" && W8[a.id] ? W8[a.id] : _afSubN(a, x); }; }
+
+
+/* ===== v292 · Home: the 3 buttons go where the rank card was (the rank card moves down). Alerts (score waiting, next match…) stay on top. ===== */
+var HM_RK = false;
+{ const _rs = rankStrip; rankStrip = function(){ HM_RK = true; return _rs.apply(this, arguments); }; }
 
 render();
 boot();
