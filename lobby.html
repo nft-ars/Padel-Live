@@ -4921,6 +4921,92 @@ main.plx .pl-lc .pl-tg{background:#fff}
 .pl-hc .k em{font-style:normal;letter-spacing:0;background:#0B1220;color:#FFD23F;border-radius:99px;padding:2px 9px}
 .pl-hc b{display:block;font:italic 900 19px "Barlow Condensed",var(--body);text-transform:uppercase;color:#0B1220;margin-top:3px}
 .pl-hc small{font:600 12px var(--body)}
+/* ===== Squad + Open matches (lobby16) ===== */
+.sq4-lead{margin:2px 2px 6px;font:600 13px var(--body);color:var(--ink-2,#64748B)}
+.sq4-seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.sq4-s{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.sq4-s b{font:italic 900 14px var(--disp,"Barlow Condensed");text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sq4-s b.o{color:var(--ink-2,#94A3B8)}
+.sq4-s small{font:700 10.5px var(--body);color:var(--ink-2,#94A3B8);margin-top:-4px;white-space:nowrap}
+.sq4-hx{width:40px;height:40px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;font:italic 900 14px var(--disp,"Barlow Condensed");color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35);flex:none}
+.sq4-hx.big{width:60px;height:60px;font-size:20px}
+.sq4-hx.rkE,.om4-d i.rkE{background:linear-gradient(160deg,#CBBEFF 0%,#8E78F0 45%,#5A40C2 100%)}
+.sq4-hx.rkD,.om4-d i.rkD{background:linear-gradient(160deg,#FFC48A 0%,#FF7A1F 45%,#B83A00 100%)}
+.sq4-hx.rkC,.om4-d i.rkC{background:linear-gradient(160deg,#FFFFFF 0%,#DCE6F5 40%,#8FA2C2 100%);box-shadow:inset 0 0 0 1px #8FA2C2}
+.sq4-hx.rkB,.om4-d i.rkB{background:linear-gradient(160deg,#FFF6A8 0%,#FFD21F 45%,#D97C00 100%)}
+.sq4-hx.rkA,.om4-d i.rkA{background:linear-gradient(160deg,#C8FFF6 0%,#7FD8FF 35%,#A68CFF 70%,#5B3FD6 100%)}
+.sq4-hx.rkC{color:#22304A;text-shadow:none}
+.sq4-s.me .sq4-hx{filter:drop-shadow(0 0 8px rgba(43,110,232,.9))}
+.sq4-em{all:unset;box-sizing:border-box;cursor:pointer;width:60px;height:60px;border-radius:50%;border:2.5px dashed #A3B3CC;display:grid;place-items:center;font:900 26px var(--body);color:#2B6EE8;background:var(--card,#fff)}
+.sq4-em:disabled{cursor:default;color:#A3B3CC}
+.sq4-em.on{border-style:solid;border-color:#2B6EE8;box-shadow:0 0 12px rgba(43,110,232,.45)}
+.sq4-tm{display:flex;justify-content:space-between;font:800 10px var(--body);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-2,#94A3B8);padding:0 8px}
+.sq4-when,.sq4-chat{all:unset;box-sizing:border-box;width:100%;margin-top:16px;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line,#E2E8F0)}
+.sq4-chat{cursor:pointer}
+.sq4-ic{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(43,110,232,.12);display:grid;place-items:center;font-size:20px}
+.sq4-wt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.sq4-wt b{font:italic 900 18px var(--disp,"Barlow Condensed");text-transform:uppercase;line-height:1.05}
+.sq4-wt small{font:600 12.5px var(--body);color:var(--ink-2,#64748B)}
+.sq4-ot{all:unset;cursor:pointer;margin-top:3px;font:800 12px var(--body);color:#2B6EE8}
+.sq4-chg{all:unset;cursor:pointer;font:900 13px var(--body);color:#2B6EE8;padding:6px 2px}
+.sq4-big{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:14px;border-radius:18px;padding:14px;text-align:center;color:#fff;font:italic 900 22px var(--disp,"Barlow Condensed");text-transform:uppercase;letter-spacing:.02em;background:linear-gradient(180deg,#6AA6FF 0%,#2B6EE8 55%,#1E58CC 100%);box-shadow:0 5px 0 #1747A8,0 12px 20px -8px rgba(43,110,232,.6),inset 0 2px 0 rgba(255,255,255,.45);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.sq4-big small{display:block;font:600 12px var(--body);text-transform:none;letter-spacing:0;opacity:.92;text-shadow:none}
+.sq4-big.g{background:linear-gradient(180deg,#6AF5B0 0%,#1FBF6E 55%,#139B5A 100%);box-shadow:0 5px 0 #0E7A45,0 12px 20px -8px rgba(30,180,100,.6),inset 0 2px 0 rgba(255,255,255,.45)}
+.sq4-big.k{background:linear-gradient(180deg,#3A4560,#1A2235);box-shadow:0 5px 0 #0B0F17}
+.sq4-big:active{transform:translateY(3px);box-shadow:0 2px 0 #1747A8}
+.sq4-tiny{text-align:center;font:600 12px var(--body);color:var(--ink-2,#64748B);margin:9px 6px 0}
+.sq4-lk{display:flex;justify-content:center;gap:10px;margin-top:8px;font:800 12.5px var(--body);color:var(--ink-2,#94A3B8)}
+.sq4-lk button{all:unset;cursor:pointer;color:#2B6EE8}.sq4-lk button.r{color:#D6303A}
+.sq4-fh{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 8px}
+.sq4-fh b{font:italic 900 16px var(--disp,"Barlow Condensed");text-transform:uppercase}
+.sq4-fh button{all:unset;cursor:pointer;font:700 12px var(--body);color:#2B6EE8}
+.sq4-fon{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.sq4-fo{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+.sq4-fb{all:unset;cursor:pointer;position:relative;display:block}
+.sq4-fb .sq4-hx{width:48px;height:48px;font-size:15px}
+.sq4-fb i{position:absolute;top:0;right:-2px;width:10px;height:10px;border-radius:50%;background:#2EE88A;border:2px solid var(--bg,#EEF2F7)}
+.sq4-add{all:unset;cursor:pointer;position:absolute;top:28px;right:-6px;width:21px;height:21px;border-radius:7px;background:linear-gradient(180deg,#5B9BFF,#2B6EE8);color:#fff;font:900 15px/21px var(--body);text-align:center;box-shadow:0 2px 0 #1747A8}
+.sq4-fo em{font-style:normal;font:italic 900 11px var(--disp,"Barlow Condensed");text-transform:uppercase}
+.sq4-none{font:600 12.5px var(--body);color:var(--ink-2,#64748B);margin:0 2px}
+.sq4-chat u{text-decoration:none;background:#E5484D;color:#fff;border-radius:99px;padding:1px 8px;font:900 12px var(--body)}
+.sq4-ar{color:#2B6EE8;font:900 20px var(--body)}
+.sq4-inv{margin-bottom:12px}
+.sq4-inv>span{display:block;font:600 13px var(--body);margin:0 2px 4px}
+.sq4-kd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.sq4-kd button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px;border-radius:14px;border:2px solid var(--line,#E2E8F0);text-align:center;font:italic 900 16px var(--disp,"Barlow Condensed");text-transform:uppercase}
+.sq4-kd button small{display:block;font:600 11px var(--body);text-transform:none;color:var(--ink-2,#64748B)}
+.sq4-kd button.on{border-color:#F5B400;box-shadow:0 0 12px rgba(245,180,0,.45);background:rgba(255,210,63,.12)}
+.sq4-kd button.on.f{border-color:#2B6EE8;box-shadow:0 0 12px rgba(43,110,232,.4);background:rgba(43,110,232,.08)}
+.sq4-ts .sq4-tr{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:baseline;gap:10px;padding:12px 6px;border-bottom:1px solid var(--line,#E2E8F0)}
+.sq4-tr b{font:italic 900 24px var(--disp,"Barlow Condensed");min-width:92px}
+.sq4-tr span{flex:1;font:700 13px var(--body)}
+.sq4-tr small{font:700 11px var(--body);color:var(--ink-2,#64748B)}
+.sq4-tr.on b{color:#2B6EE8}
+/* open matches */
+.om4-dys{display:flex;justify-content:space-between;margin:6px 2px 10px}
+.om4-dy{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--ink-2,#94A3B8);min-width:48px}
+.om4-dy small{font:800 10px var(--body);letter-spacing:.12em;text-transform:uppercase}
+.om4-dy b{font:italic 900 26px var(--disp,"Barlow Condensed");line-height:1}
+.om4-dy em{font-style:normal;font:800 10px var(--body);color:#0A9B55}
+.om4-dy.on{color:#2B6EE8}.om4-dy.on b{transform:scale(1.15);text-shadow:0 0 14px rgba(43,110,232,.55)}
+.om4-dy.on::after{content:"";width:20px;height:3px;border-radius:2px;background:#2B6EE8;margin-top:3px;box-shadow:0 0 8px #2B6EE8}
+.om4-ch{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:3px;scrollbar-width:none}
+.om4-ch button{all:unset;cursor:pointer;flex:none;padding:7px 13px;border-radius:99px;background:var(--card,#fff);border:1px solid var(--line,#E2E8F0);font:800 12.5px var(--body)}
+.om4-ch button.on{background:#0B1220;color:#fff;border-color:#0B1220}
+[data-theme="dark"] .om4-ch button.on{background:#2B6EE8;border-color:#2B6EE8}
+.om4-r{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line,#E2E8F0);margin-bottom:10px}
+.om4-t{text-align:center;min-width:52px}.om4-t b{display:block;font:italic 900 26px var(--disp,"Barlow Condensed");line-height:1}.om4-t small{font:800 10px var(--body);color:var(--ink-2,#64748B)}
+.om4-m{flex:1;min-width:0}.om4-m b{display:block;font:italic 900 16px var(--disp,"Barlow Condensed");text-transform:uppercase}.om4-m small{font:600 12px var(--body);color:var(--ink-2,#64748B)}
+.om4-d{display:flex;gap:4px;margin-top:5px}.om4-d i{width:12px;height:12px;border-radius:50%}.om4-d i.o{border:2px dashed #A3B3CC}
+.om4-j{all:unset;cursor:pointer;flex:none;border-radius:14px;padding:10px 14px;color:#fff;font:italic 900 16px var(--disp,"Barlow Condensed");text-transform:uppercase;background:linear-gradient(180deg,#6AA6FF,#2B6EE8 55%,#1E58CC);box-shadow:0 4px 0 #1747A8}
+.om4-none{text-align:center;font:600 13px var(--body);color:var(--ink-2,#64748B);margin:18px 0 6px}
+.om4-own{text-align:center;font:700 13px var(--body);color:var(--ink-2,#64748B);margin:12px 0}
+.om4-own button{all:unset;cursor:pointer;color:#2B6EE8;border-bottom:2px solid #2B6EE8;font-weight:900}
+.om4-box{padding:16px;border-radius:18px;border:2px dashed #A3B3CC;text-align:center;font:600 13px var(--body);color:var(--ink-2,#475569);line-height:1.4}
+.om4-box b{display:block;font:italic 900 18px var(--disp,"Barlow Condensed");text-transform:uppercase;color:var(--ink,#0B1220)}
+.om4-go{all:unset;cursor:pointer;display:inline-block;margin-top:8px;color:#2B6EE8;font:900 13px var(--body)}
+.om4-my{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-bottom:12px;padding:10px 12px;border-radius:14px;background:#FFF3C4;border-left:5px solid #F5B400;font:700 12.5px var(--body);color:#3A2A00}
+.sq4-nx{margin-bottom:10px}.sq4-nx>b{display:block;font:italic 900 15px var(--disp,"Barlow Condensed");text-transform:uppercase;color:#0A9B55;margin:0 2px 4px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -5177,7 +5263,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v292-lobby15";
+const VERSION = "v292-lobby16";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -6491,7 +6577,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
     tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => /^(lb|pl)_/.test(n.kind || "") ? `data-go="matches"` : n.kind === "pm_dm" ? `data-go="community"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsg" ? `data-cmclub="${esc(n.data.club || "")}"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsgc" ? `data-cmstaff="${esc((n.data.club || "") + "|" + (n.data.user || ""))}"` : n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|cf|ns|matches|level|rewards|home|events|admin|manager|help|clubs|season|wallet|community)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|friend_ok|friend_req|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "admin_msg" && n.data && n.data.agent === "club" && !n.data.go ? `data-go="events"` : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) || n.kind === "pass_ban" ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+const nLink = n => /^lb_/.test(n.kind || "") ? `data-go="matches"` : /^pl_/.test(n.kind || "") || n.kind === "pm_dm" ? `data-go="community"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsg" ? `data-cmclub="${esc(n.data.club || "")}"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsgc" ? `data-cmstaff="${esc((n.data.club || "") + "|" + (n.data.user || ""))}"` : n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|cf|ns|matches|level|rewards|home|events|admin|manager|help|clubs|season|wallet|community)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|friend_ok|friend_req|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "admin_msg" && n.data && n.data.agent === "club" && !n.data.go ? `data-go="events"` : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) || n.kind === "pass_ban" ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -14453,6 +14539,172 @@ document.addEventListener("click", e => {
 { const pmTx = n => { const dd = n.data || {}; return `${esc(dd.name || "")}: ${esc(dd.b || "")}`; };
   if (typeof nText === "function"){ const _a = nText; nText = function(n){ return n && n.kind === "pm_dm" ? pmTx(n) : _a.apply(this, arguments); }; }
   if (typeof nText2 === "function"){ const _b = nText2; nText2 = function(n){ return n && n.kind === "pm_dm" ? pmTx(n) : _b.apply(this, arguments); }; }
+}
+
+/* ===== Squad + Open matches (lobby16): simple version (mock org7) =====
+   Players tab = My squad (your lobby, always private until a court is held; friends online; chat row).
+   Find a match = Open matches (held courts for everyone, filtered by day, club, level and squad size). */
+var OM = {day: 0, club: "", all: false};
+function sqL(en, ar){ return lbL(en, ar); }
+function sqN(L){ return Object.keys((L || {}).seats || {}).length; }
+function sqCt(s){ return esc(String(s || "").replace(/\s*court$/i, "")); }
+function sqHx(p, big){ const c = plCatOf(p.level); return `<span class="sq4-hx rk${c}${big ? " big" : ""}">${esc(initials(p.name || "?"))}</span>`; }
+function sqSlots(L){ const n = sqN(L); if (L.match || L.draft || n < 2 || !L.host_me) return null; const F = plFree(L, n < 4 ? 100 : 30); if (F === null) return null; const S2 = F.slice(0, 9); if (PL.slot >= S2.length) PL.slot = 0; return S2; }
+/* the 4 circles */
+function sqSeats(L){
+  const can = L.status === "open" && !L.match && (L.host_me || L.draft);
+  const one = k => { const p = (L.seats || {})[k];
+    if (p) return `<div class="sq4-s${p.me ? " me" : ""}">${sqHx(p, 1)}<b>${p.me ? sqL("You", "إنت") : esc(first(p.name || ""))}</b><small>${esc(tierName(plCatOf(p.level)))} · ${(+p.level || 0).toFixed(2)}</small></div>`;
+    return `<div class="sq4-s"><button type="button" class="sq4-em${PL.pick === "inv" ? " on" : ""}" ${can ? 'data-pl="pick|inv"' : "disabled"} aria-label="${sqL("Invite a friend", "اعزم رفيق")}">+</button><b class="o">${sqL("Open", "فاضي")}</b><small>&nbsp;</small></div>`; };
+  return `<div class="sq4-seats">${one("AL")}${one("AR")}${one("BL")}${one("BR")}</div><div class="sq4-tm"><span>${sqL("Your team", "فريقك")}</span><span>${sqL("Opponents", "الخصوم")}</span></div>`;
+}
+/* when & where (one row) */
+function sqWhen(L){
+  const n = sqN(L), m = L.match, kind = L.kind === "fr" ? sqL("Friendly", "ودية") : sqL("Competitive", "تنافسية");
+  let b, s, act = "";
+  if (m){ b = `${fmtDay(new Date(m.starts_at))} · ${fmtTime(new Date(m.starts_at))}`; s = `${esc(m.club)} · ${sqCt(m.court)} · ${kind}`; }
+  else { const S2 = sqSlots(L), x = S2 && S2[PL.slot];
+    if (x){ const st = new Date(x.s); b = `${fmtDay(st)} · ${fmtTime(st)}`; s = `${esc(x.club_name)} · ${sqCt(x.court_name)} · ${kind}`; if (S2.length > 1) act = `<button type="button" class="sq4-ot" data-sq="times">${tfL("{n} other times", "{n} أوقات تانية", S2.length - 1)} ›</button>`; }
+    else { b = plWhenTxt(L); s = `${esc(plClubNames(L.clubs))} · ${L.minutes} ${sqL("min", "د")} · ${kind}`; } }
+  const ch = !m && (L.host_me || L.draft) && L.status === "open" ? `<button type="button" class="sq4-chg" data-pl="sheet|1">${sqL("Change", "غيّر")}</button>` : "";
+  return `<div class="sq4-when"><span class="sq4-ic">📅</span><div class="sq4-wt"><b>${b}</b><small>${s}</small>${act}</div>${ch}</div>`;
+}
+/* the one big button */
+function sqBig(L){
+  const n = sqN(L), m = L.match;
+  const tiny = t => `<p class="sq4-tiny">${t}</p>`;
+  if (m){ const ou = m.open_until ? new Date(m.open_until) : null, left = 4 - n;
+    return `<button type="button" class="sq4-big" data-lb="view|${m.id}">${sqL("Open the match", "افتح الماتش")}<small>${left > 0 ? (left === 1 ? sqL("1 spot left · we're filling it", "باقي مكان · عم نعبّيه") : tfL("{n} spots left · we're filling it", "باقي {n} · عم نعبّيه", left)) : sqL("Full · see you on court", "كامل · منشوفك بالملعب")}</small></button>`
+      + (left > 0 && ou ? tiny(sqL("Not full by", "إذا ما اكتمل لـ") + ` <b dir="ltr">${fmtTime(ou)}</b>? ` + sqL("The court is released. Nobody pays.", "الملعب بيتحرر. ما حدا بيدفع.")) : ""); }
+  if (n <= 1) return `<button type="button" class="sq4-big" data-go="matches">${sqL("Find a match", "لاقي ماتش")}<small>${sqL("Join an open match at your level", "انضم لماتش مفتوح بمستواك")}</small></button>` + tiny(sqL("Or tap + to invite friends to your squad.", "أو اضغط + لتعزم رفقاتك."));
+  if (!L.host_me) return tiny(sqL("The squad leader picks the time and court.", "قائد الفريق بيختار الوقت والملعب."));
+  const S2 = sqSlots(L);
+  if (S2 === null) return tiny(sqL("Looking for free courts…", "عم ندوّر على ملاعب فاضية…"));
+  const x = S2[PL.slot];
+  if (!x) return `<button type="button" class="sq4-big k" data-pl="sheet|1">${sqL("Change time", "غيّر الوقت")}<small>${n < 4 ? sqL("No free court in this window (2 h from now at least)", "ما في ملعب فاضي بهالوقت (أقل شي بعد ساعتين)") : sqL("No free court in this window", "ما في ملعب فاضي بهالوقت")}</small></button>`;
+  const st = new Date(x.s);
+  if (n >= 4) return `<button type="button" class="sq4-big g" data-pl="court">✓ ${sqL("Book court", "احجز الملعب")}<small>${esc(x.club_name)} · ${sqCt(x.court_name)} · ${fmtTime(st)} · ${sqL("pay at the desk", "الدفع عالكاونتر")}</small></button>`;
+  return `<button type="button" class="sq4-big" data-sq="hold">${(4 - n === 1 ? sqL("Find 1 player", "لاقي لاعب") : tfL("Find {n} players", "لاقي {n} لاعبين", 4 - n))}<small>${sqL("We hold the court and fill it", "منحجز الملعب ومنعبّيه")}</small></button>`
+    + tiny(sqL("Not full by", "إذا ما اكتمل لـ") + ` <b dir="ltr">${fmtTime(new Date(st.getTime() - 5400000))}</b>? ` + sqL("The court is released. Nobody pays.", "الملعب بيتحرر. ما حدا بيدفع."));
+}
+function sqFriends(){
+  const pm = typeof PM !== "undefined" && PM.d ? PM.d : null; if (!pm || pm.off) return "";
+  const L = plCur(), inL = new Set(Object.values(L.seats || {}).map(s => s.id)), F = (pm.friends || []).filter(f => f.online || f.lobby), can = L.status === "open" && !L.match && (L.host_me || L.draft) && sqN(L) < 4;
+  const all = (pm.friends || []).length;
+  return `<div class="sq4-fh"><b>${sqL("Friends online", "رفقات أونلاين")}</b><button type="button" data-pf="tab|friends">${all ? tfL("All friends ({n}) ›", "كل الرفقات ({n}) ›", all) : sqL("Find friends ›", "دوّر على رفقات ›")}</button></div>
+   ${F.length ? `<div class="sq4-fon">${F.slice(0, 12).map(f => `<div class="sq4-fo"><button type="button" class="sq4-fb" data-pf="k|dm:${f.id}">${sqHx(f)}<i></i></button>${can && !inL.has(f.id) ? `<button type="button" class="sq4-add" data-pl="invite|${f.id}" aria-label="${sqL("Invite", "اعزم")}">+</button>` : ""}<em>${esc(first(f.name || ""))}</em></div>`).join("")}</div>`
+     : `<p class="sq4-none">${sqL("No friends online right now.", "ما في رفقات أونلاين هلق.")}</p>`}`;
+}
+function sqChat(){
+  const pm = typeof PM !== "undefined" && PM.d ? PM.d : null; if (!pm || pm.off) return "";
+  const un = (pm.threads || []).reduce((a, x) => a + (x.unread || 0), 0) + (pm.all_unread || 0), t = (pm.threads || []).find(x => x.unread), f = t ? pmFr(t.k.slice(3)) : null;
+  return `<button type="button" class="sq4-chat" data-sq="chat|${t ? t.k : ""}"><span class="sq4-ic">💬</span><span class="sq4-wt"><b>${sqL("Chat", "الشات")}</b><small>${t ? tfL("New from {n}", "جديد من {n}", esc(first(f.name || ""))) : sqL("Talk with your friends", "احكي مع رفقاتك")}</small></span>${un ? `<u>${un}</u>` : `<span class="sq4-ar">›</span>`}</button>`;
+}
+function sqTimes(){
+  if (!OM.ts) return ""; const L = plCur(), S2 = sqSlots(L) || [];
+  return `<div class="pl-dim" data-sq="times0"></div><div class="pl-sheet sq4-ts"><div class="pl-grab"></div><div class="pl-st"><b>${sqL("Pick a time", "اختار وقت")}</b><span>${esc(plClubNames(L.clubs))}</span><button type="button" class="pl-x" data-sq="times0" aria-label="Close">✕</button></div>
+   ${S2.map((x, i) => { const st = new Date(x.s); return `<button type="button" class="sq4-tr${i === PL.slot ? " on" : ""}" data-sq="slot|${i}"><b>${fmtTime(st)}</b><span>${esc(x.club_name)} · ${sqCt(x.court_name)}</span><small>${fmtDay(st)}</small></button>`; }).join("")}</div>`;
+}
+function sqInvites(){
+  const d = PL.d || {}, I = d.invites || []; if (!I.length) return "";
+  return I.map(x => `<div class="sq4-inv"><span>🎾 <b>${esc(x.from || "")}</b> ${sqL("invited you", "عزمك")}</span>${omRow(x, plPartyN(), true)}</div>`).join("");
+}
+/* matches you already joined (e.g. you joined someone's open match) */
+function sqNext(){
+  const d = PL.d || {}, hid = d.mine && d.mine.match ? d.mine.match.id : null;
+  const M = ((LB.d || {}).matches || []).filter(m => m.id !== hid && ["open", "confirmed"].includes(m.status) && new Date(m.starts_at) > new Date()).slice(0, 2);
+  return M.length ? `<div class="sq4-nx"><b>${sqL("You're in", "إنت جوّا")}</b>${M.map(lbMatchCard).join("")}</div>` : "";
+}
+/* My squad page body (Players tab) */
+function plBody(){
+  const d = PL.d, L = plCur(), n = sqN(L);
+  const ids = Object.values(L.seats || {}).map(s => s.id); if (!PL.seen || PL.seenL !== (L.id || "draft")){ PL.seen = new Set(ids); PL.seenL = L.id || "draft"; }
+  setTimeout(() => { ids.forEach(i => PL.seen.add(i)); }, 2600);
+  const lead = L.draft ? sqL("Just you · tap + to add friends", "بس إنت · اضغط + لتضيف رفقات") : (L.host_me ? sqL("You lead", "إنت القائد") : sqL("Your squad", "فريقك")) + ` · <bdi dir="ltr">${n} / 4</bdi>`;
+  const links = !L.draft ? `<div class="sq4-lk"><button type="button" data-pl="share">${sqL("Share", "شارك")}</button><span>·</span><button type="button" class="r" data-pl="leave">${L.host_me && n === 1 ? sqL("Close squad", "سكّر الفريق") : sqL("Leave", "اطلع")}</button></div>` : "";
+  return `${sqInvites()}${typeof lbNpMine === "function" ? lbNpMine() : ""}
+   ${sqNext()}<p class="sq4-lead">${lead}</p>
+   ${sqSeats(L)}
+   ${PL.pick === "inv" && L.status === "open" && !L.match ? plFriends(L) : ""}
+   ${sqWhen(L)}${sqBig(L)}${links}
+   ${sqFriends()}${sqChat()}
+   ${(LB.d || {}).admin ? lbAdmin() : ""}${sqTimes()}`;
+}
+/* ===== Open matches ===== */
+function omRow(L, n, inv){
+  const m = L.match; if (!m) return "";
+  const st = new Date(m.starts_at), free = ["AL", "AR", "BL", "BR"].filter(k => !(L.seats || {})[k]).length, s = fmtTime(st), mm = /^(.*?)\s*([AaPp]\.?[Mm]\.?|ص|م)$/.exec(s);
+  const dots = ["AL", "AR", "BL", "BR"].map(k => { const p = (L.seats || {})[k]; return p ? `<i class="rk${plCatOf(p.level)}"></i>` : "<i class=\"o\"></i>"; }).join("");
+  const kind = L.kind === "fr" ? sqL("Friendly", "ودية") : sqL("Competitive", "تنافسية");
+  const ok = free === n || inv;
+  return `<div class="om4-r"><div class="om4-t"><b>${esc(mm ? mm[1] : s)}</b><small>${esc(mm ? mm[2].toUpperCase() : "")}</small></div><div class="om4-m"><b>${esc(m.club)} · ${sqCt(m.court)}</b><small>${kind} · ${(free === 1 ? sqL("1 spot", "مكان واحد") : tfL("{n} spots", "{n} أماكن", free))}${L.avg != null ? ` · ${sqL("avg", "معدل")} ${(+L.avg).toFixed(2)}` : ""}</small><span class="om4-d">${dots}</span></div>${ok ? `<button type="button" class="om4-j" data-pl="pjoin|${L.id}">${n === 2 ? sqL("Join · both", "انضموا") : sqL("Join", "انضم")}</button>` : ""}</div>`;
+}
+function omDayOf(t){ const d = new Date(t).getTime(); for (let i = 0; i < 7; i++){ const a = plAt(i, 0).getTime(); if (d >= a && d < a + 86400000) return i; } return -1; }
+function omFits(L){ const pa = plPartyAvg(), av = L.avg != null ? +L.avg : null; return OM.all || L.kind === "fr" || av == null || pa == null || Math.abs(pa - av) <= 0.5; }
+function omPage(){
+  const d = PL.d || {}, n = plPartyN(), mine = d.mine, clubs = typeof lbClubs === "function" ? lbClubs() : (S.clubs || []).filter(c => c.booking_on);
+  const cl = OM.club ? (clubs.find(c => c.id === OM.club) || {}).name : "";
+  const held = (d.list || []).filter(x => x.match && x.status !== "closed" && new Date(x.match.open_until || x.match.starts_at) > new Date());
+  const mineN = x => ["AL", "AR", "BL", "BR"].filter(k => !(x.seats || {})[k]).length === n;
+  const base = held.filter(x => mineN(x) && omFits(x) && (!cl || x.match.club === cl));
+  const cnt = i => base.filter(x => omDayOf(x.match.starts_at) === i).length;
+  const L = base.filter(x => omDayOf(x.match.starts_at) === OM.day).sort((a, b) => new Date(a.match.starts_at) - new Date(b.match.starts_at));
+  const days = [0, 1, 2, 3, 4].map(i => { const dd = plAt(i, 24), c = cnt(i); return `<button type="button" class="om4-dy${OM.day === i ? " on" : ""}" data-om="day|${i}"><small>${i === 0 ? sqL("Today", "اليوم") : new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", {timeZone: TZ, weekday: "short"}).format(dd)}</small><b>${new Intl.DateTimeFormat("en-GB", {timeZone: TZ, day: "numeric"}).format(dd)}</b><em>${c ? c : "·"}</em></button>`; }).join("");
+  const chips = `<button type="button" class="${OM.club ? "" : "on"}" data-om="club|">${sqL("All clubs", "كل النوادي")}</button>${clubs.map(c => `<button type="button" class="${OM.club === c.id ? "on" : ""}" data-om="club|${c.id}">${esc(c.name)}</button>`).join("")}<button type="button" class="${OM.all ? "on" : ""}" data-om="lv">${OM.all ? sqL("All levels", "كل المستويات") : sqL("My level", "مستواي") + " · " + plCatOf(plPartyAvg())}</button>`;
+  /* other open matches (bookings that need players, Court filler): same day + club */
+  let other = "";
+  if (n === 1 && typeof lbOpenAll === "function" && LB.d){ const ids = new Set(held.map(x => x.match.id)), keep = LB.d, ks = S.matches, kc = S.cf;
+    const okD = t => omDayOf(t) === OM.day, okC = c => !cl || c === cl;
+    LB.d = Object.assign({}, keep, {open: (keep.open || []).filter(m => !ids.has(m.id) && okD(m.starts_at) && okC(m.club || m.club_name))});
+    S.matches = (ks || []).filter(m => okD(m.starts_at) && okC(m.club_name || m.club)); S.cf = (kc || []).filter(h => okD(h.starts) && okC(h.club));
+    try { other = lbOpenAll(); } finally { LB.d = keep; S.matches = ks; S.cf = kc; } }
+  const sub = n === 1 ? sqL("Matches at your level with a spot for you", "ماتشات بمستواك فيها مكان إلك") : tfL("Matches with room for your squad of {n}", "ماتشات فيها مكان لفريقك ({n})", n);
+  let list;
+  if (n >= 3) list = `<div class="om4-box"><b>${n === 3 ? sqL("Your squad is 3", "فريقك ٣") : sqL("Your squad is full", "فريقك كامل")}</b>${n === 3 ? sqL("Hold a court from My squad: your match shows here for players who need 1 spot.", "احجز ملعب من فريقي: ماتشك بيبين هون للي بدهن مكان واحد.") : sqL("Book your court from My squad.", "احجز ملعبك من فريقي.")}<button type="button" class="om4-go" data-go="community">${sqL("Go to My squad", "روح لفريقي")} ›</button></div>`;
+  else list = (L.length || other ? L.map(x => omRow(x, n)).join("") + other : `<p class="om4-none">${sqL("No open matches for you on this day.", "ما في ماتشات مفتوحة إلك بهاليوم.")}</p>`)
+    + `<p class="om4-own">${sqL("Nothing that fits?", "ما في شي مناسب؟")} <button type="button" data-go="community">${sqL("Open your own match", "افتح ماتشك")}</button></p>`;
+  return `<main class="fm lbx plx om4"><div class="top kh lb-kh pl-hd3"><button class="kh-bk" data-back="home" aria-label="Back">${IC.back}</button><div class="kh-t"><small>${sqL("PlayPal · for everyone", "PlayPal · للكل")}</small><h1>${sqL("Open matches", "ماتشات مفتوحة")}</h1></div>${plFriendsLink()}</div>
+   <div class="lb-body pl-body${PL.act ? " lb-busy" : ""}"><p class="sq4-lead">${sub}</p><div class="om4-dys">${days}</div><div class="om4-ch">${chips}</div>${mine && mine.match ? `<button type="button" class="om4-my" data-go="community">⏳ ${sqL("Your squad's match", "ماتش فريقك")} · ${fmtTime(new Date(mine.match.starts_at))} · ${esc(mine.match.club)} · <bdi dir="ltr">${sqN(mine)}/4</bdi> ›</button>` : ""}${list}</div></main>${nav("matches")}`;
+}
+function plPage(){ return omPage(); }
+/* Home card on lobby.html → My squad */
+function plHomeCard(){
+  const d = PL.d; if (!S.user) return ""; if (!d){ plLoad(); return ""; }
+  const L = d.mine; if (!L || !L.match) return "";
+  const m = L.match, n = sqN(L);
+  return `<button type="button" class="pl-hc" data-go="community"><span class="k">⏳ ${sqL("Your squad · filling", "فريقك · عم يتعبّى")}<em>${sqL("Open", "افتح")} ›</em></span><b>${fmtDay(new Date(m.starts_at))} · ${fmtTime(new Date(m.starts_at))} · ${esc(m.club)} ${sqCt(m.court)}</b><small><bdi dir="ltr">${n} / 4</bdi> ${sqL("in", "جوّا")}${m.open_until ? ` · ${sqL("released", "بيتحرر")} ${fmtTime(new Date(m.open_until))} ${sqL("if not full", "إذا ما اكتمل")}` : ""}</small></button>`;
+}
+/* Players tab titles: Lobbies → My squad */
+{ const _vc4 = V.community;
+  V.community = function(){
+    if (S.user && S.com && S.com.tab === "lobbies" && !PL.d){ plLoad(); }
+    const h = _vc4.apply(this, arguments);
+    if (!S.user || !PL.d || !PL.d.allowed) return h;
+    return h.replace(/<h1>(Lobbies|اللوبيات)<\/h1>/, `<h1>${sqL("My squad", "فريقي")}</h1>`).replace(/(data-pf="tab\|lobbies">[\s\S]*?)(Lobbies|اللوبيات)(<span class="ar">)/, `$1${sqL("My squad", "فريقي")}$3`)
+      + (S.com && S.com.tab === "lobbies" ? "" : "");
+  };
+}
+/* also show squad-relevant clicks */
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-sq],[data-om]"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  if (b.dataset.om){ const [a, x] = b.dataset.om.split("|");
+    if (a === "day") OM.day = +x; else if (a === "club") OM.club = x || ""; else if (a === "lv") OM.all = !OM.all; render(); return; }
+  const [a, x] = b.dataset.sq.split("|");
+  if (a === "times"){ OM.ts = 1; render(); }
+  else if (a === "times0"){ OM.ts = 0; render(); }
+  else if (a === "slot"){ PL.slot = +x; OM.ts = 0; render(); }
+  else if (a === "chat"){ S.com = S.com || {}; S.com.tab = "friends"; if (x) PM.k = b.dataset.sq.slice(5); window.scrollTo(0, 0); render(); pmLoad(); pmGet(PM.k, true); }
+  else if (a === "hold"){ const L = plCur(), n = sqN(L), F = plFree(L, 100) || [], s = F.slice(0, 9)[PL.slot]; if (!s || n >= 4) return;
+    plCall("pl_court", {p_lobby: L.id, p_court: s.court, p_start: s.s}, () => { toast(sqL("Court held ✓ · now finding players", "انحجز الملعب ✓ · عم نلاقي لاعبين"));
+      const mi = (PL.d || {}).mine; if (mi && !mi.pub) setTimeout(() => plCall("pl_save", {p: {pub: true}}), 0); }); }
+}, true);
+/* the Change sheet: Competitive / Friendly at the top of "When" */
+{ const _ps = plSheet;
+  plSheet = function(){ const h = _ps.apply(this, arguments); if (!h || !PL.w || PL.w.step !== 1) return h;
+    const L = plCur(), k = PL.kind || (L.draft ? plDraft().kind : L.kind);
+    const tg = `<div class="pl-lb">${sqL("Type", "النوع")}</div><div class="sq4-kd"><button type="button" class="${k === "comp" ? "on" : ""}" data-pl="kind|comp">🏆 ${sqL("Competitive", "تنافسية")}<small>${sqL("Counts for your level", "بتغيّر مستواك")}</small></button><button type="button" class="${k === "fr" ? "on f" : ""}" data-pl="kind|fr">🤝 ${sqL("Friendly", "ودية")}<small>${sqL("Just for fun", "للمتعة")}</small></button></div>`;
+    return h.replace(/(<div class="pl-steps">[\s\S]*?<\/div>)/, `$1${tg}`); };
 }
 
 render();
