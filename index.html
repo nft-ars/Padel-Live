@@ -4239,6 +4239,31 @@ html[dir=rtl] .sl-in-r{animation-name:slInL}html[dir=rtl] .sl-in-l{animation-nam
 .sl-x{animation-duration:.35s}
 @media (prefers-reduced-motion:reduce){.sl-in-r,.sl-in-l,.dchip.dflip{animation:none}}
 .slot.sl-wait,.slot.sl-wait *{pointer-events:none;text-decoration:none!important;opacity:1}
+/* ===== No-show shield (Step 155) ===== */
+.nsl-card{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid #2B6EE8;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.nsl-k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2B6EE8}
+.nsl-big{font-family:"Barlow Condensed",var(--body);font-weight:800;font-size:24px;line-height:28px;color:var(--ink)}
+.nsl-s{display:block;margin:0;font-size:13px;line-height:18px;color:var(--ink-2)}
+.nsl-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.nsl-btn{min-height:44px;padding:0 16px;border-radius:14px;border:0;font:700 14.5px var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.nsl-btn.yes{flex:1;background:#2B6EE8;color:#fff;box-shadow:0 3px 0 #173F8F}
+.nsl-btn.no{background:#E5484D;color:#fff;box-shadow:0 3px 0 #9E2A2E}
+.nsl-btn.gh{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.nsl-btn.sm{min-height:40px;padding:0 12px;font-size:13px;flex:none}
+.nsl-ok{margin:6px 0 0;padding:10px 12px;border-radius:14px;background:rgba(46,219,114,.14);color:var(--ink);font-size:13.5px;line-height:19px}
+.nsl-warn{margin:6px 0 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,138,69,.55);color:var(--ink);font-size:13.5px;line-height:19px}
+.nsl-pg .nsl-card{margin-top:4px}
+.nsl-bd{display:block;margin-top:2px;font-size:10.5px;font-weight:800;line-height:14px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.22);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nsl-bd.s-call,.nsl-bd.s-cant{background:#FF8A45;color:#2A1300}
+.nsl-bd.s-yes,.nsl-bd.s-coming{background:#2EDB72;color:#06301A}
+.nsl-desk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px}
+.nsl-dh{font-size:15px;color:var(--ink)}
+.nsl-cr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+.nsl-cr>span:first-child{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.nsl-cr b{font-size:14.5px;color:var(--ink)}.nsl-cr small{font-size:12.5px;color:var(--ink-3)}.nsl-cr em{font-style:normal;color:#E06A20;font-weight:700}
+.nsl-cb{display:flex;gap:6px;flex-wrap:wrap}
+.nsl-tt{font-size:12.5px;color:var(--ink-3)}
+.nsl-sh{margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.nsl-sh b{font-size:14px;color:var(--ink)}.nsl-sh small{font-size:12.5px;color:var(--ink-3)}
 /* ===== Court filler (Step 148) ===== */
 .cfl-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .cfl-card>b,.cfl-top b,.cfl-ttl{font-weight:700;font-size:16px;color:var(--ink)}
@@ -4533,7 +4558,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v289";
+const VERSION = "v291";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -5847,7 +5872,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
     tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => n.kind === "admin_msg" && n.data && n.data.agent === "cmsg" ? `data-cmclub="${esc(n.data.club || "")}"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsgc" ? `data-cmstaff="${esc((n.data.club || "") + "|" + (n.data.user || ""))}"` : n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|cf|matches|level|rewards|home|events|admin|manager|help|clubs|season|wallet|community)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|friend_ok|friend_req|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "admin_msg" && n.data && n.data.agent === "club" && !n.data.go ? `data-go="events"` : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) || n.kind === "pass_ban" ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+const nLink = n => n.kind === "admin_msg" && n.data && n.data.agent === "cmsg" ? `data-cmclub="${esc(n.data.club || "")}"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsgc" ? `data-cmstaff="${esc((n.data.club || "") + "|" + (n.data.user || ""))}"` : n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|cf|ns|matches|level|rewards|home|events|admin|manager|help|clubs|season|wallet|community)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|friend_ok|friend_req|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "admin_msg" && n.data && n.data.agent === "club" && !n.data.go ? `data-go="events"` : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) || n.kind === "pass_ban" ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -12736,6 +12761,149 @@ app.addEventListener("click", async e => { const b = e.target.closest("[data-cfj
   const r = await run("staff_cf_set", {p_club: id, p_on: !!n.on, p_mode: n.mode || "quiet", p_courts: n.courts && n.courts.length ? n.courts : null, p_hold: +n.hold_hours || 3, p_max: +n.max_held || 2, p_ask: !!n.ask});
   S.cfClub[id] = r ? r.data : cur; render();
 }, true);
+
+/* ===== No-show shield (Agent 15) · player: "Still coming?" · desk: badges + Call to confirm · club: Settings + Reports · admin card · needs SQL Step 156 ===== */
+Object.assign(W.en, {nsT:"Still coming?", nsQ:"Still coming?", nsSub:"Tap Yes or Cancel so the club can plan.", nsBy:"Answer by {t}", nsWith:"With {p}",
+  nsYes:"Yes, we're coming", nsNo:"Cancel", nsSure:"Cancel this booking?", nsSureS:"The court goes back to the club and the other players are told.",
+  nsSureY:"Yes, cancel it", nsKeep:"Keep it", nsLate:"Free cancellation ended {n} h before the game.", nsLateS:"Tell the club you can't come. They decide what happens next.",
+  nsTell:"Tell the club I can't come", nsOkYes:"See you there ✓ You'll still get the usual reminder 2 hours before.", nsOkNo:"Cancelled ✓ The court is back with the club.",
+  nsOkTold:"The club knows you can't come. They may call you.", nsDeskOk:"The club marked you as coming ✓", nsGone:"This booking was cancelled.",
+  nsNone:"Nothing to answer right now.", nsStrip:"Still coming? Tap to answer",
+  nsSet:"No-show shield", nsSetS:"PlayPal asks players \"Still coming?\" before their game, and shows the desk who hasn't answered.",
+  nsBkOff:"Turn on PlayPal booking for this club first.", nsAsk:"Ask players", nsHb:"{n} h before", nsRep:"Players with 2+ no-shows", nsRepE:"Ask 12 h before", nsRepD:"Desk asks for a deposit",
+  nsLm:"Last-minute PlayPal match", nsLmS:"A freed court goes to your waiting list first. Still free after 20 min? PlayPal invites players at one level. Closes 1 h before.",
+  nsNever:"PlayPal never cancels, charges or bans by itself. You decide after you call.", nsPaused:"Paused by PlayPal for now.",
+  nsCall:"Call to confirm", nsComing:"They're coming ✓", nsRel:"Release court", nsRelSure:"Tap again to release",
+  nsB_yes:"✓ Confirmed", nsB_coming:"✓ Desk confirmed", nsB_call:"Not confirmed · call", nsB_cant:"Can't come", nsB_asked:"Asked", nsNs:"{n} no-shows", nsDep:"Ask for a deposit",
+  nsToday:"Shield today", nsTa:"asked", nsTy:"confirmed", nsTf:"freed", nsTr:"rebooked", nsLmOn:"PlayPal last-minute match {n}/4",
+  nsShTitle:"No-show shield", nsShAsked:"Asked \"Still coming?\" · no answer yet",
+  nsRepT:"Saved by PlayPal", nsRepS:"Players who said early that they can't come, so the court could be sold again.",
+  nsRa:"asked", nsRc:"confirmed", nsRf:"freed early", nsRr:"rebooked", nsRm:"saved", nsRh:"court time saved", nsRl:"by a last-minute match"});
+Object.assign(W.ar, {nsT:"لسا جايين؟", nsQ:"لسا جايين؟", nsSub:"اضغط نعم أو إلغاء ليعرف النادي.", nsBy:"جاوب قبل {t}", nsWith:"مع {p}",
+  nsYes:"إي، جايين", nsNo:"إلغاء", nsSure:"بدك تلغي الحجز؟", nsSureS:"الملعب بيرجع للنادي وباقي اللاعبين بيوصلهم خبر.",
+  nsSureY:"إي، ألغيه", nsKeep:"خليه", nsLate:"الإلغاء المجاني خلص قبل الماتش بـ{n} ساعات.", nsLateS:"خبّر النادي إنك ما فيك تجي. هني بيقرروا.",
+  nsTell:"خبّر النادي إني ما فيني إجي", nsOkYes:"منشوفك ✓ رح يوصلك التذكير العادي قبل بساعتين.", nsOkNo:"انلغى ✓ الملعب رجع للنادي.",
+  nsOkTold:"النادي بيعرف إنك ما فيك تجي. ممكن يتصلوا فيك.", nsDeskOk:"النادي ثبّت إنك جاي ✓", nsGone:"هالحجز انلغى.",
+  nsNone:"ما في شي لتجاوب عليه هلق.", nsStrip:"لسا جايين؟ اضغط لتجاوب",
+  nsSet:"درع الغياب", nsSetS:"PlayPal بيسأل اللاعبين \"لسا جايين؟\" قبل الماتش، وبيورجي المكتب مين ما جاوب.",
+  nsBkOff:"شغّل حجز PlayPal لهالنادي أول.", nsAsk:"اسأل اللاعبين", nsHb:"قبل بـ{n} ساعات", nsRep:"اللاعبين يلي غابوا مرتين أو أكتر", nsRepE:"اسألهم قبل بـ12 ساعة", nsRepD:"المكتب بيطلب عربون",
+  nsLm:"ماتش PlayPal بآخر لحظة", nsLmS:"الملعب يلي بيفضى بيروح لقائمة الانتظار أول. إذا ضل فاضي 20 دقيقة، PlayPal بيعزم لاعبين بنفس المستوى. بيسكّر قبل بساعة.",
+  nsNever:"PlayPal ما بيلغي ولا بيقبض ولا بيحظر لحالو. إنت بتقرر بعد ما تتصل.", nsPaused:"موقّف من PlayPal هلق.",
+  nsCall:"اتصل لتتأكد", nsComing:"جايين ✓", nsRel:"فك الملعب", nsRelSure:"اضغط كمان مرة لتفك",
+  nsB_yes:"✓ أكّد", nsB_coming:"✓ أكّد المكتب", nsB_call:"ما أكّد · اتصل", nsB_cant:"ما فيه يجي", nsB_asked:"انسأل", nsNs:"غاب {n} مرات", nsDep:"اطلب عربون",
+  nsToday:"الدرع اليوم", nsTa:"انسألوا", nsTy:"أكّدوا", nsTf:"فضيوا", nsTr:"انحجزوا من جديد", nsLmOn:"ماتش PlayPal بآخر لحظة {n}/4",
+  nsShTitle:"درع الغياب", nsShAsked:"انسأل \"لسا جايين؟\" · ما جاوب لسا",
+  nsRepT:"وفّرها PlayPal", nsRepS:"لاعبين قالوا بكير إنهم ما فيهم يجوا، فانباع الملعب مرة تانية.",
+  nsRa:"انسألوا", nsRc:"أكّدوا", nsRf:"فضيوا بكير", nsRr:"انحجزوا من جديد", nsRm:"توفّر", nsRh:"ساعات ملعب توفّرت", nsRl:"بماتش آخر لحظة"});
+KICKV.ns = "PLAYPAL";
+const nsWhen = iso => { try { const d = new Date(iso); return fmtDay(d) + " · " + fmtTime(d); } catch (e) { return ""; } };
+async function nsLoad(){ if (!S.user) return; try { const r = await sb.rpc("ns_mine"); if (!r.error) S.ns = r.data || []; } catch (e) {} }
+const nsOpen = () => (S.ns || []).filter(a => !a.answer && !a.desk && a.status !== "cancelled" && new Date(a.at) > new Date());
+const _goLoadNS = goLoad;
+goLoad = async function(v){ if (S.user && (v === "ns" || v === "home")){ const p = nsLoad(); if (v === "ns") await p; else p.then(() => { if (S.view === "home") softRender(); }); } return _goLoadNS(v); };
+function nsCard(a){ const late = !a.free, sure = S.nsSure === a.id, ppl = (a.players || []).filter(Boolean);
+  let body;
+  if (a.status === "cancelled") body = `<p class="nsl-ok">${t(a.answer === "no" ? "nsOkNo" : "nsGone")}</p>`;
+  else if (a.desk === "coming") body = `<p class="nsl-ok">${t("nsDeskOk")}</p>`;
+  else if (a.answer === "yes") body = `<p class="nsl-ok">${t("nsOkYes")}</p>`;
+  else if (a.answer === "no") body = `<p class="nsl-ok">${t("nsOkTold")}</p>`;
+  else if (sure && late) body = `<p class="nsl-warn"><b>${esc(tf("nsLate", {n: a.hours != null ? a.hours : "?"}))}</b><br>${t("nsLateS")}</p><div class="nsl-bt"><button class="nsl-btn no" data-nsans="no|${esc(a.id)}">${t("nsTell")}</button><button class="nsl-btn gh" data-nskeep>${t("nsKeep")}</button></div>`;
+  else if (sure) body = `<p class="nsl-warn"><b>${t("nsSure")}</b><br>${t("nsSureS")}</p><div class="nsl-bt"><button class="nsl-btn no" data-nsans="no|${esc(a.id)}">${t("nsSureY")}</button><button class="nsl-btn gh" data-nskeep>${t("nsKeep")}</button></div>`;
+  else body = `<div class="nsl-bt"><button class="nsl-btn yes" data-nsans="yes|${esc(a.id)}">${t("nsYes")}</button><button class="nsl-btn gh" data-nssure="${esc(a.id)}">${t("nsNo")}</button></div>`;
+  return `<div class="nsl-card"><span class="nsl-k">⏰ ${t("nsQ")}</span><b class="nsl-big">${esc(nsWhen(a.at))}</b>
+    <small class="nsl-s"><bdi>${esc(a.club)}</bdi> · <bdi>${esc(a.court)}</bdi> · <bdi>${+a.minutes || 90} ${t("min")}</bdi></small>${ppl.length ? `<small class="nsl-s">${esc(tf("nsWith", {p: ppl.join(", ")}))}</small>` : ""}${body}</div>`; }
+V.ns = () => { if (!S.user) return V.auth(); const L = S.ns || [];
+  return `<main class="nsl-pg">${kHead(t("khPlay"), t("nsT"), "", "home")}${L.length ? L.map(nsCard).join("") : `<div class="card note">${t("nsNone")}</div>`}</main>${nav("home")}`; };
+/* Home: the open question sits above the Matchmaker card */
+{ const _hMMns = hMM; hMM = function(){ const J = (S.ns || []).find(x => x.id === S.nsJust), L = nsOpen(), c = J || L[0]; return (c ? nsCard(c) : "") + _hMMns(); }; }
+/* club: Settings card + Reports card */
+function nsClubLoad(id, force){ S.nsClub = S.nsClub || {}; if (S.nsClub[id] !== undefined && !force) return; S.nsClub[id] = S.nsClub[id] || null;
+  sb.rpc("staff_ns_get", {p_club: id}).then(r => { S.nsClub[id] = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "manager") render(); }).catch(() => {}); }
+function nsRepLoad(id){ S.nsRep = S.nsRep || {}; if (S.nsRep[id] !== undefined) return; S.nsRep[id] = null;
+  sb.rpc("staff_ns_report", {p_club: id, p_days: S.statsDays || 30}).then(r => { S.nsRep[id] = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "manager") render(); }).catch(() => {}); }
+function nsSettings(club){ nsClubLoad(club.id); const d = S.nsClub && S.nsClub[club.id];
+  if (!d) return `<div class="cfl-card nsl-set"><b>${t("nsSet")}</b><small class="cfl-s">…</small></div>`;
+  if (d.err) return /staff_ns_get|schema cache|does not exist/.test(d.err) ? "" : `<div class="card note">${esc(d.err)}</div>`;
+  const sw = (on, k) => `<button class="cfl-sw${on ? " on" : ""}" data-nsset="${k}" aria-pressed="${!!on}" aria-label="${k}"><i></i></button>`;
+  const chip = (on, attr, l) => `<button class="cfl-pill${on ? " on" : ""}" ${attr} aria-pressed="${!!on}">${l}</button>`;
+  return `<div class="cfl-card nsl-set"><div class="cfl-top"><span><b>🛡️ ${t("nsSet")}</b><small class="cfl-s">${t("nsSetS")}</small></span>${sw(d.on, "on")}</div>
+   ${!d.booking_on ? `<p class="cfl-warn">${t("nsBkOff")}</p>` : ""}${d.paused ? `<p class="cfl-warn">${t("nsPaused")}</p>` : ""}
+   ${d.on ? `<span class="cfl-lab">${t("nsAsk")}</span><div class="cfl-pills">${[4, 6, 12].map(n => chip(+d.ask_hours === n, `data-nshours="${n}"`, esc(tf("nsHb", {n})))).join("")}</div>
+   <span class="cfl-lab">${t("nsRep")}</span><div class="cfl-pills">${chip(d.repeat_mode === "early", 'data-nsrep="early"', t("nsRepE"))}${chip(d.repeat_mode === "deposit", 'data-nsrep="deposit"', t("nsRepD"))}</div>
+   <div class="cfl-r"><span><b>${t("nsLm")}</b><small>${t("nsLmS")}</small></span>${sw(d.lastmin, "lastmin")}</div>
+   <small class="cfl-s">${t("nsNever")}</small>` : ""}</div>`; }
+function nsReport(club){ nsRepLoad(club.id); const r = S.nsRep && S.nsRep[club.id]; if (!r || r.err || !+r.asked) return "";
+  const k = (v, l) => `<div class="cfl-k"><b>${v}</b><small>${l}</small></div>`;
+  return `<div class="cfl-card nsl-rep"><b class="cfl-ttl">🛡️ ${t("nsRepT")}</b><small class="cfl-s">${t("nsRepS")}</small><div class="cfl-ks">${k(+r.asked, t("nsRa"))}${k(+r.confirmed, t("nsRc"))}${k(+r.early, t("nsRf"))}${k(+r.refilled, t("nsRr"))}</div>
+    <small class="cfl-s"><bdi>$${(+r.money || 0).toFixed(0)}</bdi> ${t("nsRm")} · <bdi>${(+r.hours || 0).toFixed(1).replace(/\.0$/, "")} h</bdi> ${t("nsRh")}${+r.by_match ? ` · ${+r.by_match} ${t("nsRl")}` : ""}</small></div>`; }
+{ const _kbNS = kpBody; kpBody = function(club){ const o = _kbNS(club); if (o == null || !club) return o;
+  if (S.mTab === "set" && !String(o).includes("nsl-set")) return nsSettings(club) + o;
+  if (S.mTab === "stats" && !String(o).includes("nsl-rep")) return nsReport(club) + o;
+  return o; }; }
+{ const _msNS = mgrStats; mgrStats = function(club){ const o = _msNS(club); return String(o).includes("nsl-rep") ? o : nsReport(club) + o; }; }
+/* desk: badges on bookings, "Call to confirm" list, sheet actions */
+async function nsDayLoad(){ if (!S.mClub || !S.mDay) return; try { const r = await sb.rpc("staff_ns_day", {p_club: S.mClub, p_day: S.mDay});
+    S.nsDay = r.error ? null : r.data; } catch (e) { S.nsDay = null; } }
+if (typeof loadManager === "function"){ const _lmNS = loadManager; loadManager = async function(){ await _lmNS(); await nsDayLoad(); }; }
+const nsItem = id => S.nsDay && S.nsDay.on !== undefined && (S.nsDay.list || []).find(x => x.id === id);
+const nsBadgeTxt = x => [t("nsB_" + x.state) !== "nsB_" + x.state ? t("nsB_" + x.state) : "", +x.n >= 2 ? tf("nsNs", {n: +x.n}) : "", x.deposit ? t("nsDep") : ""].filter(Boolean).join(" · ");
+{ const _dpbNS = dpBadge; dpBadge = function(b){ const o = _dpbNS(b), x = nsItem(b.id); if (!x || !/^(yes|coming|call|cant|asked)$/.test(x.state)) return o;
+  return o + `<span class="nsl-bd s-${x.state}">🛡️ ${esc(nsBadgeTxt(x))}</span>`; }; }
+function nsCallList(){ const D = S.nsDay; if (!D || !D.list) return "";
+  const L = D.list.filter(x => x.state === "call" || x.state === "cant"), T = D.today || {}, lm = D.list.filter(x => x.handed === "filler");
+  if (!L.length && !+T.asked) return "";
+  const row = x => `<div class="nsl-cr"><span><b>${esc(x.name)}</b><small>${esc(x.court)} · ${esc(fmtTime(new Date(x.at)))}${+x.n >= 2 ? ` · <em>${esc(tf("nsNs", {n: +x.n}))}</em>` : ""}${x.deposit ? ` · ${t("nsDep")}` : ""} · ${t("nsB_" + x.state)}</small></span>
+    <span class="nsl-cb">${x.phone ? `<a class="nsl-btn gh sm" href="tel:${esc(x.phone)}" dir="ltr">📞 ${esc(x.phone)}</a>` : ""}<button class="nsl-btn yes sm" data-nsact="coming|${esc(x.id)}">${t("nsComing")}</button><button class="nsl-btn no sm" data-nsact="release|${esc(x.id)}">${S.nsRel === x.id ? t("nsRelSure") : t("nsRel")}</button></span></div>`;
+  return `<div class="nsl-desk">${L.length ? `<b class="nsl-dh">📞 ${t("nsCall")} · ${L.length}</b>${L.map(row).join("")}` : ""}
+    ${lm.map(x => `<small class="nsl-s">🎾 ${esc(x.court)} · ${esc(fmtTime(new Date(x.at)))} · ${esc(tf("nsLmOn", {n: +x.joined || 0}))}</small>`).join("")}
+    <small class="nsl-tt">🛡️ ${t("nsToday")}: ${+T.asked || 0} ${t("nsTa")} · ${+T.yes || 0} ${t("nsTy")} · ${+T.freed || 0} ${t("nsTf")} · ${+T.refilled || 0} ${t("nsTr")}</small></div>`; }
+{ const _dgNS = deskGrid; deskGrid = function(club, courts, live, start, len){ const o = _dgNS(club, courts, live, start, len); return o ? nsCallList() + o : o; }; }
+{ const _d1NS = dsOneHtml; dsOneHtml = function(b){ const o = _d1NS(b), x = nsItem(b.id); if (!x || !/^(yes|coming|call|cant|asked)$/.test(x.state)) return o;
+  const act = /^(call|cant|asked)$/.test(x.state) ? `<div class="nsl-bt"><button class="nsl-btn yes sm" data-nsact="coming|${esc(x.id)}">${t("nsComing")}</button><button class="nsl-btn no sm" data-nsact="release|${esc(x.id)}">${S.nsRel === x.id ? t("nsRelSure") : t("nsRel")}</button></div>` : "";
+  return o + `<div class="nsl-sh"><b>🛡️ ${t("nsShTitle")}</b><small>${x.state === "asked" ? t("nsShAsked") : esc(nsBadgeTxt(x))}</small>${act}</div>`; }; }
+/* admin → Engagement: shield card */
+function admNS(){ if (S.admNS === undefined){ S.admNS = null; sb.rpc("admin_ns").then(r => { S.admNS = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  const N = S.admNS, sw = N && !N.err ? `<button class="mm-sw${N.on ? " on" : ""}" data-admns="${N.on ? "off" : "on"}" aria-pressed="${!!N.on}">${N.on ? "On" : "Paused"}<i></i></button>` : "";
+  const body = !N ? `<div class="card note">…</div>` : N.err ? `<div class="card note">${esc(N.err)} · Run Step 156 on the SQL page.</div>` : `<div class="mm-card">
+    <div class="mm-kpis"><div><b>${+N.asked_24h || 0}</b><small>asked 24 h</small></div><div><b>${+N.yes_24h || 0}</b><small>said yes</small></div><div><b>${+N.freed_24h || 0}</b><small>freed early</small></div><div><b>${+N.lastmin_24h || 0}</b><small>last-minute</small></div></div>
+    <p class="mm-s">${(N.clubs || []).length ? N.clubs.map(c => `${esc(c.club)}: ${c.on ? `on · ${+c.hours} h` : "off"}`).join(" · ") : "No club has turned it on yet (Club → Settings → No-show shield)."}</p></div>`;
+  return `<div class="hd2"><h2>No-show shield</h2>${sw}</div>${body}`; }
+{ const _aeNS = admEng; admEng = d => admNS() + _aeNS(d); }
+/* taps */
+document.addEventListener("click", async e => { const b = e.target.closest("[data-nsans],[data-nssure],[data-nskeep],[data-nsset],[data-nshours],[data-nsrep],[data-nsact],[data-admns]"); if (!b) return;
+  const d = b.dataset; e.preventDefault(); e.stopPropagation(); if (S.nsBusy) return;
+  const run = async (fn, args) => { S.nsBusy = true; let r; try { r = await sb.rpc(fn, args); } catch (x) { r = {error: x}; } S.nsBusy = false; if (r.error){ toast(errMsg(r.error)); return null; } return r; };
+  if (d.nssure){ S.nsSure = d.nssure; render(); return; }
+  if ("nskeep" in d){ S.nsSure = null; render(); return; }
+  if (d.nsans){ const [a, id] = d.nsans.split("|"); const r = await run("ns_answer", {p_booking: id, p_yes: a === "yes"}); S.nsSure = null; if (r) S.nsJust = id;
+    if (r){ const it = (S.ns || []).find(x => x.id === id); if (it){ it.answer = r.data.answer; if (r.data.cancelled) it.status = "cancelled"; if (r.data.hours != null) it.hours = r.data.hours; }
+      toast("✓"); if (r.data.cancelled){ const m = (S.mine || []).find(x => x.id === id); if (m) m.status = "cancelled"; } render(); } return; }
+  if (d.admns){ const r = await run("admin_ns", {p_on: d.admns === "on"}); if (r){ S.admNS = r.data; render(); } return; }
+  if (d.nsact){ const [a, id] = d.nsact.split("|");
+    if (a === "release" && S.nsRel !== id){ S.nsRel = id; render(); const sh = document.getElementById("ds-sh"); const bk = dsFind(id); if (sh && sh.classList.contains("on") && bk) dsSheet(dsOneHtml(bk)); return; }
+    const r = await run("staff_ns_act", {p_booking: id, p_act: a}); S.nsRel = null; if (!r) return; toast("✓");
+    if (a === "release") dsSheet(null);
+    await loadManager(); render(); const sh = document.getElementById("ds-sh"), bk = dsFind(id); if (a === "coming" && sh && sh.classList.contains("on") && bk) dsSheet(dsOneHtml(bk)); return; }
+  const id = S.mClub, cur = S.nsClub && S.nsClub[id]; if (!id || !cur || cur.err) return;
+  const n = Object.assign({}, cur);
+  if (d.nsset === "on") n.on = !cur.on; else if (d.nsset === "lastmin") n.lastmin = !cur.lastmin;
+  else if (d.nshours) n.ask_hours = +d.nshours; else if (d.nsrep) n.repeat_mode = d.nsrep;
+  S.nsClub[id] = Object.assign({}, cur, n); render();
+  const r = await run("staff_ns_set", {p_club: id, p_on: !!n.on, p_hours: +n.ask_hours || 6, p_repeat: n.repeat_mode || "early", p_lastmin: n.lastmin !== false});
+  S.nsClub[id] = r ? r.data : cur; render();
+}, true);
+
+/* ===== Agents live view: the newer agents join the wired picture (needs SQL Step 159) ===== */
+AF_SRC.push(["bk", "Court bookings"]);
+{ const at = id => AF_AG.findIndex(z => z.id === id) + 1;
+  AF_AG.splice(at("mm"), 0,
+    {id:"lb", c:"LB", n:"Lobby matchmaker", col:"#38BDF8", in:["pl","bk"], out:["push"], does:"Searches → best 4 → hold a court → confirm", tab:"eng", watch:1},
+    {id:"cf", c:"CF", n:"Court filler", col:"#22C55E", in:["bk","pl"], out:["push","staff"], does:"Free court → hold → invite 6 → booked at 4", tab:"eng", watch:1},
+    {id:"ns", c:"NS", n:"No-show shield", col:"#F59E0B", in:["bk","pl"], out:["push","staff"], does:"Game soon → \"Still coming?\" → desk call list", tab:"eng", watch:1},
+    {id:"mc", c:"ML", n:"Message limit", col:"#E879F9", in:["pl"], out:["push"], does:"Every nudge → max 2 a day → hold the rest", tab:"eng", watch:1});
+  AF_AG.splice(at("cl"), 0, {id:"bl", c:"BL", n:"Club billing", col:"#94A3B8", in:["club","pay"], out:["staff","you"], does:"Club bills → reminders → you confirm", tab:"ops", at:[620]}); }
+{ const _afSubN = afSub, W8 = {cf: "Checks every 10 min", ns: "Checks every 10 min", lb: "Checks every minute", mc: "Checks every nudge"};
+  afSub = function(a, x){ return x.st === "watch" && W8[a.id] ? W8[a.id] : _afSubN(a, x); }; }
 
 render();
 boot();
