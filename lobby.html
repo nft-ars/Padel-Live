@@ -4239,6 +4239,31 @@ html[dir=rtl] .sl-in-r{animation-name:slInL}html[dir=rtl] .sl-in-l{animation-nam
 .sl-x{animation-duration:.35s}
 @media (prefers-reduced-motion:reduce){.sl-in-r,.sl-in-l,.dchip.dflip{animation:none}}
 .slot.sl-wait,.slot.sl-wait *{pointer-events:none;text-decoration:none!important;opacity:1}
+/* ===== No-show shield (Step 155) ===== */
+.nsl-card{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid #2B6EE8;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.nsl-k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2B6EE8}
+.nsl-big{font-family:"Barlow Condensed",var(--body);font-weight:800;font-size:24px;line-height:28px;color:var(--ink)}
+.nsl-s{display:block;margin:0;font-size:13px;line-height:18px;color:var(--ink-2)}
+.nsl-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.nsl-btn{min-height:44px;padding:0 16px;border-radius:14px;border:0;font:700 14.5px var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.nsl-btn.yes{flex:1;background:#2B6EE8;color:#fff;box-shadow:0 3px 0 #173F8F}
+.nsl-btn.no{background:#E5484D;color:#fff;box-shadow:0 3px 0 #9E2A2E}
+.nsl-btn.gh{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.nsl-btn.sm{min-height:40px;padding:0 12px;font-size:13px;flex:none}
+.nsl-ok{margin:6px 0 0;padding:10px 12px;border-radius:14px;background:rgba(46,219,114,.14);color:var(--ink);font-size:13.5px;line-height:19px}
+.nsl-warn{margin:6px 0 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,138,69,.55);color:var(--ink);font-size:13.5px;line-height:19px}
+.nsl-pg .nsl-card{margin-top:4px}
+.nsl-bd{display:block;margin-top:2px;font-size:10.5px;font-weight:800;line-height:14px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.22);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nsl-bd.s-call,.nsl-bd.s-cant{background:#FF8A45;color:#2A1300}
+.nsl-bd.s-yes,.nsl-bd.s-coming{background:#2EDB72;color:#06301A}
+.nsl-desk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px}
+.nsl-dh{font-size:15px;color:var(--ink)}
+.nsl-cr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+.nsl-cr>span:first-child{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.nsl-cr b{font-size:14.5px;color:var(--ink)}.nsl-cr small{font-size:12.5px;color:var(--ink-3)}.nsl-cr em{font-style:normal;color:#E06A20;font-weight:700}
+.nsl-cb{display:flex;gap:6px;flex-wrap:wrap}
+.nsl-tt{font-size:12.5px;color:var(--ink-3)}
+.nsl-sh{margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.nsl-sh b{font-size:14px;color:var(--ink)}.nsl-sh small{font-size:12.5px;color:var(--ink-3)}
 /* ===== Court filler (Step 148) ===== */
 .cfl-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .cfl-card>b,.cfl-top b,.cfl-ttl{font-weight:700;font-size:16px;color:var(--ink)}
@@ -4277,6 +4302,17 @@ html[dir=rtl] .sl-in-r{animation-name:slInL}html[dir=rtl] .sl-in-l{animation-nam
 .cfl-k b{display:block;font-size:24px;line-height:26px;font-weight:700;color:var(--ink)}.cfl-k small{font-size:12px;color:var(--ink-3)}
 /* v288: Post a match hidden */
 .fm-post,[data-pmpick]{display:none!important}
+
+/* ===== v292 · Home buttons glow (light + dark) · Collect text in light ===== */
+.hneon .hn:nth-child(1){--g:#3D86FF}.hneon .hn:nth-child(2){--g:#FFD23F}.hneon .hn:nth-child(3){--g:#2EDB72}
+.hneon{padding-top:14px;padding-bottom:14px}
+.hneon .hn:not(.off){box-shadow:0 6px 0 var(--he,#0B1220),0 0 0 2px color-mix(in srgb,var(--g) 45%,transparent),0 0 22px 3px color-mix(in srgb,var(--g) 60%,transparent),inset 0 0 18px color-mix(in srgb,var(--g) 30%,transparent)}
+:root[data-theme=dark] .hneon .hn:not(.off){border-color:var(--g);box-shadow:0 6px 0 #000,0 0 26px 4px color-mix(in srgb,var(--g) 65%,transparent),inset 0 0 22px color-mix(in srgb,var(--g) 35%,transparent)}
+.hneon .hn:not(.off) svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--g) 80%,transparent))}
+.hneon .hn:not(.off) span{text-shadow:0 0 10px color-mix(in srgb,var(--g) 90%,transparent),0 2px 0 rgba(0,0,0,.35)}
+.hneon .hn:not(.off):active{box-shadow:0 2px 0 var(--he,#0B1220),0 0 14px 2px color-mix(in srgb,var(--g) 55%,transparent)}
+:root[data-theme=dark] .hneon .hn:not(.off):active{box-shadow:0 2px 0 #000,0 0 16px 2px color-mix(in srgb,var(--g) 60%,transparent)}
+.ptbar .btn{color:#FFD23F}
 /* LOBBY TEST (lobby.html, Step 150) · Option 5D: dark page, squad cards, checkout floodlights */
 main.lbx{background:#060B14;color:#fff;min-height:100vh;margin:0 -0px;padding-bottom:120px;--card:#111A2B;--ink-2:#8592A6;--lb-line:#1F2B40}
 html:not(.lite) main.lbx,html.lite main.lbx{background:#060B14}
@@ -4705,6 +4741,15 @@ main.plx .pl-body{padding-bottom:110px}
 .pl-cts button.on{background:#0B0F17;color:#fff}
 .pl-sl{display:flex;gap:5px;padding:0 12px 11px;flex-wrap:wrap}
 .pl-sl span{font:800 11px var(--body);background:#EEF2F7;border-radius:8px;padding:4px 7px;color:#334155}
+/* app rank badges (Iron · E … Diamond · A) under players */
+.pl-seat .lv.pl-rk{font-size:10.5px;height:21px;min-width:0;padding:0 7px;white-space:nowrap;max-width:100%}
+.pl-rk.x{height:19px;color:transparent}
+.pl-ms .lv.pl-rk.sm{font-size:8px;height:15px;padding:0 5px;white-space:nowrap}
+.pf-nm .lv.pl-rk.sm{font-size:8.5px;height:16px;padding:0 6px;white-space:nowrap;flex:none}
+/* your lobby blended into the page (no card) */
+main.plx .pl-lc,main.plx .pl-lc.pub{background:none;border:0;box-shadow:none;border-radius:0;padding:2px 2px 0;margin-top:0}
+main.plx .pl-lc .pl-avg{border-top-color:#D3DBE6}
+main.plx .pl-lc .pl-tg{background:#fff}
 /* ===== Players tab: Lobbies + Friends (pfr) ===== */
 .pf-seg{display:flex;margin:2px 14px 12px;background:#fff;border:2px solid #0B0F17;border-radius:16px;padding:3px;box-shadow:0 3px 0 #0B0F17}
 .pf-seg button{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 0;border-radius:12px;font:italic 900 17px "Barlow Condensed",var(--body);text-transform:uppercase;color:#475569;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -4776,6 +4821,106 @@ main.plx .pl-body{padding-bottom:110px}
 .pf-snd{all:unset;cursor:pointer;width:42px;height:38px;border-radius:12px;background:#2B6EE8;border:2px solid #0B0F17;box-shadow:0 3px 0 #0B0F17;display:grid;place-items:center;flex:none}
 .pf-snd svg{width:18px;height:18px}
 .pf-snd:active{transform:translateY(2px);box-shadow:0 1px 0 #0B0F17}
+/* one switch button in the header (instead of the 2 big tabs) */
+.pf-sw{all:unset;cursor:pointer;margin-inline-start:auto;display:flex;align-items:center;gap:7px;padding:8px 12px 8px 10px;border-radius:14px;background:#2B6EE8;color:#fff;border:2px solid #0B0F17;box-shadow:0 4px 0 #0B0F17,0 0 16px rgba(43,110,232,.45);font:italic 900 16px "Barlow Condensed",var(--body);text-transform:uppercase;letter-spacing:.02em;position:relative}
+.pf-sw.l{background:#0B1220;box-shadow:0 4px 0 #2B6EE8,0 0 16px rgba(43,110,232,.35)}
+.pf-sw svg{width:19px;height:19px;flex:none}
+.pf-sw em{font-style:normal;display:flex;align-items:center;gap:4px;font:800 11px var(--body);background:rgba(255,255,255,.18);border-radius:99px;padding:2px 7px}
+.pf-sw em i{width:7px;height:7px;border-radius:50%;background:#2EE88A;box-shadow:0 0 6px #2EE88A}
+.pf-sw u{position:absolute;top:-8px;inset-inline-end:-8px;text-decoration:none;font:900 11px var(--body);background:#E5484D;color:#fff;border:2px solid #EEF2F7;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 4px}
+.pf-sw:active{transform:translateY(3px);box-shadow:0 1px 0 #0B0F17}
+/* ===== Lobbies v3 (lobby15) ===== */
+/* squad + list cards in real rank colours */
+.lq-c.rkE,.pl-mv.rkE{background:linear-gradient(160deg,#CBBEFF 0%,#8E78F0 45%,#5A40C2 100%)}
+.lq-c.rkD,.pl-mv.rkD{background:linear-gradient(160deg,#FFC48A 0%,#FF7A1F 45%,#B83A00 100%)}
+.lq-c.rkC,.pl-mv.rkC{background:linear-gradient(160deg,#FFFFFF 0%,#DCE6F5 40%,#8FA2C2 100%)}
+.lq-c.rkB,.pl-mv.rkB{background:linear-gradient(160deg,#FFF6A8 0%,#FFD21F 45%,#D97C00 100%)}
+.lq-c.rkA,.pl-mv.rkA{background:linear-gradient(160deg,#C8FFF6 0%,#7FD8FF 35%,#A68CFF 70%,#5B3FD6 100%)}
+.lq-c[class*=" rk"]::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.4) 45%,transparent 60%);pointer-events:none}
+.lq-c.rkC .lq-lv,.lq-c.rkC .lq-nm,.lq-c.rkB .lq-nm{color:#22304A;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.lq-c.rkB .lq-lv{color:#5A3A00;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.pl-mv[class*=" rk"]{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.pl-mv.rkC,.pl-mv.rkB{color:#22304A;text-shadow:none}
+.pl-v3 .pl-seat{gap:8px}
+.pl-v3 .pl-seat .lv.pl-rk{font-size:12px;height:23px;padding:0 9px;filter:drop-shadow(0 3px 6px rgba(11,18,32,.35))}
+.pl-v3 .pl-rk.x{height:23px}
+/* header: Friends as a text link */
+.pf-ftx{all:unset;cursor:pointer;margin-inline-start:auto;display:flex;align-items:center;gap:6px;font:italic 900 19px "Barlow Condensed",var(--body);text-transform:uppercase;letter-spacing:.03em;color:#2B6EE8;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(43,110,232,.45);position:relative;padding:4px 0}
+.pf-ftx .ar{text-shadow:none;color:#0B1220;font-style:normal}
+.pf-ftx em{font-style:normal;font:800 11px var(--body);color:#0A6B3A;text-shadow:none;display:flex;align-items:center;gap:4px;letter-spacing:0}
+.pf-ftx em i{width:7px;height:7px;border-radius:50%;background:#2EE88A;box-shadow:0 0 6px #2EE88A}
+.pf-ftx u{text-decoration:none;font:900 10px var(--body);background:#E5484D;color:#fff;border-radius:99px;padding:1px 6px;text-shadow:none;font-style:normal}
+.pf-ftx.l{color:#0B1220;text-shadow:0 2px 0 #2B6EE8,0 0 12px rgba(43,110,232,.35)}
+/* when line + private/public icons */
+.pl-top3{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pl-wl{flex:1;min-width:0}
+.pl-wl b{display:block;font:italic 900 19px "Barlow Condensed",var(--body);text-transform:uppercase;line-height:1.05;color:#0B1220}
+.pl-wl small{font:700 12px var(--body);color:#64748B}
+.pl-chg2{all:unset;cursor:pointer;color:#2B6EE8;font:900 12.5px var(--body);border-bottom:2px solid #2B6EE8;margin-inline-start:2px}
+.pl-pp{display:flex;gap:12px;flex:none}
+.pl-pp button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 9px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#A5B0C0}
+.pl-pp button svg{width:24px;height:24px;transition:transform .15s}
+.pl-pp button.on{color:#2B6EE8}
+.pl-pp button.on svg{filter:drop-shadow(0 0 7px rgba(43,110,232,.75));transform:scale(1.15)}
+.pl-pp button[disabled]{cursor:default}
+/* times without cells */
+.pl-tms{display:flex;gap:18px;overflow-x:auto;margin:16px 0 4px;padding:6px 4px 8px;scrollbar-width:none}
+.pl-tms button{all:unset;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;color:#9AA6B8}
+.pl-tms b{font:italic 900 30px "Barlow Condensed",var(--body);line-height:1;transition:transform .15s}
+.pl-tms b sup{font-size:12px;margin-inline-start:1px;vertical-align:top;position:relative;top:4px}
+.pl-tms small{font:800 10px var(--body);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.pl-tms button.on{color:#2B6EE8}
+.pl-tms button.on b{text-shadow:0 3px 0 #0B1220,0 0 16px rgba(43,110,232,.55);transform:scale(1.12)}
+.pl-tms button.on small{color:#0B1220}
+.pl-tms button.on::after{content:"";width:22px;height:3px;border-radius:2px;background:#2B6EE8;margin-top:3px;box-shadow:0 0 8px #2B6EE8}
+/* action dock: 3D without black shadows */
+.pl-dk{display:flex;gap:10px;margin-top:14px;align-items:stretch}
+.pl-bb{all:unset;box-sizing:border-box;cursor:pointer;flex:1;border-radius:16px;padding:11px 12px;text-align:center;color:#fff;font:italic 900 19px "Barlow Condensed",var(--body);text-transform:uppercase;letter-spacing:.02em;background:linear-gradient(180deg,#6AA6FF 0%,#2B6EE8 55%,#1E58CC 100%);box-shadow:0 5px 0 #1747A8,0 10px 18px -6px rgba(43,110,232,.6),inset 0 2px 0 rgba(255,255,255,.5);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.pl-bb small{display:block;font:700 11px var(--body);text-transform:none;letter-spacing:0;opacity:.92;text-shadow:none;font-style:normal}
+.pl-bb.g{background:linear-gradient(180deg,#6AF5B0 0%,#1FBF6E 55%,#139B5A 100%);box-shadow:0 5px 0 #0E7A45,0 10px 18px -6px rgba(30,180,100,.6),inset 0 2px 0 rgba(255,255,255,.5)}
+.pl-bb:active{transform:translateY(3px);box-shadow:0 2px 0 #1747A8}
+.pl-ibb{all:unset;cursor:pointer;width:54px;flex:none;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#FFFFFF,#E9F0FB);box-shadow:0 5px 0 #B9C8E0,0 10px 16px -8px rgba(11,18,32,.35),inset 0 2px 0 #fff;color:#2B6EE8;min-height:50px}
+.pl-ibb.r{color:#D6303A;box-shadow:0 5px 0 #F0B9BD,0 10px 16px -8px rgba(214,48,58,.35),inset 0 2px 0 #fff;background:linear-gradient(180deg,#fff,#FFF0F0)}
+.pl-ibb svg{width:21px;height:21px}
+.pl-ibb:active{transform:translateY(3px);box-shadow:0 2px 0 #B9C8E0}
+.pl-dk .pl-ibb:first-child{margin-inline-start:auto}
+/* clearer "back on sale" note */
+.pl-hold2{margin-top:12px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#FFF3C4;border-inline-start:5px solid #F5B400;font:700 12.5px var(--body);color:#3A2A00}
+.pl-hold2 b{color:#0B1220;font-weight:900}
+.pl-clk{width:22px;height:22px;flex:none;border-radius:50%;background:#F5B400;display:grid;place-items:center;font-size:12px}
+/* category letters */
+.pl-cats{display:flex;align-items:baseline;gap:2px;margin:4px 2px 8px}
+.pl-cats small{font:800 10px var(--body);letter-spacing:.18em;color:#94A3B8;text-transform:uppercase;margin-inline-end:8px}
+.pl-ct{all:unset;cursor:pointer;flex:1;text-align:center;font:italic 900 26px "Barlow Condensed",var(--body);color:#C3CCD9;position:relative;padding:8px 0 4px;transition:transform .15s}
+.pl-ct i{position:absolute;top:2px;right:18%;font:800 9px var(--body);font-style:normal;color:#94A3B8}
+.pl-ct.on{transform:scale(1.25)}
+.pl-ct.on::after{content:"";position:absolute;left:30%;right:30%;bottom:-2px;height:3px;border-radius:2px;background:currentColor;box-shadow:0 0 8px currentColor}
+.pl-ct.cA.on{color:#7B5CF0;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(123,92,240,.6)}
+.pl-ct.cB.on{color:#E8A400;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(255,200,0,.6)}
+.pl-ct.cC.on{color:#5F7FB0;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(150,180,230,.7)}
+.pl-ct.cD.on{color:#FF7A1F;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(255,122,31,.6)}
+.pl-ct.cE.on{color:#8E78F0;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(142,120,240,.6)}
+.pl-ct.mine::before{content:"you";position:absolute;top:-6px;left:0;right:0;font:800 8px var(--body);letter-spacing:.1em;color:#2B6EE8;font-style:normal;text-transform:uppercase}
+/* party rule strip + rows */
+.pl-pr{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.pl-pr b{font:italic 900 15px "Barlow Condensed",var(--body);text-transform:uppercase;color:#0B1220}
+.pl-pc{background:#0B1220;color:#FFD23F;border-radius:8px;padding:2px 8px;font:italic 900 13px "Barlow Condensed",var(--body);white-space:nowrap}
+.pl-r3{background:#fff;border-radius:16px;padding:10px;margin-top:10px;box-shadow:0 4px 0 #D3DCE8,0 10px 18px -10px rgba(11,18,32,.25)}
+.pl-r3.off{opacity:.55;filter:grayscale(1)}
+.pl-r3 .pl-mv{width:40px;height:40px}
+.pl-op{width:100%;height:56px;border-radius:12px;border:2px dashed #94A3B8;display:grid;place-items:center;font:800 9px var(--body);color:#94A3B8;letter-spacing:.06em}
+.pl-jw{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:9px;border-radius:12px;padding:9px;text-align:center;font:italic 900 16px "Barlow Condensed",var(--body);text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#FFAA5C,#F07A1A 55%,#D9620A);box-shadow:0 4px 0 #A84A05,0 8px 14px -6px rgba(240,122,26,.55),inset 0 2px 0 rgba(255,255,255,.45)}
+.pl-jw.b{background:linear-gradient(180deg,#6AA6FF,#2B6EE8 55%,#1E58CC);box-shadow:0 4px 0 #1747A8,0 8px 14px -6px rgba(43,110,232,.55),inset 0 2px 0 rgba(255,255,255,.45)}
+.pl-jw.x{background:#CBD5E1;box-shadow:none;color:#64748B;cursor:default}
+.pl-jw:active{transform:translateY(3px)}
+.pl-box{margin-top:16px;padding:14px;border-radius:16px;border:2px dashed #94A3B8;text-align:center;font:700 12.5px var(--body);color:#475569;line-height:1.4}
+.pl-box b{display:block;font:italic 900 17px "Barlow Condensed",var(--body);text-transform:uppercase;color:#0B1220}
+/* Home card: lobby still filling */
+.pl-hc{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:calc(100% - 28px);margin:12px 14px 0;padding:10px 14px;border-radius:18px;border:2px solid #0B0F17;background:repeating-linear-gradient(135deg,#FFF6D6 0 12px,#FFEBA6 12px 24px);color:#3A2A00;box-shadow:0 4px 0 #0B0F17}
+.pl-hc .k{display:flex;justify-content:space-between;font:800 11px var(--body);letter-spacing:.14em;text-transform:uppercase}
+.pl-hc .k em{font-style:normal;letter-spacing:0;background:#0B1220;color:#FFD23F;border-radius:99px;padding:2px 9px}
+.pl-hc b{display:block;font:italic 900 19px "Barlow Condensed",var(--body);text-transform:uppercase;color:#0B1220;margin-top:3px}
+.pl-hc small{font:600 12px var(--body)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -5032,7 +5177,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v289-lobby13";
+const VERSION = "v292-lobby15";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -6346,7 +6491,7 @@ function nText2(n){ const d = n.data || {}, nm = esc(d.name || t("someone")), w 
     league_disputed: tf("nLgDisp", {n: nm}), lobby_invite: tf("nLobby", {n: nm, w, c}), league_tmatch: tf("nLgTM", {x: esc(d.x || "")}) + (d.booked ? t("nLgTMc") : ""), league_champ: tf("nLgChamp", {x, c}), booking_new: tf(d.pending ? "nBookingDep" : "nBooking", {n: nm, k: esc(d.court || ""), w}), league_sched: tf("nLgSched", {n: nm, w, c}), league_prop: tf("nLgProp", {n: nm, w, c}), league_nudge: tf("nLgNudge", {x, d: esc(d.until || "")}), league_prop_nudge: tf("nLgPropNudge", {x, w}), league_booked: tf("nLgBooked", {w, c, k: d.court ? "· " + esc(d.court) : ""}), league_ref: tf("nLgRef", {x, w, c: c ? "· " + c : ""}), league_ref_set: tf("nLgRefSet", {n: nm, w}), league_final: t("nLgFinal"),
     match_open: tf("nMatchOpen", {n: nm, r: d.round, c, w}), rematch: tf("nRematch", {n: nm, c, w}), club_post: tf("nClubPost", {c, x: esc(d.title || "")}), morning: tf("nMorning", {c, r: d.round, b: d.box}),
     tour_help: tf("nTHelp", {n: nm, x, m: esc(d.x || "")}), tour_partner: tf("nTPartner", {n: nm, x, c}), tour_req: tf("nTReq", {n: nm, x, c}), tour_ok: tf("nTOk", {x, c}), tour_no: tf("nTNo", {x, c}) , invite_joined: tf("nInvJoined", {n: nm}), late_cancel: tf("nLateCancel", {n: esc(d.n || ""), b: d.b, w: esc(d.w || "")}), level_ok: tf("nLevelOk", {c: esc(d.c || "")}), wallet_refund: tf("nWRefund", {x: money(+d.x), c: esc(d.c || "")}), pts_new: tf(d.hold ? "nPtsHeld" : "nPtsNew", {p: ptFmt(d.p)}), pts_paid: tf("nPtsPaid", {p: ptFmt(d.p), x: money(+d.x), c: esc(d.c || "")}), pass_ban: tf("nPassBan", {s: esc(d.s || "")}), admin_msg: esc((lang === "ar" && d.xa) || d.x || d.xa || ""), pts_removed: tf("nPtsRemoved", {p: ptFmt(d.p)}) + (d.why ? " (" + esc(d.why) + ")" : ""), pts_refund: tf("nPtsRefund", {p: ptFmt(d.p), c: esc(d.c || "")}), wallet_topup: tf("nWTopupP", {p: ptFmt(d.p != null ? d.p : +d.x * PT_TOP), x: money(+d.x), c: esc(d.c || "")}), wallet_no: tf("nWNo", {x: money(+d.x), c: esc(d.c || "")}), wallet_req: tf("nWReq", {n: nm, x: money(+d.x)}), result_auto: t("nResAuto"), deposit_expired: tf("nDepExp", {b: d.b}), join_expired: tf("nJoinExp", {b: d.b}), reminder: tf("nRemind", {w: esc(d.w || ""), c: esc(d.c || ""), x: esc(d.x || "")}), tour_joined: tf("nTJoined", {n: nm, x: esc(d.title || ""), c: esc(d.cat || "")}), tour_result: tf("nTResult", {n: esc(d.name || ""), x: esc(d.title || "")}), tour_start: tf("nTStart", {n: esc(d.name || ""), w: esc(d.when || ""), c: esc(d.club || ""), x: esc(d.title || "")}), tour_recap: tf("nTRecap", {x: esc(d.title || ""), r: esc(d.x || "")}), a_request: tf("nAReq", {n: nm, x: esc(d.x || "")}), a_no: t("nANo"), rank_ready: tf("nTRank", {x: esc(d.title || ""), c: esc(tierName(d.c || "D")), l: (+d.lv || 0).toFixed(2)})})[n.kind]; }
-const nLink = n => /^(lb|pl)_/.test(n.kind || "") ? `data-go="matches"` : n.kind === "pm_dm" ? `data-go="community"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsg" ? `data-cmclub="${esc(n.data.club || "")}"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsgc" ? `data-cmstaff="${esc((n.data.club || "") + "|" + (n.data.user || ""))}"` : n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|cf|matches|level|rewards|home|events|admin|manager|help|clubs|season|wallet|community)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|friend_ok|friend_req|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "admin_msg" && n.data && n.data.agent === "club" && !n.data.go ? `data-go="events"` : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) || n.kind === "pass_ban" ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
+const nLink = n => /^(lb|pl)_/.test(n.kind || "") ? `data-go="matches"` : n.kind === "pm_dm" ? `data-go="community"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsg" ? `data-cmclub="${esc(n.data.club || "")}"` : n.kind === "admin_msg" && n.data && n.data.agent === "cmsgc" ? `data-cmstaff="${esc((n.data.club || "") + "|" + (n.data.user || ""))}"` : n.kind === "admin_msg" && n.data && n.data.agent === "brief" ? `data-go="admin" data-apgo` : n.kind === "admin_msg" && n.data && n.data.agent === "cos" ? `data-go="admin" data-cosgo` : n.kind === "admin_msg" && n.data && n.data.agent === "support" && n.data.go === "admin" ? `data-go="admin" data-sugo` : n.kind === "admin_msg" && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}"` : n.kind === "admin_msg" && n.data && /^(mm|cf|ns|matches|level|rewards|home|events|admin|manager|help|clubs|season|wallet|community)$/.test(n.data.go || "") ? `data-go="${n.data.go}"` : /^(friend_add|friend_ok|friend_req|post_|group_)/.test(n.kind) ? comLink(n) : n.kind === "admin_msg" && n.data && n.data.agent === "club" && !n.data.go ? `data-go="events"` : n.kind === "invite_joined" ? `data-go="home"` : /^pts_/.test(n.kind) || n.kind === "pass_ban" ? `data-go="rewards"` : n.kind === "wallet_req" ? `data-go="manager"` : /^wallet_/.test(n.kind) ? `data-go="wallet"` : n.kind === "late_cancel" ? `data-go="manager"` : n.kind === "level_ok" || n.kind === "rank_ready" || n.kind === "a_no" ? `data-go="me"` : n.kind === "a_request" ? `data-meset="1"` : /^tour_/.test(n.kind) && n.data && n.data.slug ? `data-turl="t.html?${esc(encodeURIComponent(n.data.slug))}${n.kind === "tour_help" ? "#help" : ""}"` : n.kind === "club_post" && n.data && n.data.club_id ? `data-club="${esc(n.data.club_id)}"` : n.kind === "morning" ? `data-go="manager"` : n.kind === "booking_new" ? `data-go="manager"` : /^league_/.test(n.kind) ? ((S.myLeagues || []).find(x => x.name === (n.data || {}).league) ? `data-league="${(S.myLeagues || []).find(x => x.name === (n.data || {}).league).id}"` : `data-go="events"`) : /^member_/.test(n.kind) ? (n.kind === "member_req" ? `data-go="manager"` : `data-go="me"`) : /^class_/.test(n.kind) || n.kind === "lesson_new" ? `data-go="me"` : "";
 
 function lgGrab(){ const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; }; const f = S.lgForm || (S.lgForm = {});
   [["name","le-name"],["starts_on","le-s"],["ends_on","le-e"],["round_days","le-rd"],["box_size","le-bx"],["fee","le-fee"],["prize","le-prize"],["about","le-about"]].forEach(([k, id]) => { const x = v(id); if (x !== undefined) f[k] = x; }); }
@@ -13131,10 +13276,10 @@ V.home = () => { const name = S.profile && S.profile.full_name ? first(S.profile
  return `<main class="h3">
   ${hmBar()}
   ${homeInstall()}
-  ${(HOME_TOP.html = smartCard())}
+  ${(HM_RK = false, HOME_TOP.html = smartCard(), "")}${HM_RK ? hNeon() : HOME_TOP.html}
   ${hMM()}
   ${ptClaimBar()}
-  ${hNeon()}
+  ${HM_RK ? HOME_TOP.html : hNeon()}
   ${hPass()}
   ${hSug()}
   ${hNews()}
@@ -13235,6 +13380,154 @@ app.addEventListener("click", async e => { const b = e.target.closest("[data-cfj
   const r = await run("staff_cf_set", {p_club: id, p_on: !!n.on, p_mode: n.mode || "quiet", p_courts: n.courts && n.courts.length ? n.courts : null, p_hold: +n.hold_hours || 3, p_max: +n.max_held || 2, p_ask: !!n.ask});
   S.cfClub[id] = r ? r.data : cur; render();
 }, true);
+
+/* ===== No-show shield (Agent 15) · player: "Still coming?" · desk: badges + Call to confirm · club: Settings + Reports · admin card · needs SQL Step 156 ===== */
+Object.assign(W.en, {nsT:"Still coming?", nsQ:"Still coming?", nsSub:"Tap Yes or Cancel so the club can plan.", nsBy:"Answer by {t}", nsWith:"With {p}",
+  nsYes:"Yes, we're coming", nsNo:"Cancel", nsSure:"Cancel this booking?", nsSureS:"The court goes back to the club and the other players are told.",
+  nsSureY:"Yes, cancel it", nsKeep:"Keep it", nsLate:"Free cancellation ended {n} h before the game.", nsLateS:"Tell the club you can't come. They decide what happens next.",
+  nsTell:"Tell the club I can't come", nsOkYes:"See you there ✓ You'll still get the usual reminder 2 hours before.", nsOkNo:"Cancelled ✓ The court is back with the club.",
+  nsOkTold:"The club knows you can't come. They may call you.", nsDeskOk:"The club marked you as coming ✓", nsGone:"This booking was cancelled.",
+  nsNone:"Nothing to answer right now.", nsStrip:"Still coming? Tap to answer",
+  nsSet:"No-show shield", nsSetS:"PlayPal asks players \"Still coming?\" before their game, and shows the desk who hasn't answered.",
+  nsBkOff:"Turn on PlayPal booking for this club first.", nsAsk:"Ask players", nsHb:"{n} h before", nsRep:"Players with 2+ no-shows", nsRepE:"Ask 12 h before", nsRepD:"Desk asks for a deposit",
+  nsLm:"Last-minute PlayPal match", nsLmS:"A freed court goes to your waiting list first. Still free after 20 min? PlayPal invites players at one level. Closes 1 h before.",
+  nsNever:"PlayPal never cancels, charges or bans by itself. You decide after you call.", nsPaused:"Paused by PlayPal for now.",
+  nsCall:"Call to confirm", nsComing:"They're coming ✓", nsRel:"Release court", nsRelSure:"Tap again to release",
+  nsB_yes:"✓ Confirmed", nsB_coming:"✓ Desk confirmed", nsB_call:"Not confirmed · call", nsB_cant:"Can't come", nsB_asked:"Asked", nsNs:"{n} no-shows", nsDep:"Ask for a deposit",
+  nsToday:"Shield today", nsTa:"asked", nsTy:"confirmed", nsTf:"freed", nsTr:"rebooked", nsLmOn:"PlayPal last-minute match {n}/4",
+  nsShTitle:"No-show shield", nsShAsked:"Asked \"Still coming?\" · no answer yet",
+  nsRepT:"Saved by PlayPal", nsRepS:"Players who said early that they can't come, so the court could be sold again.",
+  nsRa:"asked", nsRc:"confirmed", nsRf:"freed early", nsRr:"rebooked", nsRm:"saved", nsRh:"court time saved", nsRl:"by a last-minute match"});
+Object.assign(W.ar, {nsT:"لسا جايين؟", nsQ:"لسا جايين؟", nsSub:"اضغط نعم أو إلغاء ليعرف النادي.", nsBy:"جاوب قبل {t}", nsWith:"مع {p}",
+  nsYes:"إي، جايين", nsNo:"إلغاء", nsSure:"بدك تلغي الحجز؟", nsSureS:"الملعب بيرجع للنادي وباقي اللاعبين بيوصلهم خبر.",
+  nsSureY:"إي، ألغيه", nsKeep:"خليه", nsLate:"الإلغاء المجاني خلص قبل الماتش بـ{n} ساعات.", nsLateS:"خبّر النادي إنك ما فيك تجي. هني بيقرروا.",
+  nsTell:"خبّر النادي إني ما فيني إجي", nsOkYes:"منشوفك ✓ رح يوصلك التذكير العادي قبل بساعتين.", nsOkNo:"انلغى ✓ الملعب رجع للنادي.",
+  nsOkTold:"النادي بيعرف إنك ما فيك تجي. ممكن يتصلوا فيك.", nsDeskOk:"النادي ثبّت إنك جاي ✓", nsGone:"هالحجز انلغى.",
+  nsNone:"ما في شي لتجاوب عليه هلق.", nsStrip:"لسا جايين؟ اضغط لتجاوب",
+  nsSet:"درع الغياب", nsSetS:"PlayPal بيسأل اللاعبين \"لسا جايين؟\" قبل الماتش، وبيورجي المكتب مين ما جاوب.",
+  nsBkOff:"شغّل حجز PlayPal لهالنادي أول.", nsAsk:"اسأل اللاعبين", nsHb:"قبل بـ{n} ساعات", nsRep:"اللاعبين يلي غابوا مرتين أو أكتر", nsRepE:"اسألهم قبل بـ12 ساعة", nsRepD:"المكتب بيطلب عربون",
+  nsLm:"ماتش PlayPal بآخر لحظة", nsLmS:"الملعب يلي بيفضى بيروح لقائمة الانتظار أول. إذا ضل فاضي 20 دقيقة، PlayPal بيعزم لاعبين بنفس المستوى. بيسكّر قبل بساعة.",
+  nsNever:"PlayPal ما بيلغي ولا بيقبض ولا بيحظر لحالو. إنت بتقرر بعد ما تتصل.", nsPaused:"موقّف من PlayPal هلق.",
+  nsCall:"اتصل لتتأكد", nsComing:"جايين ✓", nsRel:"فك الملعب", nsRelSure:"اضغط كمان مرة لتفك",
+  nsB_yes:"✓ أكّد", nsB_coming:"✓ أكّد المكتب", nsB_call:"ما أكّد · اتصل", nsB_cant:"ما فيه يجي", nsB_asked:"انسأل", nsNs:"غاب {n} مرات", nsDep:"اطلب عربون",
+  nsToday:"الدرع اليوم", nsTa:"انسألوا", nsTy:"أكّدوا", nsTf:"فضيوا", nsTr:"انحجزوا من جديد", nsLmOn:"ماتش PlayPal بآخر لحظة {n}/4",
+  nsShTitle:"درع الغياب", nsShAsked:"انسأل \"لسا جايين؟\" · ما جاوب لسا",
+  nsRepT:"وفّرها PlayPal", nsRepS:"لاعبين قالوا بكير إنهم ما فيهم يجوا، فانباع الملعب مرة تانية.",
+  nsRa:"انسألوا", nsRc:"أكّدوا", nsRf:"فضيوا بكير", nsRr:"انحجزوا من جديد", nsRm:"توفّر", nsRh:"ساعات ملعب توفّرت", nsRl:"بماتش آخر لحظة"});
+KICKV.ns = "PLAYPAL";
+const nsWhen = iso => { try { const d = new Date(iso); return fmtDay(d) + " · " + fmtTime(d); } catch (e) { return ""; } };
+async function nsLoad(){ if (!S.user) return; try { const r = await sb.rpc("ns_mine"); if (!r.error) S.ns = r.data || []; } catch (e) {} }
+const nsOpen = () => (S.ns || []).filter(a => !a.answer && !a.desk && a.status !== "cancelled" && new Date(a.at) > new Date());
+const _goLoadNS = goLoad;
+goLoad = async function(v){ if (S.user && (v === "ns" || v === "home")){ const p = nsLoad(); if (v === "ns") await p; else p.then(() => { if (S.view === "home") softRender(); }); } return _goLoadNS(v); };
+function nsCard(a){ const late = !a.free, sure = S.nsSure === a.id, ppl = (a.players || []).filter(Boolean);
+  let body;
+  if (a.status === "cancelled") body = `<p class="nsl-ok">${t(a.answer === "no" ? "nsOkNo" : "nsGone")}</p>`;
+  else if (a.desk === "coming") body = `<p class="nsl-ok">${t("nsDeskOk")}</p>`;
+  else if (a.answer === "yes") body = `<p class="nsl-ok">${t("nsOkYes")}</p>`;
+  else if (a.answer === "no") body = `<p class="nsl-ok">${t("nsOkTold")}</p>`;
+  else if (sure && late) body = `<p class="nsl-warn"><b>${esc(tf("nsLate", {n: a.hours != null ? a.hours : "?"}))}</b><br>${t("nsLateS")}</p><div class="nsl-bt"><button class="nsl-btn no" data-nsans="no|${esc(a.id)}">${t("nsTell")}</button><button class="nsl-btn gh" data-nskeep>${t("nsKeep")}</button></div>`;
+  else if (sure) body = `<p class="nsl-warn"><b>${t("nsSure")}</b><br>${t("nsSureS")}</p><div class="nsl-bt"><button class="nsl-btn no" data-nsans="no|${esc(a.id)}">${t("nsSureY")}</button><button class="nsl-btn gh" data-nskeep>${t("nsKeep")}</button></div>`;
+  else body = `<div class="nsl-bt"><button class="nsl-btn yes" data-nsans="yes|${esc(a.id)}">${t("nsYes")}</button><button class="nsl-btn gh" data-nssure="${esc(a.id)}">${t("nsNo")}</button></div>`;
+  return `<div class="nsl-card"><span class="nsl-k">⏰ ${t("nsQ")}</span><b class="nsl-big">${esc(nsWhen(a.at))}</b>
+    <small class="nsl-s"><bdi>${esc(a.club)}</bdi> · <bdi>${esc(a.court)}</bdi> · <bdi>${+a.minutes || 90} ${t("min")}</bdi></small>${ppl.length ? `<small class="nsl-s">${esc(tf("nsWith", {p: ppl.join(", ")}))}</small>` : ""}${body}</div>`; }
+V.ns = () => { if (!S.user) return V.auth(); const L = S.ns || [];
+  return `<main class="nsl-pg">${kHead(t("khPlay"), t("nsT"), "", "home")}${L.length ? L.map(nsCard).join("") : `<div class="card note">${t("nsNone")}</div>`}</main>${nav("home")}`; };
+/* Home: the open question sits above the Matchmaker card */
+{ const _hMMns = hMM; hMM = function(){ const J = (S.ns || []).find(x => x.id === S.nsJust), L = nsOpen(), c = J || L[0]; return (c ? nsCard(c) : "") + _hMMns(); }; }
+/* club: Settings card + Reports card */
+function nsClubLoad(id, force){ S.nsClub = S.nsClub || {}; if (S.nsClub[id] !== undefined && !force) return; S.nsClub[id] = S.nsClub[id] || null;
+  sb.rpc("staff_ns_get", {p_club: id}).then(r => { S.nsClub[id] = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "manager") render(); }).catch(() => {}); }
+function nsRepLoad(id){ S.nsRep = S.nsRep || {}; if (S.nsRep[id] !== undefined) return; S.nsRep[id] = null;
+  sb.rpc("staff_ns_report", {p_club: id, p_days: S.statsDays || 30}).then(r => { S.nsRep[id] = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "manager") render(); }).catch(() => {}); }
+function nsSettings(club){ nsClubLoad(club.id); const d = S.nsClub && S.nsClub[club.id];
+  if (!d) return `<div class="cfl-card nsl-set"><b>${t("nsSet")}</b><small class="cfl-s">…</small></div>`;
+  if (d.err) return /staff_ns_get|schema cache|does not exist/.test(d.err) ? "" : `<div class="card note">${esc(d.err)}</div>`;
+  const sw = (on, k) => `<button class="cfl-sw${on ? " on" : ""}" data-nsset="${k}" aria-pressed="${!!on}" aria-label="${k}"><i></i></button>`;
+  const chip = (on, attr, l) => `<button class="cfl-pill${on ? " on" : ""}" ${attr} aria-pressed="${!!on}">${l}</button>`;
+  return `<div class="cfl-card nsl-set"><div class="cfl-top"><span><b>🛡️ ${t("nsSet")}</b><small class="cfl-s">${t("nsSetS")}</small></span>${sw(d.on, "on")}</div>
+   ${!d.booking_on ? `<p class="cfl-warn">${t("nsBkOff")}</p>` : ""}${d.paused ? `<p class="cfl-warn">${t("nsPaused")}</p>` : ""}
+   ${d.on ? `<span class="cfl-lab">${t("nsAsk")}</span><div class="cfl-pills">${[4, 6, 12].map(n => chip(+d.ask_hours === n, `data-nshours="${n}"`, esc(tf("nsHb", {n})))).join("")}</div>
+   <span class="cfl-lab">${t("nsRep")}</span><div class="cfl-pills">${chip(d.repeat_mode === "early", 'data-nsrep="early"', t("nsRepE"))}${chip(d.repeat_mode === "deposit", 'data-nsrep="deposit"', t("nsRepD"))}</div>
+   <div class="cfl-r"><span><b>${t("nsLm")}</b><small>${t("nsLmS")}</small></span>${sw(d.lastmin, "lastmin")}</div>
+   <small class="cfl-s">${t("nsNever")}</small>` : ""}</div>`; }
+function nsReport(club){ nsRepLoad(club.id); const r = S.nsRep && S.nsRep[club.id]; if (!r || r.err || !+r.asked) return "";
+  const k = (v, l) => `<div class="cfl-k"><b>${v}</b><small>${l}</small></div>`;
+  return `<div class="cfl-card nsl-rep"><b class="cfl-ttl">🛡️ ${t("nsRepT")}</b><small class="cfl-s">${t("nsRepS")}</small><div class="cfl-ks">${k(+r.asked, t("nsRa"))}${k(+r.confirmed, t("nsRc"))}${k(+r.early, t("nsRf"))}${k(+r.refilled, t("nsRr"))}</div>
+    <small class="cfl-s"><bdi>$${(+r.money || 0).toFixed(0)}</bdi> ${t("nsRm")} · <bdi>${(+r.hours || 0).toFixed(1).replace(/\.0$/, "")} h</bdi> ${t("nsRh")}${+r.by_match ? ` · ${+r.by_match} ${t("nsRl")}` : ""}</small></div>`; }
+{ const _kbNS = kpBody; kpBody = function(club){ const o = _kbNS(club); if (o == null || !club) return o;
+  if (S.mTab === "set" && !String(o).includes("nsl-set")) return nsSettings(club) + o;
+  if (S.mTab === "stats" && !String(o).includes("nsl-rep")) return nsReport(club) + o;
+  return o; }; }
+{ const _msNS = mgrStats; mgrStats = function(club){ const o = _msNS(club); return String(o).includes("nsl-rep") ? o : nsReport(club) + o; }; }
+/* desk: badges on bookings, "Call to confirm" list, sheet actions */
+async function nsDayLoad(){ if (!S.mClub || !S.mDay) return; try { const r = await sb.rpc("staff_ns_day", {p_club: S.mClub, p_day: S.mDay});
+    S.nsDay = r.error ? null : r.data; } catch (e) { S.nsDay = null; } }
+if (typeof loadManager === "function"){ const _lmNS = loadManager; loadManager = async function(){ await _lmNS(); await nsDayLoad(); }; }
+const nsItem = id => S.nsDay && S.nsDay.on !== undefined && (S.nsDay.list || []).find(x => x.id === id);
+const nsBadgeTxt = x => [t("nsB_" + x.state) !== "nsB_" + x.state ? t("nsB_" + x.state) : "", +x.n >= 2 ? tf("nsNs", {n: +x.n}) : "", x.deposit ? t("nsDep") : ""].filter(Boolean).join(" · ");
+{ const _dpbNS = dpBadge; dpBadge = function(b){ const o = _dpbNS(b), x = nsItem(b.id); if (!x || !/^(yes|coming|call|cant|asked)$/.test(x.state)) return o;
+  return o + `<span class="nsl-bd s-${x.state}">🛡️ ${esc(nsBadgeTxt(x))}</span>`; }; }
+function nsCallList(){ const D = S.nsDay; if (!D || !D.list) return "";
+  const L = D.list.filter(x => x.state === "call" || x.state === "cant"), T = D.today || {}, lm = D.list.filter(x => x.handed === "filler");
+  if (!L.length && !+T.asked) return "";
+  const row = x => `<div class="nsl-cr"><span><b>${esc(x.name)}</b><small>${esc(x.court)} · ${esc(fmtTime(new Date(x.at)))}${+x.n >= 2 ? ` · <em>${esc(tf("nsNs", {n: +x.n}))}</em>` : ""}${x.deposit ? ` · ${t("nsDep")}` : ""} · ${t("nsB_" + x.state)}</small></span>
+    <span class="nsl-cb">${x.phone ? `<a class="nsl-btn gh sm" href="tel:${esc(x.phone)}" dir="ltr">📞 ${esc(x.phone)}</a>` : ""}<button class="nsl-btn yes sm" data-nsact="coming|${esc(x.id)}">${t("nsComing")}</button><button class="nsl-btn no sm" data-nsact="release|${esc(x.id)}">${S.nsRel === x.id ? t("nsRelSure") : t("nsRel")}</button></span></div>`;
+  return `<div class="nsl-desk">${L.length ? `<b class="nsl-dh">📞 ${t("nsCall")} · ${L.length}</b>${L.map(row).join("")}` : ""}
+    ${lm.map(x => `<small class="nsl-s">🎾 ${esc(x.court)} · ${esc(fmtTime(new Date(x.at)))} · ${esc(tf("nsLmOn", {n: +x.joined || 0}))}</small>`).join("")}
+    <small class="nsl-tt">🛡️ ${t("nsToday")}: ${+T.asked || 0} ${t("nsTa")} · ${+T.yes || 0} ${t("nsTy")} · ${+T.freed || 0} ${t("nsTf")} · ${+T.refilled || 0} ${t("nsTr")}</small></div>`; }
+{ const _dgNS = deskGrid; deskGrid = function(club, courts, live, start, len){ const o = _dgNS(club, courts, live, start, len); return o ? nsCallList() + o : o; }; }
+{ const _d1NS = dsOneHtml; dsOneHtml = function(b){ const o = _d1NS(b), x = nsItem(b.id); if (!x || !/^(yes|coming|call|cant|asked)$/.test(x.state)) return o;
+  const act = /^(call|cant|asked)$/.test(x.state) ? `<div class="nsl-bt"><button class="nsl-btn yes sm" data-nsact="coming|${esc(x.id)}">${t("nsComing")}</button><button class="nsl-btn no sm" data-nsact="release|${esc(x.id)}">${S.nsRel === x.id ? t("nsRelSure") : t("nsRel")}</button></div>` : "";
+  return o + `<div class="nsl-sh"><b>🛡️ ${t("nsShTitle")}</b><small>${x.state === "asked" ? t("nsShAsked") : esc(nsBadgeTxt(x))}</small>${act}</div>`; }; }
+/* admin → Engagement: shield card */
+function admNS(){ if (S.admNS === undefined){ S.admNS = null; sb.rpc("admin_ns").then(r => { S.admNS = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  const N = S.admNS, sw = N && !N.err ? `<button class="mm-sw${N.on ? " on" : ""}" data-admns="${N.on ? "off" : "on"}" aria-pressed="${!!N.on}">${N.on ? "On" : "Paused"}<i></i></button>` : "";
+  const body = !N ? `<div class="card note">…</div>` : N.err ? `<div class="card note">${esc(N.err)} · Run Step 156 on the SQL page.</div>` : `<div class="mm-card">
+    <div class="mm-kpis"><div><b>${+N.asked_24h || 0}</b><small>asked 24 h</small></div><div><b>${+N.yes_24h || 0}</b><small>said yes</small></div><div><b>${+N.freed_24h || 0}</b><small>freed early</small></div><div><b>${+N.lastmin_24h || 0}</b><small>last-minute</small></div></div>
+    <p class="mm-s">${(N.clubs || []).length ? N.clubs.map(c => `${esc(c.club)}: ${c.on ? `on · ${+c.hours} h` : "off"}`).join(" · ") : "No club has turned it on yet (Club → Settings → No-show shield)."}</p></div>`;
+  return `<div class="hd2"><h2>No-show shield</h2>${sw}</div>${body}`; }
+{ const _aeNS = admEng; admEng = d => admNS() + _aeNS(d); }
+/* taps */
+document.addEventListener("click", async e => { const b = e.target.closest("[data-nsans],[data-nssure],[data-nskeep],[data-nsset],[data-nshours],[data-nsrep],[data-nsact],[data-admns]"); if (!b) return;
+  const d = b.dataset; e.preventDefault(); e.stopPropagation(); if (S.nsBusy) return;
+  const run = async (fn, args) => { S.nsBusy = true; let r; try { r = await sb.rpc(fn, args); } catch (x) { r = {error: x}; } S.nsBusy = false; if (r.error){ toast(errMsg(r.error)); return null; } return r; };
+  if (d.nssure){ S.nsSure = d.nssure; render(); return; }
+  if ("nskeep" in d){ S.nsSure = null; render(); return; }
+  if (d.nsans){ const [a, id] = d.nsans.split("|"); const r = await run("ns_answer", {p_booking: id, p_yes: a === "yes"}); S.nsSure = null; if (r) S.nsJust = id;
+    if (r){ const it = (S.ns || []).find(x => x.id === id); if (it){ it.answer = r.data.answer; if (r.data.cancelled) it.status = "cancelled"; if (r.data.hours != null) it.hours = r.data.hours; }
+      toast("✓"); if (r.data.cancelled){ const m = (S.mine || []).find(x => x.id === id); if (m) m.status = "cancelled"; } render(); } return; }
+  if (d.admns){ const r = await run("admin_ns", {p_on: d.admns === "on"}); if (r){ S.admNS = r.data; render(); } return; }
+  if (d.nsact){ const [a, id] = d.nsact.split("|");
+    if (a === "release" && S.nsRel !== id){ S.nsRel = id; render(); const sh = document.getElementById("ds-sh"); const bk = dsFind(id); if (sh && sh.classList.contains("on") && bk) dsSheet(dsOneHtml(bk)); return; }
+    const r = await run("staff_ns_act", {p_booking: id, p_act: a}); S.nsRel = null; if (!r) return; toast("✓");
+    if (a === "release") dsSheet(null);
+    await loadManager(); render(); const sh = document.getElementById("ds-sh"), bk = dsFind(id); if (a === "coming" && sh && sh.classList.contains("on") && bk) dsSheet(dsOneHtml(bk)); return; }
+  const id = S.mClub, cur = S.nsClub && S.nsClub[id]; if (!id || !cur || cur.err) return;
+  const n = Object.assign({}, cur);
+  if (d.nsset === "on") n.on = !cur.on; else if (d.nsset === "lastmin") n.lastmin = !cur.lastmin;
+  else if (d.nshours) n.ask_hours = +d.nshours; else if (d.nsrep) n.repeat_mode = d.nsrep;
+  S.nsClub[id] = Object.assign({}, cur, n); render();
+  const r = await run("staff_ns_set", {p_club: id, p_on: !!n.on, p_hours: +n.ask_hours || 6, p_repeat: n.repeat_mode || "early", p_lastmin: n.lastmin !== false});
+  S.nsClub[id] = r ? r.data : cur; render();
+}, true);
+
+/* ===== Agents live view: the newer agents join the wired picture (needs SQL Step 159) ===== */
+AF_SRC.push(["bk", "Court bookings"]);
+{ const at = id => AF_AG.findIndex(z => z.id === id) + 1;
+  AF_AG.splice(at("mm"), 0,
+    {id:"lb", c:"LB", n:"Lobby matchmaker", col:"#38BDF8", in:["pl","bk"], out:["push"], does:"Searches → best 4 → hold a court → confirm", tab:"eng", watch:1},
+    {id:"cf", c:"CF", n:"Court filler", col:"#22C55E", in:["bk","pl"], out:["push","staff"], does:"Free court → hold → invite 6 → booked at 4", tab:"eng", watch:1},
+    {id:"ns", c:"NS", n:"No-show shield", col:"#F59E0B", in:["bk","pl"], out:["push","staff"], does:"Game soon → \"Still coming?\" → desk call list", tab:"eng", watch:1},
+    {id:"mc", c:"ML", n:"Message limit", col:"#E879F9", in:["pl"], out:["push"], does:"Every nudge → max 2 a day → hold the rest", tab:"eng", watch:1});
+  AF_AG.splice(at("cl"), 0, {id:"bl", c:"BL", n:"Club billing", col:"#94A3B8", in:["club","pay"], out:["staff","you"], does:"Club bills → reminders → you confirm", tab:"ops", at:[620]}); }
+{ const _afSubN = afSub, W8 = {cf: "Checks every 10 min", ns: "Checks every 10 min", lb: "Checks every minute", mc: "Checks every nudge"};
+  afSub = function(a, x){ return x.st === "watch" && W8[a.id] ? W8[a.id] : _afSubN(a, x); }; }
+
+
+/* ===== v292 · Home: the 3 buttons go where the rank card was (the rank card moves down). Alerts (score waiting, next match…) stay on top. ===== */
+var HM_RK = false;
+{ const _rs = rankStrip; rankStrip = function(){ HM_RK = true; return _rs.apply(this, arguments); }; }
 
 /* ---------- LOBBY TEST (lobby.html only, Step 150): Find a match = squad lobby + matchmaker ---------- */
 var LB = {d: null, busy: false, step: "lobby", view: null, inv: false, fr: null, adm: null, admQ: "", t0: 0, dr: null, poll: 0, err: null};
@@ -13717,6 +14010,7 @@ function plCall(fn, args, after){
 }
 function plTier(lv){ lv = +lv || 0; const c = lv >= 3.5 ? "gold" : lv >= 2.5 ? "silver" : "bronze", b = lv >= 3.5 ? 3.5 : lv >= 2.5 ? 2.5 : 1.5, x = lv - b;
   const dv = x >= 2 / 3 ? "I" : x >= 1 / 3 ? "II" : "III"; return [c, ({gold: lbL("Gold", "ذهبي"), silver: lbL("Silver", "فضي"), bronze: lbL("Bronze", "برونزي")})[c] + " " + dv]; }
+function plRank(lv, sz){ const c = lvCat(lv == null ? null : +lv); return c ? `<span class="lv c${c} pl-rk${sz ? " " + sz : ""}">${esc(tierName(c))} · ${c}</span>` : ""; }
 const PL_SEATS = ["AL", "AR", "BL", "BR"];
 function plYmd(i){ const d = new Date(Date.now() + i * 86400000); return new Intl.DateTimeFormat("en-CA", {timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit"}).format(d); }
 function plAt(day, h2){ return new Date(new Date(plYmd(day) + "T00:00:00+03:00").getTime() + h2 * 1800000); }
@@ -13737,10 +14031,10 @@ function plCur(){ const d = PL.d || {}; if (d.mine) return d.mine; const r = plD
 function plSeat(L, k){
   const p = (L.seats || {})[k], side = k[1] === "L" ? lbL("LEFT", "يسار") : lbL("RIGHT", "يمين"), team = k[0] === "A" ? "a" : "b";
   if (p){ const tr = plTier(p.level), nw = PL.seen && !PL.seen.has(p.id) && !p.me;
-    return `<div class="pl-seat${p.me ? " me" : ""}${nw ? " nw" : ""}">${nw ? `<span class="pl-flag">${lbL("JUST JOINED", "انضم هلق")}</span>` : ""}${p.me ? lbCard({name: p.name, level: p.level, side: k[1], me: true}).replace(/<span class="lq-nm">[\s\S]*?<\/span>/, `<span class="lq-nm">${lbL("YOU", "إنت")}</span>`) : lbCard({name: p.name, level: p.level, side: k[1]})}<span class="pl-tier ${tr[0]}">${tr[1]}</span></div>`; }
+    return `<div class="pl-seat${p.me ? " me" : ""}${nw ? " nw" : ""}">${nw ? `<span class="pl-flag">${lbL("JUST JOINED", "انضم هلق")}</span>` : ""}${p.me ? lbCard({name: p.name, level: p.level, side: k[1], me: true}).replace(/<span class="lq-nm">[\s\S]*?<\/span>/, `<span class="lq-nm">${lbL("YOU", "إنت")}</span>`) : lbCard({name: p.name, level: p.level, side: k[1]})}${plRank(p.level)}</div>`; }
   const mine = !L.list && (L.host_me || Object.values(L.seats || {}).some(s => s.me)) && L.status === "open";
   const lab = L.pub ? (team === "a" ? lbL("Open<br>mate", "مكان<br>لرفيق") : lbL("Open<br>opponent", "مكان<br>لخصم")) : (team === "a" ? lbL("Invite<br>a mate", "اعزم<br>رفيق") : lbL("Invite<br>opponent", "اعزم<br>خصم"));
-  return `<div class="pl-seat"><button type="button" class="pl-e ${team}${PL.pick === k ? " on" : ""}" ${mine ? `data-pl="pick|${k}"` : "disabled"}><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="10,1 90,1 99,8 99,82 50,99 1,82 1,8" vector-effect="non-scaling-stroke"/></svg><span class="pl-pl">+</span><small>${lab}</small><span class="pl-sd">${side}</span></button><span class="pl-tier x">·</span></div>`;
+  return `<div class="pl-seat"><button type="button" class="pl-e ${team}${PL.pick === k ? " on" : ""}" ${mine ? `data-pl="pick|${k}"` : "disabled"}><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="10,1 90,1 99,8 99,82 50,99 1,82 1,8" vector-effect="non-scaling-stroke"/></svg><span class="pl-pl">+</span><small>${lab}</small><span class="pl-sd">${side}</span></button><span class="pl-rk x">·</span></div>`;
 }
 function plFlood(k){
   const lam = '<div class="fl-lamp"><i></i><i></i><i></i><i></i></div><div class="fl-pole"></div><div class="fl-beam"></div>';
@@ -13802,7 +14096,7 @@ function plRow(L, inv){
   const m = L.match, top = m ? `${esc(m.club)} · ${esc(String(m.court || "").replace(/\s*court$/i, ""))} · ${fmtDay(new Date(m.starts_at))} ${fmtTime(new Date(m.starts_at))}` : `${plWhenTxt(L)} · ${esc(plClubNames(L.clubs))}`;
   const lvp = L.kind === "comp" && av != null ? `${(av - 0.5).toFixed(2)}–${(av + 0.5).toFixed(2)}` : lbL("any level", "أي مستوى");
   const s = k => { const p = (L.seats || {})[k], tm = k[0] === "A" ? "" : "o";
-    if (p){ const tr = plTier(p.level); return `<div class="pl-ms"><span class="pl-mv ${tr[0]}">${esc(initials(p.name || "?"))}</span><em>${(+p.level || 0).toFixed(2)}</em><span class="pl-tier sm ${tr[0]}">${tr[1]}</span></div>`; }
+    if (p){ const tr = plTier(p.level); return `<div class="pl-ms"><span class="pl-mv ${tr[0]}">${esc(initials(p.name || "?"))}</span><em>${(+p.level || 0).toFixed(2)}</em>${plRank(p.level, "sm")}</div>`; }
     return `<div class="pl-ms"><button type="button" class="pl-mj ${tm}" data-pl="seat|${L.id}|${k}">${lbL("Join", "انضم")}<small>${k[1] === "L" ? lbL("LEFT", "يسار") : lbL("RIGHT", "يمين")}</small></button></div>`; };
   return `<div class="pl-r">${inv ? `<div class="pl-ri">🎾 <b>${esc(L.from || "")}</b> ${lbL("invited you", "عزمك")}</div>` : ""}<div class="pl-rt"><b>${top}</b>${fit ? `<span class="pl-fit">${lbL("FITS YOU", "مناسب إلك")}</span>` : ""}<span class="pl-lvp">${lvp}</span></div>
    <div class="pl-mini">${s("AL")}${s("AR")}<span class="pl-mvs">VS</span>${s("BL")}${s("BR")}</div>${m ? `<div class="pl-rh">⏳ ${lbL("Court held · not full by", "الملعب محجوز · إذا ما اكتمل لـ")} ${fmtTime(new Date(m.open_until))} ${lbL("it's released", "بيتحرر")}</div>` : ""}</div>`;
@@ -13940,6 +14234,118 @@ document.addEventListener("click", e => {
   if (typeof nText2 === "function"){ const _b = nText2; nText2 = function(n){ return n && /^pl_/.test(n.kind || "") ? plTx(n) : _b.apply(this, arguments); }; }
 }
 
+/* ===== Lobbies v3 (lobby15): lobby first, rank colours, party rules (1 joins · 2 joins or opens · 3 opens · 4 books) ===== */
+function plCatOf(lv){ return lvCat(lv == null ? null : +lv) || "D"; }
+function plCard(p, k){
+  const h = p.me ? lbCard({name: p.name, level: p.level, side: k[1], me: true}).replace(/<span class="lq-nm">[\s\S]*?<\/span>/, `<span class="lq-nm">${lbL("YOU", "إنت")}</span>`) : lbCard({name: p.name, level: p.level, side: k[1]});
+  return h.replace(/class="lq-c lq-(bronze|silver|gold)/, `class="lq-c rk${plCatOf(p.level)}`);
+}
+const PL_SVG = {
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>'
+};
+function plSeat(L, k){
+  const p = (L.seats || {})[k], side = k[1] === "L" ? lbL("LEFT", "يسار") : lbL("RIGHT", "يمين"), team = k[0] === "A" ? "a" : "b";
+  if (p){ const nw = PL.seen && !PL.seen.has(p.id) && !p.me;
+    return `<div class="pl-seat${p.me ? " me" : ""}${nw ? " nw" : ""}">${nw ? `<span class="pl-flag">${lbL("JUST JOINED", "انضم هلق")}</span>` : ""}${plCard(p, k)}${plRank(p.level)}</div>`; }
+  const mine = (L.host_me || Object.values(L.seats || {}).some(s => s.me)) && L.status === "open";
+  return `<div class="pl-seat"><button type="button" class="pl-e ${team}${PL.pick === k ? " on" : ""}" ${mine ? `data-pl="pick|${k}"` : "disabled"}><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="10,1 90,1 99,8 99,82 50,99 1,82 1,8" vector-effect="non-scaling-stroke"/></svg><span class="pl-pl">+</span><small>${team === "a" ? lbL("Mate", "رفيق") : lbL("Opponent", "خصم")}</small><span class="pl-sd">${side}</span></button><span class="pl-rk x">·</span></div>`;
+}
+function plMyLobby(){
+  const d = PL.d, L = plCur(), n = Object.keys(L.seats || {}).length, host = L.host_me, st = L.status, m = L.match;
+  const avg = L.avg != null ? (+L.avg).toFixed(2) : "–";
+  const when = m ? `<div class="pl-wl"><b>${lbL("Court held", "الملعب محجوز")} · ${esc(m.club)} · ${esc(String(m.court || "").replace(/\s*court$/i, ""))}</b><small>${fmtDay(new Date(m.starts_at))} · ${fmtTime(new Date(m.starts_at))} · <bdi dir="ltr">${n} / 4</bdi> ${lbL("in", "جوّا")}</small></div>`
+    : `<div class="pl-wl"><b>${plWhenTxt(L)} · ${esc(plClubNames(L.clubs))}</b><small>${L.minutes} ${lbL("min", "د")}${host && st === "open" ? ` · <button type="button" class="pl-chg2" data-pl="sheet|1">${lbL("Change", "غيّر")}</button>` : ""}</small></div>`;
+  const pp = `<div class="pl-pp"><button type="button" class="${L.pub ? "" : "on"}" data-pl="pub|0" ${host ? "" : "disabled"} aria-pressed="${!L.pub}">${PL_SVG.lock}<span>${lbL("Private", "خاص")}</span></button><button type="button" class="${L.pub ? "on" : ""}" data-pl="pub|1" ${host ? "" : "disabled"} aria-pressed="${!!L.pub}">${PL_SVG.globe}<span>${lbL("Public", "عام")}</span></button></div>`;
+  const pick = PL.pick && st === "open" ? (PL.pick === "inv" ? plFriends(L) : `<div class="pl-pk"><b>${PL.pick[0] === "A" ? lbL("Your team", "فريقك") : lbL("Opponents", "الخصوم")} · ${PL.pick[1] === "L" ? lbL("Left", "يسار") : lbL("Right", "يمين")}</b>${L.draft ? "" : `<button class="lb-b2" data-pl="move|${PL.pick}">⇄ ${lbL("Move here", "انتقل لهون")}</button>`}<button class="lb-b2 ok" data-pl="pick|inv">+ ${lbL("Invite a friend", "اعزم رفيق")}</button></div>`) : "";
+  return `<div class="pl-lc pl-v3${L.pub ? " pub" : ""}"><div class="pl-top3">${when}${pp}</div>
+   <div class="pl-teams"><span class="a">${lbL("Your team", "فريقك")}</span><span></span><span class="b">${lbL("Opponents", "الخصوم")}</span></div>
+   <div class="pl-sq">${plSeat(L, "AL")}${plSeat(L, "AR")}<span class="pl-vs">VS</span>${plSeat(L, "BL")}${plSeat(L, "BR")}</div>
+   ${pick}
+   <div class="pl-avg"><span><bdi dir="ltr">${n} / 4</bdi> ${lbL("in", "جوّا")} · ${L.pub ? `<em>${lbL("visible to", "ظاهر لـ")} ${d.online || 0} ${lbL("online", "أونلاين")}</em>` : lbL("only friends you invite", "بس للي بتعزمهن")}</span><span>${lbL("Avg", "المعدل")} <b>${avg}</b></span></div></div>`;
+}
+function plHold(t){ return `<div class="pl-hold2"><span class="pl-clk">⏳</span><span>${t}</span></div>`; }
+function plDock(main, cls, act){
+  return `<div class="pl-dk">${main ? `<button type="button" class="pl-bb ${cls || ""}" ${act || ""}>${main}</button>` : ""}<button type="button" class="pl-ibb" data-pl="share" aria-label="${lbL("Share", "شارك")}">${PL_SVG.share}</button><button type="button" class="pl-ibb r" data-pl="leave" aria-label="${lbL("Leave", "اطلع")}">${PL_SVG.out}</button></div>`;
+}
+function plAction(){
+  const L = plCur(), n = Object.keys(L.seats || {}).length, host = L.host_me, m = L.match;
+  const back = t => plHold(lbL("Not full by", "إذا ما اكتمل لـ") + ` <b dir="ltr">${t}</b>? ` + lbL("The court goes back on sale. Nobody pays.", "الملعب برجع للبيع. ما حدا بيدفع."));
+  if (m){ const ou = m.open_until ? new Date(m.open_until) : null, left = 4 - n;
+    return plDock(`${lbL("Open the match", "افتح الماتش")}<small>${left > 0 ? tfL("{n} seat(s) left · we'll fill it", "باقي {n} · منعبّيه", left) : lbL("Full · see you on court", "كامل · منشوفك بالملعب")}</small>`, "", `data-lb="view|${m.id}"`) + (left > 0 && ou ? back(fmtTime(ou)) : ""); }
+  if (L.draft || n === 1) return "";
+  if (!host) return `<div class="pl-wait">${lbL("The host picks the time and court.", "صاحب اللوبي بيختار الوقت والملعب.")}</div>` + plDock("");
+  const F = plFree(L, n < 4 ? 100 : 30);
+  if (F === null) return `<div class="pl-wait">${lbL("Looking for free courts…", "عم ندوّر على ملاعب فاضية…")}</div>`;
+  const many = new Set(F.map(x => x.club)).size > 1, S2 = F.slice(0, 9); if (PL.slot >= S2.length) PL.slot = 0;
+  const sel = S2[PL.slot];
+  if (!sel) return `<div class="pl-wait">${n < 4 ? lbL("No free court in your window at least 2 hours from now.", "ما في ملعب فاضي بنافذتك (أقل شي بعد ساعتين).") : lbL("No free court in your window.", "ما في ملعب فاضي بنافذتك.")} <button type="button" class="pl-chg2" data-pl="sheet|1">${lbL("Change time", "غيّر الوقت")}</button></div>` + plDock("");
+  const tm = d => { const s = fmtTime(d), mm = /^(.*?)\s*([AaPp]\.?[Mm]\.?|ص|م)$/.exec(s); return mm ? `${esc(mm[1])}<sup>${esc(mm[2].toUpperCase())}</sup>` : esc(s); };
+  const times = `<div class="pl-tms">${S2.map((x, i) => `<button type="button" class="${i === PL.slot ? "on" : ""}" data-pl="slot|${i}"><b>${tm(new Date(x.s))}</b><small>${many ? esc(x.club_name) + " · " : ""}${esc(String(x.court_name).replace(/\s*court$/i, ""))}</small></button>`).join("")}</div>`;
+  const st = new Date(sel.s), what = `${esc(sel.club_name)} · ${esc(String(sel.court_name).replace(/\s*court$/i, ""))} · ${fmtDay(st)} ${fmtTime(st)}`;
+  return times + (n < 4 ? plDock(`${lbL("Open match · hold", "ماتش مفتوح · احجز")}<small>${what}</small>`, "", 'data-pl="court"') + back(fmtTime(new Date(st.getTime() - 5400000)))
+    : plDock(`✓ ${lbL("Book court · 4/4", "احجز الملعب · ٤/٤")}<small>${what} · ${lbL("pay at the desk", "الدفع عالكاونتر")}</small>`, "g", 'data-pl="court"'));
+}
+function plPartyN(){ const d = PL.d || {}; return d.mine ? Object.keys(d.mine.seats || {}).length : 1; }
+function plPartyAvg(){ const d = PL.d || {}; return d.mine && d.mine.avg != null ? +d.mine.avg : (d.me && d.me.level != null ? +d.me.level : null); }
+function plRow3(L, n){
+  const pa = plPartyAvg(), av = L.avg != null ? +L.avg : null, fit = L.kind === "fr" || av == null || pa == null || Math.abs(pa - av) <= 0.5;
+  const m = L.match, top = m ? `${lbL("Court held", "محجوز")} · ${esc(m.club)} · ${esc(String(m.court || "").replace(/\s*court$/i, ""))} · ${fmtDay(new Date(m.starts_at))} ${fmtTime(new Date(m.starts_at))}` : `${plWhenTxt(L)} · ${esc(plClubNames(L.clubs))}`;
+  const lvp = L.kind === "comp" && av != null ? `${(av - 0.5).toFixed(2)}–${(av + 0.5).toFixed(2)}` : lbL("any level", "أي مستوى");
+  const s = k => { const p = (L.seats || {})[k];
+    return p ? `<div class="pl-ms"><span class="pl-mv rk${plCatOf(p.level)}">${esc(initials(p.name || "?"))}</span><em>${(+p.level || 0).toFixed(2)}</em>${plRank(p.level, "sm")}</div>` : `<div class="pl-ms"><span class="pl-op">${lbL("OPEN", "فاضي")}</span></div>`; };
+  const free = ["AL", "AR", "BL", "BR"].filter(k => !(L.seats || {})[k]);
+  const lab = n === 1 ? (free[0] && free[0][1] === "L" ? lbL("Join · Left seat", "انضم · يسار") : lbL("Join · Right seat", "انضم · يمين")) : lbL("Join · both of you", "انضموا · إنتو التنين");
+  return `<div class="pl-r3${fit ? "" : " off"}"><div class="pl-rt"><b>${top}</b><span class="pl-lvp">${lvp}</span></div>
+   <div class="pl-mini">${s("AL")}${s("AR")}<span class="pl-mvs">VS</span>${s("BL")}${s("BR")}</div>
+   ${fit ? `<button type="button" class="pl-jw${n === 2 ? " b" : ""}" data-pl="pjoin|${L.id}">${lab}</button>` : `<div class="pl-jw x">🔒 ${lbL("Not your level", "مو مستواك")} · ${lvp}</div>`}</div>`;
+}
+function plList(){
+  const d = PL.d, k = PL.kind || (d.mine ? d.mine.kind : plDraft().kind), n = plPartyN(), pa = plPartyAvg(), mc = plCatOf(pa);
+  if (PL.d.mine && PL.d.mine.match) return "";
+  if (n >= 3) return `<div class="pl-box"><b>${n === 3 ? lbL("3 players · open a match", "٣ لاعبين · افتح ماتش") : lbL("4 players · book it", "٤ لاعبين · احجز")}</b>${n === 3 ? lbL("No lobby list for 3. Hold a court above: your match is shown to players who need 1 seat, and we'll tell you when it's full.", "ما في لائحة لـ٣. احجز ملعب فوق: ماتشك بيبين للي بدهن مكان واحد، ومنخبرك لما يكتمل.") : lbL("Pick a time above and book. No waiting, no list.", "اختار وقت فوق واحجز. بلا انتظار.")}</div>`;
+  const cat = PL.cat || mc;
+  const all = (d.list || []).filter(x => x.kind === k && ["AL", "AR", "BL", "BR"].filter(s => !(x.seats || {})[s]).length === n);
+  const L = all.filter(x => plCatOf(x.avg) === cat).sort((a, b) => { const fa = a.kind === "fr" || pa == null || Math.abs(pa - a.avg) <= .5, fb = b.kind === "fr" || pa == null || Math.abs(pa - b.avg) <= .5; return (fb - fa) || (new Date(a.w_from) - new Date(b.w_from)); });
+  const cnt = c => all.filter(x => plCatOf(x.avg) === c).length;
+  return `<div class="sec-h lb-sh">${lbL("Public lobbies", "اللوبيات العامة")} · ${k === "fr" ? lbL("Friendly", "ودية") : lbL("Competitive", "تنافسية")} <span><bdi dir="ltr">${all.length}</bdi></span></div>
+   <div class="pl-cats"><small>${lbL("Category", "الفئة")}</small>${["A", "B", "C", "D", "E"].map(c => `<button type="button" class="pl-ct c${c}${c === cat ? " on" : ""}${c === mc ? " mine" : ""}" data-pl="cat|${c}">${c}${cnt(c) ? `<i>${cnt(c)}</i>` : ""}</button>`).join("")}</div>
+   <div class="pl-pr"><span class="pl-pc">${n === 1 ? lbL("1 player", "لاعب واحد") : lbL("2 players", "لاعبَين")}</span><b>${n === 1 ? lbL("Lobbies with 1 seat left", "لوبيات باقي فيها مكان") : lbL("Or join a lobby with 2 seats", "أو انضموا للوبي باقي فيه مكانين")}</b></div>
+   ${L.length ? L.map(x => plRow3(x, n)).join("") : `<div class="lb-oe">${n === 1 ? lbL("No lobby needs 1 player in this category right now. Try another letter, or invite friends to yours.", "ما في لوبي ناقصه لاعب بهالفئة هلق. جرّب حرف تاني أو اعزم رفقاتك.") : lbL("No lobby needs 2 players in this category right now. Hold a court above, or try another letter.", "ما في لوبي ناقصه لاعبين بهالفئة. احجز ملعب فوق أو جرّب حرف تاني.")}</div>`}`;
+}
+function plBody(){
+  const d = PL.d, L = plCur();
+  const ids = Object.values(L.seats || {}).map(s => s.id); if (!PL.seen || PL.seenL !== (L.id || "draft")){ PL.seen = new Set(ids); PL.seenL = L.id || "draft"; }
+  setTimeout(() => { ids.forEach(i => PL.seen.add(i)); }, 2600);
+  return `${(d.invites || []).length ? `<div class="sec-h lb-sh">${lbL("Invites", "دعوات")}</div>${d.invites.map(x => plRow(x, true)).join("")}` : ""}
+   ${typeof lbNpMine === "function" ? lbNpMine() : ""}
+   ${plMyLobby()}${plAction()}${plFlood(L.draft ? plDraft().kind : L.kind)}${plList()}${plOther()}
+   ${(LB.d || {}).admin ? lbAdmin() : ""}`;
+}
+function plFriendsLink(){ const pm = typeof PM !== "undefined" && PM.d ? PM.d : {}, on = (pm.friends || []).filter(f => f.online).length, un = ((pm.threads || []).reduce((a, x) => a + (x.unread || 0), 0)) + (pm.all_unread || 0);
+  return `<button type="button" class="pf-ftx" data-pf="tab|friends">${un ? `<u>${un}</u>` : on ? `<em><i></i>${on}</em>` : ""}${lbL("Friends", "الرفقات")}<span class="ar">›</span></button>`; }
+function plPage(){
+  return `<main class="fm lbx plx"><div class="top kh lb-kh pl-hd3"><button class="kh-bk" data-back="home" aria-label="Back">${IC.back}</button><div class="kh-t"><small>${lbL("PlayPal · Play", "PlayPal · العب")}</small><h1>${lbL("Lobbies", "اللوبيات")}</h1></div>${plFriendsLink()}</div>
+   <div class="lb-body pl-body${PL.act ? " lb-busy" : ""}">${plBody()}</div>${plSheet()}</main>${nav("matches")}`;
+}
+/* Home on lobby.html: the lobby that is still filling (your other matches are already in the Home "next match" card) */
+function plHomeCard(){
+  const d = PL.d; if (!S.user) return ""; if (!d){ plLoad(); return ""; }
+  const L = d.mine; if (!L || !L.match) return "";
+  const m = L.match, n = Object.keys(L.seats || {}).length;
+  return `<button type="button" class="pl-hc" data-go="matches"><span class="k">⏳ ${lbL("Filling · lobby", "عم يتعبّى · لوبي")}<em>${lbL("Open", "افتح")} ›</em></span><b>${fmtDay(new Date(m.starts_at))} · ${fmtTime(new Date(m.starts_at))} · ${esc(m.club)} ${esc(String(m.court || "").replace(/\s*court$/i, ""))}</b><small><bdi dir="ltr">${n} / 4</bdi> ${lbL("in", "جوّا")}${m.open_until ? ` · ${lbL("back on sale", "برجع للبيع")} ${fmtTime(new Date(m.open_until))} ${lbL("if not full", "إذا ما اكتمل")}` : ""}</small></button>`;
+}
+if (typeof hMM === "function"){ const _hmm = hMM; hMM = function(){ return plHomeCard() + _hmm.apply(this, arguments); }; }
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-pl]"); if (!b) return;
+  const [a, x] = b.dataset.pl.split("|");
+  if (a === "cat"){ e.preventDefault(); e.stopImmediatePropagation(); PL.cat = x; render(); }
+  else if (a === "pjoin"){ e.preventDefault(); e.stopImmediatePropagation(); plCall("pl_join_party", {p_lobby: x}, () => { window.scrollTo(0, 0); toast(lbL("You're in ✓", "صرتو جوّا ✓")); }); }
+}, true);
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('.pl-hd3 [data-pf="tab|friends"]'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); S.com = S.com || {}; S.com.tab = "friends"; go("community"); }, true);
+
 /* ===== Players tab: Lobbies + Friends (lobby.html TEST, Step 162) ===== */
 var PM = {d: null, k: "all", msgs: {}, draft: {}, big: false, busy: false, poll: null, err: null, all: false};
 function pmLoad(){
@@ -13992,7 +14398,7 @@ function pmFriends(){
   const F = d.friends || [], on = F.filter(f => f.online || f.lobby), shown = PM.all ? F : F.slice(0, 5);
   if (!F.length) return `<div class="lb-oe">${lbL("No friends yet. Find players and add them as friends, then chat and invite them to your lobby.", "ما عندك رفقات لسا. دوّر على لاعبين وضيفهن، وبعدين احكي معهن واعزمهن عاللوبي.")}</div><button class="pl-cta dk" data-frfind>${lbL("Find players", "دوّر على لاعبين")}</button>${pmBox()}`;
   const strip = on.length ? `<div class="sec-h lb-sh">${lbL("Online now", "أونلاين هلق")} <span><bdi dir="ltr">${on.length}</bdi></span></div><div class="pf-on">${on.map(f => `<button type="button" data-pf="k|dm:${f.id}">${pmHx(f.name, f.level, pmSt(f))}<b>${esc(first(f.name || ""))}</b><small class="${f.lobby ? "lb" : ""}">${f.lobby ? lbL("In a lobby", "بلوبي") : lbL("Online", "أونلاين")}</small></button>`).join("")}</div>` : "";
-  const row = f => { const tr = plTier(f.level); return `<div class="pf-fr">${pmHx(f.name, f.level, pmSt(f))}<div class="pf-nm"><b>${esc(f.name || "")}</b><small><span class="pl-tier sm ${tr[0]}">${tr[1]}</span>${pmStTxt(f)}</small></div><span class="pf-lv">${f.level != null ? (+f.level).toFixed(2) : ""}</span>
+  const row = f => { const tr = plTier(f.level); return `<div class="pf-fr">${pmHx(f.name, f.level, pmSt(f))}<div class="pf-nm"><b>${esc(f.name || "")}</b><small>${plRank(f.level, "sm")}${pmStTxt(f)}</small></div><span class="pf-lv">${f.level != null ? (+f.level).toFixed(2) : ""}</span>
      <button type="button" class="pf-ib" data-pf="k|dm:${f.id}" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
      <button type="button" class="pf-ib b" data-pl="invite|${f.id}" aria-label="Invite to my lobby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>`; };
   return `${strip}<div class="sec-h lb-sh">${lbL("Friends", "الرفقات")} <span><bdi dir="ltr">${F.length}</bdi></span></div><div class="pf-fl">${shown.map(row).join("")}${F.length > 5 ? `<button type="button" class="pf-more" data-pf="all">${PM.all ? lbL("Show less", "أقل") : tfL("See all {n} friends ›", "شوف كل الرفقات ({n}) ›", F.length)}</button>` : ""}</div>${pmBox()}`;
@@ -14013,8 +14419,10 @@ function pmPoll(){
     pmPoll(); if (!PM.d) pmLoad(); if (S.com.tab === "friends"){ if (PM.msgs[PM.k] == null) pmGet(PM.k, true); } else plPoll();
     const tab = S.com.tab, unread = ((PM.d || {}).threads || []).reduce((a, x) => a + (x.unread || 0), 0) + ((PM.d || {}).all_unread || 0), on = ((PM.d || {}).friends || []).filter(f => f.online).length;
     const body = tab === "friends" ? pmFriends() : (PL.d ? plBody() : `<div class="lb-load"><div class="lq-row">${[0, 1, 2, 3].map(() => lbCard(null, {q: true, sub: "…"})).join("")}</div></div>`);
-    return `<main class="fm lbx plx pfx"><div class="top kh lb-kh"><div class="kh-t"><small>${lbL("PlayPal · Community", "PlayPal · المجتمع")}</small><h1>${lbL("Players", "اللاعبين")}</h1></div><span class="lb-led"><i></i>${(PL.d || {}).online || 0} ${lbL("ONLINE", "أونلاين")}</span></div>
-      <div class="pf-seg"><button type="button" data-pf="tab|lobbies" aria-pressed="${tab === "lobbies"}">${lbL("Lobbies", "اللوبيات")}</button><button type="button" data-pf="tab|friends" aria-pressed="${tab === "friends"}">${lbL("Friends", "الرفقات")}${unread ? `<u>${unread}</u>` : on ? `<em>${on} ${lbL("online", "أونلاين")}</em>` : ""}</button></div>
+    const IcF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M15.5 14.2c3.2-.4 6 1.6 6 5.3"/></svg>';
+    const IcL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg>';
+    const sw = tab === "friends" ? `<button type="button" class="pf-ftx l" data-pf="tab|lobbies">${(PL.d || {}).online ? `<em><i></i>${PL.d.online}</em>` : ""}${lbL("Lobbies", "اللوبيات")}<span class="ar">›</span></button>` : plFriendsLink();
+    return `<main class="fm lbx plx pfx"><div class="top kh lb-kh"><div class="kh-t"><small>${lbL("PlayPal · Community", "PlayPal · المجتمع")}</small><h1>${tab === "friends" ? lbL("Friends", "الرفقات") : lbL("Lobbies", "اللوبيات")}</h1></div>${sw}</div>
       <div class="lb-body pl-body${PL.act ? " lb-busy" : ""}">${body}</div>${tab === "lobbies" ? plSheet() : ""}</main>${nav("community")}`;
   };
 }
