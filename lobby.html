@@ -6643,6 +6643,54 @@ html body .lv{filter:none!important}html body .pc-av{text-shadow:none!important;
 .l31-r .go{font:700 20px var(--body);color:var(--ink-3)}
 .l31-n{margin:8px 0 2px;font:600 13px var(--body);color:var(--ink-3)}.l31-n button{min-height:44px;border:0;background:none;color:#2B6EE8;font:800 13px var(--body)}
 html[data-theme=light] .l31{background:#fff;border-color:#B9CFF7}html[data-theme=light] .l31-r{background:#F1F4F9}
+/* lit32: Match page before the match (mock A) */
+.l32 .l32-hide{display:none!important}
+.l32 .top{display:flex;align-items:center;gap:10px}.l32 .top .kh-t{flex:1}
+.l32 .l32-st{margin-inline-start:auto;font:700 13px var(--body)!important;padding:6px 12px;border-radius:999px}
+/* hero: the club's cover stays; taller so the game type fits */
+.l32 .mx2 .m2-ph{height:132px}
+.l32 .l32-gt{position:absolute;z-index:2;top:10px;inset-inline-start:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:62%;margin:0}
+.l32 .l32-gt .tag{font:800 13px var(--body)!important;padding:6px 11px;border-radius:999px;background:rgba(10,15,24,.72)!important;color:#fff!important;border:0!important}
+.l32 .l32-gt button,.l32 .l32-gt a{min-height:36px;padding:0 10px;border-radius:999px;background:rgba(10,15,24,.72)!important;color:#9DBCF5!important;border:0!important;font:800 13px var(--body)!important}
+.l32 .l32-gt .note{display:none}
+.l32 .m2-when b{font:italic 900 44px var(--disp)!important}
+/* the court: a lit court seen from behind, net across the middle */
+.l32 .l32-court{display:flex!important;flex-direction:column;height:auto!important;min-height:0!important;padding:16px 26px 14px!important;border:0!important;border-radius:0!important;background:none!important;position:relative;isolation:isolate}
+.l32 .l32-court::before{content:""!important;position:absolute!important;inset:0!important;left:0!important;width:auto!important;top:0!important;bottom:0!important;z-index:-1;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);
+ background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.55) calc(50% - 1px),rgba(255,255,255,.55) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(180deg,#245A9A,#173F73)!important}
+.l32 .l32-court::after{content:""!important;position:absolute!important;left:4%!important;right:4%!important;top:50%!important;height:3px!important;background:rgba(255,255,255,.85)!important;z-index:-1}
+.l32 .l32-court .m2-side{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:none!important;gap:8px;padding:4px 0}
+.l32 .l32-court .m2-side+.m2-side{padding-top:12px}
+.l32 .m2s{display:flex!important;flex-direction:column;align-items:center;gap:3px;min-height:86px!important;padding:4px 2px!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff}
+.l32 .m2s i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:#0B1220;font:italic 900 16px var(--disp)!important;font-style:italic;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.l32 .m2s small,.l32 .m2s>span:not(.lv){font:700 13px var(--body)!important;color:#fff!important;text-transform:none!important;letter-spacing:0!important;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.l32 .m2s .lv{order:3;transform:scale(.9)}
+.l32 .m2s.free i{background:rgba(242,193,78,.16);border:2px dashed #F2C14E;color:#F2C14E;box-shadow:none}
+.l32 .m2s.free>span{color:#FFE7A8!important}
+.l32 .m2s[aria-pressed=true] i,.l32 .m2s.sel i{outline:3px solid #F2C14E;outline-offset:2px}
+.l32 .l32-in{margin-top:6px}.l32 .l32-in b{font:italic 900 20px var(--disp);color:#fff;text-transform:uppercase}
+.l32 .m2-note{font:600 13px var(--body)!important;color:rgba(255,255,255,.78)!important}
+.l32 .m2-h{display:none}
+/* one check-in card: QR · title · desk + booking no. · big gold code · Show QR */
+.l32 .l32-pass{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:84px;margin:12px 0;padding:12px 14px;border-radius:18px;background:var(--card)!important;border:0!important;box-shadow:none!important;text-align:start}
+.l32 .l32-pass .q{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#fff;color:#0B1220}
+.l32 .l32-pass .q svg{width:30px;height:30px}
+.l32 .l32-pass .t b{display:block;font:italic 900 17px var(--disp);text-transform:uppercase;color:var(--ink)}
+.l32 .l32-pass .t small{display:block;font:600 13px var(--body)!important;color:var(--ink-3)}
+.l32 .l32-code{display:block;font:italic 900 28px/1.1 var(--disp);color:#F2C14E;letter-spacing:.06em;margin-top:2px}
+.l32 .l32-pass em{font-style:normal;min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:12px;background:#2B6EE8;color:#fff;font:800 14px var(--body)}
+/* players list */
+.l32 .l32-pl h2{margin:6px 2px 8px}
+.l32 .l32-pl>.card{padding:4px 12px!important;gap:0!important}
+.l32 .l32-pl .prow{min-height:58px;border-bottom:1px solid var(--line);padding:6px 0}
+.l32 .l32-pl .prow:last-child{border-bottom:0}
+.l32 .l32-pl .av.o{background:rgba(242,193,78,.16);color:#F2C14E;border:2px dashed #F2C14E}
+/* invite card: title + buttons; the slots repeat the players list */
+.l32 .l32-inv .lslots{display:none!important}
+html[data-theme=light] .l32 .l32-pass{background:#fff!important}
+html[data-theme=light] .l32 .l32-code{color:#A8740F}
+html[data-theme=light] .l32 .l32-pass .q{background:#0B1220;color:#fff}
+.l32 .l32-lock{display:block!important;font:600 13px var(--body)!important;color:rgba(255,255,255,.62)!important;margin:0}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -6899,7 +6947,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v293-lobby36";
+const VERSION = "v293-lobby37";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -17496,6 +17544,45 @@ if (typeof omPage === "function"){ const _om31 = omPage; omPage = function(){ le
     ${mine.map(row).join("") || `<p class="l31-n">${kL("None on this day.", "ما في بهاليوم.")} ${other.length ? `<button type="button" data-om="day|${Math.max(0, omDayOf(other[0].at))}">${kL("See", "شوف")} ${esc(fmtDay(new Date(other[0].at)))} ›</button>` : ""}</p>`}</div>`;
   h = h.replace('<div class="om4-ch">', box + '<div class="om4-ch">');
   } catch (e) {} return h; }; }
+
+/* ===== lit32 (7 Dec 20:30): Match page "before the match" = approved mock match_final A, keeping the club's own cover as the hero (Talal 20:22 "Okay").
+   One date/time (on the hero) · game type on the hero · lit court with player badges + names · "2 of 4 in" · one check-in card with the big gold code + booking no. · players list · invite · chat · cancel. Nothing removed: moved or hidden with CSS only. ===== */
+{ const _v32 = V.match; V.match = function(){ let h = _v32.apply(this, arguments); try {
+  if (!/class="mx2/.test(h) || /id="resF"|class="resbox|class="card rt/.test(h)) return h;
+  const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+  const mx = mn.querySelector(".mx2"), head = mn.querySelector(".l9-head"), pass = mn.querySelector(".mx-pass"); if (!mx) return h;
+  mn.classList.add("l32");
+  /* 1. status tag next to the page title */
+  const top = mn.querySelector(".top"), tag = head && head.querySelector(".between .tag");
+  if (top && tag){ tag.classList.add("l32-st"); top.appendChild(tag); }
+  /* 2. game type (Competitive / Friendly + Change) onto the hero; booking no. + code into the pass card */
+  const gt = head && head.querySelector(".gtrow"), ph = mx.querySelector(".m2-ph");
+  if (gt && ph){ gt.classList.add("l32-gt"); ph.appendChild(gt); const lk = gt.querySelector(".gtlock"); if (lk){ lk.classList.add("l32-lock"); const nt = mx.querySelector(".m2-note"); if (nt) nt.after(lk); else mx.querySelector(".m2-bd")?.appendChild(lk); } }
+  let bno = "", code = "";
+  if (head){ head.querySelectorAll(".note").forEach(n => { const t = n.textContent; const m = t.match(/#\s*(\d+)/); if (m) bno = m[1]; });
+    const cb = head.querySelector(".note b"); if (cb) code = cb.textContent.trim(); head.classList.add("l32-hide"); }
+  if (pass){ const t = pass.querySelector(".t");
+    if (t && code){ t.innerHTML = `<b>${kL("Check-in pass", "بطاقة الدخول")}</b><small>${kL("Show it at the desk", "فرجيها عالكاونتر")}${bno ? ` · ${kL("Booking", "حجز")} <bdi dir="ltr">#${esc(bno)}</bdi>` : ""}</small><strong class="l32-code" dir="ltr">${esc(code)}</strong>`; }
+    pass.classList.add("l32-pass"); mx.after(pass); }
+  /* 3. the court: player badges with names, open spots, "n of 4 in" */
+  const names = {}; mn.querySelectorAll(".prow").forEach(r => { const av = r.querySelector(".av"), b = r.querySelector(".plink"); if (av && b && !av.classList.contains("o")){ const you = /\(You\)|\(أنت\)/.test(r.textContent); names[av.textContent.trim()] = you ? kL("You", "أنت") : b.textContent.trim().split(/\s+/)[0]; } });
+  let inN = 0, seats = mx.querySelectorAll(".m2s");
+  seats.forEach(s => { if (s.classList.contains("free")){ const lb = s.querySelector("span"); if (lb) lb.textContent = kL("Open · ", "فاضي · ") + lb.textContent.trim().toLowerCase(); return; }
+    inN++; const i = s.querySelector("i"), sm = s.querySelector("small");
+    if (i && i.textContent.trim() && !sm){ const n = names[i.textContent.trim()]; if (n){ const e = document.createElement("small"); e.textContent = n; s.appendChild(e); } }
+    if (i && !i.textContent.trim()) i.textContent = "+1"; });
+  const ct = mx.querySelector(".m2-court");
+  if (ct && seats.length){ ct.classList.add("l32-court"); const c = document.createElement("div"); c.className = "l32-in";
+    c.innerHTML = `<b>${kL(inN + " of " + seats.length + " in", inN + " من " + seats.length + " جاهزين")}</b>`; ct.after(c); }
+  /* 4. players list visible (it was hidden), right after the pass; the invite card keeps only its buttons */
+  const pl = [...mn.querySelectorAll("div[hidden]")].find(d => d.querySelector(".prow"));
+  if (pl){ pl.removeAttribute("hidden"); pl.classList.add("l32-pl"); (pass || mx).after(pl);
+    const h2 = pl.querySelector("h2"); if (h2) h2.textContent = kL("Players", "اللاعبين");
+    /* de-duplicate rows of the same player (booker listed twice) */
+    const seen = new Set(); pl.querySelectorAll(".prow").forEach(r => { const id = (r.querySelector("[data-profile]") || {}).getAttribute ? r.querySelector("[data-profile]")?.getAttribute("data-profile") : null; if (!id) return; if (seen.has(id)) r.classList.add("l32-hide"); else seen.add(id); }); }
+  const lob = mn.querySelector(".card.lobby"); if (lob) lob.classList.add("l32-inv");
+  /* 5. Rami's split note etc. stay; chat + cancel stay at the end */
+  return tp.innerHTML; } catch (e) { return h; } }; }
 
 render();
 boot();
