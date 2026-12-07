@@ -6812,6 +6812,9 @@ html[data-theme=light] .l35-rd,html[data-theme=light] .l35-lf:not(.on),html[data
 .l35-adm{margin-top:12px}.l35-adm .lb-adm{display:block!important}
 .pf-hxw{position:relative}.pf-hxw>i{top:30px!important;bottom:auto!important;right:-3px!important;left:auto!important}
 .l6-s .l35-ac{gap:2px}.l6-s .l35-ac .lv{transform:scale(.82)}
+.l35-pfh .l35-pfc{display:flex;justify-content:center;margin:4px auto 8px;width:100%}
+.l35-pfh .l35-pfc .gcard-wrap{margin:0 auto}
+.l35-pfh{flex-direction:column!important;align-items:center!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -17935,6 +17938,20 @@ document.addEventListener("click", async e => {
         const h1 = mn.querySelector(".kh-t h1, h1"); if (h1) h1.textContent = kL("Lobby test", "تجربة اللوبي");
         (tabs || mn).insertAdjacentHTML(tabs ? "afterend" : "beforeend", `<div class="l35-adm">${_la35()}<p class="lb-note">${kL("Moved here from the Players tab. Players never see this card.", "انتقلت لهون من تاب اللاعبين. اللاعبين ما بيشوفوها.")}</p></div>`); }
       return tp.innerHTML; } catch (e) { return h; } }; }
+
+/* ---------- 22:35 · other players' profiles show their tier card too (Talal: "Player profiles still show those hexagon") ---------- */
+{ const _vr35 = vetReveal; vetReveal = function(c){ if (c && c.__other) return; return _vr35.apply(this, arguments); }; }
+function l35PfCard(){ const p = S.pf; if (!p || p.level == null) return "";
+  const lv = S.pfLv || {}, mine = p.me && S.card && S.card.level_set;
+  const c = mine ? Object.assign({}, S.card) : {__other: true, name: p.name || "", level: +p.level, category: p.category || lvCat(+p.level), level_set: true, placement: 0,
+    wins: +p.wins || 0, losses: +p.losses || 0, streak: 0, badges: [], titles: +p.titles || 0, rated: +lv.matches || 0, series: lv.series || null, shield: false, season: null};
+  try { return playerCard(c).split('<div class="pc-prog')[0].replace(" data-tilt", ""); } catch (e) { return ""; } }
+{ const _vp35 = V.profile; V.profile = function(){ const h = _vp35.apply(this, arguments); try {
+  if (!S.pf || !/class="pfav"/.test(h)) return h; const card = l35PfCard(); if (!card) return h;
+  const tp = document.createElement("template"); tp.innerHTML = h; const av = tp.content.querySelector(".pfhero .pfav"); if (!av) return h;
+  const w = document.createElement("div"); w.className = "l35-pfc"; w.innerHTML = card; av.replaceWith(w);
+  const hero = tp.content.querySelector(".pfhero"); if (hero) hero.classList.add("l35-pfh");
+  return tp.innerHTML; } catch (e) { return h; } }; }
 
 render();
 boot();
