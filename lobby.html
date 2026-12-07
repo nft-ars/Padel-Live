@@ -6691,6 +6691,127 @@ html[data-theme=light] .l32 .l32-pass{background:#fff!important}
 html[data-theme=light] .l32 .l32-code{color:#A8740F}
 html[data-theme=light] .l32 .l32-pass .q{background:#0B1220;color:#fff}
 .l32 .l32-lock{display:block!important;font:600 13px var(--body)!important;color:rgba(255,255,255,.62)!important;margin:0}
+/* lit33: match integrity labels */
+.l33-n{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:16px;background:var(--card)}
+.l33-n i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px}.l33-n i svg{width:22px;height:22px}
+.l33-n.pe i{background:rgba(242,193,78,.16);color:#F2C14E}.l33-n.po i{background:rgba(43,110,232,.16);color:#6E9BF0}
+.l33-n b{display:block;font:800 15px var(--body);color:var(--ink)}.l33-n small{display:block;margin-top:3px;font:600 13px/1.4 var(--body);color:var(--ink-3)}
+.l33-st{white-space:nowrap;font:700 13px var(--body)!important;padding:6px 12px;border-radius:999px;border:0!important}
+.l33-st.pe{background:rgba(242,193,78,.18)!important;color:#F2C14E!important}.l33-st.po{background:rgba(43,110,232,.18)!important;color:#8FB2F5!important}
+.l33-t{display:inline-flex;align-items:center;gap:5px;width:fit-content;margin:6px 0 2px;padding:4px 10px;border-radius:999px;font:700 13px var(--body)}
+.l33-t svg{width:15px;height:15px}
+.l33-t.pe{background:rgba(242,193,78,.16);color:#F2C14E}.l33-t.po{background:rgba(43,110,232,.16);color:#8FB2F5}
+html[data-theme=light] .l33-n{background:#fff}
+html[data-theme=light] .l33-n.pe i,html[data-theme=light] .l33-t.pe,html[data-theme=light] .l33-st.pe{color:#8A5A00!important;background:#FFF1CC!important}
+html[data-theme=light] .l33-n.po i,html[data-theme=light] .l33-t.po,html[data-theme=light] .l33-st.po{color:#1F55C4!important;background:#E3ECFD!important}
+/* lit34: free times that didn't load */
+.l34-e{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:16px;background:var(--card)}
+.l34-e>i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(229,72,77,.14);color:#FF8A8E}.l34-e>i svg{width:22px;height:22px}
+.l34-e>div{flex:1;min-width:0}.l34-e b{display:block;font:800 15px var(--body);color:var(--ink)}.l34-e small{display:block;margin-top:3px;font:600 13px/1.4 var(--body);color:var(--ink-3)}
+.l34-e button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#2B6EE8;color:#fff;font:800 14px var(--body)}
+.l34-e button:disabled{opacity:.7}
+html[data-theme=light] .l34-e{background:#fff}html[data-theme=light] .l34-e>i{background:#FDE7E8;color:#C3272D}
+/* ===== lit35: racket ranks + Players tab ===== */
+/* small racket badge */
+.l35-ac{display:inline-flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.l35-ac .lv{margin:0!important;transform:scale(.92)}
+.l35-a{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--s);height:calc(var(--s) * 1.06);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#56637A}
+.l35-a b{font:italic 900 calc(var(--s) * .36)/1 var(--disp)!important;color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.35);letter-spacing:0}
+.l35-a.rkE{background:linear-gradient(160deg,#CBBEFF 0%,#8E78F0 45%,#5A40C2 100%)}
+.l35-a.rkD{background:linear-gradient(160deg,#FFC48A 0%,#FF7A1F 45%,#B83A00 100%)}
+.l35-a.rkC{background:linear-gradient(160deg,#FFFFFF 0%,#DCE6F5 40%,#8FA2C2 100%)}.l35-a.rkC b{color:#22304A!important;text-shadow:none}
+.l35-a.rkB{background:linear-gradient(160deg,#FFF6A8 0%,#FFD21F 45%,#D97C00 100%)}.l35-a.rkB b{color:#3A2A00!important;text-shadow:none}
+.l35-a.rkA{background:linear-gradient(160deg,#C8FFF6 0%,#7FD8FF 35%,#A68CFF 70%,#5B3FD6 100%)}
+.l35-a.gst{background:#56637A}
+
+/* 1 · the racket player card */
+.gcard-wrap.l35-rkw{position:relative!important;width:250px!important;height:372px!important;margin:6px auto 0!important;perspective:none!important;transform:none!important;filter:none!important;background:none!important;box-shadow:none!important;padding:0!important}
+.l35-rkw .l35-hd{position:absolute;left:0;right:0;top:0;height:300px;border-radius:50% 50% 44% 44%/40% 40% 60% 60%;
+ background:radial-gradient(circle,rgba(0,0,0,.26) 2.4px,transparent 2.8px) 0 0/16px 16px,linear-gradient(160deg,color-mix(in srgb,var(--c) 90%,#fff),color-mix(in srgb,var(--c) 68%,#000));
+ box-shadow:inset 0 0 0 8px color-mix(in srgb,var(--c) 52%,#000),inset 0 0 0 10px rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.35)}
+.l35-rkw.holo .l35-hd{background:radial-gradient(circle,rgba(0,0,0,.22) 2.4px,transparent 2.8px) 0 0/16px 16px,linear-gradient(135deg,#FF9AB8,#FFE08A,#8EF2C8,#8CC4FF,#C5A6FF)}
+.l35-rkw .l35-th{position:absolute;left:50%;top:286px;width:70px;height:36px;margin-left:-35px;background:color-mix(in srgb,var(--c) 52%,#000);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.l35-rkw .l35-gr{position:absolute;left:50%;top:320px;width:38px;height:52px;margin-left:-19px;border-radius:6px 6px 12px 12px;background:repeating-linear-gradient(160deg,#1B2230 0 7px,#2A3344 7px 9px)}
+.l35-rkw.vet .l35-gr{background:repeating-linear-gradient(160deg,var(--c) 0 7px,color-mix(in srgb,var(--c) 50%,#000) 7px 9px)}
+.l35-rkw.vet .l35-hd{box-shadow:inset 0 0 0 8px color-mix(in srgb,var(--c) 52%,#000),inset 0 0 0 10px #fff,0 0 0 3px #fff,0 0 0 6px var(--c),0 10px 24px rgba(0,0,0,.35)}
+.l35-rkw .l35-fc{position:absolute;left:34px;right:34px;top:30px;height:224px;border-radius:50% 50% 42% 42%/36% 36% 64% 64%;background:rgba(10,15,24,.86);display:flex;flex-direction:column;align-items:center;padding-top:20px;color:#fff}
+.l35-rkw .l35-lv{font:italic 900 50px/.95 var(--disp)!important;color:#fff!important;letter-spacing:-.01em}
+.l35-rkw .l35-lu{font:800 12px var(--disp)!important;letter-spacing:.14em;color:rgba(255,255,255,.7)!important;margin-top:2px}
+.l35-rkw .l35-pav{display:grid;place-items:center;width:56px;height:56px;margin-top:10px;border-radius:50%;background:var(--c);color:#0B1220;font:italic 900 22px var(--disp)}
+.l35-rkw .l35-nm{margin-top:8px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:italic 900 17px var(--disp)!important;text-transform:uppercase;color:#fff!important}
+.l35-rkw .l35-tier{position:absolute;left:50%;top:262px;transform:translateX(-50%);white-space:nowrap;padding:4px 12px;border-radius:8px;background:#0B1220;color:var(--c);font:italic 900 15px var(--disp);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 0 2px var(--c)}
+.l35-rkw.plc .l35-lv{color:#D9C2FF!important}
+.l35-tg,.l35-vt{position:absolute;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font:900 13px var(--disp);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;z-index:3}
+.l35-tg svg,.l35-vt svg{width:14px;height:14px}
+.l35-tg{right:-6px;top:6px}.l35-tg.ps{right:auto;left:-6px}
+.l35-tg.up{background:#3CCB7F;color:#0B1220}.l35-tg.dn{background:#E5484D;color:#fff}.l35-tg.sh{background:#2B6EE8;color:#fff}.l35-tg.fl{background:#FF7A3D;color:#fff}.l35-tg.ps{background:#0B1220;color:#fff;box-shadow:0 0 0 2px #fff}
+.l35-vt{left:50%;transform:translateX(-50%);top:-14px;background:var(--c);color:#0B1220}
+.l35-stars{position:absolute;left:0;right:0;top:-30px;display:flex;justify-content:center;gap:4px;color:var(--c);z-index:2}.l35-stars svg{width:18px;height:18px}
+.l35-rkw.vet{margin-top:40px!important}
+.l35-under{display:flex;justify-content:center;margin:10px 0 4px}.l35-under:empty{display:none}
+.l35-stt{display:flex;gap:8px;max-width:340px;margin:6px auto 4px}
+.l35-stt span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:14px;background:var(--card);font:700 12.5px var(--body);color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em;text-align:center}
+.l35-stt b{font:italic 900 20px var(--disp);color:var(--ink);letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html[data-theme=light] .l35-stt span{background:#fff}
+.vrv-card .l35-rkw{transform:none!important}
+
+/* 2 · seats with rackets */
+.l6-s .l35-ac,.sq4-s .l35-ac{margin-bottom:2px}
+.l6-s>b,.sq4-s>b{margin-top:2px}
+.l32 .m2s .l35-a{order:1}.l32 .m2s .lv{order:2!important;transform:scale(.9)}.l32 .m2s small{order:3}
+.l32 .m2s{min-height:110px!important;gap:2px!important}
+main.l9 .prow .l35-ac{margin-inline-end:6px}
+.hs .l35-ac{margin:4px auto 2px}
+.pf-hxw .l35-a,.pf-on .l35-a{margin-bottom:8px}
+.pf-fr{align-items:center!important;min-height:92px}
+.pf-fr .l35-ac{margin-inline-end:4px}
+.pf-nm small{display:block!important;white-space:normal!important;overflow:visible!important;line-height:1.35!important;margin-top:2px}
+
+/* 3 · Players tab */
+.pfx .lb-kh{position:relative}
+.l35-hc{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;margin-inline-start:8px;border:0;border-radius:14px;background:var(--card);color:var(--ink-3)}
+.l35-hc svg{width:22px;height:22px}.l35-hc em{position:absolute;top:4px;right:4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#E5484D;color:#fff;font:800 11px/17px var(--body);font-style:normal}
+.pfx .sq4-chat,.pfx .l6-chr{display:none!important}
+.pfx .l6-em{box-shadow:none!important;background:rgba(255,255,255,.06)!important;border:2px dashed rgba(255,255,255,.55)!important;color:rgba(255,255,255,.9)!important;animation:none!important}
+.pfx .l6-em::before,.pfx .l6-em::after{display:none!important}
+.pfx .sq4-inv{display:block;padding:12px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1.5px rgba(43,110,232,.5);margin-bottom:12px}
+.pfx .sq4-inv>span{display:block;font:700 14.5px var(--body);margin-bottom:6px}
+.pfx .lb-np{background:var(--card)!important;border:0!important;border-radius:16px!important}
+.pfx .lb-npw,.pfx .lb-hold{background:none!important;color:#F2C14E!important;border:0!important;padding:0!important;font:600 13px var(--body)!important}
+html[data-theme=light] .pfx .lb-npw,html[data-theme=light] .pfx .lb-hold{color:#8A5A00!important}
+.pfx .lb-adm{display:none!important}
+/* F · squad ready */
+.l35-rd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;padding:12px;border-radius:18px;background:var(--card)}
+.l35-rdl{display:flex;gap:10px}
+.l35-rdl>span{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;font:700 12.5px var(--body);color:var(--ink-3)}
+.l35-rdl i{position:absolute;top:-4px;right:-6px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--body);font-style:normal;border:2px solid var(--card)}
+.l35-rdl .y i{background:#3CCB7F;color:#0B1220}.l35-rdl .n i{background:#56637A;color:#fff}.l35-rdl i svg{width:10px;height:10px}
+.l35-rdt{flex:1;min-width:140px}.l35-rdt b{display:block;font:800 14.5px var(--body)}.l35-rdt small{display:block;font:600 13px var(--body);color:var(--ink-3)}
+.l35-rd.all .l35-rdt b{color:#3CCB7F}
+.l35-rdb{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#2B6EE8;color:#fff;font:800 14px var(--body)}.l35-rdb.on{background:rgba(60,203,127,.16);color:#3CCB7F}
+.l35-warn{margin:10px 0;padding:12px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.5)}
+.l35-warn b{display:block;font:800 14.5px var(--body)}.l35-warn small{display:block;font:600 13px var(--body);color:var(--ink-3);margin:2px 0 10px}
+.l35-warn div{display:flex;gap:8px}.l35-warn button{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--chip,rgba(255,255,255,.08));color:var(--ink);font:800 14px var(--body)}.l35-warn button.p{background:#2B6EE8;color:#fff}
+/* E · looking to play */
+.l35-lf{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px;border-radius:16px;background:var(--card)}
+.l35-lf>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(60,203,127,.14);color:#3CCB7F}.l35-lf>i svg{width:22px;height:22px}
+.l35-lf>div{flex:1;min-width:0}.l35-lf b{display:block;font:800 14.5px var(--body)}.l35-lf small{display:block;font:600 13px var(--body);color:var(--ink-3)}
+.l35-lf button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#2B6EE8;color:#fff;font:800 14px var(--body)}
+.l35-lf.on{background:rgba(60,203,127,.12)}.l35-lf.on b{color:#3CCB7F}.l35-lf.on button{background:var(--card);color:var(--ink)}
+.l35-lfs{color:#3CCB7F;font-weight:800}
+html[data-theme=light] .l35-lf.on b,html[data-theme=light] .l35-lfs{color:#1E9E5A}
+/* requests */
+.l35-rqc{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px rgba(43,110,232,.5)}
+.l35-rqc>div{flex:1;min-width:0}.l35-rqc b{display:block;font:800 14.5px var(--body)}.l35-rqc small{display:block;font:600 13px var(--body);color:var(--ink-3)}
+.l35-rqc button{flex:none;min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:12px;background:var(--chip,rgba(255,255,255,.08));color:var(--ink-3);font:800 14px var(--body)}.l35-rqc button.p{background:#2B6EE8;color:#fff}
+/* recently played with */
+.l35-ptr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}.l35-ptr::-webkit-scrollbar{display:none}
+.l35-ptr button{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:0;border-radius:16px;background:var(--card);color:var(--ink)}
+.l35-ptr b{font:800 13px var(--body);max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l35-ptr small{font:600 12px var(--body);color:var(--ink-3)}
+html[data-theme=light] .l35-rd,html[data-theme=light] .l35-lf:not(.on),html[data-theme=light] .l35-rqc,html[data-theme=light] .l35-ptr button,html[data-theme=light] .l35-warn,html[data-theme=light] .l35-hc,html[data-theme=light] .pfx .sq4-inv{background:#fff}
+.l35-adm{margin-top:12px}.l35-adm .lb-adm{display:block!important}
+.pf-hxw{position:relative}.pf-hxw>i{top:30px!important;bottom:auto!important;right:-3px!important;left:auto!important}
+.l6-s .l35-ac{gap:2px}.l6-s .l35-ac .lv{transform:scale(.82)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -6947,7 +7068,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v293-lobby37";
+const VERSION = "v293-lobby40";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -17583,6 +17704,237 @@ if (typeof omPage === "function"){ const _om31 = omPage; omPage = function(){ le
   const lob = mn.querySelector(".card.lobby"); if (lob) lob.classList.add("l32-inv");
   /* 5. Rami's split note etc. stay; chat + cancel stay at the end */
   return tp.innerHTML; } catch (e) { return h; } }; }
+
+/* ===== lit33 (7 Dec 21:30): match integrity labels (with SQL Step 164)
+   A · a match still waiting for the host's ShamCash / Syriatel Cash deposit says so (match page + list rows)
+   B · a posted match says the court was booked at the club, not through PlayPal (match page + list rows)
+   Rows are found by their [data-join] button; pending ids come from open_match_pending() (Step 164; if the step isn't run, nothing shows). ===== */
+const L33 = {at: 0, ids: new Set(), busy: false};
+function l33Load(){ if (L33.busy || Date.now() - L33.at < 60000 || !S.user) return; L33.busy = true;
+  sb.rpc("open_match_pending").then(r => { L33.busy = false; L33.at = Date.now(); if (r.error) return;
+    const n = new Set((r.data || []).map(x => typeof x === "string" ? x : x.open_match_pending || Object.values(x)[0]));
+    const ch = n.size !== L33.ids.size || [...n].some(x => !L33.ids.has(x)); L33.ids = n; if (ch) l33Rows(); }, () => { L33.busy = false; }); }
+const l33Ic = {clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
+function l33Rows(){ try { const ms = S.matches || [];
+  document.querySelectorAll("#app [data-join]").forEach(b => { const id = b.getAttribute("data-join"), card = b.closest(".lb-mc,[data-l27m],.mrow,.card") || b.parentElement; if (!card || card.querySelector(".l33-t")) return;
+    const m = ms.find(x => String(x.id) === id) || {}, pend = L33.ids.has(id), po = !!m.posted; if (!pend && !po) return;
+    const t = document.createElement("span"); t.className = "l33-t " + (pend ? "pe" : "po");
+    t.innerHTML = pend ? l33Ic.clock + kL("Court not confirmed yet", "الملعب لسّا مو مأكّد") : l33Ic.pin + kL("Court booked at the club", "الملعب محجوز بالنادي");
+    const sm = card.querySelector("small"); if (sm) sm.after(t); else card.prepend(t);
+    const src = card.querySelector(".lb-src.ck"); if (src && po) src.textContent = kL("Posted · needs players", "منشور · ناقصه لاعبين"); }); } catch (e) {} }
+{ const _r33 = render; render = function(){ const r = _r33.apply(this, arguments); try { l33Load(); l33Rows(); } catch (e) {} return r; }; }
+{ const _v33 = V.match; V.match = function(){ let h = _v33.apply(this, arguments); try { const m = S.match; if (!m || !/<main/.test(h)) return h;
+  const pend = m.status === "deposit_pending", po = !!m.posted; if (!pend && !po) return h;
+  const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+  const me = (m.players || []).find(p => p.me) || {}, host = me.id && me.id === m.player_id || (m.players && m.players[0] && m.players[0].me);
+  const tag = mn.querySelector(".l32-st") || mn.querySelector(".l9-head .between .tag");
+  if (tag){ tag.className = "tag l33-st " + (pend ? "pe" : "po"); tag.textContent = pend ? kL("Not confirmed", "مو مأكّد") : kL("Posted", "منشور"); }
+  const box = document.createElement("div"); box.className = "l33-n " + (pend ? "pe" : "po");
+  box.innerHTML = pend
+    ? `<i>${l33Ic.clock}</i><div><b>${kL("Waiting for the club to confirm the court", "ناطرين النادي يأكّد الملعب")}</b><small>${host
+        ? kL("Your ShamCash / Syriatel Cash deposit was sent. Players can join now and get a message when the club confirms it.", "عربونك بشام كاش / سيريتل كاش انبعت. اللاعبين بيقدروا ينضموا هلّق وبيوصلهم إشعار لمّا النادي يأكّد.")
+        : kL("The host paid a deposit by ShamCash / Syriatel Cash. You can join now. If the club can't confirm it, the match is cancelled, everyone gets a message and wallet payments come back.", "صاحب الحجز دفع عربون بشام كاش / سيريتل كاش. فيك تنضم هلّق. إذا النادي ما أكّد، الماتش بيتلغى، الكل بيوصله إشعار ودفعات المحفظة بترجع.")}</small></div>`
+    : `<i>${l33Ic.pin}</i><div><b>${kL("Court booked at the club", "الملعب محجوز بالنادي")}</b><small>${kL("The host booked this court directly with the club, not through PlayPal. Pay at the club. Enter the score at the club after the match.", "صاحب الماتش حجز الملعب مباشرة من النادي، مو من PlayPal. الدفع بالنادي. سجّل النتيجة بالنادي بعد الماتش.")}</small></div>`;
+  const at = mn.querySelector(".mx2") || mn.querySelector(".l9-head") || mn.querySelector(".top"); if (at) at.after(box); else mn.prepend(box);
+  return tp.innerHTML; } catch (e) { return h; } }; }
+
+/* ===== lit34 (7 Dec 21:40): free times that didn't load are never shown as free.
+   Before: if busy_slots failed (weak signal), Book a court showed every time as free and "find a free court" listed the club as free.
+   Now: 1 automatic retry; still failing → the time grid is replaced by "Couldn't load free times · Try again"; clubs whose times failed are listed in a notice, not as free. ===== */
+const l34Wait = ms => new Promise(r => setTimeout(r, ms));
+async function l34Busy(club, day){ for (let i = 0; i < 2; i++){ try { const r = await sb.rpc("busy_slots", {p_club: club, p_day: day}); if (!r.error) return {ok: true, data: r.data || []}; } catch (e) {} if (i === 0) await l34Wait(700); } return {ok: false}; }
+loadBusy = async function(){ if (!S.club) return; const day = S.day, club = S.club.id, was = !!S.l34err;
+  const r = await l34Busy(club, day);
+  if (S.day !== day || !S.club || S.club.id !== club) return;
+  if (r.ok){ S.busy = r.data; S.busyDay = day; S.l34err = false; if (was) setTimeout(() => { try { render(); } catch (e) {} }, 0); }
+  else { S.busy = []; S.busyDay = null; S.l34err = true; } };
+loadFindBusy = async function(){ if (!S.fDay) S.fDay = nextDays(1)[0]; const day = S.fDay;
+  const rs = await Promise.all(S.clubs.map(c => l34Busy(c.id, day).then(r => [c.id, r])));
+  if (S.fDay !== day) return;
+  S.fBusy = Object.fromEntries(rs.map(([id, r]) => [id, r.ok ? r.data : []])); S.l34ferr = new Set(rs.filter(([, r]) => !r.ok).map(([id]) => id)); S.l34fday = day; };
+{ const _cf34 = clubFree; clubFree = function(c, day, dur){ if (c && S.l34ferr && S.l34ferr.has(c.id) && day === S.l34fday) return {closed: false, far: false, err: true, list: []}; return _cf34.apply(this, arguments); }; }
+const l34Box = (k) => `<div class="l34-e" role="status"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="M12 19h.01"/><path d="M3 3l18 18"/></svg></i><div><b>${kL("Couldn't load free times", "ما قدرنا نجيب الأوقات الفاضية")}</b><small>${k === "f"
+  ? kL("Some clubs didn't answer, so they aren't shown as free. Check your internet and try again.", "في نوادي ما ردّت، فما طلعناها فاضية. تأكد من النت وجرّب كمان مرة.")
+  : kL("We won't show times we're not sure about. Check your internet and try again.", "ما منفرجيك أوقات مو متأكدين منها. تأكد من النت وجرّب كمان مرة.")}</small></div><button type="button" data-l34r="${k}">${kL("Try again", "جرّب كمان مرة")}</button></div>`;
+function l34Fix(){ try {
+  const main = document.querySelector("#app main"); if (!main) return;
+  if (S.view === "club"){
+    const g = main.querySelector(".slots.sl-g") || main.querySelector(".slots"), lg = main.querySelector(".sl-lg"), old = main.querySelector(".l34-e");
+    if (S.l34err && g){ g.style.setProperty("display", "none", "important"); if (lg) lg.style.setProperty("display", "none", "important"); if (!old) g.insertAdjacentHTML("beforebegin", l34Box("c")); }
+    else if (old && !S.l34err){ old.remove(); }
+  }
+  if (S.view === "clubs"){ const old = main.querySelector(".l34-e"), n = S.l34ferr && S.l34fday === S.fDay ? S.l34ferr.size : 0;
+    if (n && !old){ const at = main.querySelector(".city-chips") || main.querySelector(".top"); if (at) at.insertAdjacentHTML("afterend", l34Box("f")); }
+    else if (!n && old) old.remove(); }
+} catch (e) {} }
+{ const _r34 = render; render = function(){ const r = _r34.apply(this, arguments); l34Fix(); return r; }; }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-l34r]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  b.disabled = true; b.textContent = kL("Loading…", "عم نحمّل…");
+  try { if (b.getAttribute("data-l34r") === "f") await loadFindBusy(); else await loadBusy(); } catch (x) {}
+  render(); if ((b.getAttribute("data-l34r") === "f" ? S.l34ferr && S.l34ferr.size : S.l34err)) toast(kL("Still no answer. Check your internet.", "لسّا ما في رد. تأكد من النت.")); }, true);
+
+/* ===== lit35 (7 Dec 22:10): B · Racket ranks + Players tab redesign (Talal 21:59: "Use the racket ranks", level chips = today's chips, E yes, F yes, 5 yes, G no; 22:02 "Level chips should appear under the racket tiers not the names")
+   1 · Player card = a padel racket in the tier colour (placement, series, shield, streak, Season Pass, veteran frame), today's level chip under it.
+   2 · Every player badge (squad seats, friends, people you may know, Match page seats + list) = a small racket, level chip right under the racket.
+   3 · Players tab: invitations / requests as cards, chat in the header, calm court, "Recently played with".
+   4 · E Looking to play tonight + F Squad ready (SQL Step 165; hidden if the step isn't run).
+   5 · The lobby test card moves from the Players tab to Admin → "Lobby test". ===== */
+var L35 = {lfp: null, lfpAt: 0, lfpBusy: false, rd: null, rdL: null, rdAt: 0, rdBusy: false, pt: null, ptAt: 0, go: false, warn: null, off: {}};
+const l35Col = l => l == null ? "#56637A" : TIER[lvCat(+l)][1];
+const l35Ini = n => esc(initials(n || "?"));
+function l35Av(ini, l, s, extra){ const k = l == null ? "N" : lvCat(+l); return `<span class="l35-a rk${k}${extra ? " " + extra : ""}" style="--a:1;--s:${s || 44}px"><b>${ini}</b></span>`; }
+function l35AvC(ini, l, s, extra){ return `<span class="l35-ac" style="--a:1">${l35Av(ini, l, s, extra)}${l != null ? lvChip(+l) : ""}</span>`; }
+const l35Ic = {star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg>',
+  dn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l6 6 6-6"/></svg>',
+  sh: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z"/></svg>',
+  fl: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.6-4.6 3-6 .2 2 1 3 2 3.4C10.6 8 11 5 12 2z"/></svg>',
+  ho: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.5a7 7 0 0 1 14 0"/><path d="M8.5 12.5a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>'};
+
+/* ---------- 1 · the racket player card ---------- */
+/* 22:21 Talal: old tier cards back on the profile → racket card switched off (kept for reference) */
+if (false) { const _pc35 = playerCard; playerCard = function(c){ const h = _pc35.apply(this, arguments); try {
+  if (!c || !c.level_set) return h; const i = h.indexOf('<div class="pc-prog'); if (i < 0) return h;
+  const pl = c.placement > 0, cat = c.category || "D", col = pl ? "#B47CFF" : TIER[cat][1], pr = progressInfo(c), played = (c.wins || 0) + (c.losses || 0);
+  const vet = !pl && (+c.rated || 0) >= VET_N, wr = played ? Math.round(c.wins / played * 100) + "%" : "–";
+  const tierTxt = pl ? kL("Placement", "تحديد المستوى") + ` · ${5 - c.placement}/5` : `${tierName(cat)} ${subTier(c)}`;
+  let tag = "";
+  if (pr.series && !pr.down) tag = `<span class="l35-tg up">${l35Ic.up}${pr.w}–${pr.l} · ${esc(tierName(pr.to))}</span>`;
+  else if (pr.series && pr.down) tag = `<span class="l35-tg dn">${l35Ic.dn}${pr.w}–${pr.l} · ${kL("stay", "ابقى")}</span>`;
+  else if (c.shield) tag = `<span class="l35-tg sh">${l35Ic.sh}${kL("Shield", "حماية")}</span>`;
+  else if (c.streak >= 2) tag = `<span class="l35-tg fl">${l35Ic.fl}${c.streak} ${kL("wk", "أسبوع")}</span>`;
+  const pass = c.ppHolo ? `<span class="l35-tg ps">${l35Ic.ho}${kL("Pass", "باس")}</span>` : "";
+  const card = `<div class="gcard-wrap l35-rkw${vet ? " vet" : ""}${c.ppHolo ? " holo" : ""}${pl ? " plc" : ""}" style="--a:1;--c:${col}">
+    ${vet ? `<div class="l35-stars">${l35Ic.star}${l35Ic.star}${l35Ic.star}</div>` : ""}
+    <div class="l35-hd"></div><div class="l35-th"></div><div class="l35-gr"></div>
+    <div class="l35-fc"><b class="l35-lv" dir="ltr">${pl ? "?" : (+c.level).toFixed(2)}</b><small class="l35-lu">${t("lvlU")} /7</small>
+      <span class="l35-pav">${l35Ini(c.name)}</span><b class="l35-nm">${esc(c.name || "")}</b></div>
+    <span class="l35-tier">${esc(tierTxt)}</span>${tag}${pass}${vet ? `<span class="l35-vt">${l35Ic.star}${+c.rated} ${kL("matches", "ماتش")}</span>` : ""}
+   </div>
+   <div class="l35-under" style="--a:1">${pl ? "" : lvChip(+c.level, vet ? {v: 1} : null)}</div>
+   <div class="l35-stt" style="--a:1"><span><b>${wr}</b>${t("winRate")}</span><span><b>${played}</b>${t("matchesU")}</span><span><b>${c.season && c.season.rank ? "#" + c.season.rank : "–"}</b>${c.season ? esc(c.season.club) : t("seasonU")}</span></div>`;
+  return card + h.slice(i); } catch (e) { return h; } }; }
+
+/* ---------- 2 · small rackets everywhere a player shows ---------- */
+const l35Num = s => { const m = String(s || "").match(/\d+[.,]\d+/); return m ? +m[0].replace(",", ".") : null; };
+const l35CatLv = {A: 5, B: 4, C: 3, D: 2, E: 1};
+function l35Paint(){ try {
+  const main = document.querySelector("#app main"); if (!main) return;
+  /* keep the chip + stats right under the racket card (lit10 moves the card into its hero) */
+  main.querySelectorAll(".l35-rkw").forEach(c => { const u = main.querySelector(".l35-under"), st = main.querySelector(".l35-stt"); if (u && c.nextElementSibling !== u) c.after(u); if (st && u && u.nextElementSibling !== st) u.after(st); });
+  /* squad seats (lit6) + friends online strip */
+  main.querySelectorAll(".sq4-hx:not([data-l35])").forEach(x => { x.setAttribute("data-l35", "1");
+    const s = x.closest(".l6-s, .sq4-s"), sm = s && s.querySelector("small"), lv = sm ? l35Num(sm.textContent) : null, cm = (x.className.match(/rk([A-E])/) || [])[1];
+    const l = lv != null ? lv : cm ? l35CatLv[cm] : null, big = x.classList.contains("big");
+    x.outerHTML = lv != null ? l35AvC(esc(x.textContent), l, big ? 42 : 38) : l35Av(esc(x.textContent), l, big ? 50 : 40);
+    if (sm && lv != null) sm.remove(); });
+  /* friends rows + chat pickers (pmHx) */
+  main.querySelectorAll(".pf-hxw:not([data-l35])").forEach(w => { w.setAttribute("data-l35", "1");
+    const hx = w.querySelector(".pf-hx"); if (!hx) return; const row = w.closest(".pf-fr"), lvE = row && row.querySelector(".pf-lv");
+    const tierCls = (hx.className.match(/\b(bronze|silver|gold)\b/) || [])[1], l = lvE ? l35Num(lvE.textContent) : tierCls ? {bronze: 2, silver: 3, gold: 4}[tierCls] : null;
+    hx.outerHTML = row && lvE ? l35AvC(esc(hx.textContent), l, 42) : l35Av(esc(hx.textContent), l, 40);
+    if (row){ if (lvE) lvE.remove(); const rk = row.querySelector(".pl-rk"); if (rk) rk.remove(); } });
+  /* people you may know */
+  main.querySelectorAll(".hs:not([data-l35])").forEach(c => { c.setAttribute("data-l35", "1");
+    const cav = c.querySelector(".cav"), lvE = c.querySelector(".hs-lv"), l = lvE ? l35Num(lvE.textContent) : null; if (!cav) return;
+    const ini = (cav.textContent || "").trim(); cav.outerHTML = l35AvC(esc(ini), l, 46); if (lvE) lvE.remove(); });
+  /* Match page: court seats + players list */
+  main.querySelectorAll(".m2s:not(.free):not([data-l35])").forEach(s => { s.setAttribute("data-l35", "1");
+    const i = s.querySelector(":scope > i"), lv = s.querySelector(".lv"), cm = lv && (lv.className.match(/\bc([A-E])\b/) || [])[1], l = lv ? l35Num(lv.textContent) : null; if (!i) return;
+    const ini = i.textContent.trim(); const tmp = document.createElement("span"); tmp.innerHTML = l35Av(esc(ini), l != null ? l : cm ? l35CatLv[cm] : null, 44, ini === "+1" ? "gst" : ""); i.replaceWith(tmp.firstChild);
+    if (lv){ const av = s.querySelector(".l35-a"); av.after(lv); } });
+  main.querySelectorAll(".prow:not([data-l35])").forEach(r => { r.setAttribute("data-l35", "1");
+    const av = r.querySelector(":scope > .av"), lv = r.querySelector(":scope > .lv"); if (!av || av.classList.contains("o")) return;
+    const l = lv ? l35Num(lv.textContent) : null, w = document.createElement("span"); w.className = "l35-ac"; w.style.setProperty("--a", "1");
+    w.innerHTML = av.textContent.trim() ? l35Av(esc(av.textContent.trim()), l, 40) : l35Av("+1", null, 40, "gst"); av.replaceWith(w); if (lv) w.appendChild(lv); });
+} catch (e) {} }
+
+/* ---------- 4 · data: looking to play, squad ready, recently played ---------- */
+function l35LfpLoad(force){ if (!S.user || L35.off.lfp || L35.lfpBusy || (!force && Date.now() - L35.lfpAt < 30000)) return; L35.lfpBusy = true;
+  sb.rpc("lfp_state").then(r => { L35.lfpBusy = false; L35.lfpAt = Date.now(); if (r.error){ L35.off.lfp = true; return; } const was = JSON.stringify(L35.lfp); L35.lfp = r.data || {}; if (was !== JSON.stringify(L35.lfp) && S.view === "community") softRender(); }, () => { L35.lfpBusy = false; }); }
+function l35RdLoad(id, force){ if (!id || L35.off.rd || L35.rdBusy || (!force && L35.rdL === id && Date.now() - L35.rdAt < 8000)) return; L35.rdBusy = true;
+  sb.rpc("pl_ready_get", {p_lobby: id}).then(r => { L35.rdBusy = false; L35.rdAt = Date.now(); if (r.error){ L35.off.rd = true; return; } const was = JSON.stringify(L35.rd) + L35.rdL; L35.rd = r.data || []; L35.rdL = id; if (was !== JSON.stringify(L35.rd) + id && S.view === "community") softRender(); }, () => { L35.rdBusy = false; }); }
+function l35PtLoad(){ if (!S.user || L35.ptBusy || Date.now() - L35.ptAt < 300000) return; L35.ptBusy = true;
+  sb.rpc("my_partners").then(r => { L35.ptBusy = false; L35.ptAt = Date.now(); L35.pt = r.error ? [] : (r.data || []); if (S.view === "community") softRender(); }, () => { L35.ptBusy = false; }); }
+function l35Squad(){ try { if (typeof plCur !== "function" || !PL.d) return null; const L = plCur(); if (!L || L.draft || !L.id) return null;
+  const P = Object.values(L.seats || {}).filter(Boolean); if (P.length < 2 || L.match) return null; return {L, P}; } catch (e) { return null; } }
+function l35NotReady(){ const q = l35Squad(); if (!q || L35.off.rd || !Array.isArray(L35.rd) || L35.rdL !== q.L.id) return [];
+  const hostId = q.L.host; return q.P.filter(p => p.id !== hostId && !(p.me && q.L.host_me) && !L35.rd.includes(p.id)); }
+
+/* ---------- 3 · Players tab ---------- */
+function l35Players(){ try {
+  if (S.view !== "community" || !S.user || !PL.d || !PL.d.allowed) return; const main = document.querySelector("#app main.pfx"); if (!main) return;
+  const tab = (S.com || {}).tab, body = main.querySelector(".lb-body"); if (!body) return;
+  /* chat in the header (one place, both tabs) */
+  const kh = main.querySelector(".lb-kh");
+  if (kh && !kh.querySelector(".l35-hc")){ const d = PM.d || {}, un = (d.threads || []).reduce((a, x) => a + (x.unread || 0), 0) + (d.all_unread || 0);
+    const at = tab === "friends" ? 'data-pf="big|1"' : 'data-sq="chat|"';
+    kh.insertAdjacentHTML("beforeend", `<button type="button" class="l35-hc" ${at} aria-label="${kL("Chat", "الشات")}">${l35Ic.chat}${un ? `<em>${un}</em>` : ""}</button>`); }
+  if (tab !== "friends"){
+    /* F · squad ready */
+    const q = l35Squad(); if (q && !L35.off.rd){ l35RdLoad(q.L.id); const court = body.querySelector(".l6-court, .sq4-seats");
+      if (court && !body.querySelector(".l35-rd") && Array.isArray(L35.rd) && L35.rdL === q.L.id){
+        const me = q.P.find(p => p.me), host = q.L.host, imHost = !!q.L.host_me, rdy = p => p.id === host || (p.me && imHost) || L35.rd.includes(p.id);
+        const all = q.P.every(rdy);
+        court.insertAdjacentHTML("afterend", `<div class="l35-rd${all ? " all" : ""}" style="--a:1"><div class="l35-rdl">${q.P.map(p => `<span class="${rdy(p) ? "y" : "n"}">${l35Av(l35Ini(p.name), p.level, 30)}<i>${rdy(p) ? l35Ic.ok : "…"}</i><small>${p.me ? kL("You", "إنت") : esc(first(p.name || ""))}</small></span>`).join("")}</div>
+          <div class="l35-rdt"><b>${all ? kL("Everyone is ready", "الكل جاهز") : kL("Squad ready?", "الفريق جاهز؟")}</b><small>${imHost ? (all ? kL("You can search now.", "فيك تدوّر هلّق.") : kL("Wait for the ticks, or go anyway.", "استنى الصحّات، أو كمّل هيك.")) : kL("Tell your leader you're in.", "خبّر القائد إنك جاهز.")}</small></div>
+          ${me && !imHost ? `<button type="button" class="l35-rdb${L35.rd.includes(me.id) ? " on" : ""}" data-l35="ready|${L35.rd.includes(me.id) ? 0 : 1}">${L35.rd.includes(me.id) ? kL("Ready ✓", "جاهز ✓") : kL("I'm ready", "أنا جاهز")}</button>` : ""}</div>`); } }
+    if (L35.warn && !body.querySelector(".l35-warn")){ const b = body.querySelector('[data-sq="hold"], [data-pl="court"]');
+      if (b) b.insertAdjacentHTML("afterend", `<div class="l35-warn" style="--a:1"><b>${kL("Not everyone is ready", "مو الكل جاهز")}</b><small>${esc(L35.warn)} ${kL("hasn't tapped \"I'm ready\" yet.", "لسّا ما ضغط \"أنا جاهز\".")}</small><div><button type="button" data-l35="wait">${kL("Wait", "استنى")}</button><button type="button" class="p" data-l35="goany">${kL("Go anyway", "كمّل هيك")}</button></div></div>`); }
+    return; }
+  /* Friends tab */
+  l35LfpLoad(); l35PtLoad(); if (S.frIn === undefined && typeof kpFrLoad === "function"){ S.frIn = null; kpFrLoad().then(() => { if (S.view === "community") softRender(); }); }
+  const srch = body.querySelector(".l6-srch") || body.firstElementChild;
+  if (srch && !body.querySelector(".l35-lf") && L35.lfp && !L35.off.lfp){ const on = !!L35.lfp.me;
+    srch.insertAdjacentHTML("afterend", `<div class="l35-lf${on ? " on" : ""}" style="--a:1"><i>${l35Ic.wave}</i><div><b>${on ? kL("You're looking to play tonight", "إنت بدك تلعب الليلة") : kL("Looking to play tonight?", "بدك تلعب الليلة؟")}</b><small>${on ? kL("Your friends see it until midnight.", "رفقاتك بيشوفوها لنص الليل.") : kL("Tell your friends with one tap. It switches off at midnight.", "خبّر رفقاتك بضغطة. بتنطفي لحالها نص الليل.")}</small></div><button type="button" data-l35="lfp|${on ? 0 : 1}">${on ? kL("Stop", "وقّف") : kL("I'm in", "أنا جاهز")}</button></div>`); }
+  const reqs = S.frIn || [];
+  if (reqs.length && !body.querySelector(".l35-rq")){ const at = body.querySelector(".l35-lf") || srch;
+    at && at.insertAdjacentHTML("afterend", `<div class="sec-h lb-sh l35-rq">${kL("Requests", "طلبات")} <span><bdi dir="ltr">${reqs.length}</bdi></span></div>${reqs.slice(0, 5).map(p => `<div class="l35-rqc" style="--a:1">${l35AvC(l35Ini(p.name), p.level, 40)}<div><b>${esc(p.name || "")}</b><small>${kL("wants to be friends", "بدو يصير صاحبك")}</small></div><button type="button" class="p" data-fracc="${esc(p.id)}">${kL("Accept", "قبول")}</button><button type="button" class="x" data-frdec="${esc(p.id)}" aria-label="${kL("Decline", "رفض")}">✕</button></div>`).join("")}`); }
+  /* E · friends looking to play: green status */
+  const ids = new Set((L35.lfp && L35.lfp.ids) || []);
+  body.querySelectorAll(".pf-fr").forEach(r => { const b = r.querySelector('[data-pf^="k|dm:"]'), id = b && b.getAttribute("data-pf").slice(5), sm = r.querySelector(".pf-nm small");
+    if (id && ids.has(id) && sm && !sm.querySelector(".l35-lfs")) sm.innerHTML = `<span class="l35-lfs">${kL("Looking to play tonight", "بدو يلعب الليلة")}</span>`; });
+  /* recently played with */
+  const P = (L35.pt || []).slice(0, 8);
+  if (P.length && !body.querySelector(".l35-pt")){ const at = body.querySelector(".l6-chr") || body.querySelector(".pf-fl");
+    at && at.insertAdjacentHTML("afterend", `<div class="sec-h lb-sh l35-pt">${kL("Recently played with", "لعبت معهن مؤخراً")}</div><div class="l35-ptr" style="--a:1">${P.map(p => `<button type="button" data-profile="${esc(p.id)}">${l35AvC(l35Ini(p.name), p.level, 40)}<b>${esc(first(p.name || ""))}</b><small>${p.n}× ${kL("together", "مع بعض")}</small></button>`).join("")}</div>`); }
+} catch (e) {} }
+
+{ const _r35 = render; render = function(){ const r = _r35.apply(this, arguments); l35Paint(); l35Players(); return r; }; }
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest("[data-l35], [data-sq=\"hold\"], [data-pl=\"court\"]"); if (!b) return;
+  const k = b.getAttribute("data-l35");
+  if (!k){ /* F · leader searches before everyone is ready */
+    if (L35.go){ L35.go = false; return; } const nr = l35NotReady(); if (!nr.length) return;
+    e.preventDefault(); e.stopPropagation(); L35.warn = nr.map(p => first(p.name || "")).join(", "); render(); return; }
+  e.preventDefault(); e.stopPropagation();
+  if (k === "wait"){ L35.warn = null; render(); return; }
+  if (k === "goany"){ L35.warn = null; render(); const x = document.querySelector('#app [data-sq="hold"], #app [data-pl="court"]'); if (x){ L35.go = true; x.click(); } return; }
+  const [a, v] = k.split("|"); b.disabled = true;
+  if (a === "lfp"){ const r = await sb.rpc("lfp_set", {p_on: v === "1"}); if (r.error){ toast(errMsg(r.error)); b.disabled = false; return; }
+    toast(v === "1" ? kL("Your friends can see you're looking to play", "رفقاتك صاروا يشوفوا إنك بدك تلعب") : kL("Switched off", "انطفت")); l35LfpLoad(true); render(); return; }
+  if (a === "ready"){ const q = l35Squad(); if (!q){ b.disabled = false; return; } const r = await sb.rpc("pl_ready_set", {p_lobby: q.L.id, p_on: v === "1"});
+    if (r.error){ toast(errMsg(r.error)); b.disabled = false; return; } L35.rd = r.data || []; L35.rdL = q.L.id; L35.rdAt = Date.now(); render(); return; }
+}, true);
+
+/* ---------- 5 · the lobby test card lives in Admin ---------- */
+{ const _la35 = lbAdmin; lbAdmin = function(){ return S.view === "admin" ? _la35.apply(this, arguments) : ""; };
+  const _va35 = V.admin; V.admin = function(){
+    const want = S.admTab === "lbt"; if (want) S.admTab = "over";
+    let h; try { h = _va35.apply(this, arguments); } finally { if (want) S.admTab = "lbt"; }
+    try { if (!/<main/.test(h)) return h; const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+      const strip = mn.querySelector(".l20-sc") || mn.querySelector(".adm-tabs");
+      if (strip && !strip.querySelector('[data-admtab="lbt"]')){ strip.insertAdjacentHTML("beforeend", `<button data-admtab="lbt" aria-pressed="${want}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg><span>${kL("Lobby test", "تجربة اللوبي")}</span></button>`);
+        if (want) strip.querySelectorAll("[data-admtab]").forEach(x => x.setAttribute("aria-pressed", String(x.getAttribute("data-admtab") === "lbt"))); }
+      if (want){ const tabs = mn.querySelector(".adm-tabs"); let n = tabs ? tabs.nextElementSibling : null; while (n){ const nx = n.nextElementSibling; if (!n.matches("nav, .nav, .bnav")) n.remove(); n = nx; }
+        const h1 = mn.querySelector(".kh-t h1, h1"); if (h1) h1.textContent = kL("Lobby test", "تجربة اللوبي");
+        (tabs || mn).insertAdjacentHTML(tabs ? "afterend" : "beforeend", `<div class="l35-adm">${_la35()}<p class="lb-note">${kL("Moved here from the Players tab. Players never see this card.", "انتقلت لهون من تاب اللاعبين. اللاعبين ما بيشوفوها.")}</p></div>`); }
+      return tp.innerHTML; } catch (e) { return h; } }; }
 
 render();
 boot();
