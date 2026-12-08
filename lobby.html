@@ -7252,6 +7252,81 @@ body.l50-off #app{padding-top:68px}
  body.sp-printing #sp-report .rp-s h4{border-left:0!important;padding-left:0!important}
  body.sp-printing #sp-report .rp-s h4::before,body.sp-printing #sp-report .rp-s h4::after{display:none!important}
 }
+
+/* lit52 · 1b coin sits inside the points pill (mock home_final) */
+.ppop{padding-inline:6px 12px!important;gap:6px}
+.ppop .coin,.ppop .coin.l29-c{position:static!important;transform:none!important;inset:auto!important;width:24px!important;height:24px!important;min-height:0!important;padding:0!important;margin:0!important;font-size:12px!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)!important;border:1.5px solid #0B1220!important;flex:none}
+/* 1c chat header: back · shield · name · online */
+.pf-cb.big .pf-cbh{display:flex!important;align-items:center;gap:10px}
+.pf-cb.big .pf-cbh .l52-bk{order:-1;flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--chip,rgba(127,140,160,.14))!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+.l52-who{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.l52-who .l35-a{flex:none}
+.l52-who .tx{display:flex;flex-direction:column;min-width:0}
+.l52-who b{font:italic 900 18px/1.1 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l52-who small{font:600 13px var(--body);color:var(--ink-2,#8792A6)}
+.l52-who small.on{color:#1E9E5A}
+html[data-theme=dark] .l52-who small.on{color:#3CCB7F}
+.l52-who small.lb{color:#2B6EE8}
+.l21-tm{flex-wrap:wrap;row-gap:2px}
+.l21-tm > :not(.l5-big){white-space:nowrap}
+
+/* lit53 · coloured top cards (one colour per situation) */
+.l36-nx.l53{color:#fff!important;box-shadow:0 10px 24px rgba(11,18,32,.18);border-radius:22px}
+.l36-nx.l53 .l36-k,.l36-nx.l53 .l36-big,.l36-nx.l53 .l36-ln,.l36-nx.l53 .l36-ln b,.l36-nx.l53 .l36-bl,.l36-nx.l53 .l36-sm,.l36-nx.l53 .l36-sm b,.l36-nx.l53 .l36-cd small{color:inherit!important}
+.l36-nx.l53 .l36-ln,.l36-nx.l53 .l36-sm{opacity:.94}
+.l36-nx.l53 .l36-tg,.l53-tg{background:rgba(255,255,255,.22)!important;color:inherit!important}
+.l36-nx.l53 .l36-sq,.l53-sq{border-color:rgba(255,255,255,.2)!important}
+.l36-nx.l53 .l36-bar i{background:rgba(255,255,255,.28)!important}.l36-nx.l53 .l36-bar i.on{background:#fff!important}
+.l53-blue{background:linear-gradient(135deg,#3B82F6,#1F55C4)!important}
+.l53-violet{background:linear-gradient(135deg,#8B6CFF,#5B3FD9)!important}
+.l53-slate{background:linear-gradient(135deg,#6B7A93,#435069)!important}
+.l53-teal{background:linear-gradient(135deg,#19C2AE,#0B8577)!important}
+.l53-gold{background:linear-gradient(135deg,#F7C948,#E89B12)!important;color:#2A1C00!important}
+.l53-warm{background:linear-gradient(135deg,#FFB547,#F0711E)!important;color:#2A1C00!important}
+.l36-nx.l53-gold .l36-tg,.l36-nx.l53-warm .l36-tg{background:rgba(42,28,0,.14)!important}
+.l36-nx.l53-gold .l36-sq,.l36-nx.l53-warm .l36-sq{border-color:rgba(42,28,0,.12)!important}
+.l53-gold .l41-pass,.l53-warm .l41-pass{background:#2A1C00!important;color:#FFE9A8!important;box-shadow:none!important}
+.l53-gold .l41-bm{mix-blend-mode:screen;background:linear-gradient(180deg,rgba(255,246,208,.6),transparent)!important}
+.l53-coral{background:linear-gradient(135deg,#FF8A4C,#E8562A)!important}
+.l53-red{background:linear-gradient(135deg,#F2555A,#C42D33)!important}
+.l53-green{background:linear-gradient(135deg,#2FD07A,#139A52)!important}
+.l53-sky{background:linear-gradient(135deg,#38BDF8,#0C8BD0)!important}
+.l53-pink{background:linear-gradient(135deg,#F0609A,#C2306E)!important}
+/* pills */
+.l53-pl{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.l53-p,.l53-b{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;background:#fff!important;color:#0B1220!important;font:800 15px var(--body)!important;border:0!important;box-shadow:none!important;cursor:pointer}
+.l53-p.g,.l53-b.g{background:rgba(255,255,255,.2)!important;color:#fff!important}
+/* promoted cards (score, court held, rate, best game) */
+.l53-c.l53-pr{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:7px;padding:16px 18px;border-radius:22px;color:#fff;margin:6px 0 14px;box-shadow:0 10px 24px rgba(11,18,32,.18)}
+.l53-sq{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border:2px solid;border-radius:10px;transform:rotate(-14deg);pointer-events:none}
+.l53-hd{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.l53-k{font:800 13px var(--body);letter-spacing:.08em;text-transform:uppercase}
+.l53-tg{flex:none;font:700 13px var(--body);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.l53-big{position:relative;font:italic 900 30px/1.05 var(--disp);text-transform:uppercase}
+.l53-stars{color:#FFE27A;letter-spacing:4px;font-style:normal}
+.l53-in{position:relative;font:600 14px var(--body);opacity:.94}
+.l53-pl.r:empty{display:none}
+/* Still coming? and squad strip as cards */
+.nsl-card.l53-red{border-radius:22px!important;color:#fff!important;border:0!important;padding:16px 18px!important;margin:6px 0 14px!important;box-shadow:0 10px 24px rgba(11,18,32,.18)!important}
+.nsl-card.l53-red *{color:#fff!important}.nsl-card.l53-red .nsl-big{font:italic 900 30px/1.05 var(--disp)!important;text-transform:uppercase}
+.nsl-card.l53-red button{min-height:44px;border-radius:99px!important;border:0!important;box-shadow:none!important;background:rgba(255,255,255,.2)!important}
+.nsl-card.l53-red button:first-of-type{background:#fff!important;color:#C42D33!important}
+.pl-hc.l53-violet{border-radius:22px!important;color:#fff!important;border:0!important;padding:16px 18px!important;margin:6px 0 14px!important;box-shadow:0 10px 24px rgba(11,18,32,.18)!important}
+.pl-hc.l53-violet *{color:#fff!important}.pl-hc.l53-violet b{font:italic 900 26px/1.1 var(--disp)!important;text-transform:uppercase}
+/* new player / not signed in: Find your level in pink */
+.fv-lc{background:linear-gradient(135deg,#F0609A,#C2306E)!important;color:#fff!important;border:0!important;border-radius:22px!important;box-shadow:0 10px 24px rgba(11,18,32,.18)!important}
+.fv-lc *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+
+html body .fv-lc .fv-lcgo{background:#fff!important;color:#C2306E!important;-webkit-text-fill-color:#C2306E!important;border-radius:99px!important;box-shadow:none!important;border:0!important;min-height:44px;display:inline-flex;align-items:center;padding:0 18px!important}
+html body .fv-lc .fv-lcb{background:rgba(255,255,255,.22)!important;border:0!important;box-shadow:none!important}
+/* gold / warm keep dark text (beats the white of .l36-nx.l53) */
+.l36-nx.l53.l53-gold,.l36-nx.l53.l53-warm{color:#2A1C00!important}
+.l36-nx.l53.l53-warm,.l36-nx.l53.l53-warm.l41-s2{background:linear-gradient(135deg,#FFB547,#F0711E)!important}
+.l36-nx.l53.l53-gold.l41-md{background:linear-gradient(135deg,#F7C948,#E89B12)!important}
+.l53-c .l5-x{min-width:44px;min-height:44px;border-radius:50%!important;background:rgba(255,255,255,.2)!important;color:#fff!important;border:0!important;font:800 20px var(--body)}
+
+/* lit54 · Arabic text rules live in lit54.js (inline, Arabic text only) */
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -7508,7 +7583,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v293-lobby57";
+const VERSION = "v293-lobby60";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -19233,6 +19308,146 @@ S.l51inv = S.l51inv || {};
         const pre = ov.querySelector(".kp-rc pre"); if (pre) pre.textContent = tx; const wa = ov.querySelector(".kp-row a.cta.wa"); if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(tx);
         const cp = ov.querySelector("[data-kpcopy]"); if (cp) cp.dataset.l28tx = tx; }).catch(() => {}); }
   } catch (e) {} return o; }; }
+
+/* ===== lit52 · final sweep fixes: 1a big times on one line · 1c one-to-one chat header · 3a Arabic dates in notifications · 4a Admin tabs in Arabic ===== */
+function l52Fit(){ try {
+  document.querySelectorAll("#app .l36-big, #app .l5-big, #app .l39-ww .t > b").forEach(el => {
+    const box = el.closest(".l36-nx, .l21-hero, .l5-hero, .l39-ww") || el.parentElement; if (!box) return;
+    if (el.dataset.l52tx != null && el.querySelector("br")) el.textContent = el.dataset.l52tx; if (el.dataset.l52tx == null) el.dataset.l52tx = el.textContent;
+    if (!el.dataset.l52fs) el.dataset.l52fs = parseFloat(getComputedStyle(el).fontSize) || 0;
+    const base = +el.dataset.l52fs; if (!base) return;
+    el.style.setProperty("white-space", "nowrap", "important"); el.style.setProperty("font-size", base + "px", "important");
+    const cs = getComputedStyle(box), pp = el.parentElement, pcs = getComputedStyle(pp);
+    const avail = Math.min(box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), pp.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight));
+    const room = () => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect().width <= avail - 2; };
+    let fs = base; const lo = Math.max(16, base * .5); while (!room() && fs > lo){ fs -= 1; el.style.setProperty("font-size", fs + "px", "important"); }
+    if (!room() && el.childElementCount === 0 && el.textContent.includes(" · ")){ const parts = el.textContent.split(" · "), last = parts.pop();
+      el.innerHTML = esc(parts.join(" · ")) + "<br>" + esc(last); fs = base; el.style.setProperty("font-size", fs + "px", "important");
+      const room2 = () => { const rg = document.createRange(); rg.selectNodeContents(el); return [...rg.getClientRects()].every(r => r.width <= avail - 2); };
+      while (!room2() && fs > lo){ fs -= 1; el.style.setProperty("font-size", fs + "px", "important"); } }
+    if (!room() && !el.querySelector("br")) el.style.setProperty("white-space", "normal", "important");
+  }); } catch (e) {} }
+function l52Chat(){ try {
+  const cb = document.querySelector(".pf-cb.big"); if (!cb) return; const h = cb.querySelector(".pf-cbh"); if (!h || h.dataset.l52 === PM.k) return;
+  const bk = h.querySelector(".pf-exp"); if (!bk) return; h.dataset.l52 = PM.k;
+  bk.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${document.documentElement.dir === "rtl" ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"}"/></svg>`; bk.setAttribute("aria-label", kL("Back", "رجوع")); bk.classList.add("l52-bk"); h.prepend(bk);
+  const lv = h.querySelector("small"); if (lv) lv.style.display = "none";
+  const t = h.querySelector("b"); if (!t) return;
+  if (String(PM.k || "").startsWith("dm:")){ const id = PM.k.slice(3), f = ((PM.d || {}).friends || []).find(x => x.id === id); if (!f) return;
+    const st = f.online ? `<small class="on">${kL("Online", "أونلاين")}</small>` : f.lobby ? `<small class="lb">${kL("In a lobby", "باللوبي")}</small>` : `<small>${typeof pmAgo === "function" ? esc(pmAgo(f.seen) || "") : ""}</small>`;
+    const av = typeof l35Av === "function" ? l35Av(initials(f.name || "?"), f.level, 40) : "";
+    t.outerHTML = `<span class="l52-who" style="--a:1">${av}<span class="tx"><b><bdi>${esc(f.name || "")}</bdi></b>${st}</span></span>`;
+  } else if (PM.k === "all"){ t.textContent = kL("All friends", "كل الرفقات"); }
+  } catch (e) {} }
+const L52AR = {ap: "الموافقات", over: "نظرة عامة", players: "اللاعبين", tours: "البطولات", eng: "التفاعل", points: "النقاط", ops: "اليوم", ag: "الوكلاء", fp: "اللعب النظيف", mo: "المصاري", su: "الدعم", sp: "الرعاة", push: "الإشعارات", health: "صحة التطبيق", clubs: "النوادي"};
+const L52EN = {}; try { Object.keys(L20T).forEach(k => L52EN[k] = L20T[k][0]); } catch (e) {}
+function l52Adm(){ try { if (S.view !== "admin") return; const k = document.querySelector("#app .l20-k"); if (k) k.textContent = kL("Admin · only you", "الإدارة · إلك بس"); } catch (e) {} }
+{ const _r52 = render; render = function(){ try { const ar = lang === "ar"; Object.keys(L52EN).forEach(k => { if (L20T[k]) L20T[k][0] = ar && L52AR[k] ? L52AR[k] : L52EN[k]; }); } catch (e) {}
+    const r = _r52.apply(this, arguments); l52Fit(); l52Chat(); l52Adm(); requestAnimationFrame(l52Fit); return r; }; }
+addEventListener("resize", () => l52Fit());
+try { document.fonts && document.fonts.ready.then(() => setTimeout(l52Fit, 50)); } catch (e) {}
+/* 3a · the server sends match times as English text ("Tue 08 Dec 09:00 PM"); show them in Arabic */
+function l52When(s){ const m = /^(?:[A-Za-z]{3},?\s+)?(\d{1,2})\s+([A-Za-z]{3})(?:\s+(\d{1,2}):(\d{2})\s*(AM|PM)?)?$/i.exec(String(s || "").trim()); if (!m) return s;
+  const mo = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ").indexOf(m[2].toLowerCase()); if (mo < 0) return s;
+  const now = new Date(); let h = m[3] != null ? +m[3] % 12 + (/pm/i.test(m[5] || "") ? 12 : 0) : 12; if (m[3] != null && !m[5]) h = +m[3];
+  const d = new Date(now.getFullYear(), mo, +m[1], h, m[4] ? +m[4] : 0); if (d - now > 200 * 864e5) d.setFullYear(d.getFullYear() - 1); if (now - d > 200 * 864e5) d.setFullYear(d.getFullYear() + 1);
+  return fmtDay(d) + (m[3] != null ? " · " + fmtTime(d) : ""); }
+{ const _n52 = nText2; nText2 = function(n){ try { if (lang === "ar" && n && n.data && n.data.when){ const w = l52When(n.data.when); if (w !== n.data.when) n = Object.assign({}, n, {data: Object.assign({}, n.data, {when: w})}); } } catch (e) {} return _n52.call(this, n); }; }
+/* 3b · keep this visit's unread marks: the inbox refresh re-loads after marking read, which wiped the chip counts and bold rows */
+S.l52un = new Set();
+{ const _li52 = loadInbox; loadInbox = async function(){ const r = await _li52.apply(this, arguments); try { (S.inbox || []).forEach(n => { if (n.unread) S.l52un.add(n.id); else if (S.l52un.has(n.id)) n.unread = true; }); } catch (e) {} return r; }; }
+{ const _g52 = go; go = function(v){ try { if (v !== "inbox" && S.view === "inbox") S.l52un = new Set(); } catch (e) {} return _g52.apply(this, arguments); }; }
+/* Match found: the date moves under the big time when there's no room beside it */
+
+/* ===== lit53 (8 Dec 21:15): Home top card in colour — one colour per situation (Talal 21:10 "All yes", mock home_cards_mock.jpg).
+   Match day gold (lamps kept) · started warm orange · confirmed blue · needs players violet · not confirmed slate · league teal ·
+   tournament match + sign-up in the tournament club's own look (the wt2 card, like the old version) · score waiting coral · Still coming? red ·
+   court held green · squad court held violet · rate sky · nothing booked = green "best game tonight" · new player pink.
+   Same taps as before; nothing removed. ===== */
+const L53 = {};
+function l53Tour(nc){ try { const x = nc.t || {}, k = clubSkin({name: x.club || x.name || ""}), cov = typeof WEL_COVER === "function" ? WEL_COVER(x.club || x.name || "") : "";
+  const today = dayKey(nc.at) === dayKey(new Date()), when = today ? kL("Today", "اليوم") + " · " + fmtTime(nc.at) : fmtDay(nc.at) + " · " + fmtTime(nc.at);
+  const meta = [when, x.club, x.court].filter(Boolean).join(" · ") + (x.vs ? ` · ${t("vsL")} ${x.vs}` : "");
+  return `<a class="wt2 l53-tw" href="t.html?${encodeURIComponent(x.slug || "")}#schedule" style="--a:${k.a};--b:${k.b};--d:${k.d}">
+    ${cov ? `<img class="wt2-bg" src="${cov}" alt="" loading="eager">` : ""}<span class="wt2-sh"></span>
+    <span class="wt2-top"><span class="wt2-kick"><i></i>${kL("Tournament · your next match", "بطولة · ماتشك الجاي")}</span>${k.logo ? `<img class="wt2-logo" src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}</span>
+    <b class="wt2-name">${esc(x.name || "")}</b><span class="wt2-meta">${esc(meta)}</span>
+    <span class="wt2-foot"><span></span><span class="wt2-go">${kL("Open", "افتح")} ${lang === "ar" ? "←" : "→"}</span></span></a>`; } catch (e) { return ""; } }
+{ const _mh53 = l5MatchHero; l5MatchHero = function(nc){ let h = _mh53.apply(this, arguments); try {
+  if (!nc || !nc.at || !/class="l36-nx/.test(h)) return h;
+  if (nc.k === "t"){ const tw = l53Tour(nc); if (tw) return tw; }
+  const b = nc.k === "b" ? nc.b : null, today = dayKey(nc.at) === dayKey(new Date()), started = nc.at <= new Date();
+  const n = b ? Math.max(1, Math.min(4, +b.players || 1)) : 0, open = !!b && (+b.open_spots || 0) > 0 && n < 4 && b.status !== "cancelled", pend = b && b.status === "deposit_pending";
+  const col = today ? (started ? "warm" : "gold") : nc.k === "l" ? "teal" : pend ? "slate" : open ? "violet" : "blue";
+  h = h.replace('class="l36-nx', `class="l36-nx l53 l53-${col}`);
+  if (!today){ const id = b ? b.id : "", P = !b ? [["open", kL("Open", "افتح")]] : pend ? [["open", kL("Open", "افتح")], ["inv", kL("Invite", "اعزم")]]
+      : open ? [["open", kL("Open", "افتح")], ["inv", kL("Invite", "اعزم")], ["share", kL("Share", "شارك")]] : [["open", kL("Open", "افتح")], ["pass", kL("Show pass", "فرجي الباس")]];
+    const pl = `<span class="l53-pl">${P.map((p, i) => `<span class="l53-p${i ? " g" : ""}"${b ? ` data-l53a="${p[0]}|${esc(id)}"` : ""}>${p[1]}</span>`).join("")}</span>`;
+    h = h.replace(/(<\/(?:button|a)>)\s*$/, pl + "$1"); }
+  } catch (e) {} return h; }; }
+/* pills inside the card: open the match, then use its own buttons (pass, invite, share) */
+document.addEventListener("click", e => { const p = e.target.closest && e.target.closest("[data-l53a]"); if (!p) return; e.preventDefault(); e.stopPropagation();
+  const [a, id] = p.dataset.l53a.split("|"); if (!id) return; S.matchId = id; go("match");
+  if (a === "open") return; let n = 0; const tick = setInterval(() => { n++; const sel = a === "pass" ? "[data-passqr]" : a === "inv" ? "[data-lbmore]" : "[data-lbshare]";
+    const el = document.querySelector("#app " + sel); if (el){ clearInterval(tick); el.scrollIntoView({block: "center"}); if (a !== "inv") el.click(); else el.click(); } else if (n > 30) clearInterval(tick); }, 150); }, true);
+/* one top card: urgent things go first; when there is no match card, the most important waiting thing becomes the top card */
+function l53Top(){ try { if (S.view !== "home") return;
+  if (!S.user){ const m0 = document.querySelector("#app main"), w = m0 && m0.querySelector(".wt2"), f = m0 && m0.querySelector(".fv-lc"); if (w && f && (f.compareDocumentPosition(w) & 4)) f.before(w); return; } const m = document.querySelector("#app main"); if (!m || m.querySelector(".l53-pr")) return;
+  const hi = m.querySelector(".l5-hi"); if (!hi) return; const hero = m.querySelector(".l36-nx, .l53-tw, .wt2");
+  /* Still coming? → red card, always first */
+  const ns = m.querySelector(".nsl-card"); if (ns && !ns.classList.contains("l53-red")){ ns.classList.add("l53-red", "l53-c"); ns.style.setProperty("--a", "1"); hi.after(ns); }
+  if (hero) return;
+  const need = m.querySelector(".l5-need"), rows = need ? [...need.querySelectorAll(".l5-nr")] : [];
+  const rowBy = sel => rows.find(r => r.querySelector(sel));
+  const ps = typeof pendingScores === "function" ? pendingScores()[0] : null, cf = (S.cf || []).filter(x => x.status !== "booked" && !x.in), rp = (S.ratePend || []).filter(x => !ls.get("pl-rtx-" + x.id))[0], sq = m.querySelector(".pl-hc");
+  const card = (col, k, tag, big, info, row, extra) => { const c = document.createElement("div"); c.className = `l53-pr l53-c l53-${col}`; c.style.setProperty("--a", "1");
+    c.innerHTML = `<span class="l53-sq"></span><span class="l53-hd"><span class="l53-k">${k}</span>${tag ? `<span class="l53-tg">${tag}</span>` : ""}</span>${big}${info ? `<span class="l53-in">${info}</span>` : ""}${extra || ""}<span class="l53-pl r"></span>`;
+    if (row){ const pl = c.querySelector(".l53-pl"); row.querySelectorAll("button").forEach((b, i) => { b.classList.add("l53-b"); if (i) b.classList.add("g"); pl.appendChild(b); }); row.remove(); }
+    return c; };
+  let c = null;
+  if (ps){ const d = new Date(ps.starts_at); c = card("coral", kL("A score is waiting", "في نتيجة ناطرة"), kL("Confirm", "أكّد"), `<b class="l53-big">${esc(fmtDay(d))}</b>`, esc(ps.club_name || ""), rowBy(`[data-match="${ps.id}"]`)); }
+  else if (cf.length){ const x = cf[0]; c = card("green", t("cfT"), x.n ? esc(tf("cfIn", {n: x.n})) : "", `<b class="l53-big">${esc(cfWhen(x.starts))}</b>`, esc(x.club || ""), rowBy('[data-go="cf"]')); }
+  else if (sq){ sq.classList.add("l53-violet", "l53-c"); sq.style.setProperty("--a", "1"); hi.after(sq); }
+  else if (rp){ c = card("sky", t("scRate"), esc(fmtDay(new Date(rp.starts_at))), `<b class="l53-big l53-stars">★★★★★</b>`, esc(rp.club || ""), rowBy(`[data-rtx="${rp.id}"]`)); }
+  else { const rk = m.querySelector(".l5-rk"); const g = l53Best(); if (rk && g){ const d = new Date(g.starts_at), pl = Math.max(1, 4 - (+g.open_spots || 0));
+      c = card("green", kL("Nothing booked · tonight at your level", "ما في حجز · على قد مستواك"), (+g.open_spots === 1) ? kL("1 spot", "مكان واحد") : kL((+g.open_spots) + " spots", (+g.open_spots) + " أماكن"),
+        `<b class="l53-big">${esc((omDayOf(g.starts_at) === 0 ? "" : fmtDay(d) + " · ") + fmtTime(d))} · ${esc(g.club_name || g.club || "")}</b>`, esc([`${pl} ${kL("of 4 in", "من 4 جوّا")}`, g.court_name || g.court || ""].filter(Boolean).join(" · ")), null);
+      c.querySelector(".l53-pl").innerHTML = `<button class="l53-b" data-match="${esc(g.id)}">${+g.open_spots === 1 ? kL("Join · last spot", "انضم · آخر مكان") : kL("Join", "انضم")}</button><button class="l53-b g" data-go="matches">${kL("Other games", "ماتشات تانية")}</button>`;
+      if (typeof l5RankRow === "function"){ const rr = l5RankRow(); if (rr) rk.outerHTML = rr; } } }
+  if (c){ hi.after(c); const rk = m.querySelector(".l5-rk"); if (rk && typeof l5RankRow === "function"){ const rr = l5RankRow(); if (rr) rk.outerHTML = rr; } }
+  } catch (e) {} }
+function l53Best(){ try { const now = Date.now(), L = S.matches; if (!L){ if (typeof loadFind === "function" && !L53.lf){ L53.lf = 1; Promise.resolve(loadFind()).then(() => { if (S.view === "home") softRender(); }).catch(() => {}); } return null; }
+  const mineNp = new Set((LB.np || []).map(m => m.id));
+  return L.filter(m => (+m.open_spots || 0) >= 1 && !m.joined && !mineNp.has(m.id) && new Date(m.starts_at).getTime() > now && omDayOf(m.starts_at) >= 0 && omDayOf(m.starts_at) <= 1 && (m.posted || new Date(m.starts_at).getTime() - 90 * 60000 > now))
+    .sort((a, b) => (+a.open_spots - +b.open_spots) || (new Date(a.starts_at) - new Date(b.starts_at)))[0] || null; } catch (e) { return null; } }
+{ const _r53 = render; render = function(){ const r = _r53.apply(this, arguments); l53Top(); return r; }; }
+
+/* ===== lit54 (8 Dec 22:00): Arabic text smaller and neat everywhere + digits 0–9 (Talal 21:25 mock arabic_mock.jpg → 21:56 "D2").
+   Arabic text only: upright, no letter spacing / capitals rules, big titles 20–30 % smaller (weight 800, line height 1.3),
+   small text 13–14 px (weight ≤ 600–700, line height 1.5); titles in Cairo, small text stays IBM Plex Sans Arabic (both already loaded). Arabic-Indic digits → 0–9.
+   Not touched: English text, tier cards, lamp card, club designs, tournament skins, the logo. ===== */
+const L54 = {busy: false};
+const L54SKIP = ".gcard-wrap,.wt2,.evc,.sc-c,.sc-next,.m2-ph,.cp-win,.cpic,.cpop,.l37k,.hf,.bk3,.g4-ph,.wn-big,.chatfab,.lgword,.l35-a,svg,input,textarea,select,.inv-p,#sp-report,#cos-sheet";
+const L54AR = /[؀-ۿ]/, L54DG = /[٠-٩۰-۹]/;
+function l54Neat(root){ try {
+  (root || document.body).querySelectorAll("*").forEach(e => { if (e.dataset.l54) return;
+    let own = ""; for (const n of e.childNodes) if (n.nodeType === 3) own += n.textContent; if (!L54AR.test(own) || e.closest(L54SKIP)) return; e.dataset.l54 = "1";
+    const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize) || 14, fw = +cs.fontWeight || 400, st = (p, v) => e.style.setProperty(p, v, "important");
+    st("letter-spacing", "0"); st("font-style", "normal"); st("text-transform", "none");
+    if (fs >= 19){ st("font-family", '"Cairo",Tahoma,sans-serif'); st("font-size", Math.max(18, Math.round(fs * (fs >= 40 ? .7 : fs >= 28 ? .76 : .84))) + "px"); st("font-weight", "800"); st("line-height", "1.3"); }
+    else { st("font-weight", String(Math.min(fw, fs >= 15 ? 700 : 600))); if (fs > 13.5 && fs < 16) st("font-size", Math.max(13, fs - 1) + "px"); if (parseFloat(cs.lineHeight) < fs * 1.35) st("line-height", "1.5"); } });
+  } catch (e) {} }
+/* digits 0–9: every Arabic date / time / number format asks for Latin digits (no change to the page text itself) */
+(function(){ try { const fix = l => { const one = x => (typeof x === "string" && /^ar\b/i.test(x) && !/-u-.*nu-/.test(x)) ? x + (x.includes("-u-") ? "-nu-latn" : "-u-nu-latn") : x;
+    return Array.isArray(l) ? l.map(one) : one(l); };
+  const DTF = Intl.DateTimeFormat; Intl.DateTimeFormat = function(l, o){ return new DTF(fix(l), o); }; Intl.DateTimeFormat.prototype = DTF.prototype; Intl.DateTimeFormat.supportedLocalesOf = DTF.supportedLocalesOf;
+  const NF = Intl.NumberFormat; Intl.NumberFormat = function(l, o){ return new NF(fix(l), o); }; Intl.NumberFormat.prototype = NF.prototype; Intl.NumberFormat.supportedLocalesOf = NF.supportedLocalesOf;
+  ["toLocaleDateString", "toLocaleTimeString", "toLocaleString"].forEach(k => { const f = Date.prototype[k]; Date.prototype[k] = function(l, o){ return f.call(this, fix(l), o); }; });
+  const nl = Number.prototype.toLocaleString; Number.prototype.toLocaleString = function(l, o){ return nl.call(this, fix(l), o); };
+} catch (e) {} })();
+function l54Run(){ if (lang !== "ar"){ return; } L54.busy = true; l54Neat(); L54.busy = false; }
+{ const _r54 = render; render = function(){ const r = _r54.apply(this, arguments); l54Run(); return r; }; }
+try { let q = 0; new MutationObserver(() => { if (L54.busy || lang !== "ar" || q) return; q = requestAnimationFrame(() => { q = 0; l54Run(); }); }).observe(document.body, {childList: true, subtree: true}); } catch (e) {}
 
 render();
 boot();
