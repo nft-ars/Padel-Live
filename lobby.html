@@ -6981,6 +6981,19 @@ html[data-theme=dark] .l38-fr .m small.lf{color:#3CCB7F}
 .l38-none{margin:0;padding:4px 2px;font:600 13.5px var(--body);color:var(--ink-3)}
 .l38-lf{margin-top:10px}
 html[data-theme=light] .l38-c,html[data-theme=light] .l38-srch,html[data-theme=light] .l38-sc,html[data-theme=light] .l38-em,html[data-theme=light] .l38-sh{background:#fff}
+/* lit39 */
+.l39-ww{display:flex;align-items:center;gap:12px;margin:2px 2px 12px}
+.l39-ww .t{flex:1;min-width:0}
+.l39-ww .t b{display:block;font:italic 900 23px/1.05 var(--disp);text-transform:uppercase;color:var(--ink)}
+.l39-ww .t small{display:block;margin-top:3px;font:600 13.5px var(--body);color:var(--ink-3)}
+.l39-ww .l39-ot{margin-top:2px;padding:0;border:0;background:none;color:#2B6EE8;font:800 13px var(--body);min-height:28px}
+.l39-ww .l39-chg{flex:none;min-height:46px!important;padding:0 20px!important;border:0!important;border-radius:14px!important;background:linear-gradient(180deg,#4C8DF6,#2B6EE8)!important;color:#fff!important;font:italic 900 18px var(--disp)!important;text-transform:uppercase;letter-spacing:.04em;box-shadow:0 4px 0 #1A4FB8,0 8px 18px rgba(43,110,232,.45)!important;transform:translateY(-2px)}
+.l39-ww .l39-chg:active{transform:translateY(1px);box-shadow:0 1px 0 #1A4FB8!important}
+.pfx .sq4-lead{display:none}
+.l39-fl{margin-top:12px}
+.l39-fl .fl-st{background:radial-gradient(120% 80% at 50% 120%,rgba(15,26,46,.72),rgba(6,10,18,.62) 70%)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.08)!important}
+.pfx .l38-lf{margin-top:12px}
+.pfx .sq4-big{margin-top:12px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -7237,7 +7250,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v293-lobby43";
+const VERSION = "v293-lobby44";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -18252,6 +18265,51 @@ document.addEventListener("pointerdown", e => { const r = e.target.closest && e.
   L38.hold = setTimeout(() => { L38.held = true; const t = document.createElement("button"); t.setAttribute("data-profile", id); t.style.display = "none"; document.getElementById("app").appendChild(t); t.click(); t.remove(); }, 550); });
 ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(ev => document.addEventListener(ev, () => clearTimeout(L38.hold), true));
 document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest("[data-l38h]")) e.preventDefault(); });
+
+/* ===== lit39 (8 Dec 03:20): My squad new order (mock squad3, Talal 03:11):
+   open when & where header + raised Change · party card · Competitive / Friendly floodlight buttons (see-through) · Looking to play · Find button.
+   No friends-online strip; the + seats on the party card open Chats & friends (invite from there); the old friends picker is gone. ===== */
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-pl="pick|inv"]'); if (!b || S.view !== "community") return;
+  e.preventDefault(); e.stopImmediatePropagation(); PL.pick = null; S.com = S.com || {}; S.com.tab = "friends"; window.scrollTo(0, 0); render(); if (typeof pmLoad === "function") pmLoad(); }, true);
+function l39Fix(){ try {
+  if (S.view !== "community" || !PL.d || !PL.d.allowed) return; const main = document.querySelector("#app main.pfx"); if (!main || main.classList.contains("l38")) return;
+  if (PL.pick === "inv") PL.pick = null;
+  main.querySelectorAll(".l38-sh2, .l38-sc, .pl-fr").forEach(x => x.remove());
+  const card = main.querySelector(".l37k"); if (!card) return;
+  const when = main.querySelector(".sq4-when");
+  if (when && !main.querySelector(".l39-ww")){ const b = when.querySelector(".sq4-wt b"), s = when.querySelector(".sq4-wt small"), ot = when.querySelector(".sq4-ot"), ch = when.querySelector(".sq4-chg");
+    const h = document.createElement("div"); h.className = "l39-ww"; h.style.setProperty("--a", "1");
+    h.innerHTML = `<div class="t"><b>${b ? b.innerHTML : ""}</b><small>${s ? s.innerHTML : ""}</small></div>`;
+    if (ot){ ot.classList.add("l39-ot"); h.querySelector(".t").appendChild(ot); }
+    if (ch){ ch.classList.add("l39-chg"); h.appendChild(ch); }
+    card.before(h); when.style.setProperty("display", "none", "important"); }
+  let at = main.querySelector(".l35-rd") || card;
+  if (!main.querySelector(".l39-fl") && typeof plFlood === "function"){ const L = plCur(), k = (L && !L.draft ? L.kind : null) || PL.kind || (L && L.kind) || "comp";
+    const w = document.createElement("div"); w.className = "l39-fl"; w.style.setProperty("--a", "1"); w.innerHTML = plFlood(k); at.after(w); }
+  at = main.querySelector(".l39-fl") || at;
+  const lf = main.querySelector(".l38-lf") || (typeof l38Lfp === "function" ? (() => { const t = document.createElement("div"); t.innerHTML = l38Lfp(); return t.firstElementChild; })() : null);
+  if (lf && lf.previousElementSibling !== at){ at.after(lf); }
+  at = lf || at;
+  const big = main.querySelector(".sq4-big"); if (big && big.previousElementSibling !== at){ at.after(big); const tiny = main.querySelectorAll(".sq4-tiny"); let p = big; tiny.forEach(t => { p.after(t); p = t; }); }
+} catch (e) {} }
+{ const _r39 = render; render = function(){ const r = _r39.apply(this, arguments); l39Fix(); return r; }; }
+
+/* 03:30 · "Set" stuck (Talal 03:22): plCall could stay busy forever (PL.act) if a call never answered, and a busy screen ignores taps.
+   Now: the sheet closes at once, a call that takes > 12 s is let go with a message, and a failed screen refresh never leaves the page frozen. */
+plCall = function(fn, args, after){
+  if (PL.act && Date.now() - (PL.actAt || 0) < 12000) { toast(kL("Still saving… one moment", "عم نحفظ… لحظة")); return; }
+  PL.act = true; PL.actAt = Date.now(); const my = PL.actAt; try { render(); } catch (e) {}
+  const done = () => { if (PL.actAt === my) PL.act = false; };
+  const guard = setTimeout(() => { if (PL.actAt === my && PL.act){ PL.act = false; try { render(); } catch (e) {} toast(kL("No answer from the server. Check your internet and try again.", "ما في رد من السيرفر. تأكد من النت وجرّب كمان مرة.")); } }, 12000);
+  let p; try { p = sb.rpc(fn, args || {}); } catch (e) { clearTimeout(guard); done(); toast(errMsg(e)); try { render(); } catch (x) {} return; }
+  Promise.resolve(p).then(r => { clearTimeout(guard); done();
+    if (r && r.error){ toast(errMsg(r.error)); try { render(); } catch (e) {} return; }
+    if (r && r.data && r.data.allowed != null) PL.d = r.data; PL.free = {};
+    try { if (after) after(r && r.data); } catch (e) {}
+    try { render(); } catch (e) { try { sb.rpc("app_error_log", {p_msg: String(e && e.message || e), p_where: "plCall " + fn}).then(() => {}, () => {}); } catch (x) {} toast(kL("Saved. Pull down to refresh.", "انحفظ. اسحب لتحت لتحدّث.")); }
+    try { lbLoad(true); } catch (e) {} })
+  .catch(e => { clearTimeout(guard); done(); toast(errMsg(e)); try { render(); } catch (x) {} });
+};
 
 render();
 boot();
