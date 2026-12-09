@@ -7327,6 +7327,223 @@ html body .fv-lc .fv-lcb{background:rgba(255,255,255,.22)!important;border:0!imp
 .l53-c .l5-x{min-width:44px;min-height:44px;border-radius:50%!important;background:rgba(255,255,255,.2)!important;color:#fff!important;border:0!important;font:800 20px var(--body)}
 
 /* lit54 · Arabic text rules live in lit54.js (inline, Arabic text only) */
+
+/* lit55 · Settings = grouped rows (mock profile_final C/D) */
+.l55-g{background:var(--card,#fff);border:1px solid var(--line,#DCE3EE);border-radius:18px;overflow:hidden;margin:0 0 18px}
+.l55-g > *{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.l55-g > * + *{border-top:1px solid var(--line,#DCE3EE)!important}
+.l55-g .l42-row,.l55-g .l55-r,.l55-g details.st-sec > summary{display:flex!important;align-items:center;gap:12px;width:100%;min-height:52px!important;padding:8px 14px!important;background:transparent!important;border:0!important;color:var(--ink,#0B1220);text-align:start;font-family:var(--body);cursor:pointer}
+.l55-g .ic,.l55-g .st-ic{width:32px!important;height:32px!important;border-radius:9px!important;display:grid;place-items:center;background:rgba(43,110,232,.12)!important;color:#2B6EE8!important;flex:none}
+.l55-g .ic svg,.l55-g .st-ic svg{width:18px!important;height:18px!important}
+.l55-g .l42-row > b,.l55-g .l55-r > b,.l55-g summary > b{flex:1;min-width:0;font:700 15px var(--body)!important}
+.l55-v{flex:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px var(--body);color:var(--ink-2,#8792A6)}
+.l55-g .go{font-style:normal;font:700 18px var(--body);color:var(--ink-2,#8792A6);flex:none}
+.l55-g .sw{width:46px!important;height:28px!important;border-radius:14px;background:#C9D2E0;position:relative;flex:none}
+.l55-g .sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.l55-g .sw.on{background:#2FA866}.l55-g .sw.on i{left:21px}
+html[dir=rtl] .l55-g .sw i{left:auto;right:3px}html[dir=rtl] .l55-g .sw.on i{right:21px}
+.l55-g .l55-snd .tg{margin-inline-start:auto}
+.l55-g .l42-row .seg{margin-inline-start:auto}
+.l55-g details.st-sec > .st-in{padding:0 14px 14px!important}
+.l55-g details.st-sec .st-chev{margin-inline-start:4px}
+.l55-g .l42-adm .go{margin-inline-start:auto}
+.l55-hid{display:none!important}
+html[data-theme=dark] .l55-g .sw:not(.on){background:#3A4458}
+.l55-g .l55-snd .tg{all:unset;box-sizing:border-box;margin-inline-start:auto;width:46px;height:28px;min-height:28px!important;border-radius:14px;background:#C9D2E0;position:relative;flex:none;cursor:pointer}
+.l55-g .l55-snd .tg[aria-pressed="true"]{background:#2FA866}
+html[data-theme=dark] .l55-g .l55-snd .tg:not([aria-pressed="true"]){background:#3A4458}
+.l55-g .l55-snd .tg::before{display:none!important}
+.l55-g .l55-snd .tg::after{content:""!important;position:absolute!important;top:3px!important;left:3px!important;right:auto!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.3)!important;transition:left .2s;transform:none!important}
+.l55-g .l55-snd .tg[aria-pressed="true"]::after{left:21px!important}
+html[dir=rtl] .l55-g .l55-snd .tg::after{left:auto!important;right:3px!important}html[dir=rtl] .l55-g .l55-snd .tg[aria-pressed="true"]::after{right:21px!important}
+.l55-g [data-stsec="acc"] form button.ghost{background:#2B6EE8!important;color:#fff!important;border:0!important;font:italic 900 16px var(--disp)!important;text-transform:uppercase;box-shadow:0 3px 0 #1F55C4!important}
+
+/* lit56 · When line flashes after Set */
+@keyframes l56fl{0%{box-shadow:0 0 0 0 rgba(47,168,102,.55);background:rgba(47,168,102,.14)}100%{box-shadow:0 0 0 14px rgba(47,168,102,0);background:transparent}}
+.l39-ww.l56-fl{animation:l56fl 1.2s ease-out;border-radius:14px}
+
+.pl-sheet{padding-bottom:96px!important}
+.pl-sheet .pl-st b{font:800 22px var(--body)!important;font-style:normal!important;text-transform:none!important;letter-spacing:0!important}
+.pl-sheet .pl-lb{font:700 13px var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink-2,#6B7689)!important;margin:16px 2px 8px!important}
+.pl-sheet .pl-lb em{font-style:normal!important}
+.pl-sheet .pl-days{display:grid!important;grid-template-columns:repeat(7,1fr);gap:6px;overflow:visible!important}
+.pl-sheet .pl-day{min-width:0!important;width:auto!important;padding:6px 0!important;border-radius:12px!important;box-shadow:none!important;border:1px solid var(--line,#DCE3EE)!important}
+.pl-sheet .pl-day small{font:600 11px var(--body)!important;text-transform:none!important}
+.pl-sheet .pl-day b{font:800 18px var(--body)!important;font-style:normal!important}
+.pl-sheet .pl-day.on{background:#2B6EE8!important;color:#fff!important;border-color:#2B6EE8!important}
+.pl-sheet .pl-tw{gap:6px!important}
+.pl-sheet .pl-tw button{min-height:60px!important;padding:6px 2px!important;border-radius:12px!important;box-shadow:none!important;border:1px solid var(--line,#DCE3EE)!important}
+.pl-sheet .pl-tw button b{font:700 13px var(--body)!important;font-style:normal!important;text-transform:none!important;letter-spacing:0!important}
+.pl-sheet .pl-tw button svg{width:18px!important;height:18px!important}
+.pl-sheet .pl-tw button.on{background:rgba(43,110,232,.12)!important;border-color:#2B6EE8!important;color:#1F55C4!important}
+.pl-sheet .pl-rng{border-radius:16px!important;box-shadow:none!important;border:1px solid var(--line,#DCE3EE)!important;padding:12px 14px!important;margin-top:8px!important}
+.pl-sheet .pl-rt2{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px}
+.pl-sheet .pl-rt2 b{font:800 20px var(--body)!important;font-style:normal!important;white-space:nowrap}
+.pl-sheet .pl-rt2 small{font:600 13px var(--body)!important;color:var(--ink-2,#6B7689)!important}
+.pl-sheet .pl-len{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;background:rgba(127,140,160,.14);border-radius:14px;padding:4px}
+.pl-sheet .pl-len button{min-height:44px!important;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:10px!important;font:800 16px var(--body)!important;font-style:normal!important;color:var(--ink,#0B1220)!important}
+.pl-sheet .pl-len button.on{background:#fff!important;color:#1F55C4!important;box-shadow:0 1px 3px rgba(11,18,32,.15)!important}
+html[data-theme=dark] .pl-sheet .pl-len button.on{background:#2B3446!important;color:#fff!important}
+.pl-sheet .pl-cta{position:sticky;bottom:10px;z-index:5;font:800 17px var(--body)!important;font-style:normal!important;text-transform:none!important;letter-spacing:0!important;border-radius:16px!important}
+.pl-sheet .pl-cta small{font:600 13px var(--body)!important;text-transform:none!important}
+/* lit57 (9 Dec 03:30) · When / Where sheet layout (mock when_where_mock.jpg, Talal "Yes") · Where */
+.pl-sheet .pl-any{border-radius:16px!important;box-shadow:none!important;min-height:60px}
+.pl-sheet .pl-any b,.pl-sheet .pl-club b{font:800 15px var(--body)!important;font-style:normal!important;text-transform:none!important;letter-spacing:0!important}
+.pl-sheet .pl-any small,.pl-sheet .pl-club small{font:600 13px var(--body)!important}
+html body .pl-sheet .pl-any .pl-emb{background:rgba(43,110,232,.12)!important;color:#2B6EE8!important;font-size:0!important;display:grid!important;place-items:center}
+html body .pl-sheet .pl-any .pl-emb::after{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.l56m-g{background:var(--card,#fff);border:1px solid var(--line,#DCE3EE);border-radius:16px;overflow:hidden}
+.l56m-g .pl-club{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.l56m-g .pl-club + .pl-club,.l56m-g .l56m-off{border-top:1px solid var(--line,#DCE3EE)!important}
+.l56m-g .pl-club.on{background:rgba(43,110,232,.06)!important}
+.l56m-off{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;background:transparent;border:0;color:var(--ink-2,#6B7689);font:600 14px var(--body);text-align:start}
+.l56m-off .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(127,140,160,.14);font:800 13px var(--body)}
+.l56m-off b{flex:1;color:var(--ink,#0B1220);font:700 14px var(--body)}
+.pl-sheet .pl-sl span{font:700 13px var(--body)!important}
+.pl-sheet .pl-lnk{font:700 14px var(--body)!important}
+/* 90 min = Preferred */
+.pl-sheet .pl-len button{position:relative;overflow:visible!important}
+.pl-sheet .pl-len .l57-pf{position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:99px;background:#F2C14E;color:#2A1C00;font:800 11px var(--body);white-space:nowrap;box-shadow:0 1px 3px rgba(11,18,32,.2)}
+.pl-sheet .pl-len{margin-top:14px}
+.l57-why{display:block;margin:6px 2px 0;font:600 13px var(--body);color:var(--ink-2,#6B7689)}
+.l56m-g .l56m-offs .pl-club{border-top:1px solid var(--line,#DCE3EE)!important}
+
+/* lit58 · squad invite card (violet, like the Home "needs players" card) */
+.l58-inv{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:22px;margin:4px 0 16px;color:#fff;background:linear-gradient(135deg,#8B6CFF,#5B3FD9);box-shadow:0 10px 24px rgba(11,18,32,.18);animation:l58in .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes l58in{from{transform:translateY(-10px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.l58-sq{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border:2px solid rgba(255,255,255,.2);border-radius:10px;transform:rotate(-14deg);pointer-events:none}
+.l58-hd{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.l58-k{font:800 13px var(--body);letter-spacing:.08em;text-transform:uppercase}
+.l58-tg{font:700 13px var(--body);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.22)}
+.l58-big{position:relative;font:italic 900 26px/1.1 var(--disp);text-transform:uppercase}
+.l58-in{position:relative;font:600 14px/1.35 var(--body);opacity:.94}
+.l58-row{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}
+.l58-row em{font:italic 900 18px var(--disp);opacity:.9}
+.l58-tm{display:flex;gap:8px}
+.l58-s{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px}
+.l58-s small{font:700 13px var(--body);opacity:.95}
+.l58-s i{width:40px;height:48px;display:grid;place-items:center;border:2px dashed rgba(255,255,255,.55);border-radius:10px;font:900 20px var(--body);font-style:normal;opacity:.8}
+.l58-s.me i{border:2px solid #fff;background:rgba(255,255,255,.22);opacity:1;animation:l58p 1.6s ease-in-out infinite}
+@keyframes l58p{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+.l58-bt{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.l58-b{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:#fff;color:#4B2FC9;font:800 15px var(--body);cursor:pointer;transition:transform .12s}
+.l58-b:active{transform:scale(.94)}
+.l58-b.g{background:rgba(255,255,255,.2);color:#fff}
+.l58-full{font:700 14px var(--body);align-self:center}
+@keyframes l58fl{0%{box-shadow:0 0 0 0 rgba(139,108,255,.7)}100%{box-shadow:0 0 0 18px rgba(139,108,255,0)}}
+.l37k.l58-in-fl{animation:l58fl 1.1s ease-out}
+/* Match page seat tap: lift + glow instead of a box */
+.l50-wrap .l37s[data-seat]{transition:transform .18s cubic-bezier(.2,.9,.3,1.4)}
+.l50-wrap .l37s[data-seat]:active{transform:scale(.93)}
+.l50-wrap .l37s.l50-sel{outline:0!important}
+.l50-wrap .l37s.l58-up{transform:translateY(-8px) scale(1.08)}
+.l50-wrap .l37s.l58-up > .l35-a,.l50-wrap .l37s.l58-up > span:first-child{filter:drop-shadow(0 0 10px rgba(242,193,78,.9)) drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.l50-wrap .l37s.l58-up::after{content:"";position:absolute;left:50%;bottom:-6px;width:46px;height:8px;margin-left:-23px;border-radius:50%;background:radial-gradient(rgba(242,193,78,.7),transparent 70%);pointer-events:none}
+.l50-wrap.l58-pick .l37s[data-seat]:not(.l58-up) .l6-em{animation:l58p2 1.2s ease-in-out infinite;border-color:#F2C14E!important}
+@keyframes l58p2{0%,100%{box-shadow:0 0 0 0 rgba(242,193,78,.6)}50%{box-shadow:0 0 0 6px rgba(242,193,78,0)}}
+.l50-wrap.l58-pick .l37s b.o{color:#F2C14E!important}
+
+/* lit59 · + drop-down (thin, simple) */
+.l59-dd{position:absolute;z-index:60;width:200px;padding:6px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#DCE3EE);box-shadow:0 12px 28px rgba(11,18,32,.18);animation:l59dd .16s ease-out}
+@keyframes l59dd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.l59-dd button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--ink,#0B1220);font:400 15px var(--body);text-align:start;cursor:pointer}
+.l59-dd button:active{background:rgba(43,110,232,.1)}
+.l59-dd button[disabled]{color:var(--ink-2,#8792A6)}
+.l59-dd svg{width:18px;height:18px;flex:none;color:#2B6EE8}
+.l59-dd button[disabled] svg{color:currentColor}
+html[data-theme=dark] .l59-dd{background:#161E2C;border-color:#2A3446}
+/* search results */
+.l59-res:empty{display:none}
+.l59-none{font:600 13px var(--body);color:var(--ink-2,#8792A6);margin:6px 2px}
+.l59-f{opacity:.85}
+/* invite pop-up */
+.l59-bn{position:fixed;left:10px;right:10px;top:10px;z-index:70;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:18px;background:linear-gradient(135deg,#8B6CFF,#5B3FD9);color:#fff;box-shadow:0 14px 30px rgba(11,18,32,.3);transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.l59-bn.in{transform:none}
+.l59-bn .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.2);flex:none}
+.l59-bn .ic svg{width:20px;height:20px}
+.l59-bn .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.l59-bn .tx b{font:800 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l59-bn .tx small{font:600 13px var(--body);opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l59-bn .go{min-height:40px;padding:0 16px;border-radius:99px;border:0;background:#fff;color:#4B2FC9;font:800 14px var(--body)}
+.l59-bn .x{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font:800 14px var(--body)}
+.l50-wrap.l59-vis{margin:0 0 14px}
+
+/* lit60 · no "Post a match" anywhere */
+.fm-post,[data-pmpick],[data-postm],[data-fcpost],[data-pmode="post"],[data-fp="post"],.pm-go,.pm-cta[data-fcpost]{display:none!important}
+.pm-sw{grid-template-columns:1fr!important}
+.wbx .two{grid-template-columns:1fr!important}
+.cl-q .ag-b{display:none!important}
+/* group: post an open match */
+.l60-ml{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px;max-height:46vh;overflow:auto}
+.l60-m{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line,#DCE3EE);background:var(--card,#fff);color:var(--ink,#0B1220);text-align:start;cursor:pointer}
+.l60-m b{font:800 15px var(--body)}.l60-m small{font:600 13px var(--body);color:var(--ink-2,#8792A6)}
+.l60-m:active{transform:scale(.98)}
+
+/* lit61 · stylish + menu (replaces the plain lit59 look) */
+.l59-dd{width:230px!important;padding:8px!important;border-radius:20px!important;border:0!important;background:linear-gradient(160deg,rgba(255,255,255,.98),rgba(240,245,255,.98))!important;box-shadow:0 18px 40px rgba(11,18,32,.28),0 0 0 1px rgba(43,110,232,.14)!important;backdrop-filter:blur(10px);animation:l61dd .22s cubic-bezier(.2,.9,.3,1.25)!important;transform-origin:top center}
+@keyframes l61dd{from{opacity:0;transform:translateY(-8px) scale(.92)}to{opacity:1;transform:none}}
+.l59-ar{position:absolute;top:-7px;width:16px;height:16px;border-radius:3px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(43,110,232,.14)}
+.l59-dd button{position:relative;min-height:54px!important;padding:6px 10px!important;border-radius:14px!important;gap:12px!important}
+.l59-dd button .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(43,110,232,.12);color:#2B6EE8;flex:none}
+.l59-dd button .ic svg{width:19px!important;height:19px!important;color:currentColor!important}
+.l59-dd button .tx{display:flex;flex-direction:column;min-width:0}
+.l59-dd button .tx b{font:500 15px var(--body);color:var(--ink,#0B1220)}
+.l59-dd button .tx small{font:400 13px var(--body);color:var(--ink-2,#6B7689)}
+.l59-dd button.pri{background:linear-gradient(135deg,#3B82F6,#1F55C4)!important;box-shadow:0 6px 14px rgba(31,85,196,.35)}
+.l59-dd button.pri .ic{background:rgba(255,255,255,.2);color:#fff}
+.l59-dd button.pri .tx b,.l59-dd button.pri .tx small{color:#fff}
+.l59-dd button.pri:active{transform:scale(.96)}
+.l59-dd button[disabled] .ic{background:rgba(127,140,160,.14);color:#8792A6}
+html[data-theme=dark] .l59-dd{background:linear-gradient(160deg,#1B2436,#121a29)!important;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)!important}
+html[data-theme=dark] .l59-ar{background:#1B2436}
+html[data-theme=dark] .l59-dd button .tx b{color:#fff}
+/* squad Share button above Find */
+.l61-sh{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:6px 0 10px;padding:8px 14px;border-radius:18px;border:1.5px solid transparent;background:linear-gradient(var(--card,#fff),var(--card,#fff)) padding-box,linear-gradient(135deg,#2B6EE8,#8B6CFF,#F2C14E) border-box;color:var(--ink,#0B1220);text-align:start;cursor:pointer;transition:transform .15s}
+.l61-sh:active{transform:scale(.97)}
+.l61-sh .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#2B6EE8,#8B6CFF);color:#fff;flex:none;box-shadow:0 4px 10px rgba(91,63,217,.35)}
+.l61-sh .ic svg{width:20px;height:20px}
+.l61-sh .tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.l61-sh .tx b{font:800 15px var(--body)}.l61-sh .tx small{font:600 13px var(--body);color:var(--ink-2,#6B7689)}
+.l61-sh i{font:800 20px var(--body);font-style:normal;color:#5B3FD9}
+/* score Confirm that pops */
+.l42-cb button.l61-ok{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px!important;padding:0 26px!important;border-radius:99px!important;font:900 18px var(--disp)!important;font-style:italic!important;text-transform:uppercase;letter-spacing:.02em;
+ background:linear-gradient(135deg,#46E08E,#1FA463)!important;color:#fff!important;border:0!important;box-shadow:0 6px 0 #147A48,0 10px 26px rgba(47,208,122,.55)!important;animation:l61in .6s cubic-bezier(.2,1.6,.4,1) both,l61beat 1.6s ease-in-out .7s infinite;transform-origin:center}
+.l42-cb button.l61-ok svg{width:22px;height:22px;flex:none}
+@keyframes l61in{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes l61beat{0%,100%{transform:scale(1);box-shadow:0 6px 0 #147A48,0 10px 26px rgba(47,208,122,.55)}50%{transform:scale(1.06);box-shadow:0 6px 0 #147A48,0 0 0 10px rgba(47,208,122,.18),0 14px 34px rgba(47,208,122,.75)}}
+.l61-shine{position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:l61sh 2.2s ease-in-out 1s infinite;pointer-events:none}
+@keyframes l61sh{0%{left:-60%}55%,100%{left:130%}}
+.l42-cb button.l61-ok:active{transform:scale(.92)!important;box-shadow:0 2px 0 #147A48!important;animation:none}
+.l42-cb button.l61-ok.l61-pop{animation:l61pop .35s ease-out}
+@keyframes l61pop{50%{transform:scale(1.2)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.l42-cb button.l61-ok,.l61-shine{animation:none!important}}
+
+/* simpler + menu: white card, thin text, no blue fills */
+.l59-dd{width:210px!important;padding:6px!important;border-radius:16px!important;background:var(--card,#fff)!important;box-shadow:0 10px 28px rgba(11,18,32,.18),0 0 0 1px rgba(11,18,32,.06)!important;backdrop-filter:none}
+.l59-ar{background:var(--card,#fff)!important;box-shadow:-1px -1px 0 rgba(11,18,32,.06)!important}
+.l59-dd button,.l59-dd button.pri{min-height:48px!important;background:transparent!important;box-shadow:none!important;gap:10px!important}
+.l59-dd button+button{border-top:1px solid rgba(11,18,32,.07)!important;border-radius:0!important}
+.l59-dd button .ic,.l59-dd button.pri .ic{width:auto;height:auto;background:none!important;color:#2B6EE8}
+.l59-dd button .tx b,.l59-dd button.pri .tx b{font:500 15px var(--body)!important;color:var(--ink,#0B1220)!important}
+.l59-dd button.pri .tx b{color:#2B6EE8!important}
+.l59-dd button .tx small,.l59-dd button.pri .tx small{font:400 13px var(--body)!important;color:var(--ink-2,#6B7689)!important}
+.l59-dd button:active{background:rgba(43,110,232,.08)!important}
+html[data-theme=dark] .l59-dd{background:#1B2436!important;box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)!important}
+html[data-theme=dark] .l59-ar{background:#1B2436!important}
+html[data-theme=dark] .l59-dd button .tx b{color:#fff!important}html[data-theme=dark] .l59-dd button.pri .tx b{color:#7FB0FF!important}
+html[data-theme=dark] .l59-dd button+button{border-top-color:rgba(255,255,255,.08)!important}
+/* L / R on top of each slot */
+.l37s{position:relative}
+.l62-sd{display:grid;place-items:center;min-width:22px;height:18px;padding:0 5px;margin-bottom:3px;border-radius:6px;font:800 12.5px/1 var(--body);font-style:normal;letter-spacing:.04em;color:#0B1220;background:rgba(255,255,255,.88);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.l62-sd.r{background:var(--kb,#F2C14E)}
+/* Create a match floodlight button */
+.l62-own{display:block;margin:16px 0 8px;padding:0;text-align:initial}
+.l62-cr .fl-st{background:radial-gradient(120% 80% at 50% 120%,rgba(15,26,46,.9),rgba(6,10,18,.85) 70%)!important}
+.l62-cr .fl-col .fl-pad{background:linear-gradient(160deg,#4A8BFF,#1F55C4)!important;border-color:#8DB6FF!important;color:#fff!important;box-shadow:0 0 0 1px rgba(141,182,255,.4),0 10px 28px rgba(43,110,232,.55)!important}
+.l62-cr .fl-col .fl-pad span,.l62-cr .fl-col .fl-pad small{color:#fff!important}
+.l62-cr .fl-col .fl-pad svg{width:26px;height:26px}
+.l62-cr .fl-row{max-width:260px;margin:0 auto}
+.l62-cr .fl-pad:active{transform:scale(.96)}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -7583,7 +7800,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v293-lobby60";
+const VERSION = "v293-lobby68";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -19448,6 +19665,278 @@ function l54Neat(root){ try {
 function l54Run(){ if (lang !== "ar"){ return; } L54.busy = true; l54Neat(); L54.busy = false; }
 { const _r54 = render; render = function(){ const r = _r54.apply(this, arguments); l54Run(); return r; }; }
 try { let q = 0; new MutationObserver(() => { if (L54.busy || lang !== "ar" || q) return; q = requestAnimationFrame(() => { q = 0; l54Run(); }); }).observe(document.body, {childList: true, subtree: true}); } catch (e) {}
+
+/* ===== lit55 (9 Dec 02:45): Profile → Settings built to mock profile_final C/D (Talal 02:42 "the settings page is not the same as the mock").
+   Each section = one card of rows with dividers · value on the right + › · switches in the row · Notifications and App rows flattened
+   (Open match alerts, Club news, Dark mode, Language, Announcer voice, Add PlayPal to your phone) · Club manager + Help as rows in MORE.
+   Same buttons as before (moved or clicked through), nothing removed. ===== */
+const L55I = {
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  mic: '<path d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  mgr: '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>',
+  cards: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/>' };
+const l55svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${L55I[k]}</svg>`;
+const l55row = (cls, ic, title, right, attrs) => `<button type="button" class="l55-r ${cls || ""}" ${attrs || ""}><span class="ic">${l55svg(ic)}</span><b>${title}</b>${right || ""}</button>`;
+function l55Set(){ try {
+  if (S.view !== "me") return; const m = document.querySelector("#app main"); if (!m || !m.querySelector("[data-stsec]") || m.querySelector(".l55-g")) return;
+  const q = s => m.querySelector(s), go = ' <i class="go">' + (lang === "ar" ? "‹" : "›") + "</i>";
+  const sec = k => q(`[data-stsec="${k}"]`);
+  /* values on the YOU rows */
+  const acc = sec("acc"); if (acc){ const v = [...acc.querySelectorAll(".st-in input")].map(i => i.value).filter(Boolean); const nm = (v[0] || "").split(" ")[0], ph = (v[1] || "").replace(/\s/g, "");
+    const val = [nm, ph ? ph.slice(0, 4) + " ••• " + ph.slice(-3) : ""].filter(Boolean).join(" · "); if (val) acc.querySelector("summary b").insertAdjacentHTML("afterend", `<small class="l55-v">${esc(val)}</small>`); }
+  const lvl = sec("lvl"); if (lvl){ const req = lvl.querySelector("[data-lvreq]"); lvl.querySelector("summary b").insertAdjacentHTML("afterend", `<small class="l55-v">${esc(req && req.disabled ? kL("Asked", "طلبت") : kL("Ask a coach", "اطلب مدرب"))}</small>`); }
+  /* THE APP: flatten Notifications + App into rows */
+  const rows = q(".l42-rows"), nt = sec("not"), ap = sec("app");
+  if (rows){
+    const al = nt && nt.querySelector(".alcard"), on = al && al.querySelector('[data-alert="1"][aria-pressed="true"]');
+    if (al) rows.insertAdjacentHTML("afterbegin", l55row("l55-al", "bell", kL("Open match alerts", "تنبيهات الماتشات المفتوحة"), `<span class="sw${on ? " on" : ""}"><i></i></span>`, ""));
+    const pc = nt && nt.querySelector(".pushc"), pb = pc && pc.querySelector("button");
+    if (pc){ const r = document.createElement("div"); r.innerHTML = l55row("l55-cn", "bell", kL("Club news", "أخبار النوادي"), `<small class="l55-v">${esc(pb ? pb.textContent.trim() : kL("On", "شغّال"))}</small>` + go, ""); rows.children[0].after(r.firstChild); }
+    const snd = ap && ap.querySelector("[data-snd]");
+    if (snd){ const r = document.createElement("div"); r.className = "l42-row l55-snd"; r.innerHTML = `<span class="ic">${l55svg("mic")}</span><b>${esc(kL("Announcer voice", "صوت المعلّق"))}</b>`; r.appendChild(snd); rows.appendChild(r); }
+    if (typeof standalone === "function" && !standalone()) rows.insertAdjacentHTML("beforeend", l55row("", "phone", t("install"), go, "data-install"));
+    if (nt) nt.classList.add("l55-hid"); if (ap) ap.classList.add("l55-hid");
+  }
+  /* MORE: Club manager + Help as rows */
+  const hs = [...m.querySelectorAll("h2.l10-g")], hMore = hs.find(h => /MORE|المزيد/i.test(h.textContent)) || hs[2];
+  const mg = q(".st-mgr"); if (mg && hMore){ const n = (mg.textContent.split("·")[1] || "").split(",").filter(x => x.trim()).length; const r = document.createElement("div");
+    r.innerHTML = l55row("", "mgr", kL("Club manager", "إدارة النادي"), `<small class="l55-v">${n > 1 ? kL(n + " clubs", n + " نوادي") : esc((mg.textContent.split("·")[1] || "").replace(/[→←]/g, "").trim())}</small>` + go, 'data-go="manager"'); hMore.after(r.firstChild); mg.remove(); }
+  const hp = sec("help"); if (hp){ const r = document.createElement("div"); r.innerHTML = l55row("", "help", kL("Help · something wrong?", "مساعدة · في شي غلط؟"), go, 'data-go="help"'); hp.before(r.firstChild); hp.classList.add("l55-hid"); }
+  /* values on admin rows */
+  const cc = sec("cards"); if (cc){ const n = cc.querySelectorAll(".st-in .set").length; if (n) cc.querySelector("summary b").insertAdjacentHTML("afterend", `<small class="l55-v">${esc(kL(n + " clubs", n + " نوادي"))}</small>`); }
+  /* group each section's rows into one card */
+  const kids = [...m.children]; let grp = null;
+  kids.forEach(k => { if (k.matches("h2.l10-g")){ grp = document.createElement("div"); grp.className = "l55-g"; k.after(grp); return; }
+    if (!grp || k.classList.contains("l55-hid")) return; if (k.matches("details.st-sec, .l55-r, .l42-row, .l42-rows")) grp.appendChild(k); else grp = null; });
+  m.querySelectorAll(".l55-g").forEach(g => { if (!g.children.length) g.remove(); else g.querySelectorAll(":scope > .l42-rows").forEach(r => { while (r.firstChild) g.insertBefore(r.firstChild, r); r.remove(); }); });
+  m.querySelectorAll(".l55-hid").forEach(h => { const g = m.querySelector(".l55-g"); if (g && h.parentElement === m) m.appendChild(h); });
+  } catch (e) { try { console.warn("l55", e); } catch (x) {} } }
+document.addEventListener("click", e => { if (S.view !== "me") return; const m = document.querySelector("#app main"); if (!m) return;
+  const nt = m.querySelector('[data-stsec="not"]');
+  const a = e.target.closest(".l55-al"); if (a && nt){ const sw = a.querySelector(".sw"), want = sw.classList.contains("on") ? "0" : "1"; const b = nt.querySelector(`[data-alert="${want}"]`); if (b){ b.click(); sw.classList.toggle("on", want === "1"); } return; }
+  const c = e.target.closest(".l55-cn"); if (c && nt){ const pb = nt.querySelector(".pushc button"); if (pb) pb.click(); else { nt.classList.remove("l55-hid"); nt.open = true; } } });
+{ const _r55 = render; render = function(){ const r = _r55.apply(this, arguments); l55Set(); return r; }; }
+
+/* ===== lit56 (9 Dec 03:10): squad When / Where sheet — Talal 03:07:
+   1 no Competitive / Friendly in the sheet (they're on the page already) · 2 no Blue / Red court buttons on Where (any court of the picked clubs)
+   3 Set gives feedback: sheet always closes, "Saved ✓ · day time · clubs", the When line flashes; a Set tapped while another save runs waits for it instead of being lost. ===== */
+const L56 = {};
+{ const _ps56 = plSheet; plSheet = function(){ let h = _ps56.apply(this, arguments); try { if (!h) return h;
+    h = h.replace(/<div class="pl-lb">[^<]*<\/div><div class="sq4-kd">[\s\S]*?<\/button><\/div>/, "");
+    h = h.replace(/<div class="pl-cts">[\s\S]*?<\/div>/g, ""); } catch (e) {} return h; }; }
+{ const _po56 = plOpenSheet; plOpenSheet = function(){ const r = _po56.apply(this, arguments); try { if (PL.w) PL.w.courts = []; } catch (e) {} return r; }; }
+{ const _pc56 = plCall; plCall = function(fn, args, after){
+    const isSet = fn === "pl_save" && args && args.p && args.p.w_from && !PL.w;
+    if (!isSet) return _pc56.apply(this, arguments);
+    const p = args.p, tx = `${fmtDay(new Date(p.w_from))} · ${fmtTime(new Date(p.w_from))}–${fmtTime(new Date(p.w_to))}`;
+    const go = () => _pc56.call(this, fn, args, d => { try { if (after) after(d); } catch (e) {}
+      toast(kL("Saved ✓ · ", "انحفظ ✓ · ") + tx); setTimeout(() => { const ww = document.querySelector(".l39-ww"); if (ww){ ww.classList.remove("l56-fl"); void ww.offsetWidth; ww.classList.add("l56-fl"); } }, 60); });
+    if (PL.act && Date.now() - (PL.actAt || 0) < 12000){ toast(kL("Saving…", "عم نحفظ…")); let n = 0; const t = setInterval(() => { n++; if (!PL.act || n > 40){ clearInterval(t); go(); } }, 300); return; }
+    go(); }; }
+addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-pl="wset"], .pl-dim, .pl-x'); if (!b) return;
+  setTimeout(() => { try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (!PL.w) document.querySelectorAll(".pl-sheet, .pl-dim").forEach(x => x.remove()); } catch (x) {} }, 0); });
+
+/* ===== lit57 (9 Dec 03:30): When / Where sheet layout (mock when_where_mock.jpg → Talal 03:26 "Yes" + "Preferred on top of 90 min").
+   Clubs grouped in one card, clubs without PlayPal booking folded into "+N more clubs" (tap to show), 90 min marked Preferred. ===== */
+const L57 = {off: false};
+{ const _ps57 = plSheet; plSheet = function(){ let h = _ps57.apply(this, arguments); try { if (!h || !PL.w) return h;
+    h = h.replace(/(data-pl="wmin\|90">)/, `$1<i class="l57-pf">${esc(kL("Preferred", "المفضّل"))}</i>`);
+    h = h.replace(/(<div class="pl-len">[\s\S]*?<\/div>)/, `$1<small class="l57-why">${esc(kL("90 min: warm-up + best of 3 sets · most players pick it", "90 د: إحماء + أفضل 3 أشواط · أغلب اللاعبين بيختاروها"))}</small>`);
+  } catch (e) {} return h; }; }
+function l57Where(){ try { const sh = document.querySelector(".pl-sheet"); if (!sh || sh.querySelector(".l56m-g")) return;
+  const cl = [...sh.querySelectorAll(".pl-club")]; if (!cl.length) return;
+  const g = document.createElement("div"); g.className = "l56m-g"; cl[0].before(g);
+  const on = cl.filter(c => !c.classList.contains("off")), off = cl.filter(c => c.classList.contains("off")); on.forEach(c => g.appendChild(c));
+  if (off.length){ const b = document.createElement("button"); b.type = "button"; b.className = "l56m-off";
+    b.innerHTML = `<span class="ic">+${off.length}</span><b>${esc(kL(off.length + " more clubs", off.length + " نوادي كمان"))}</b><span>${esc(L57.off ? kL("Hide", "خبّي") : kL("booking not on PlayPal yet", "الحجز مو عـ PlayPal لسا"))} ${L57.off ? "⌃" : (lang === "ar" ? "‹" : "›")}</span>`;
+    b.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); L57.off = !L57.off; render(); });
+    g.appendChild(b); const box = document.createElement("div"); box.className = "l56m-offs"; off.forEach(c => box.appendChild(c)); if (L57.off) g.appendChild(box); }
+  } catch (e) {} }
+{ const _r57 = render; render = function(){ const r = _r57.apply(this, arguments); l57Where(); return r; }; }
+
+/* ===== lit58 (9 Dec 03:45): squad invites + live squad + nicer seat tap (Talal 03:36).
+   1 an invite shows at the top of My squad as a card: who · when / where · the seats · Join / Not now. Join takes the best free seat
+     (next to the host first) and you are in the squad at once (pl_seat returns the new state). Not now hides it on this phone.
+   2 the squad page refreshes itself every 6 s (and when the app comes back to the front), so a friend who joins shows straight away.
+   3 Match page seat swap: tapping a player lifts the shield with a glow (no box), open spots pulse "Move here". ===== */
+const L58 = {};
+function l58Best(x){ const s = x.seats || {}, host = Object.keys(s).find(k => s[k] && s[k].id === x.host) || "AL", my = (S.profile && S.profile.side) || "E", ok = k => !s[k] && (my === "E" || k[1] === my);
+  const mate = {AL: "AR", AR: "AL", BL: "BR", BR: "BL"}[host]; if (ok(mate)) return mate;
+  return ["AL", "AR", "BL", "BR"].find(ok) || ["AL", "AR", "BL", "BR"].find(k => !s[k]) || null; }
+sqInvites = function(){ try {
+  const d = PL.d || {}, I = (d.invites || []).filter(x => { try { return !localStorage.getItem("l58x-" + x.id); } catch (e) { return true; } }); if (!I.length) return "";
+  return I.map(x => { const seat = l58Best(x), s = x.seats || {}, f = new Date(x.w_from), t2 = new Date(x.w_to);
+    const when = `${fmtDay(f)} · ${fmtTime(f)}${x.w_to ? "–" + fmtTime(t2) : ""}`;
+    const where = (x.clubs || []).length ? plClubNames((x.clubs || []).map(c => c.id || c)) : sqL("Any club", "أي نادي");
+    const sp = k => s[k] ? `<span class="l58-s">${sqHx(s[k], 1)}<small>${esc(first(s[k].name || ""))}</small></span>` : k === seat ? `<span class="l58-s me"><i>+</i><small>${sqL("You", "إنت")}</small></span>` : `<span class="l58-s o"><i>+</i><small>${sqL("Open", "فاضي")}</small></span>`;
+    return `<div class="l58-inv" style="--a:1"><span class="l58-sq"></span>
+      <span class="l58-hd"><span class="l58-k">${sqL("Squad invite", "دعوة لفريق")}</span><span class="l58-tg">${x.kind === "fr" ? sqL("Friendly", "ودية") : sqL("Competitive", "تنافسية")}</span></span>
+      <b class="l58-big">${esc(when)}</b><span class="l58-in">${esc(tfL("From {n}", "من {n}", x.from || ""))} · ${esc(where)} · ${x.minutes || 90} ${sqL("min", "د")}${x.avg ? ` · ${sqL("avg", "المعدل")} <bdi dir="ltr">${(+x.avg).toFixed(2)}</bdi>` : ""}</span>
+      <span class="l58-row"><span class="l58-tm">${sp("AL")}${sp("AR")}</span><em>VS</em><span class="l58-tm">${sp("BL")}${sp("BR")}</span></span>
+      <span class="l58-bt">${seat ? `<button type="button" class="l58-b" data-l58j="${esc(x.id)}|${seat}">${sqL("Join", "انضم")}</button>` : `<span class="l58-full">${sqL("This squad is full", "الفريق مكتمل")}</span>`}<button type="button" class="l58-b g" data-l58x="${esc(x.id)}">${sqL("Not now", "مو هلق")}</button></span></div>`; }).join("");
+  } catch (e) { return ""; } };
+document.addEventListener("click", e => { const j = e.target.closest && e.target.closest("[data-l58j], [data-l58x]"); if (!j) return; e.preventDefault(); e.stopPropagation();
+  if (j.dataset.l58x){ try { localStorage.setItem("l58x-" + j.dataset.l58x, "1"); } catch (x) {} render(); return; }
+  const [lob, seat] = j.dataset.l58j.split("|"); let L = null; try { L = plCur(); } catch (x) {}
+  const others = L && !L.draft && typeof sqN === "function" && sqN(L) > 1;
+  if (others && !confirm(sqL("Leave your squad and join this one?\nYou're in a squad with other players. Joining moves you out of it.", "بدك تطلع من فريقك وتنضم لهاد؟\nإنت بفريق مع لاعبين تانيين. إذا انضميت بتطلع منه."))) return;
+  j.disabled = true; j.textContent = sqL("Joining…", "عم ننضم…");
+  const seatIt = () => plCall("pl_seat", {p_lobby: lob, p_seat: seat}, () => { window.scrollTo(0, 0); toast(sqL("You're in ✓", "صرت جوّا ✓"));
+    setTimeout(() => { const k = document.querySelector(".l37k"); if (k){ k.classList.remove("l58-in-fl"); void k.offsetWidth; k.classList.add("l58-in-fl"); } }, 80); });
+  if (others) plCall("pl_leave", {}, () => setTimeout(seatIt, 0)); else seatIt(); }, true);
+/* live squad: keep the squad page fresh */
+{ const _r58 = render; render = function(){ const r = _r58.apply(this, arguments); try { if (S.user && (S.view === "community" || S.view === "matches") && typeof plPoll === "function") plPoll(); l58Seat(); } catch (e) {} return r; }; }
+document.addEventListener("visibilitychange", () => { try { if (!document.hidden && S.user && (S.view === "community" || S.view === "matches") && typeof plLoad === "function") plLoad(); } catch (e) {} });
+/* Match page: seat tap look */
+function l58Seat(){ try { const w = document.querySelector(".l50-wrap"); if (!w) return; const on = !!S.seatSel; w.classList.toggle("l58-pick", on);
+  w.querySelectorAll(".l37s[data-seat]").forEach(s => { s.classList.toggle("l58-up", S.seatSel === s.dataset.seat);
+    const o = s.querySelector("b.o"); if (o){ if (!o.dataset.l58) o.dataset.l58 = o.textContent; o.textContent = on ? sqL("Move here", "انقل لهون") : o.dataset.l58; } }); } catch (e) {} }
+
+/* ===== lit59 (9 Dec 04:00): Talal 03:47 (screenshot of his Match page).
+   1 Need players? spots save on tap and the lobby card follows at once: N open spots = N "Open" seats, the other free seats = "+1 Friend".
+   2 Invite friends: add a player by name as well as by number (search as you type).
+   3 Tapping + on the lobby card opens a small drop-down: Join here (players who open the page) · Move here / Invite a friend / Share link (players in the match).
+   4 An invite reaches the invited player on any screen: "<name> invited you" with Join / Later; Join puts them in (squad or match) and opens the page. ===== */
+const L59 = {seen: {}};
+const l59Me = () => (S.user && S.user.id) || "";
+/* 1 · spots */
+document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-opn], [data-opr]"); if (!c) return;
+  setTimeout(() => { const b = document.querySelector("#app [data-opsave]"); if (b && !L59.saving){ L59.saving = true; b.click(); setTimeout(() => { L59.saving = false; }, 1500); } }, 60); }, true);
+function l59Spots(){ try { const m = S.match, w = document.querySelector(".l50-wrap"); if (!m || !m.seats || !w || S.view !== "match") return;
+  const n = Math.max(0, S.opSpots != null ? +S.opSpots : (+m.open_spots || 0)), K = ["AL", "AR", "BL", "BR"];
+  const free = K.filter(k => m.seats[k] == null).concat(K.filter(k => m.seats[k] === "f")), open = new Set(free.slice(0, n));
+  free.forEach(k => { const s = w.querySelector(`.l37s[data-seat="${k}"]`); if (!s) return; const isOpen = !!s.querySelector(".l6-em");
+    if (open.has(k) && !isOpen){ s.innerHTML = `<button type="button" class="l6-em" data-seat="${k}">+</button><b class="o">${esc(kL("Open", "فاضي"))}</b>`; }
+    else if (!open.has(k) && isOpen){ s.innerHTML = `<span class="sq4-hx rkN big l59-f">+1</span><b>${esc(kL("+1 Friend", "+1 رفيق"))}</b><button type="button" class="l50-hit" data-seat="${k}" aria-label="${esc(kL("Move this player", "حرّك هاللاعب"))}"></button>`; } });
+  } catch (e) {} }
+/* 2 · add by name */
+function l59Name(){ try { const el = document.getElementById("lb-ph"); if (!el || el.dataset.l59) return; el.dataset.l59 = "1";
+  el.setAttribute("placeholder", kL("Name or +963 9XX XXX XXX", "الاسم أو +963 9XX XXX XXX")); el.setAttribute("inputmode", "text"); el.setAttribute("dir", "auto");
+  const box = document.createElement("div"); box.className = "invl l59-res"; el.parentElement.after(box);
+  let tm = 0; el.addEventListener("input", () => { clearTimeout(tm); const q = el.value.trim();
+    if (!/[A-Za-z؀-ۿ]/.test(q) || q.length < 2){ box.innerHTML = ""; return; }
+    tm = setTimeout(async () => { try { const r = await sb.rpc("search_players", {p_q: q}); if (el.value.trim() !== q) return;
+      const m = S.match || {}, inM = new Set((m.players || []).map(p => p.id)), L2 = ((r && r.data) || []).filter(p => !inM.has(p.id) && p.id !== l59Me()).slice(0, 6);
+      box.innerHTML = L2.length ? L2.map(p => `<button type="button" class="invr" data-lbinv="${esc(p.id)}"><span class="ivck">＋</span><span class="nm">${esc(p.name || "")}<small>${esc(kL("Tap to invite", "اضغط لتعزم"))}</small></span>${p.level != null ? lvChip(p.level) : ""}</button>`).join("")
+        : `<p class="l59-none">${esc(kL("No player with that name yet. Try the phone number, or share the link.", "ما في لاعب بهالاسم. جرّب الرقم أو شارك الرابط."))}</p>`; } catch (x) {} }, 280); }); } catch (e) {} }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-lbph]"); if (!b) return; const el = document.getElementById("lb-ph");
+  if (el && /[A-Za-z؀-ۿ]/.test(el.value)){ e.preventDefault(); e.stopPropagation(); const f = document.querySelector(".l59-res [data-lbinv]"); if (f) f.click(); else toast(kL("Pick a name from the list", "اختار اسم من القائمة")); } }, true);
+/* 3 · + drop-down on the lobby card */
+function l59Close(){ document.querySelectorAll(".l59-dd").forEach(x => x.remove()); }
+document.addEventListener("click", e => {
+  if (L59.pass){ L59.pass = false; return; }
+  if (!e.target.closest(".l59-dd")) l59Close();
+  const plus = e.target.closest && e.target.closest(".l50-wrap .l37s .l6-em"); if (!plus || S.view !== "match" || S.seatSel) return;
+  const m = S.match; if (!m) return; e.preventDefault(); e.stopPropagation();
+  const k = plus.dataset.seat || plus.closest(".l37s").dataset.seat, items = [], side = k[1], my = (S.mySide || (S.profile && S.profile.side) || "E");
+  const sideTx = side === "L" ? kL("Left side", "الجهة اليسار") : kL("Right side", "الجهة اليمين");
+  if (m.in){ if (m.host) items.push(["inv", kL("Invite a friend", "اعزم رفيق"), '<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M19 8v6M16 11h6"/>', sideTx]);
+    else items.push(["", kL("Open spot", "مكان فاضي"), '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>', sideTx + " · " + kL("waiting for a player", "ناطرين لاعب")]); }
+  else { const lv = S.profile && S.profile.level, okL = lv == null || ((m.level_min == null || lv >= m.level_min) && (m.level_max == null || lv <= m.level_max)), okS = my === "E" || my === side;
+    if (!((+m.open_spots || 0) > 0)) items.push(["", kL("No open spots", "ما في أماكن فاضية"), '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>', ""]);
+    else if (!okL) items.push(["", kL("Not your level", "مو على قد مستواك"), '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>', ""]);
+    else if (!okS) items.push(["", side === "L" ? kL("For a left-side player", "للاعب الجهة اليسار") : kL("For a right-side player", "للاعب الجهة اليمين"), '<path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4"/>', kL("You play on the ", "إنت بتلعب ع ") + (my === "L" ? kL("left", "اليسار") : kL("right", "اليمين"))]);
+    else items.push(["join", kL("Join here", "انضم هون"), '<path d="M12 5v14M5 12h14"/>', sideTx]); }
+  const r = plus.getBoundingClientRect(), dd = document.createElement("div"); dd.className = "l59-dd";
+  dd.innerHTML = `<i class="l59-ar"></i>` + items.map(x => `<button type="button" class="${x[0] === "join" || x[0] === "inv" ? "pri" : ""}" ${x[0] ? `data-l59a="${x[0]}|${k}"` : "disabled"}><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${x[2]}</svg></span><span class="tx"><b>${esc(x[1])}</b>${x[3] ? `<small>${esc(x[3])}</small>` : ""}</span></button>`).join("");
+  document.body.appendChild(dd); const W = 230; let left = r.left + r.width / 2 - W / 2; left = Math.max(10, Math.min(innerWidth - W - 10, left));
+  dd.style.left = left + "px"; dd.style.top = (r.bottom + scrollY + 12) + "px"; dd.querySelector(".l59-ar").style.left = (r.left + r.width / 2 - left - 8) + "px"; }, true);
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-l59a]"); if (!a) return; e.preventDefault(); e.stopPropagation(); l59Close();
+  const [act, k] = a.dataset.l59a.split("|"), m = S.match || {};
+  if (act === "move"){ const me = l59Me(), mk = ["AL", "AR", "BL", "BR"].find(x => m.seats && (m.seats[x] === me || (m.seats[x] === "h" && m.host))); if (!mk) return; S.seatSel = mk;
+    const t = document.querySelector(`.l50-wrap .l37s[data-seat="${k}"] [data-seat]`); if (t){ L59.pass = true; t.click(); } }
+  else if (act === "inv"){ const b = document.querySelector("#app [data-lbmore]"); if (b){ b.click(); setTimeout(() => { const c = document.querySelector("#app .l32-inv"); if (c) c.scrollIntoView({block: "center", behavior: "smooth"}); }, 250); } }
+  else if (act === "share"){ const b = document.querySelector("#app [data-lbshare]"); if (b) b.click(); }
+  else if (act === "join") l59Join(m.id, k); }, true);
+async function l59Join(id, k){ try { if (!(S.profile && S.profile.level_set)){ toast(t("needLevel")); go("level"); return; }
+  toast(kL("Joining…", "عم ننضم…")); const r = await sb.rpc("join_seat", {p_booking: id, p_pos: k || null}); if (r.error){ toast(errMsg(r.error)); return; }
+  toast(kL("You're in ✓", "صرت جوّا ✓")); try { const mine = await sb.rpc("my_bookings"); if (mine && mine.data) S.mine = typeof noHid === "function" ? noHid(mine.data) : mine.data; } catch (x) {}
+  S.matchId = id; if (typeof loadMatch === "function") await loadMatch(id); render(); window.scrollTo(0, 0); } catch (e) { toast(errMsg(e)); } }
+addEventListener("scroll", l59Close, {passive: true});
+/* 4 · invite pop-up on any screen */
+function l59Banner(n){ if (document.querySelector(".l59-bn")) return; const d = n.data || {}, sq = n.kind === "pl_invite";
+  const sub = sq ? kL("to their squad", "على فريقه") : [kL("to a match", "على ماتش"), d.club, d.when].filter(Boolean).join(" · ");
+  const b = document.createElement("div"); b.className = "l59-bn"; b.style.setProperty("--a", "1");
+  b.innerHTML = `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M19 8v6M16 11h6"/></svg></span>
+    <span class="tx"><b>${esc(tfL("{n} invited you", "{n} عزمك", d.name || kL("A friend", "رفيق")))}</b><small>${esc(sub)}</small></span>
+    <button type="button" class="go">${esc(kL("Join", "انضم"))}</button><button type="button" class="x" aria-label="${esc(kL("Later", "بعدين"))}">✕</button>`;
+  document.body.appendChild(b); requestAnimationFrame(() => b.classList.add("in"));
+  const done = () => { try { localStorage.setItem("l59b-" + n.id, "1"); } catch (x) {} b.classList.remove("in"); setTimeout(() => b.remove(), 300); };
+  b.querySelector(".x").onclick = done;
+  b.querySelector(".go").onclick = async () => { done();
+    if (sq){ S.com = S.com || {}; S.com.tab = "squad"; go("community"); if (typeof plLoad === "function") plLoad(); let i = 0; const t = setInterval(() => { i++; const j = document.querySelector("#app [data-l58j]"); if (j){ clearInterval(t); j.click(); } else if (i > 30) clearInterval(t); }, 200); }
+    else if (n.booking_id){ S.matchId = n.booking_id; go("match"); let i = 0; const t = setInterval(() => { i++; const m = S.match; if (m && m.id === n.booking_id && document.querySelector("#app .l50-wrap, #app main")){ clearInterval(t);
+        if (m.in){ toast(kL("You're already in ✓", "إنت جوّا من قبل ✓")); return; }
+        l59Join(m.id, ["AL", "AR", "BL", "BR"].find(x => m.seats && m.seats[x] == null) || null); } else if (i > 40) clearInterval(t); }, 250); } }; }
+async function l59Check(){ try { if (!S.user || document.hidden || !sb || S.view === "inbox") return; const r = await sb.rpc("my_notifications"); const L = (r && r.data) || [];
+  const n = L.find(x => x.unread && (x.kind === "pl_invite" || x.kind === "lobby_invite") && Date.now() - new Date(x.created_at) < 864e5 && !(() => { try { return localStorage.getItem("l59b-" + x.id); } catch (e) { return false; } })());
+  if (n) l59Banner(n); } catch (e) {} }
+setInterval(l59Check, 25000); setTimeout(l59Check, 4000); document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(l59Check, 800); });
+{ const _r59 = render; render = function(){ const r = _r59.apply(this, arguments); l59Spots(); l59Name(); return r; }; }
+/* players who open someone's match page see the same lobby card (Join from the + drop-down) */
+function l59Vis(){ try { if (S.view !== "match") return; const m = S.match; if (!m || m.in || !m.seats || document.querySelector("#app .l50-wrap") || new Date(m.starts_at) < new Date()) return;
+  const P = m.players || [], host = P.find(p => p.booker) || P[0] || {}, seats = {};
+  ["AL", "AR", "BL", "BR"].forEach(k => { const v = m.seats[k]; if (!v){ seats[k] = null; return; }
+    if (v === "h") seats[k] = {id: host.id, name: host.name, level: host.level}; else if (v === "f") seats[k] = {id: "f" + k, name: kL("Friend", "رفيق"), level: null};
+    else { const p = P.find(x => x.id === v) || {}; seats[k] = {id: v, name: p.name || "?", level: p.level}; } });
+  const w = document.createElement("div"); w.innerHTML = l50Card(seats, m.club_name || m.club, m.friendly ? "fr" : "comp", {key: m.id}); const card = w.firstElementChild; if (!card) return;
+  card.querySelectorAll(".l37s").forEach((s, i) => { const k = ["AL", "AR", "BL", "BR"][i]; s.dataset.seat = k; const b = s.querySelector("button[disabled]"); if (b){ b.removeAttribute("disabled"); b.dataset.seat = k; }
+    const o = s.querySelector("b.o"); if (o) o.textContent = kL("Open", "فاضي"); if (seats[k] && String(seats[k].id).startsWith("f")){ const sm = s.querySelector("small"); if (sm) sm.remove(); const nm = s.querySelector(":scope > b"); if (nm) nm.textContent = kL("+1 Friend", "+1 رفيق"); } });
+  card.classList.add("l59-vis"); const first = document.querySelector("#app main > .card"); if (!first) return; first.after(card); l50Paint(); l59Spots(); } catch (e) {} }
+{ const _r59b = render; render = function(){ const r = _r59b.apply(this, arguments); l59Vis(); return r; }; }
+
+/* ===== lit60 (9 Dec 04:05): Talal 03:59.
+   1 Cancel my booking (or leave a match) on any page: "Booking cancelled" shows, then the booking disappears (lists, Home, its match page → Home).
+   2 No "Post a match" anywhere (court booked by phone): Find a match, club pages, Find a court, first visit, Book / Post switch, groups.
+     Matches are made only through Open matches (squads, Need players on a booked court) and Book a court.
+   3 Groups: "＋ Post an open match" shares one of your booked matches that still needs players into the group chat. ===== */
+const L60 = {pend: null, at: 0, hide: new Set()};
+try { JSON.parse(localStorage.getItem("l60-hide") || "[]").forEach(x => L60.hide.add(x)); } catch (e) {}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-cancel], [data-leave]"); if (!b) return; L60.pend = b.dataset.cancel || b.dataset.leave; L60.at = Date.now(); }, true);
+{ const _aa60 = afterAuth; afterAuth = async function(){ const r = await _aa60.apply(this, arguments); try {
+    const id = L60.pend; if (id && Date.now() - L60.at < 30000){ const b = (S.mine || []).find(x => x.id === id);
+      if (!b || b.status === "cancelled"){ L60.pend = null; L60.hide.add(id); try { localStorage.setItem("l60-hide", JSON.stringify([...L60.hide].slice(-60))); } catch (x) {}
+        if (S.view === "match" && ((S.match && S.match.id === id) || S.matchId === id)){ S.matchId = null; setTimeout(() => go("home"), 900); } } } } catch (e) {} return r; }; }
+function l60Hide(){ try { if (!L60.hide.size) return; if (Array.isArray(S.mine)) S.mine = S.mine.filter(x => !(L60.hide.has(x.id) && (x.status === "cancelled" || !x.mine))); } catch (e) {} }
+/* 2 · no Post a match */
+try { if (S.pMode === "post") S.pMode = "book"; } catch (e) {}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-postm], [data-fcpost], [data-pmpick], [data-pmode="post"], [data-fp="post"]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); if (b.dataset.fp === "post") go("matches"); else toast(kL("To play, book a court or join an open match.", "لتلعب، احجز ملعب أو انضم لماتش مفتوح.")); }, true);
+/* 3 · groups: post an open match */
+function l60GroupSheet(){ const now = Date.now(), L = (S.mine || []).filter(x => x.mine && x.status !== "cancelled" && +x.open_spots > 0 && new Date(x.starts_at).getTime() > now)
+    .sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
+  const rows = L.map(x => { const d = new Date(x.starts_at); return `<button type="button" class="l60-m" data-l60g="${esc(x.id)}"><b>${esc(fmtDay(d))} · ${esc(fmtTime(d))}</b><small>${esc([x.club_name, x.court_name].filter(Boolean).join(" · "))} · ${+x.open_spots === 1 ? esc(kL("1 spot open", "مكان واحد فاضي")) : esc(kL(x.open_spots + " spots open", x.open_spots + " أماكن فاضية"))}</small></button>`; }).join("");
+  const o = l25Box(`<h4>${esc(kL("Post an open match", "انشر ماتش مفتوح"))}</h4>${rows ? `<p>${esc(kL("Pick one of your booked matches that still needs players.", "اختار ماتش من حجوزاتك بعده بدو لاعبين."))}</p><div class="l60-ml">${rows}</div>`
+    : `<p>${esc(kL("You have no booked match that needs players. Book a court and choose Need players, then post it here.", "ما عندك ماتش محجوز بدو لاعبين. احجز ملعب واختار بدنا لاعبين، وبعدين انشره هون."))}</p><button class="l25-go" data-l60book>${esc(kL("Book a court", "احجز ملعب"))}</button>`}<button class="l25-no">${esc(kL("Close", "سكّر"))}</button>`);
+  o.querySelector(".l25-no").onclick = l25Close;
+  const bk = o.querySelector("[data-l60book]"); if (bk) bk.onclick = () => { l25Close(); go("clubs"); };
+  o.querySelectorAll("[data-l60g]").forEach(b => b.onclick = async () => { b.disabled = true; try { const r = await sb.rpc("group_send", {p_group: S.grpId, p_body: null, p_booking: b.dataset.l60g});
+      if (r.error){ toast(errMsg(r.error)); b.disabled = false; return; } l25Close(); toast(t("npPosted")); if (typeof grpLoad === "function"){ await grpLoad(true); render(); if (typeof grpBottom === "function") grpBottom(); } } catch (x) { toast(errMsg(x)); b.disabled = false; } }); }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-gpost]"); if (!b) return; e.preventDefault(); e.stopPropagation(); l60GroupSheet(); }, true);
+function l60Paint(){ try { document.querySelectorAll("#app [data-gpost]").forEach(b => { if (!b.dataset.l60){ b.dataset.l60 = "1"; b.textContent = kL("＋ Post an open match", "＋ انشر ماتش مفتوح"); } });
+  document.querySelectorAll("#app .ptgrid > *").forEach(x => { if (/posted match|ماتش منشور|Post a match|انشر ماتش/i.test(x.textContent)) x.style.display = "none"; }); } catch (e) {} }
+{ const _r60 = render; render = function(){ l60Hide(); const r = _r60.apply(this, arguments); l60Paint(); return r; }; }
+
+/* ===== lit61 (9 Dec 04:15): Talal 04:06 — squad Share as its own button right above Find; score Confirm that pops. ===== */
+function l61Share(){ try { if (S.view !== "community") return; const big = document.querySelector("#app .sq4-big"), sh = document.querySelector('#app .sq4-lk [data-pl="share"]'); const had = document.querySelector("#app .l61-sh"); if (big && had){ if (had.nextElementSibling !== big) big.before(had); return; } if (!big || !sh) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "l61-sh"; b.dataset.pl = "share";
+  b.innerHTML = `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="tx"><b>${esc(kL("Share your squad", "شارك فريقك"))}</b><small>${esc(kL("Send the link · friends join in one tap", "ابعت الرابط · رفقاتك بينضموا بكبسة"))}</small></span><i>›</i>`;
+  big.before(b); sh.remove(); const lk = document.querySelector("#app .sq4-lk"); if (lk){ [...lk.childNodes].forEach(n => { if (n.nodeType === 3 || (n.tagName === "SPAN" && n.textContent.trim() === "·")) n.remove(); }); } } catch (e) {} }
+function l61Confirm(){ try { const b = document.querySelector('#app .l42-cb button[data-confres="1"]'); if (!b || b.dataset.l61) return; b.dataset.l61 = "1"; b.classList.add("l61-ok");
+  b.innerHTML = `<span class="l61-shine"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${esc(kL("Confirm score", "أكّد النتيجة"))}</span>`; } catch (e) {} }
+{ const _r61 = render; render = function(){ const r = _r61.apply(this, arguments); l61Share(); l61Confirm(); return r; }; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".l61-ok"); if (!b) return; b.classList.add("l61-pop"); try { navigator.vibrate && navigator.vibrate(30); } catch (x) {} }, true);
+
+/* ===== lit62 (9 Dec 04:25): Talal 04:21 — L / R tags on top of every lamp-card slot; Find a match "Open your own match" link → blue floodlight Create a match button. ===== */
+function l62Sides(){ try { document.querySelectorAll("#app .l37k .l37row").forEach(r => { r.querySelectorAll(".l37s").forEach((s, i) => { if (s.querySelector(".l62-sd")) return; const L = i % 2 === 0;
+  const t = document.createElement("span"); t.className = "l62-sd " + (L ? "l" : "r"); t.textContent = L ? "L" : "R"; t.title = L ? kL("Left-side player", "لاعب الجهة اليسار") : kL("Right-side player", "لاعب الجهة اليمين"); s.prepend(t); }); }); } catch (e) {} }
+function l62Create(){ try { const p = document.querySelector("#app p.om4-own"); if (!p) return; const d = document.createElement("div"); d.className = "l62-own";
+  const lam = '<div class="fl-lamp"><i></i><i></i><i></i><i></i></div><div class="fl-pole"></div><div class="fl-beam"></div>';
+  const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
+  d.innerHTML = `<div class="pl-fl fl-c l62-cr" style="--a:1"><div class="fl-st"><div class="fl-row" style="--n:1"><div class="fl-col on">${lam}<button type="button" class="fl-pad" data-go="community">${ic}<span>${esc(kL("Create a match", "اعمل ماتش"))}</span><small>${esc(kL("Pick a time · we fill it with players", "اختار وقت · ونحنا منعبّيه لاعبين"))}</small></button></div></div></div></div>`; p.replaceWith(d); } catch (e) {} }
+{ const _r62 = render; render = function(){ const r = _r62.apply(this, arguments); l62Sides(); l62Create(); return r; }; }
 
 render();
 boot();
