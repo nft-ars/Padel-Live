@@ -7870,6 +7870,149 @@ html[data-theme=dark] .l71-sw{color:#AEB8C8}
 
 /* lit72: hide the PlayPal fire ball, its blue base, beam, shadow and docked copy */
 body.l72-noball #pb, body.l72-noball #pb.on, body.l72-noball nav.tabs .l45-pb{display:none!important}
+
+/* lit73: live tournament card in the Home deck uses the wt2 club card as is */
+
+/* ===== lit74 · Community page + night teams card ===== */
+/* page: the old squad page parts stay in the DOM, hidden */
+html body #app main.l74>.lb-kh,html body #app main.l74>.lb-body{display:none!important}
+html body #app main.l74{padding-top:6px}
+.l74-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+html body #app .l74-top h1{margin:0;font:italic 900 30px/1 var(--disp);text-transform:uppercase;color:var(--ink,#0B1220)!important}
+html[data-theme="dark"] body #app .l74-top h1{color:#fff!important}
+html body #app .l74-ng{min-height:44px;padding:0 14px;border:0;border-radius:14px;background:#2B6EE8!important;color:#fff!important;font:800 14px var(--body);box-shadow:0 4px 0 #1F55C4}
+html body #app main.l74>.n70{margin-top:0}
+/* chips */
+.l74-ch{display:flex;gap:8px;margin:14px 0 12px;overflow-x:auto;scrollbar-width:none}
+.l74-ch::-webkit-scrollbar{display:none}
+html body #app .l74-ch button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:0;background:rgba(11,18,32,.06)!important;color:#3A4660!important;font:700 14px var(--body);display:inline-flex;align-items:center;gap:6px}
+html[data-theme="dark"] body #app .l74-ch button{background:rgba(255,255,255,.07)!important;color:#C9D3E0!important}
+html body #app .l74-ch button.on{background:#2B6EE8!important;color:#fff!important}
+html body #app .l74-ch button em{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#E5484D;color:#fff!important;font:800 12px/20px var(--body);font-style:normal}
+html body #app .l74-post{position:fixed;right:16px;bottom:96px;z-index:40;min-height:48px;padding:0 18px;border:0;border-radius:24px;background:#2B6EE8!important;color:#fff!important;font:800 15px var(--body);box-shadow:0 6px 18px rgba(43,110,232,.4)}
+html[dir="rtl"] body #app .l74-post{right:auto;left:16px}
+/* start card */
+html body #app .n70 .l74-wh{position:relative;margin:6px 0 12px;font:600 14px/1.4 var(--body);color:rgba(255,255,255,.84)!important}
+html body #app .n70 .l74-wh b{color:#fff!important;font-weight:800}
+.l74-on{position:relative;display:flex;align-items:center;margin:0 0 14px}
+html body #app .l74-on i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#C9D3E0!important;color:#0B1220!important;font:900 12px var(--body);font-style:normal;border:2px solid #0B1220;margin-inline-end:-9px;position:relative}
+html body #app .l74-on i::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#3CCB7F;border:2px solid #0B1220}
+html body #app .l74-on span{margin-inline-start:18px;font:600 13px var(--body);color:rgba(255,255,255,.78)!important}
+html body #app .l74-go{position:relative;width:100%;min-height:50px;border:0;border-radius:14px;background:#2B6EE8!important;color:#fff!important;font:800 16px var(--body);box-shadow:0 4px 0 #1F55C4}
+/* invite banner B */
+.l74-ik{position:relative;display:flex;align-items:center;gap:8px}
+html body #app .l74-ik span{font:700 13px var(--body);color:rgba(255,255,255,.7)!important}
+.l74-ik img{width:26px;height:26px;border-radius:50%;background:#fff;padding:2px;object-fit:contain}
+html body #app .l74-iv .n70-h{margin-top:16px}
+.l74-jr{position:relative;display:flex;gap:8px;margin-top:12px}
+html body #app .l74-jb{flex:1;min-height:52px;border:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff!important;font-family:var(--body)}
+html body #app .l74-jb b{font:800 15px var(--body);color:#fff!important}
+html body #app .l74-jb small{font:600 12px var(--body);color:rgba(255,255,255,.86)!important}
+html body #app .l74-jb.b{background:#2B6EE8!important;box-shadow:0 4px 0 #1F55C4}
+html body #app .l74-jb.g{background:#1FA463!important;box-shadow:0 4px 0 #147A48}
+html body #app .l74-jb.off{background:rgba(255,255,255,.07)!important;box-shadow:none}
+html body #app .l74-jb.off b,html body #app .l74-jb.off small{color:rgba(255,255,255,.45)!important}
+html body #app .l74-no{position:relative;display:block;margin:10px auto 0;min-height:40px;border:0;background:none!important;color:rgba(255,255,255,.66)!important;font:700 14px var(--body)}
+/* squad banner extras */
+html body #app .n70 .l74-fx .n70-fc{display:none}
+html body #app .l74-dt{width:44px;height:44px;flex:none;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08)!important;color:#fff!important;display:grid;place-items:center}
+html body #app .l74-dt svg{width:20px;height:20px}
+.l74-mn{position:absolute;top:62px;inset-inline-end:12px;z-index:5;min-width:230px;padding:6px;border-radius:16px;background:#fff!important;box-shadow:0 18px 40px rgba(11,18,32,.35);animation:l74in .16s ease-out}
+html[data-theme="dark"] .l74-mn{background:#141C2B!important}
+@keyframes l74in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+html body #app .l74-mn button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:4px 10px;border:0;border-radius:11px;background:none!important;color:#0B1220!important;font:700 14.5px var(--body);text-align:start;flex-wrap:wrap}
+html[data-theme="dark"] body #app .l74-mn button{color:#fff!important}
+html body #app .l74-mn button svg{width:20px;height:20px;flex:none;color:#2B6EE8}
+html body #app .l74-mn button span{flex:1}
+html body #app .l74-mn button small{flex-basis:100%;padding-inline-start:30px;margin-top:-8px;font:600 12px var(--body);color:#8792A6!important}
+html body #app .l74-mn button.rd,html body #app .l74-mn button.rd svg{color:#E5484D!important}
+html body #app .l74-mn button.off{opacity:.5}
+html body #app .l74-mn button:hover{background:rgba(43,110,232,.08)!important}
+.l74-rd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.07)}
+html body #app .l74-rd span{display:flex;align-items:center;gap:8px;font:700 14px var(--body);color:rgba(255,255,255,.86)!important}
+html body #app .l74-rd span svg{width:18px;height:18px;color:#46E08E}
+html body #app .l74-rd.all span b{color:#46E08E!important}
+html body #app .l74-rd button{min-height:40px;padding:0 14px;border:0;border-radius:12px;background:#1FA463!important;color:#fff!important;font:800 14px var(--body);box-shadow:0 3px 0 #147A48}
+html body #app .l74-rd button.on{background:rgba(70,224,142,.16)!important;color:#46E08E!important;box-shadow:none}
+
+/* ---------- the night teams card (sqSeats) ---------- */
+html body #app .l37k.l74k{position:relative;overflow:visible;border-radius:22px;padding:14px 12px 12px;margin:12px 0;color:#fff;background:radial-gradient(120% 110% at 50% 0%,#26324C,#0B1220 75%)!important;box-shadow:0 10px 24px rgba(11,18,32,.2)!important;border:0!important;font-family:var(--body)}
+html body #app .n70 .l37k.l74k,html body #app .l74-tm .l37k.l74k{background:none!important;box-shadow:none!important;padding:0;margin:12px 0 0}
+.l74hd{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.l74hd img{width:24px;height:24px;border-radius:50%;background:#fff;padding:2px;object-fit:contain}
+html body #app .l74hd b{flex:1;font:italic 900 17px var(--disp);text-transform:uppercase;color:#fff!important}
+html body #app .l74t{padding:3px 9px;border-radius:99px;background:#E5484D!important;color:#fff!important;font:800 11.5px var(--body);text-transform:uppercase}
+html body #app .l74k.fr .l74t{background:rgba(255,255,255,.16)!important}
+html body #app .n70 .l74hd{display:none}
+.l74k .l37row{display:flex;align-items:center;justify-content:center;gap:8px}
+html body #app .l74k .l37tm{display:flex;gap:4px;padding:8px 6px 6px;border-radius:14px;background:rgba(255,255,255,.06)!important;border:0!important;box-shadow:none!important}
+html body #app .l74k .l37tm.y{background:rgba(70,224,142,.10)!important;box-shadow:inset 0 0 0 1px rgba(70,224,142,.32)!important}
+html body #app .l74k .l37vs{width:auto;height:auto;background:none!important;border:0!important;box-shadow:none!important}
+html body #app .l74k .l37vs b{font:italic 900 19px var(--disp);color:#F2C14E!important}
+html body #app .l74k .l37s{position:relative;width:62px;min-height:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;background:none!important}
+html body #app .l74k .l37s>u{text-decoration:none;font:800 11px/1 var(--body);padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.14)!important;color:#fff!important;position:static;transform:none}
+html body #app .l74k .l37s>b{font:700 12.5px var(--body);color:rgba(255,255,255,.9)!important;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app .l74k .l37s>b.o{color:rgba(255,255,255,.55)!important}
+html body #app .l74k .l37s>small{font:700 11.5px var(--body);color:rgba(255,255,255,.6)!important;min-height:13px}
+html body #app .l74av{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#C9D3E0!important;color:#0B1220!important;font:900 13px var(--body);font-style:normal;border:2px solid #0B1220}
+html body #app .l74k .l37s.me .l74av{background:linear-gradient(160deg,#7FB0FF,#2B6EE8)!important;color:#fff!important;border-color:#BFD6FF}
+html body #app .l74av em{position:absolute;right:-4px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#1FA463;border:2px solid #0B1220;display:grid;place-items:center}
+html body #app .l74av em svg{width:11px;height:11px;color:#fff}
+html body #app .l74k .l37s.nrd .l74av{opacity:.75}
+html body #app .l74k .l6-em{width:42px;height:42px;min-height:42px;border-radius:50%;padding:0;display:grid;place-items:center;background:transparent!important;border:2px dashed rgba(255,255,255,.38)!important;color:rgba(255,255,255,.7)!important;font:800 18px var(--body);box-shadow:none!important;clip-path:none!important}
+html body #app .l74k .l6-em:not([disabled]){border-color:#F2C14E!important;color:#F2C14E!important}
+html body #app .l74-iv .l74k .l6-em{border-color:#46E08E!important;color:#46E08E!important;box-shadow:0 0 12px rgba(70,224,142,.55)!important}
+html body #app .l74k .l37lb{display:flex;justify-content:space-between;margin:8px 4px 0;font:700 12px var(--body);color:rgba(255,255,255,.6)!important}
+html body #app .l74k .l37lb b{font:italic 900 15px var(--disp);color:#fff!important;margin-inline-start:4px}
+html body #app .n70 .l74k .l37lb{margin-top:6px}
+/* Move here / seat swap on the night card */
+html body #app .l74k .l69-mv{margin-top:2px;min-height:30px;padding:0 8px;border:0;border-radius:9px;background:#F2C14E!important;color:#2A1C00!important;font:800 11.5px var(--body)}
+html body #app .l74k .l37s.l50-sel .l74av,html body #app .l74k .l37s.l58-up .l74av{box-shadow:0 0 0 3px #F2C14E,0 0 16px rgba(242,193,78,.7)}
+html body #app .l74k .l50-hit{position:absolute;inset:0;opacity:0;border:0;background:none}
+@media (max-width:370px){html body #app .l74k .l37s{width:54px}html body #app .l74av,html body #app .l74k .l6-em{width:38px;height:38px;min-height:38px}}
+
+html body #app main.l74.l74-nm>.n70{display:none!important}
+/* beat the lamp-card sizes (lit37 / lit68) */
+html body #app main .l37k.l74k.l74k.l74k{margin-inline:0!important;padding:14px 12px 12px!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body #app main .n70 .l37k.l74k.l74k.l74k,html body #app main .l74-tm .l37k.l74k.l74k.l74k{padding:0!important;margin:12px 0 0!important}
+html body #app main .l37k.l74k.l74k .l37row.l37row{min-height:0!important;margin-top:0!important;justify-content:center}
+html body #app main .l37k.l74k.l74k .l37tm.l37tm{flex:none;justify-content:center;padding-left:6px}
+html body #app main .l37k.l74k.l74k .l37vs.l37vs::before{display:none}
+html body #app main .l37k.l74k.l74k .l37s.l37s{min-width:0}
+html body #app main .l37k.l74k.l74k .l37s.l37s>small{display:block;text-shadow:none}
+html body #app main .l37k.l74k.l74k .l37s.l37s>b{text-shadow:none}
+html body #app main .l37k.l74k.l74k .l37lb.l37lb{letter-spacing:0;text-transform:none;font:700 12.5px var(--body)}
+.l74-tm.l68-inv{margin:0}
+html body #app .n70 .l74-wn{position:relative;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:rgba(242,193,78,.14)!important;border:1px solid rgba(242,193,78,.4)!important;box-shadow:none!important}
+html body #app .n70 .l74-wn b{color:#F2C14E!important}html body #app .n70 .l74-wn small{display:block;color:rgba(255,255,255,.8)!important}
+html body #app .n70 .l74-wn div{display:flex;gap:8px;margin-top:8px}html body #app .n70 .l74-wn button{flex:1;min-height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08)!important;color:#fff!important;font:700 14px var(--body)}
+html body #app .n70 .l74-wn button.p{background:#F2C14E!important;color:#2A1C00!important;border-color:transparent}
+@media (max-width:370px){html body #app main .l37k.l74k.l74k .l37s.l37s{width:46px}html body #app .l74av,html body #app .l74k .l6-em{width:34px!important;height:34px!important;min-height:34px!important;font-size:12px}
+html body #app main .l37k.l74k.l74k .l37tm.l37tm{padding:6px 3px 4px;gap:2px}html body #app main .l37k.l74k.l74k .l37row.l37row{gap:4px}html body #app main.l74>.n70{padding-inline:12px}html body #app .l74k .l37s>b{max-width:46px;font-size:11.5px}}
+
+/* ===== lit75 · soft flat value-climb badge (replaces every shield) ===== */
+html body .l35-a.l75b.l75b{position:relative;display:inline-grid!important;place-items:center!important;align-items:center!important;justify-content:center!important;flex:none;width:var(--s)!important;height:var(--s)!important;min-width:var(--s);clip-path:none!important;border-radius:50%!important;padding:0!important;filter:none!important;
+ background:color-mix(in srgb,var(--c3) 55%,#fff)!important;box-shadow:inset 0 0 0 2.5px var(--c1)!important;overflow:visible}
+html body .l35-a.l75b.l75b::before,html body .l35-a.l75b.l75b::after{display:none}
+html body .l35-a.l75b.l75b>b{position:relative;z-index:2;width:auto!important;height:auto!important;clip-path:none!important;background:none!important;display:block;font:900 calc(var(--s) * .31)/1 var(--body)!important;font-style:normal!important;letter-spacing:0;color:color-mix(in srgb,var(--c2) 85%,#000)!important;text-shadow:none!important;margin:0!important}
+html[data-theme="dark"] body .l35-a.l75b.l75b,html body .n70 .l35-a.l75b.l75b,html body .l74k .l35-a.l75b.l75b,html body .l37k .l35-a.l75b.l75b{background:color-mix(in srgb,var(--c1) 24%,#0F1625)!important}
+html[data-theme="dark"] body .l35-a.l75b.l75b>b,html body .n70 .l35-a.l75b.l75b>b,html body .l74k .l35-a.l75b.l75b>b,html body .l37k .l35-a.l75b.l75b>b{color:var(--c3)!important}
+/* value climb */
+html body .l35-a.l75b.kE{filter:saturate(.6)!important}
+html body .l35-a.l75b.kB.kB{box-shadow:inset 0 0 0 2.5px var(--c1),0 0 calc(var(--s) * .3) color-mix(in srgb,var(--c1) 70%,transparent)!important}
+html body .l35-a.l75b.kA.kA{box-shadow:inset 0 0 0 2.5px var(--c1),0 0 calc(var(--s) * .4) color-mix(in srgb,var(--c1) 80%,transparent),0 0 4px #fff!important}
+html body .l35-a.l75b.kA.kA::before{content:"";display:block;position:absolute;inset:-4px;border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(circle at 82% 18%,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 14% 70%,#fff 0 1.3px,transparent 2px),radial-gradient(circle at 70% 88%,#fff 0 1.1px,transparent 1.8px),radial-gradient(circle at 40% 8%,#fff 0 1px,transparent 1.6px)}
+html:not([data-theme="dark"]) body .l35-a.l75b.kA:not(.n70 .l75b):not(.l74k .l75b):not(.l37k .l75b)>b{background:linear-gradient(120deg,var(--c2),#8B6CFF 50%,var(--c2))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+html[data-theme="dark"] body .l35-a.l75b.kA>b,html body .n70 .l35-a.l75b.kA>b,html body .l74k .l35-a.l75b.kA>b{color:#fff!important;text-shadow:0 0 6px var(--c1)!important}
+/* chips under round badges sit a little closer */
+html body .l35-ac>.l75b+.l37c{margin-top:2px}
+/* night teams card: the badge replaces the plain face; "you" gets a blue outer ring */
+html body #app .l74av.l75w{width:auto!important;height:auto!important;background:none!important;border:0!important;display:block;position:relative}
+html body #app .l74k .l37s.me .l74av.l75w{background:none!important}
+html body #app .l74k .l37s.me .l75b{outline:2.5px solid #2B6EE8;outline-offset:2px}
+html body #app .l74av.l75w>em{z-index:4}
+/* achievement badges on Profile: round, not a shield */
+html body .stb-h{clip-path:none!important;border-radius:50%!important;width:56px!important;height:56px!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8126,7 +8269,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby79";
+const VERSION = "v294-lobby82";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -18658,7 +18801,8 @@ shareCard = async function(){ const c = S.card; if (!c) return;
   g.fillStyle = "#FFF6E0"; g.shadowColor = "rgba(255,236,180,.9)"; g.shadowBlur = 40; g.fillRect(W / 2 - 90, 140, 180, 16); g.shadowBlur = 0;
   g.textAlign = "center"; g.fillStyle = "#F2C14E"; g.font = "italic 900 64px 'Barlow Condensed', 'Arial Narrow', sans-serif"; g.fillText("PLAYPAL", W / 2, 110);
   /* 8 Dec: the metal shield (same as every player badge in the app), level inside, initials on the embossed hexagon */
-  const shield = (cx, top, w) => { const h = w * 1.28, x = cx - w / 2; g.beginPath(); g.moveTo(x + w * .1, top); g.lineTo(x + w * .9, top); g.lineTo(x + w, top + h * .08); g.lineTo(x + w, top + h * .82); g.lineTo(cx, top + h); g.lineTo(x, top + h * .82); g.lineTo(x, top + h * .08); g.closePath(); };
+  /* 10 Dec (lit75): round soft badge instead of the shield */
+  const shield = (cx, top, w) => { g.beginPath(); g.arc(cx, top + w * .64, w / 2, 0, Math.PI * 2); g.closePath(); };
   const hex = (cx, cy, r) => { g.beginPath(); for (let i = 0; i < 6; i++){ const a = Math.PI / 3 * i; g.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); } g.closePath(); };
   const MT = {E: ["#E3E8EF", "#8E9AAE", "#3E4757"], D: ["#FFD9B0", "#C8743A", "#5A2E10"], C: ["#FFFFFF", "#C9D3E0", "#5E6B80"], B: ["#FFF3C4", "#F2C14E", "#7A5208"], A: ["#E8FFFF", "#6FE3F0", "#1E5E78"]}[c.category || "D"] || ["#FFF3C4", col, "#3A2A0A"];
   const SW = 440, ST = 290;
@@ -20684,6 +20828,189 @@ function l71Go(dir){ const dk = document.querySelector("#app .l71-deck"); if (!d
 
 /* ===== lit72 (9 Dec 21:05): Talal 21:03 — remove the PlayPal fire ball and its blue base for now (he will check it later). Turn back on by deleting lit72 from the build. ===== */
 document.body.classList.add("l72-noball");
+
+/* ===== lit73 (9 Dec 21:20): Talal 21:12 "I have a tournament on now, why doesn't it show on Home with the other card?"
+   The deck only took ONE "next" card (the soonest of booking / league / your tournament match), and a tournament you are not playing in never had a Home card.
+   Now the deck also gets: every tournament running today (club's own look, "Live now · Follow the games") and your next tournament match when another card is on top.
+   Same wt2 club card he picked; nothing else changed. ===== */
+function l73Cards(){ const out = [], seen = new Set(), hero = document.querySelector("#app .l71-deck .l53-tw, #app .l71-deck .wt2");
+  const heroSlug = hero ? ((hero.getAttribute("href") || "").match(/t\.html\?([^#]+)/) || [])[1] : null; if (heroSlug) seen.add(decodeURIComponent(heroSlug));
+  try { const tn = S.tNext && S.tNext.at ? S.tNext : null; if (tn && tn.slug && !seen.has(tn.slug)){ const h = l53Tour({k: "t", at: new Date(tn.at), t: tn}); if (h){ seen.add(tn.slug); out.push(h); } } } catch (e) {}
+  const today = dayKey(new Date());
+  (S.tours || []).forEach(x => { try { if (!x.slug || seen.has(x.slug) || !x.starts_on) return; const st = new Date(x.starts_on + "T00:00:00+03:00"), en = new Date((x.ends_on || x.starts_on) + "T23:59:00+03:00"), now = new Date();
+    if (st > now || en < now) return; seen.add(x.slug);
+    const k = clubSkin({name: x.club || x.name || ""}), cov = typeof WEL_COVER === "function" ? WEL_COVER(x.club || x.name || "") : "";
+    const days = Math.round((new Date((x.ends_on || x.starts_on) + "T12:00:00+03:00") - new Date(x.starts_on + "T12:00:00+03:00")) / 864e5) + 1, dn = Math.round((new Date(today + "T12:00:00+03:00") - new Date(x.starts_on + "T12:00:00+03:00")) / 864e5) + 1;
+    const meta = [kL("Today", "اليوم"), days > 1 ? kL(`Day ${dn} of ${days}`, `اليوم ${dn} من ${days}`) : "", x.club || ""].filter(Boolean).join(" · ");
+    out.push(`<a class="wt2 l53-tw l73-live" href="t.html?${encodeURIComponent(x.slug)}#schedule" style="--a:${k.a};--b:${k.b};--d:${k.d}">
+      ${cov ? `<img class="wt2-bg" src="${cov}" alt="" loading="eager">` : ""}<span class="wt2-sh"></span>
+      <span class="wt2-top"><span class="wt2-kick"><i></i>${kL("Live now · Follow the games", "شغّالة هلّق · تابع الماتشات")}</span>${k.logo ? `<img class="wt2-logo" src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}</span>
+      <b class="wt2-name">${esc(x.name || "")}</b><span class="wt2-meta">${esc(meta)}</span>
+      <span class="wt2-foot"><span></span><span class="wt2-go">${kL("Watch live", "تابع مباشر")} ${lang === "ar" ? "←" : "→"}</span></span></a>`); } catch (e) {} });
+  return out; }
+function l73Add(){ try { if (S.view !== "home" || !S.user) return; const m = document.querySelector("#app main"); if (!m || m.querySelector(".l73-done")) return; const hi = m.querySelector(".l5-hi"); if (!hi) return;
+  const cards = l73Cards(); let dk = m.querySelector(".l71-deck");
+  if (!cards.length){ if (dk) dk.classList.add("l73-done"); return; }
+  if (!dk){ dk = document.createElement("div"); dk.className = "l71-deck"; dk.style.setProperty("--a", "1"); dk.innerHTML = `<div class="l71-st"></div>`; hi.after(dk); }
+  dk.classList.add("l73-done"); const st = dk.querySelector(".l71-st"), its = [...st.children];
+  let at = its.findIndex(it => it.querySelector(".l36-nx, .l53-tw, .wt2")); at = at < 0 ? (its.findIndex(it => it.querySelector(".nsl-card")) + 1) : at + 1; let ref = st.children[at] || null;
+  cards.forEach(h => { const it = document.createElement("div"); it.className = "l71-it"; it.innerHTML = h.trim(); st.insertBefore(it, ref); });
+  const n = st.children.length; dk.querySelector(".l71-nav") && dk.querySelector(".l71-nav").remove();
+  if (n > 1) dk.insertAdjacentHTML("beforeend", `<div class="l71-nav"><span class="l71-dots">${"<i></i>".repeat(n)}</span><span class="l71-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(kL("Swipe", "اسحب"))}</span></div>`);
+  L71.n = n; l71Lay(); } catch (e) {} }
+{ const _r73 = render; render = function(){ const r = _r73.apply(this, arguments); l73Add(); return r; }; }
+
+/* ===== lit74 (10 Dec 00:40): Talal 00:26 "Yes I pick B and remove it from other pages too · build the best layout and UI/UX" (mocks community_mock A, start_squad_flow, invite_night_mock B).
+   1 Players tab → Community: header + your squad night banner on top + Looking to play + chips Chats & friends · Groups · Feed (all in one page; the old Friends screen opens here).
+   2 No squad yet → "Play with friends" night card → Start a squad (opens When / Where).
+   3 Squad invite = night banner B: who · when · the 4 spots (L / R) · Join · Left / Join · Right (same seat rules as lit69) · Not now.
+   4 Squad banner: the 4 spots as two small teams with L / R, level averages, ready ticks + I'm ready, ⋯ menu (Switch side · Competitive / Friendly · Share · Leave).
+   5 The lamp card is gone everywhere: sqSeats = a night "teams" card (Match found, Your match, Match page before the match, Open matches) — same seat hooks (.l37s, .l6-em, data-seat), so swap / + menu keep working.
+   Nothing removed: Feed, Groups, chats, friends, requests, suggestions, invites, ready check, Move here, Leave all stay. Players outside the lobby test keep the old Feed / Groups page. ===== */
+const L74 = {menu: false, scr: ""};
+const l74Ini = n => String(n || "?").trim().split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase();
+const L74I = {
+  dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>',
+  sw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>',
+  out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>',
+  cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a7.5 7.5 0 0 1-10.9 6.7L5 19.5l1.2-4.4A7.5 7.5 0 1 1 21 11.5z"/><circle cx="9.5" cy="11.5" r="1" fill="currentColor"/><circle cx="13.5" cy="11.5" r="1" fill="currentColor"/></svg>',
+  grp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M15.5 14.2c3.2-.4 6 1.6 6 5.3"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+
+/* ---------- 5 · the night teams card (replaces the lamp card everywhere) ---------- */
+sqSeats = function(L){ try {
+  const can = L.status === "open" && !L.match && (L.host_me || L.draft), cn = typeof l37Club === "function" ? l37Club(L) : null, k = cn ? clubSkin({name: cn}) : {logo: ""};
+  const fr = L.kind === "fr", raw = L.seats || {}, meB = ["BL", "BR"].some(x => raw[x] && raw[x].me), seats = meB ? {AL: raw.BL, AR: raw.BR, BL: raw.AL, BR: raw.AR} : raw;
+  const rd = (typeof L35 !== "undefined" && Array.isArray(L35.rd) && L35.rdL === L.id && L.id && !L.match) ? L35.rd : null;
+  const isRd = p => rd && (p.id === L.host || (p.me && L.host_me) || rd.includes(p.id));
+  const spot = key => { const p = seats[key], sd = `<u class="l62-sd">${key[1]}</u>`;
+    if (p) return `<div class="l37s${p.me ? " me" : ""}${rd ? (isRd(p) ? " rdy" : " nrd") : ""}">${sd}<i class="l74av l75w">${typeof l35Av === "function" ? l35Av(esc(l74Ini(p.name)), p.level != null && +p.level > 0 ? +p.level : null, 42) : esc(l74Ini(p.name))}${rd && isRd(p) ? `<em>${L74I.ok}</em>` : ""}</i><b>${p.me ? sqL("You", "إنت") : esc(first(p.name || ""))}</b><small dir="ltr">${p.level != null && isFinite(+p.level) && +p.level > 0 ? (+p.level).toFixed(2) : ""}</small></div>`;
+    return `<div class="l37s op">${sd}<button type="button" class="l6-em${PL.pick === "inv" ? " on" : ""}" ${can ? 'data-pl="pick|inv"' : "disabled"} aria-label="${sqL("Invite a friend", "اعزم رفيق")}">+</button><b class="o">${can ? sqL("Invite", "اعزم") : sqL("Open", "فاضي")}</b></div>`; };
+  const avg = ks => { const v = ks.map(x => seats[x]).filter(Boolean).map(p => +p.level).filter(x => isFinite(x) && x > 0); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(2) : "–"; };
+  return `<div class="l37k l74k${fr ? " fr" : ""}" style="--a:1">
+    <div class="l74hd">${k.logo ? `<img src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}<b>${esc(cn || sqL("Any club", "أي نادي"))}</b><span class="l74t">${fr ? sqL("Friendly", "ودية") : sqL("Competitive", "تنافسية")}</span></div>
+    <div class="l37row"><div class="l37tm y">${spot("AL")}${spot("AR")}</div><div class="l37vs"><b>VS</b></div><div class="l37tm o">${spot("BL")}${spot("BR")}</div></div>
+    <div class="l37lb"><span>${sqL("Your team", "فريقك")} <b dir="ltr">${avg(["AL", "AR"])}</b></span><span>${sqL("Opponents", "الخصوم")} <b dir="ltr">${avg(["BL", "BR"])}</b></span></div></div>`;
+} catch (e) { return ""; } };
+
+/* ---------- own banner: invites are shown by their own B banner ---------- */
+{ const _st74 = l70SqState; l70SqState = function(){ const d = PL.d || {}, iv = d.invites; try { d.invites = []; return _st74.apply(this, arguments); } finally { d.invites = iv; } }; }
+
+function l74Mine(){ try { const L = typeof plCur === "function" ? plCur() : (PL.d || {}).mine; return L && !L.draft && L.id ? L : null; } catch (e) { return null; } }
+function l74Invites(){ const d = PL.d || {}; return (d.invites || []).filter(x => { try { return !localStorage.getItem("l58x-" + x.id); } catch (e) { return true; } }); }
+
+/* 3 · invite banner B */
+function l74Inv(x){ try {
+  const f = new Date(x.w_from), ids = (x.clubs || []).map(c => c.id || c), club = ids.length === 1 && typeof plClubNames === "function" ? plClubNames(ids) : "", k = club ? clubSkin({name: club}) : {logo: ""};
+  const seats = {}; ["AL", "AR", "BL", "BR"].forEach(z => { const p = (x.seats || {})[z]; seats[z] = p ? Object.assign({}, p, {me: false}) : null; });
+  const card = sqSeats({id: "", seats, kind: x.kind, status: "view", clubs: club ? [{name: club}] : [], host_me: false});
+  const lv = S.profile && S.profile.level != null ? +S.profile.level : null, sv = Object.values(x.seats || {}).filter(Boolean).map(p => +p.level).filter(v => isFinite(v) && v > 0), av = sv.length ? sv.reduce((a, b) => a + b, 0) / sv.length : null;
+  const far = x.kind !== "fr" && lv != null && av != null && Math.abs(lv - av) > 0.5;
+  const btn = side => { if (far) return `<button type="button" class="l74-jb off" disabled><b>${sqL("Join", "انضم")} · ${side === "L" ? sqL("Left", "يسار") : sqL("Right", "يمين")}</b><small>${esc(sqL("For levels ", "للمستويات ") + (av - 0.5).toFixed(2) + " – " + (av + 0.5).toFixed(2))}</small></button>`; const s = typeof l69Pick === "function" ? l69Pick(x, side) : null, nm = side === "L" ? sqL("Left", "يسار") : sqL("Right", "يمين");
+    if (!s) return `<button type="button" class="l74-jb off" disabled><b>${sqL("Join", "انضم")} · ${nm}</b><small>${side === "L" ? sqL("2 left players already", "في لاعبين يسار") : sqL("2 right players already", "في لاعبين يمين")}</small></button>`;
+    const mate = (x.seats || {})[s[0] + (side === "L" ? "R" : "L")];
+    return `<button type="button" class="l74-jb ${side === "R" ? "g" : "b"}" data-l69s="${esc(x.id)}|${s}"><b>${sqL("Join", "انضم")} · ${nm}</b><small>${mate ? esc(sqL("with " + first(mate.name || ""), "مع " + first(mate.name || ""))) : esc(sqL("new team", "فريق جديد"))}</small></button>`; };
+  return `<div class="n70 n70-violet l74-iv l68-inv" style="--a:1"><span class="n70-lp"><i></i><i></i><i></i><i></i></span><span class="n70-cn"></span>
+    <div class="l74-ik">${k.logo ? `<img src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}<span>${esc(sqL("Squad invite", "دعوة لفريق"))}${club ? " · " + esc(club) : ""}</span></div>
+    <b class="n70-h">${esc(tfL("{n} invited you", "{n} عزمك", first(x.from || "") || sqL("A friend", "رفيق")))}</b>
+    <p class="l74-wh"><b>${esc(fmtDay(f))} · ${esc(fmtTime(f))}</b> · ${x.minutes || 90} ${sqL("min", "د")} · ${x.kind === "fr" ? sqL("Friendly", "ودية") : sqL("Competitive", "تنافسية")}${ids.length > 1 && typeof plClubNames === "function" ? " · " + esc(plClubNames(ids)) : ""}</p>
+    ${card}<div class="l74-jr">${btn("L")}${btn("R")}</div><button type="button" class="l74-no" data-l58x="${esc(x.id)}">${sqL("Not now", "مش هلأ")}</button></div>`;
+} catch (e) { return ""; } }
+
+/* 2 · no squad yet */
+function l74Start(){ const F = ((PM.d || {}).friends || []), on = F.filter(f => f.online || f.lobby);
+  return `<div class="n70 n70-warm l74-st" style="--a:1"><span class="n70-lp"><i></i><i></i><i></i><i></i></span><span class="n70-cn"></span>
+    <small class="n70-k">${sqL("Your squad", "فريقك")}</small><b class="n70-h">${sqL("Play with friends", "العب مع رفقاتك")}</b>
+    <p class="l74-wh">${sqL("Pick a time, invite your friends. We hold a court when you're 4.", "اختار وقت واعزم رفقاتك. منحجزلكن ملعب لما تصيروا ٤.")}</p>
+    ${on.length ? `<div class="l74-on">${on.slice(0, 4).map(f => `<i>${esc(l74Ini(f.name))}</i>`).join("")}<span>${esc(tfL("{n} friends online", "{n} رفقات أونلاين", on.length))}</span></div>` : ""}
+    <button type="button" class="l74-go" data-pl="sheet|1">${sqL("Start a squad", "ابدأ فريق")}</button></div>`; }
+
+/* 1 · the Community page (wraps the squad page: its parts stay in the page, hidden, so every old hook keeps working) */
+{ const _vc74 = V.community; V.community = function(){
+  if (!S.user || !PL.d || !PL.d.allowed) return _vc74.apply(this, arguments);
+  S.com = S.com || {}; if (S.com.tab === "friends"){ S.com.tab = "lobbies"; S.com.ct = "chats"; if (!PM.big && !L74.scr) L74.scr = "fr"; }
+  S.com.tab = "lobbies"; const ct = S.com.ct || "chats";
+  let h = _vc74.apply(this, arguments);
+  try { if (typeof pmPoll === "function") pmPoll(); if (!PM.d && typeof pmLoad === "function") pmLoad(); if (PM.big && PM.msgs && PM.msgs[PM.k] == null && typeof pmGet === "function") pmGet(PM.k, true);
+    if (S.frIn === undefined && typeof kpFrLoad === "function"){ S.frIn = null; kpFrLoad().then(() => { if (S.view === "community") softRender(); }); }
+    if (!S.sug && typeof homeSug === "function" && !L74.sug){ L74.sug = 1; homeSug().then(() => { if (S.view === "community") softRender(); }); }
+    if (typeof l35LfpLoad === "function") l35LfpLoad();
+    if (ct === "feed" && S.com.feed == null && !L74.fd){ L74.fd = 1; comFeed().then(() => { L74.fd = 0; if (S.view === "community") softRender(); }); }
+    if (ct === "groups" && S.com.groups == null && !L74.gr){ L74.gr = 1; comGroups().then(() => { L74.gr = 0; if (S.view === "community") softRender(); }); } } catch (e) {}
+  const mine = l74Mine(), iv = l74Invites();
+  const chips = `<div class="l74-ch" role="tablist">${[["chats", kL("Chats & friends", "الشات والرفقات")], ["groups", kL("Groups", "المجموعات")], ["feed", kL("Feed", "المنشورات")]].map(([v, t2]) => `<button type="button" role="tab" aria-selected="${ct === v}" class="${ct === v ? "on" : ""}" data-l74ct="${v}">${esc(t2)}${v === "chats" && typeof l38Un === "function" && l38Un() ? `<em>${l38Un()}</em>` : ""}</button>`).join("")}</div>`;
+  let body = "";
+  try { body = ct === "feed" ? `<div class="l74-fd">${cmFeedTab()}</div>` : ct === "groups" ? `<div class="l74-gp">${cmGroupsTab()}</div>` : `<div class="l74-cc l38">${l38Chats()}</div>`; } catch (e) { body = ""; }
+  const top = `<div class="l74-top"><h1>${kL("Community", "المجتمع")}</h1><button type="button" class="l74-ng" data-go="ngroup">+ ${kL("Group", "مجموعة")}</button></div>
+    ${iv.length ? `<div class="l74-ivw">${iv.map(l74Inv).join("")}</div>` : ""}${mine ? `<div class="n70"></div>` : (iv.length ? "" : `<div class="l74-stw">${l74Start()}</div>`)}
+    ${typeof l38Lfp === "function" && ct === "chats" ? l38Lfp() : ""}${chips}${body}`;
+  h = h.replace(/<main class="([^"]*)"([^>]*)>/, (m0, c, r) => `<main class="${c} l74${mine ? "" : " l74-nm"}"${r}>${top}`);
+  return h; }; }
+
+/* banner extras: teams, ready, ⋯ menu */
+function l74Ban(){ try { if (S.view !== "community") return; const mn = document.querySelector("#app main.l74"); if (!mn) return;
+  const b = mn.querySelector(":scope > .n70:not(.l74-iv):not(.l74-st)"), L = l74Mine(); if (!b || !L) return;
+  const st = b.dataset.st || "", sig = (b.dataset.sig || "") + "|" + JSON.stringify(L.seats || {}) + "|" + JSON.stringify((typeof L35 !== "undefined" && L35.rdL === L.id) ? L35.rd : null) + "|" + L.kind + "|" + L74.menu + "|" + (typeof L35 !== "undefined" ? L35.warn : "");
+  if (b.dataset.l74 === sig) return; b.dataset.l74 = sig;
+  b.querySelectorAll(".l74-tm, .l74-mn, .l74-dt, .l74-rd").forEach(x => x.remove());
+  const ch = b.querySelector(".n70-ch"); if (ch) ch.remove();
+  const k = b.querySelector(".n70-k"); if (k && /^(Players|اللاعبين)/.test(k.textContent)) k.textContent = k.textContent.replace(/^Players/, "Your squad").replace(/^اللاعبين/, "فريقك");
+  /* 4 of 4 and no court yet: say it, and the main button is the page's own big button (hold / book the court) */
+  const n4 = ["AL", "AR", "BL", "BR"].filter(z => (L.seats || {})[z]).length === 4 && !L.match;
+  if (n4){ const stx = b.querySelector(".n70-st"); if (stx) stx.innerHTML = `<b>4 ${kL("of", "من")} 4 ✓</b> · ${esc(kL("Everyone's in. Hold a court now.", "كلكن جوّا. احجزوا ملعب هلّق."))}`;
+    const ct = mn.querySelector('.lb-body [data-pl="court"], .lb-body [data-sq="hold"]'), fb = b.querySelector('[data-n70="find"]');
+    if (fb){ const sp = fb.querySelector("span"); if (ct){ fb.dataset.n70 = "court"; if (sp) sp.textContent = kL("Book the court", "احجز الملعب"); const iv2 = b.querySelector('[data-n70="inv"]'); if (iv2){ iv2.dataset.n70 = ""; iv2.dataset.pl = "share"; const s2 = iv2.querySelector("span"); if (s2) s2.textContent = kL("Share", "شارك"); const sv = iv2.querySelector("svg"); if (sv) sv.outerHTML = L74I.share; } const sm = ct.querySelector("small"); if (sm && stx) stx.insertAdjacentHTML("beforeend", `<br>${esc(sm.textContent)}`); }
+      else { const big = mn.querySelector(".lb-body .sq4-big"); if (big){ fb.dataset.n70 = "big"; if (sp) sp.textContent = big.firstChild ? big.firstChild.textContent.trim() : big.textContent.trim(); } } } }
+  /* the 4 spots as two small teams */
+  const fx = b.querySelector(".n70-fx"), tm = document.createElement("div"); tm.className = "l74-tm l68-inv"; tm.innerHTML = sqSeats(L);
+  if (fx){ fx.classList.add("l74-fx"); fx.after(tm); } else { const rw = b.querySelector(".n70-rw"); (rw || b.firstElementChild).after(tm); }
+  /* ready: I'm ready for members, warn for the leader (the old strip stays hidden in the page) */
+  const rdOk = typeof L35 !== "undefined" && !L35.off.rd && Array.isArray(L35.rd) && L35.rdL === L.id && !L.match;
+  const P = Object.values(L.seats || {}).filter(Boolean), me = P.find(p => p.me);
+  if (rdOk && P.length > 1){ const rdy = p => p.id === L.host || (p.me && L.host_me) || L35.rd.includes(p.id), n = P.filter(rdy).length, mineR = me && L35.rd.includes(me.id);
+    const r = document.createElement("div"); r.className = "l74-rd" + (n === P.length ? " all" : "");
+    r.innerHTML = `<span>${L74I.ok}<b>${n === P.length ? kL("Everyone is ready", "الكل جاهز") : esc(tfL("{n} of " + P.length + " ready", "{n} من " + P.length + " جاهزين", n))}</b></span>${me && !L.host_me ? `<button type="button" class="${mineR ? "on" : ""}" data-l35="ready|${mineR ? 0 : 1}">${mineR ? kL("Ready ✓", "جاهز ✓") : kL("I'm ready", "أنا جاهز")}</button>` : ""}`;
+    tm.after(r); }
+  const wn = mn.querySelector(".lb-body .l35-warn"); if (wn){ wn.classList.add("l74-wn"); (b.querySelector(".l74-rd") || tm).after(wn); }
+  /* ⋯ menu */
+  const dt = document.createElement("button"); dt.type = "button"; dt.className = "l74-dt"; dt.dataset.n74 = "menu"; dt.setAttribute("aria-label", kL("More", "المزيد")); dt.setAttribute("aria-expanded", String(!!L74.menu)); dt.innerHTML = L74I.dots;
+  const rw = b.querySelector(".n70-rw"); (rw || b).appendChild(dt);
+  if (L74.menu){ const s = L.seats || {}, my = Object.keys(s).find(z => s[z] && s[z].me), canMove = L.status === "open" && !L.match && my;
+    let sw = null; if (canMove){ const o = my[1] === "L" ? "R" : "L", cand = [my[0] + o, (my[0] === "A" ? "B" : "A") + o, (my[0] === "A" ? "B" : "A") + my[1]]; sw = cand.find(z => !s[z]) || null; }
+    const it = (ic, t2, attr, cls) => `<button type="button" class="${cls || ""}" ${attr}>${L74I[ic]}<span>${t2}</span></button>`;
+    const m = document.createElement("div"); m.className = "l74-mn"; m.setAttribute("role", "menu");
+    m.innerHTML = (canMove ? (sw ? it("sw", esc(sw[1] !== my[1] ? (sw[1] === "L" ? kL("Switch to left", "انتقل لليسار") : kL("Switch to right", "انتقل لليمين")) : kL("Move to the other team", "انتقل للفريق التاني")) + (sw[1] !== my[1] ? `<small>${esc(sw[0] === my[0] ? kL("same team", "نفس الفريق") : kL("other team", "الفريق التاني"))}</small>` : ""), `data-pl="move|${sw}"`) : `<button type="button" class="off" disabled>${L74I.sw}<span>${esc(my[1] === "L" ? kL("Right side is full", "اليمين مليان") : kL("Left side is full", "اليسار مليان"))}</span></button>`) : "")
+      + (L.host_me && !L.match ? it("cup", L.kind === "fr" ? kL("Make it Competitive", "خليها تنافسية") : kL("Make it Friendly", "خليها ودية"), `data-pl="kind|${L.kind === "fr" ? "comp" : "fr"}"`) : "")
+      + it("share", kL("Share squad link", "شارك رابط الفريق"), 'data-pl="share"')
+      + it("out", kL("Leave squad", "اطلع من الفريق"), 'data-pl="leave"', "rd");
+    b.appendChild(m); }
+} catch (e) {} }
+/* chats under the banner: scroll to the friends list when Invite was tapped */
+function l74Scroll(){ try { if (!L74.scr || S.view !== "community") return; const t = document.querySelector("#app main.l74 .l74-cc .l38-h, #app main.l74 .l74-cc .l38-em"); if (!t) return; L74.scr = ""; setTimeout(() => t.scrollIntoView({block: "start", behavior: "smooth"}), 60); } catch (e) {} }
+/* bottom bar: Players → Community */
+function l74Nav(){ try { const b = document.querySelector('nav.tabs [data-go="community"]'); if (!b || b.dataset.l74) return; b.dataset.l74 = "1"; const num = b.querySelector(".nav-num"), svg = b.querySelector("svg");
+  if (svg) svg.outerHTML = L74I.chat.replace("<svg ", '<svg aria-hidden="true" '); [...b.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) n.textContent = kL("Community", "المجتمع"); }); if (num) b.appendChild(num); } catch (e) {} }
+document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-l74ct]"); if (c){ e.preventDefault(); e.stopPropagation(); S.com = S.com || {}; S.com.ct = c.dataset.l74ct; render(); return; }
+  const m = e.target.closest && e.target.closest('[data-n74="menu"]'); if (m){ e.preventDefault(); e.stopPropagation(); L74.menu = !L74.menu; const b = m.closest(".n70"); if (b) b.dataset.l74 = ""; l74Ban(); return; }
+  if (L74.menu && e.target.closest && !e.target.closest(".l74-mn")){ L74.menu = false; const b = document.querySelector("#app main.l74 .n70[data-l74]"); if (b){ b.dataset.l74 = ""; l74Ban(); } }
+  else if (L74.menu && e.target.closest && e.target.closest(".l74-mn button")) L74.menu = false;
+  /* invite from the banner: open the chats chip and jump to the friends */
+  const iv = e.target.closest && e.target.closest('#app main.l74 [data-n70="inv"], #app main.l74 .l74k [data-pl="pick|inv"]'); if (iv){ e.preventDefault(); e.stopImmediatePropagation(); S.com.ct = "chats"; L74.scr = "fr"; render(); toast(kL("Tap Invite next to a friend", "دق اعزم جنب رفيقك")); }
+  const hc = e.target.closest && e.target.closest('#app main.l74 [data-n70="court"], #app main.l74 [data-n70="big"]'); if (hc){ e.preventDefault(); e.stopImmediatePropagation(); const t = document.querySelector(hc.dataset.n70 === "court" ? '#app main.l74 .lb-body [data-pl="court"], #app main.l74 .lb-body [data-sq="hold"]' : "#app main.l74 .lb-body .sq4-big"); if (t) t.click(); return; }
+  const chat = e.target.closest && e.target.closest('#app main.l74 [data-n70="chat"]'); if (chat){ e.preventDefault(); e.stopImmediatePropagation(); S.com.ct = "chats"; L74.scr = "fr"; render(); } }, true);
+{ const _r74 = render; render = function(){ const r = _r74.apply(this, arguments); l74Ban(); l74Scroll(); l74Nav(); return r; }; }
+setInterval(() => { try { l74Ban(); l74Nav(); } catch (e) {} }, 1500);
+
+/* ===== lit75 (10 Dec 01:15): Talal 01:10 "Replace all shield shapes with soft flat value climb" (mock tier_colours 4 · soft flat).
+   Every player badge = a round soft badge: light tint of the tier colour + a thin tier ring, initials in the tier's deep colour.
+   Value climb: Iron dull · Bronze / Silver clean · Gold glows · Diamond glows + sparkles. Placement / guests grey. Level chips unchanged.
+   l35Av is the one badge maker (squad, friends, match players, Home rank row, Held for you, Still coming?, Admin, the hexagon→badge rule of lit48),
+   so changing it changes every badge. Achievement badges on Profile and the share picture are round too. ===== */
+const L75C = {N: ["#9AA3B2", "#5E6676", "#D5DAE2"], E: ["#6E7681", "#3A4049", "#A2A9B3"], D: ["#C27A3E", "#73431A", "#E9AE7A"], C: ["#CBD3DE", "#8792A3", "#FFFFFF"], B: ["#FFCB45", "#B07A00", "#FFF0B0"], A: ["#A9F0FF", "#6C7BFF", "#FFFFFF"]};
+l35Av = function(ini, l, s, extra){ const k = l == null || isNaN(+l) || (extra || "").includes("gst") ? "N" : (typeof lvCat === "function" ? lvCat(+l) : "N") || "N", c = L75C[k] || L75C.N;
+  return `<span class="l35-a l75b k${k}${extra ? " " + extra : ""}" style="--a:1;--s:${s || 44}px;--c1:${c[0]};--c2:${c[1]};--c3:${c[2]}"><b>${ini}</b></span>`; };
 
 render();
 boot();
