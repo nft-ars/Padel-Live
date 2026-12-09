@@ -4313,6 +4313,30 @@ html[dir=rtl] .sl-in-r{animation-name:slInL}html[dir=rtl] .sl-in-l{animation-nam
 .hneon .hn:not(.off):active{box-shadow:0 2px 0 var(--he,#0B1220),0 0 14px 2px color-mix(in srgb,var(--g) 55%,transparent)}
 :root[data-theme=dark] .hneon .hn:not(.off):active{box-shadow:0 2px 0 #000,0 0 16px 2px color-mix(in srgb,var(--g) 60%,transparent)}
 .ptbar .btn{color:#FFD23F}
+/* PlayPal Pass off */
+body.pass-off .l66-hid,body.pass-off #app .hd2:has([data-hpass]),body.pass-off #app .rc[data-hpass],body.pass-off #app .pp-bar2,body.pass-off #app .ptme,body.pass-off .l22-xp,body.pass-off #app .pttabs{display:none!important}
+/* admin switch */
+.l66-card{border:1.5px solid rgba(43,110,232,.35)!important}
+.l66-row{display:flex;align-items:center;gap:12px}
+.l66-t{flex:1;display:flex;flex-direction:column;gap:2px}.l66-t b{font:800 16px var(--body)}.l66-t small{font:500 13px var(--body);color:var(--ink-2,#6B7689)}
+.l66-sw{position:relative;width:58px;height:34px;border-radius:99px;border:0;background:#9AA5B8;cursor:pointer;flex:none;transition:background .2s;padding:0}
+.l66-sw i{position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:inset-inline-start .2s}
+.l66-sw.on{background:#2FA866}.l66-sw.on i{inset-inline-start:28px}
+.l66-n{margin:8px 0 0!important;font-size:13px!important}
+/* clubs on / off */
+.l67-card .l67-h{margin:0 0 4px;font:italic 900 20px var(--disp);text-transform:uppercase}
+.l67-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line,rgba(127,140,160,.2))}
+.l67-r img,.l67-r i{width:36px;height:36px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;flex:none;box-shadow:0 0 0 1px rgba(11,18,32,.1)}.l67-r i{background:#2B6EE8}
+.l67-n{flex:1;display:flex;flex-direction:column;min-width:0}.l67-n b{font:800 15px var(--body)}.l67-n small{font:500 13px var(--body);color:var(--ink-2,#6B7689)}
+.l67-r.off img,.l67-r.off i,.l67-r.off b{opacity:.5}
+.l67-b{min-height:44px;min-width:96px;padding:0 14px;border-radius:12px;font:800 14px var(--body);cursor:pointer;border:0}
+.l67-b.dis{background:transparent;color:#E5484D;border:1.5px solid rgba(229,72,77,.5)}
+.l67-b.en{background:#2FA866;color:#fff}
+/* ShamCash: shown, not usable yet */
+.l67-soon{opacity:.5;cursor:not-allowed!important;pointer-events:none}
+.l67-tag{display:inline-block;margin-inline-start:8px;padding:2px 8px;border-radius:99px;background:rgba(242,193,78,.2);color:#A8740F;font:800 12px var(--body);font-style:normal;vertical-align:middle}
+html[data-theme=dark] .l67-tag{color:#F2C14E}
+
 /* LOBBY TEST (lobby.html, Step 150) · Option 5D: dark page, squad cards, checkout floodlights */
 main.lbx{background:#060B14;color:#fff;min-height:100vh;margin:0 -0px;padding-bottom:120px;--card:#111A2B;--ink-2:#8592A6;--lb-line:#1F2B40}
 html:not(.lite) main.lbx,html.lite main.lbx{background:#060B14}
@@ -5478,10 +5502,10 @@ html[dir=rtl]
 .l8-tk .l8-cv{left:auto;width:42%;inset-inline-end:0}html[dir=rtl] .l8-tk .l8-cv{right:auto;left:0}
 .l8-tt{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:130px;padding:14px 16px;max-width:62%}
 .l8-tt small{font:700 14px/1.35 var(--body);color:#F2C14E}.l8-tt b{margin-top:6px;font:italic 900 22px/1.05 var(--disp);text-transform:uppercase}
-.l8-co .fl-st{background:none;border:0;padding:0}.l8-co .fl-lamp,.l8-co .fl-pole{display:none}
-.l8-co .fl-beam{opacity:.35}
-.l8-co .fl-pad{min-height:86px;border-radius:16px;box-shadow:none!important;background:var(--card);border:2px solid var(--line);color:var(--ink);text-shadow:none!important}
-.l8-co .fl-col.on .fl-pad{border-color:#F2C14E;background:color-mix(in srgb,#F2C14E 12%,var(--card))}
+/* lit64: removed so checkout game type = squad floodlights */
+/* lit64: removed so checkout game type = squad floodlights */
+/* lit64: removed so checkout game type = squad floodlights */
+/* lit64: removed so checkout game type = squad floodlights */
 .l8-co .fl-pad span{font:italic 900 18px var(--disp)}.l8-co .fl-pad small{font-size:12.5px}
 .l8-co .fl-n{font-size:13.5px}.l8-co .fl-n svg{vertical-align:-5px;margin-inline-end:4px;color:var(--ink-2)}
 .l8-co .opt{border-radius:16px;min-height:64px}.l8-co .opt b{font-size:15px}.l8-co .opt span span{font-size:13px}
@@ -7544,6 +7568,128 @@ html[data-theme=dark] .l59-dd button+button{border-top-color:rgba(255,255,255,.0
 .l62-cr .fl-col .fl-pad svg{width:26px;height:26px}
 .l62-cr .fl-row{max-width:260px;margin:0 auto}
 .l62-cr .fl-pad:active{transform:scale(.96)}
+
+/* lit63 */
+/* welcome floodlight */
+main.l14-wel .fv-you{position:relative}
+.l63-fl{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.l63-pole{width:3px;height:14px;background:linear-gradient(#59606e,#2a2f38)}
+.l63-head{display:flex;gap:4px;padding:5px 7px;border-radius:6px;background:linear-gradient(#3a3d36,#22241f);border:1px solid #77704a;box-shadow:0 0 22px rgba(255,236,170,.7),0 6px 14px rgba(0,0,0,.4)}
+.l63-head i{width:12px;height:9px;border-radius:2px;background:#fff8e0;box-shadow:0 0 6px #fff1c0,0 0 14px rgba(255,236,170,.95)}
+.l63-glow{width:120px;height:26px;margin-top:-8px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,190,.55),transparent);filter:blur(2px)}
+main.l14-wel .l14-sp{top:22px!important;background:linear-gradient(180deg,rgba(255,236,180,.42),rgba(255,236,180,.12) 55%,transparent 88%)!important}
+html:not([data-theme=dark]) main.l14-wel .l14-sp{background:linear-gradient(180deg,rgba(255,226,140,.75),rgba(255,226,140,.25) 60%,transparent 92%)!important}
+html:not([data-theme=dark]) main.l14-wel .l63-head{border-color:#A8740F}
+/* Choose your club photos */
+.pcl-img.l63-hasph{position:relative;overflow:hidden;padding:0!important;background:#0A0F18!important}
+.pcl-img .l63-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcl-img .l63-lg{position:absolute;left:8px;bottom:8px;width:34px;height:34px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:1}
+[dir=rtl] .pcl-img .l63-lg{left:auto;right:8px}
+main.l63-pc .kh-t,main.l63-pc h1{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* About you */
+.l63-ab{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.l63-t{font:italic 900 28px/1.05 var(--disp);text-transform:uppercase;margin:0}
+.l63-s,.l63-n{font:500 14px/1.45 var(--body);color:var(--ink-2,#6B7689);margin:0}
+.l63-ab h3{font:800 15px var(--body);margin:10px 0 0}
+.l63-row{display:flex;flex-wrap:wrap;gap:8px}
+.l63-row.two .l63-ch{flex:1;min-height:64px;justify-content:center;font-size:16px}
+.l63-ch{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line,rgba(127,140,160,.3));background:var(--card,#fff);color:var(--ink,#0B1220);font:700 15px var(--body);cursor:pointer}
+.l63-ch svg{width:22px;height:22px}
+.l63-ch.on{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+html[data-theme=dark] .l63-ch{background:#141C2B;border-color:rgba(255,255,255,.1);color:#fff}
+html[data-theme=dark] .l63-ch.on{background:#2B6EE8;border-color:#2B6EE8}
+
+.l63-age{display:flex;align-items:center;gap:10px;max-width:220px}
+.l63-age input{flex:1;min-height:52px;border-radius:14px;border:1.5px solid var(--line,rgba(127,140,160,.3));background:var(--card,#fff);color:var(--ink,#0B1220);font:800 22px var(--body);padding:0 14px;text-align:center}
+.l63-age input:focus{outline:none;border-color:#2B6EE8;box-shadow:0 0 0 3px rgba(43,110,232,.2)}
+.l63-age span{font:600 15px var(--body);color:var(--ink-2,#6B7689)}
+html[data-theme=dark] .l63-age input{background:#141C2B;border-color:rgba(255,255,255,.1);color:#fff}
+.l63-go{margin-top:12px}.l63-go[disabled]{opacity:.45}
+
+/* checkout top card = the club's own picture */
+main.l8-co .l8-tk.l64-tk{position:relative;overflow:hidden;min-height:150px;display:flex;align-items:flex-end;background:#0A0F18!important;border:0!important}
+.l64-tk .l64-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.l64-tk .l64-sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,10,18,.92) 0%,rgba(6,10,18,.55) 55%,rgba(6,10,18,.1) 100%)}
+.l64-tk .l64-lg{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.l64-tk .l8-tt{position:relative;z-index:1;padding:14px 16px}
+.l64-tk .l8-tt small{color:var(--kb,#F2C14E)!important}
+.l64-tk .l8-tt b{color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+/* game type: dark stage with the lamps, like My squad */
+main.l8-co .fl-st{background:radial-gradient(120% 80% at 50% 120%,#0F1A2E,#060A12 70%)!important;border-radius:18px!important}
+html:not([data-theme=dark]) main.l8-co .fl-pad:not([aria-pressed=true]) span,html:not([data-theme=dark]) main.l8-co .fl-col:not(.on) .fl-pad span{color:#fff}
+/* chips: selected = PlayPal blue */
+main.l8-co .chips .chip[aria-pressed=true]{background:#2B6EE8!important;border-color:#2B6EE8!important;color:#fff!important}
+main.l8-co .chips .chip[aria-pressed=false]{background:transparent!important;color:var(--ink)!important}
+main.l8-co .sidepick button.sel{background:#2B6EE8!important;border-color:#2B6EE8!important;color:#fff!important}
+
+/* day chips: label on top, day + month under */
+.l65-d small{display:block;font:600 12.5px/1.2 var(--body)!important;white-space:nowrap}
+.l65-d b{display:block;font:italic 900 17px/1.15 var(--disp)!important;white-space:nowrap}
+button.day.l65-d,button.om4-dy.l65-d,.pl-day.l65-d{min-width:66px!important;width:auto!important;padding-inline:8px!important}
+.pl-days,.pl-sheet .pl-dr{overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:none}
+.ds-days .l65-dc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;min-height:52px;padding:4px 10px!important;border-radius:14px!important;gap:1px;position:relative}
+.ds-days .l65-dc .ds-spd{position:absolute;top:-6px;inset-inline-end:-4px;font-size:11px}
+.ds-days{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px!important}
+.ds-days [data-dspast]{min-height:52px}
+/* club manager header: one dropdown */
+.l65-hide{display:none!important}
+.l65-cl{cursor:pointer;border-radius:12px;padding:2px 6px;margin-inline-start:-6px}
+.l65-cl b{display:inline-flex;align-items:center;gap:6px}
+.l65-cv{width:18px;height:18px;flex:none;opacity:.8}
+.l65-dd{position:absolute;z-index:80;min-width:220px;padding:8px;border-radius:16px;background:#141C2B;box-shadow:0 16px 36px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);animation:l61dd .18s ease-out}
+.l65-dd small{display:block;padding:4px 8px 6px;font:700 13px var(--body);color:#AEB8C8}
+.l65-dd button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 8px;border:0;border-radius:12px;background:none;color:#fff;font:600 15px var(--body);text-align:start;cursor:pointer}
+.l65-dd button:active,.l65-dd button.on{background:rgba(43,110,232,.18)}
+.l65-dd img,.l65-dd i{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;flex:none}.l65-dd i{background:#2B6EE8}
+.l65-dd span{flex:1}.l65-dd svg{width:18px;height:18px;color:#7FB0FF}
+html:not([data-theme=dark]) .l65-dd{background:#fff;box-shadow:0 16px 36px rgba(11,18,32,.2),0 0 0 1px rgba(11,18,32,.08)}
+html:not([data-theme=dark]) .l65-dd button{color:#0B1220}html:not([data-theme=dark]) .l65-dd small{color:#6B7689}
+/* numbers: big number on top, label under */
+main.mgr-wrap .ds-stats .stat{display:flex!important;flex-direction:column-reverse!important;justify-content:flex-end;gap:2px;padding:10px 12px!important;min-height:0!important}
+main.mgr-wrap .ds-stats .stat b{font:italic 900 28px/1 var(--disp)!important}
+main.mgr-wrap .ds-stats .stat small{font:600 13px/1.25 var(--body)!important}
+/* money card: amounts in one row, quiet End my shift */
+main.mgr-wrap .shc-h b{font-style:italic}
+main.mgr-wrap .shc-end{min-height:40px!important;padding:0 14px!important;border-radius:12px!important;background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--line,rgba(127,140,160,.35))!important;box-shadow:none!important;font:700 14px var(--body)!important}
+html[data-theme=dark] main.mgr-wrap .shc-end{color:#fff!important;border-color:rgba(255,255,255,.18)!important}
+main.mgr-wrap .shc-k>div{background:none!important;border:0!important;padding:6px 0!important;box-shadow:none!important}
+main.mgr-wrap .shc-k>div b{font:italic 900 26px/1.05 var(--disp)!important}
+main.mgr-wrap .shc-bar{display:none!important}
+main.mgr-wrap .shc-n{font-size:13px!important}
+/* Day / Week: small chips + Back to today */
+main.mgr-wrap .ds-view{display:flex;align-items:center;gap:10px}
+main.mgr-wrap .ds-seg{display:inline-flex!important;gap:6px!important;width:auto!important;background:none!important;padding:0!important;border:0!important}
+main.mgr-wrap .ds-seg button{min-height:40px!important;min-width:64px;padding:0 14px!important;border-radius:99px!important;box-shadow:none!important;transform:none!important;font:700 14px var(--body)!important;background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--line,rgba(127,140,160,.3))!important}
+main.mgr-wrap .ds-seg button.on{background:#2B6EE8!important;border-color:#2B6EE8!important;color:#fff!important}
+html[data-theme=dark] main.mgr-wrap .ds-seg button:not(.on){background:#141C2B!important;color:#fff!important;border-color:rgba(255,255,255,.1)!important}
+.l65-bt{margin-inline-start:auto;min-height:44px;font:700 14px var(--body);color:#2B6EE8}
+/* colour key above the grid, tip text hidden, court headers small */
+main.mgr-wrap .ds-hint{display:none!important}
+main.mgr-wrap .ds-leg{margin:0 0 8px!important;font-size:13px!important}
+main.mgr-wrap .ds-head b{font:700 13px var(--body)!important;font-style:normal!important;text-transform:none!important;min-height:34px!important;padding:6px!important}
+/* customers: no-shows folded */
+.l65-fold>:not(.l65-ft){display:none!important}.l65-fold.open>:not(.l65-ft){display:revert!important}.l65-fold.open>h2{display:none!important}
+.l65-ft{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;background:none;color:inherit;font:800 15px var(--body);text-align:start;cursor:pointer;padding:0}
+.l65-ft span{flex:1}.l65-ft em{font-style:normal;font-weight:700;color:#2B6EE8}
+/* sub-tabs (Customers · Messages … / Reports · Team …): one scroll row of small chips */
+main.mgr-wrap .seg.sm{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;grid-template-columns:none!important;scrollbar-width:none;background:none!important;padding:0!important;border:0!important}
+main.mgr-wrap .seg.sm button{flex:none!important;min-height:40px!important;padding:0 14px!important;border-radius:99px!important;font:700 14px var(--body)!important;width:auto!important}
+/* money: Not paid yet = yellow card */
+main.mgr-wrap .card.l65-unp{background:rgba(242,193,78,.12)!important;border:1.5px solid rgba(242,193,78,.55)!important;box-shadow:none!important}
+main.mgr-wrap .card.l65-unp .kp-k{color:#A8740F!important}html[data-theme=dark] main.mgr-wrap .card.l65-unp .kp-k{color:#F2C14E!important}
+
+/* every day strip = one row you swipe */
+.l65-row{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;grid-template-columns:none!important;scrollbar-width:none;padding-bottom:4px}
+.l65-row::-webkit-scrollbar{display:none}
+.l65-row>button{flex:none!important}
+button.day.l65-d,button.om4-dy.l65-d,.pl-day.l65-d{min-width:64px!important;width:auto!important;max-width:none!important}
+/* To check: one quiet row */
+html body main.mgr-wrap .kp-todo{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:6px 12px!important;min-height:0!important;flex-wrap:nowrap!important;overflow-x:auto}
+html body main.mgr-wrap .kp-todo>*{flex:none!important;margin:0!important;width:auto!important}
+main.mgr-wrap .kp-todo .kp-k{margin:0!important}
+main.mgr-wrap .kp-todo .kp-todo-b{min-height:36px!important}
+/* customers filters: one row */
+main.mgr-wrap .chips:has([data-kpcf]){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -7800,7 +7946,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v293-lobby68";
+const VERSION = "v294-lobby73";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -8628,7 +8774,7 @@ const clubCover = c => /rox/i.test(c.name || "") ? "rox-cover.jpg" : /let.?s.?\s
 const CLUB_ORDER = [/core/i, /trio/i, /let.?s.?\s*padel/i, /ace\s*padel/i, /rox/i];
 const clubSort = a => a.slice().sort((x, y) => { const r = n => { const i = CLUB_ORDER.findIndex(re => re.test(n || "")); return i < 0 ? 99 : i; }; return r(x.name) - r(y.name) || String(x.name).localeCompare(String(y.name)); });
 /* clubs hidden from the app for now (kept in the database, shown again by removing the name here) */
-const HIDDEN_CLUBS = /^$a/; /* none hidden right now (Ace Padel Club is back) */
+let HIDDEN_CLUBS = (() => { try { const n = JSON.parse(localStorage.getItem("pl-hidclubs") || "null"); if (Array.isArray(n)) return n.length ? new RegExp(n.map(x => String(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "i") : /^$a/; } catch (e) {} return /ace\s*padel/i; })(); /* v294: clubs switched off by the admin (Step 170); Ace Padel off until then */ /* none hidden right now (Ace Padel Club is back) */
 const hidClub = x => { if (!x || typeof x !== "object") return false; for (const k of ["club_name", "club", "venue", "name", "club_title"]) if (typeof x[k] === "string" && HIDDEN_CLUBS.test(x[k])) return true; return false; };
 const noHid = a => Array.isArray(a) ? a.filter(x => !hidClub(x)) : a;
 function clubSkin(c){ const n = c.name || "";
@@ -16151,6 +16297,71 @@ AF_SRC.push(["bk", "Court bookings"]);
 var HM_RK = false;
 { const _rs = rankStrip; rankStrip = function(){ HM_RK = true; return _rs.apply(this, arguments); }; }
 
+/* ===== lit66 (9 Dec 14:05): Talal 13:57 — PlayPal Pass on / off switch (Admin → Points). Off = the Pass is hidden for every player (Home card, Collect bars, Profile row, Pass tab, +XP moments). Needs Step 170; without it the Pass stays on. ===== */
+const L66 = {f: null, busy: false, t: 0};
+try { L66.f = JSON.parse(localStorage.getItem("pl-flags") || "null"); } catch (e) {}
+function l66Off(){ return !!(L66.f && L66.f.pass_on === "off"); }
+function l66Apply(){ try { document.body.classList.toggle("pass-off", l66Off());
+  if (!l66Off()) return; document.querySelectorAll("#app [data-pptab], #app [data-hpass]").forEach(el => { let a = el; while (a.parentElement && a.parentElement.tagName !== "MAIN") a = a.parentElement; if (a.parentElement && !a.matches(".top, .hm-top, nav")) a.classList.add("l66-hid"); });
+  document.querySelectorAll("#app .hn-r, #app .hnews > *").forEach(r => { if (/\bXP\b|PlayPal Pass|باس/.test(r.textContent || "")) r.classList.add("l66-hid"); }); } catch (e) {} }
+async function l66Load(force){ if (L66.fly || (!force && L66.ok && Date.now() - L66.t < 120000)) return; if (typeof sb === "undefined" || !sb) return; L66.fly = true; L66.t = Date.now(); try { const r = await sb.rpc("app_flags"); if (r && !r.error && r.data){ L66.ok = true; const was = l66Off(); L66.f = r.data; localStorage.setItem("pl-flags", JSON.stringify(r.data)); if (typeof l67Flags === "function") l67Flags(r.data); if (was !== l66Off()) render(); } else L66.ok = true; } catch (e) {} finally { L66.fly = false; } }
+function l66Admin(){ try { if (S.view !== "admin" || S.admTab !== "points" || !(S.profile && S.profile.is_admin)) return; const mn = document.querySelector("#app main"); if (!mn || mn.querySelector(".l66-card")) return;
+  const on = !l66Off(), c = document.createElement("div"); c.className = "card l66-card"; c.style.setProperty("--a", "1");
+  c.innerHTML = `<div class="l66-row"><span class="l66-t"><b>${esc(kL("PlayPal Pass", "باس PlayPal"))}</b><small>${esc(on ? kL("On · players see the Pass, its prizes and XP", "شغّال · اللاعبين بيشوفوا الباس وجوائزه والـXP") : kL("Off · the Pass is hidden for every player", "مطفي · الباس مخفي عن كل اللاعبين"))}</small></span>
+    <button type="button" class="l66-sw${on ? " on" : ""}" role="switch" aria-checked="${on}" aria-label="${esc(kL("PlayPal Pass on or off", "تشغيل أو إطفاء باس PlayPal"))}" data-l66sw><i></i></button></div>
+    <p class="note l66-n">${esc(kL("Points, the Shop and wallets keep working. XP still counts in the background, so turning it back on loses nothing.", "النقاط والمتجر والمحافظ بيضلوا شغالين. الـXP بينحسب بالخلفية، فلما ترجّعه ما بيضيع شي."))}</p>`;
+  const anchor = mn.querySelector(".card, section, h2"); if (anchor) anchor.before(c); else mn.appendChild(c); } catch (e) {} }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-l66sw]"); if (!b) return; e.preventDefault(); e.stopPropagation(); if (L66.busy) return;
+  const to = l66Off() ? "on" : "off"; if (to === "off" && !(await confirm(kL("Turn off the PlayPal Pass for every player?", "تطفي باس PlayPal عن كل اللاعبين؟")))) return;
+  L66.busy = true; try { const r = await sb.rpc("admin_set_flag", {p_k: "pass_on", p_v: to}); if (r.error){ toast(/function|exist/i.test(r.error.message || "") ? kL("Run SQL Step 170 first", "شغّل خطوة SQL رقم 170 أول") : (r.error.message || kL("Couldn't save", "ما انحفظ"))); }
+    else { L66.f = r.data; localStorage.setItem("pl-flags", JSON.stringify(r.data)); toast(to === "on" ? kL("PlayPal Pass is on ✓", "باس PlayPal شغّال ✓") : kL("PlayPal Pass is off ✓", "باس PlayPal مطفي ✓")); const old = document.querySelector(".l66-card"); if (old) old.remove(); render(); } }
+  catch (x) {} finally { L66.busy = false; } }, true);
+document.addEventListener("click", e => { if (!l66Off()) return; const b = e.target.closest && e.target.closest("[data-pttab='pass'], [data-hpass]"); if (b){ e.preventDefault(); e.stopImmediatePropagation(); S.ptTab = "spend"; if (S.view !== "rewards") go("rewards"); else render(); } }, true);
+if (V.rewards){ const _v66 = V.rewards; V.rewards = function(){ if (l66Off()) S.ptTab = "spend"; return _v66.apply(this, arguments); }; }
+{ const _r66 = render; render = function(){ const r = _r66.apply(this, arguments); l66Apply(); l66Admin(); l66Load(); return r; }; }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) l66Load(true); });
+
+/* ===== lit67 (9 Dec 14:25): Talal 14:14 — 1 Admin → Clubs: turn any club on / off in the whole app (Step 170 `hidden_clubs`).
+   2 Payments: Syriatel Cash removed everywhere; ShamCash kept but greyed out ("Soon"). ===== */
+const L67 = {list: null, busy: false};
+const l67Re = names => names && names.length ? new RegExp(names.map(n => String(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "i") : /^$a/;
+function l67Flags(f){ try { if (!f || !Array.isArray(f.hidden_clubs)) return; const before = localStorage.getItem("pl-hidclubs") || "", now = JSON.stringify(f.hidden_clubs);
+  localStorage.setItem("pl-hidclubs", now); L67.ids = f.hidden_ids || []; if (before === now) return;
+  HIDDEN_CLUBS = l67Re(f.hidden_clubs);
+  const back = (() => { try { return (JSON.parse(before || "[]") || []).some(n => !f.hidden_clubs.includes(n)); } catch (e) { return true; } })();
+  ["clubs", "mine", "staff", "matches", "tours", "leagues", "sched", "feed", "feedT", "tlist", "myEntries", "myLeagues"].forEach(k => { if (Array.isArray(S[k])) S[k] = noHid(S[k]); });
+  if (back){ S.tours = null; S.tlist = null; S.lgKnown = false; if (typeof loadClubs === "function") loadClubs().then(() => render()).catch(() => {}); }
+  render(); } catch (e) {} }
+/* admin: Admin → Clubs gets a card with every club and an Enable / Disable button */
+async function l67Load(){ if (L67.loading) return; L67.loading = true; try { const r = await sb.from("clubs").select("id,name,city,area").order("name"); if (!r.error){ L67.list = r.data || []; render(); } } catch (e) {} finally { L67.loading = false; } }
+function l67Admin(){ try { if (S.view !== "admin" || S.admTab !== "clubs" || !(S.profile && S.profile.is_admin)) return; const mn = document.querySelector("#app main"); if (!mn || mn.querySelector(".l67-card")) return;
+  if (!L67.list){ l67Load(); return; } const off = new Set(L67.ids || []);
+  const hidName = n => { try { return HIDDEN_CLUBS.test(n || ""); } catch (e) { return false; } };
+  const c = document.createElement("div"); c.className = "card l67-card"; c.style.setProperty("--a", "1");
+  c.innerHTML = `<h2 class="l67-h">${esc(kL("Clubs in the app", "النوادي بالتطبيق"))}</h2><p class="note">${esc(kL("Disabled clubs disappear for every player and club page: booking, open matches, news, tournaments, leagues. Nothing is deleted.", "النادي المطفي بيختفي عن كل اللاعبين: الحجز، الماتشات المفتوحة، الأخبار، البطولات والدوريات. ما في شي بينمسح."))}</p>
+    ${L67.list.map(x => { const isOff = off.size ? off.has(x.id) : hidName(x.name), sk = typeof clubSkin === "function" ? clubSkin(x) : {};
+      return `<div class="l67-r${isOff ? " off" : ""}">${sk.logo ? `<img src="${esc(sk.logo)}" alt="" onerror="this.remove()">` : `<i></i>`}<span class="l67-n"><b>${esc(x.name)}</b><small>${esc([x.area, x.city].filter(Boolean).join(" · "))} · ${isOff ? esc(kL("Disabled", "مطفي")) : esc(kL("Enabled", "شغّال"))}</small></span>
+        <button type="button" class="l67-b ${isOff ? "en" : "dis"}" data-l67="${esc(x.id)}|${isOff ? "on" : "off"}">${isOff ? esc(kL("Enable", "شغّل")) : esc(kL("Disable", "طفّي"))}</button></div>`; }).join("")}`;
+  const anchor = mn.querySelector(".card, section, h2"); if (anchor) anchor.before(c); else mn.appendChild(c); } catch (e) {} }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-l67]"); if (!b) return; e.preventDefault(); e.stopPropagation(); if (L67.busy) return;
+  const [id, to] = b.dataset.l67.split("|"), cl = (L67.list || []).find(x => x.id === id) || {};
+  if (to === "off" && !(await confirm(kL(`Disable ${cl.name} in the whole app?`, `تطفي ${cl.name} من كل التطبيق؟`)))) return;
+  let ids = new Set(L67.ids && L67.ids.length ? L67.ids : (L67.list || []).filter(x => { try { return HIDDEN_CLUBS.test(x.name); } catch (z) { return false; } }).map(x => x.id));
+  if (to === "off") ids.add(id); else ids.delete(id);
+  L67.busy = true; try { const r = await sb.rpc("admin_set_flag", {p_k: "hidden_clubs", p_v: [...ids].join(",")});
+    if (r.error){ toast(/function|exist/i.test(r.error.message || "") ? kL("Run SQL Step 170 first", "شغّل خطوة SQL رقم 170 أول") : (r.error.message || kL("Couldn't save", "ما انحفظ"))); }
+    else { L67.ids = r.data.hidden_ids || []; toast(to === "off" ? kL(`${cl.name} is disabled ✓`, `${cl.name} انطفى ✓`) : kL(`${cl.name} is enabled ✓`, `${cl.name} اشتغل ✓`)); const old = document.querySelector(".l67-card"); if (old) old.remove(); l67Flags(r.data); render(); } }
+  catch (x) {} finally { L67.busy = false; } }, true);
+/* payments: no Syriatel Cash; ShamCash shown but off */
+const L67PAY = [["pay", "club"], ["joinpay", "club"], ["cpay", "club"], ["ppay", "club"], ["lgpay", "club"], ["wfp", "cash"]];
+function l67Pay(){ try { let fix = false;
+  L67PAY.forEach(([a]) => { document.querySelectorAll(`#app [data-${a}="syriatel"], .jsheet [data-${a}="syriatel"]`).forEach(x => x.remove());
+    document.querySelectorAll(`#app [data-${a}="shamcash"]`).forEach(x => { if (x.dataset.l67) return; x.dataset.l67 = "1"; x.disabled = true; x.setAttribute("aria-disabled", "true"); x.classList.add("l67-soon"); x.setAttribute("aria-pressed", "false");
+      const tag = document.createElement("em"); tag.className = "l67-tag"; tag.textContent = kL("Soon", "قريباً"); (x.querySelector("span span, b") || x).after ? (x.querySelector("b") || x).appendChild(tag) : x.appendChild(tag); }); });
+  [["pay", "club"], ["joinPay", "club"], ["cPay", "club"], ["pPay", "club"], ["lgPay", "club"]].forEach(([k, d]) => { if (S[k] === "shamcash" || S[k] === "syriatel"){ S[k] = d; fix = true; } });
+  if (fix && !L67.fixing){ L67.fixing = true; setTimeout(() => { L67.fixing = false; render(); }, 0); } } catch (e) {} }
+{ const _r67 = render; render = function(){ const r = _r67.apply(this, arguments); l67Pay(); l67Admin(); return r; }; }
+
 /* ---------- LOBBY TEST (lobby.html only, Step 150): Find a match = squad lobby + matchmaker ---------- */
 var LB = {d: null, busy: false, step: "lobby", view: null, inv: false, fr: null, adm: null, admQ: "", t0: 0, dr: null, poll: 0, err: null};
 const lbL = (en, ar) => lang === "ar" ? ar : en;
@@ -19937,6 +20148,114 @@ function l62Create(){ try { const p = document.querySelector("#app p.om4-own"); 
   const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
   d.innerHTML = `<div class="pl-fl fl-c l62-cr" style="--a:1"><div class="fl-st"><div class="fl-row" style="--n:1"><div class="fl-col on">${lam}<button type="button" class="fl-pad" data-go="community">${ic}<span>${esc(kL("Create a match", "اعمل ماتش"))}</span><small>${esc(kL("Pick a time · we fill it with players", "اختار وقت · ونحنا منعبّيه لاعبين"))}</small></button></div></div></div></div>`; p.replaceWith(d); } catch (e) {} }
 { const _r62 = render; render = function(){ const r = _r62.apply(this, arguments); l62Sides(); l62Create(); return r; }; }
+
+/* ===== lit63 (9 Dec 12:45): Talal 12:38 — PlayPal ball floats again on its blue base (above Profile); welcome floodlight; club photos on Choose your club; Ace Padel hidden; gender + age in the quiz. ===== */
+l45Ball = function(){ try { document.body.classList.remove("l45-dock"); document.querySelectorAll("nav.tabs .l45-pb").forEach(b => b.remove()); document.querySelectorAll("nav.tabs.l45-nv").forEach(n => n.classList.remove("l45-nv")); } catch (e) {} };
+function l63Pin(sp, f){ try { const a = sp.getBoundingClientRect(), b = f.offsetParent ? f.offsetParent.getBoundingClientRect() : {top: 0}; f.style.top = Math.round(a.top - b.top - 30) + "px"; } catch (e) {} }
+/* welcome: a stadium floodlight on top of the light */
+function l63Wel(){ try { const sp = document.querySelector("#app main.l14-wel .l14-sp"); if (!sp) return; const had = sp.parentElement.querySelector(".l63-fl"); if (had){ l63Pin(sp, had); return; }
+  const f = document.createElement("span"); f.className = "l63-fl"; f.style.setProperty("--a", "1"); f.innerHTML = '<span class="l63-pole"></span><span class="l63-head"><i></i><i></i><i></i><i></i><i></i></span><span class="l63-glow"></span>'; sp.before(f); l63Pin(sp, f); requestAnimationFrame(() => l63Pin(sp, f));
+  const p = document.querySelector("#app main.l14-wel .fv-s"); if (p) p.textContent = p.textContent.replace(/\b5 quick questions\b/, "a few quick questions").replace(/5 أسئلة/, "كم سؤال"); } catch (e) {} }
+/* Choose your club: the club's own photo on each card */
+if (typeof l16T === "function") l16T("pickclub", "l63-pc", mn => { mn.querySelectorAll(".pcl-c").forEach(b => { const c = (S.clubs || []).find(x => x.id === b.dataset.homeclub), im = b.querySelector(".pcl-img"); if (!c || !im) return;
+  const cov = typeof clubCover === "function" ? clubCover(c) : "", sk = typeof clubSkin === "function" ? clubSkin(c) : {};
+  if (cov){ im.innerHTML = `<img class="l63-ph" src="${esc(cov)}" alt="" loading="lazy" onerror="this.remove()">${sk.logo ? `<img class="l63-lg" src="${esc(sk.logo)}" alt="" onerror="this.remove()">` : ""}`; im.classList.add("l63-hasph"); }
+  else if (sk.logo){ im.insertAdjacentHTML("beforeend", `<img class="l63-lg" src="${esc(sk.logo)}" alt="" onerror="this.remove()">`); } }); });
+/* quiz: "About you" (male / female + age) as the first screen */
+const L63 = {g: null, a: null, saved: false};
+try { const v = JSON.parse(localStorage.getItem("pl-about") || "{}"); L63.g = v.g || null; L63.a = v.a || null; } catch (e) {}
+const l63Ok = () => !!L63.g && /^\d{1,2}$/.test(String(L63.a || "")) && +L63.a >= 8 && +L63.a <= 90;
+const L63AGE = [["u18", "Under 18", "أقل من 18"], ["18-24", "18–24", "18–24"], ["25-34", "25–34", "25–34"], ["35-44", "35–44", "35–44"], ["45+", "45+", "45+"]];
+function l63About(){ try {
+  const mn = document.querySelector("#app main.fv-q, #app main .fv-qtop") ? document.querySelector("#app main") : null; if (!mn || typeof FV_PAGES === "undefined") return;
+  const p = Math.max(0, Math.min(4, S.fvPage || 0)), qi = S.l41qi || 0, on = p === 0 && qi === 0 && !S.l63ab;
+  const total = FV_PAGES.reduce((a, x) => a + x.length, 0) + 1, pos = on ? 1 : FV_PAGES.slice(0, p).reduce((a, x) => a + x.length, 0) + qi + 2;
+  const k = mn.querySelector(".fv-k"); if (k) k.innerHTML = `${esc(kL("Your level", "مستواك"))} · <bdi dir="ltr">${pos}</bdi> ${esc(kL("of", "من"))} <bdi dir="ltr">${total}</bdi>`;
+  const pg = mn.querySelector(".fv-prog"); if (pg){ pg.style.setProperty("grid-template-columns", `repeat(${total},1fr)`, "important"); pg.innerHTML = Array.from({length: total}, (_, i) => `<i class="${i < pos ? "on" : ""}"></i>`).join(""); }
+  const old = mn.querySelector(".l63-ab"); if (old) old.remove(); if (!on) return;
+  const secs = [...mn.querySelectorAll(".fv-qs")]; secs.forEach(s => s.style.setProperty("display", "none", "important"));
+  const nx = document.querySelector(".fv-bar .fv-nx"); if (nx) nx.style.setProperty("visibility", "hidden", "important");
+  const ch = (key, v, en, ar, ic) => `<button type="button" class="l63-ch${L63[key] === v ? " on" : ""}" data-l63="${key}|${v}" aria-pressed="${L63[key] === v}">${ic || ""}<span>${key === "a" && v !== "u18" ? `<bdi dir="ltr">${esc(en)}</bdi>` : esc(kL(en, ar))}</span></button>`;
+  const sec = document.createElement("section"); sec.className = "l63-ab";
+  sec.innerHTML = `<h2 class="l63-t">${esc(kL("About you", "عنك"))}</h2><p class="l63-s">${esc(kL("So we match you with the right players and categories.", "لنلاقيلك اللاعبين والفئات المناسبين."))}</p>
+    <h3>${esc(kL("You are", "إنت"))}</h3><div class="l63-row two">${ch("g", "m", "Male", "ذكر", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg>')}${ch("g", "f", "Female", "أنثى", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg>')}</div>
+    <h3>${esc(kL("Your age", "عمرك"))}</h3><label class="l63-age"><input id="l63-age" type="number" inputmode="numeric" min="8" max="90" dir="ltr" placeholder="${esc(kL("e.g. 27", "مثلاً 27"))}" value="${esc(L63.a || "")}" aria-label="${esc(kL("Your age", "عمرك"))}"><span>${esc(kL("years", "سنة"))}</span></label>
+    <button type="button" class="cta blue wide l63-go" data-l63go ${l63Ok() ? "" : "disabled"}>${esc(kL("Next", "التالي"))}</button>
+    <p class="l63-n">${esc(kL("Only used for matching. Other players don't see your age.", "بس للتوفيق باللعب. اللاعبين التانيين ما بيشوفوا عمرك."))}</p>`;
+  (secs[0] || mn.querySelector(".fv-qtop") || mn.firstElementChild).before(sec);
+} catch (e) {} }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-l63]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const [k, v] = b.dataset.l63.split("|"); L63[k] = v; L63.saved = false; try { localStorage.setItem("pl-about", JSON.stringify({g: L63.g, a: L63.a})); localStorage.removeItem("pl-about-ok"); } catch (x) {}
+  render(); }, true);
+document.addEventListener("input", e => { if (!e.target || e.target.id !== "l63-age") return; L63.a = e.target.value.replace(/\D/g, "").slice(0, 2); try { localStorage.setItem("pl-about", JSON.stringify({g: L63.g, a: L63.a})); localStorage.removeItem("pl-about-ok"); } catch (x) {} L63.saved = false;
+  const g = document.querySelector("[data-l63go]"); if (g) g.disabled = !l63Ok(); });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-l63go]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); if (!l63Ok()) return; const i = document.getElementById("l63-age"); if (i) i.blur(); S.l63ab = true; render(); }, true);
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-fvback]"); if (!b || !document.querySelector("#app .fv-qs")) return;
+  if (S.l63ab && (S.fvPage || 0) === 0 && (S.l41qi || 0) === 0){ e.preventDefault(); e.stopImmediatePropagation(); S.l63ab = false; render(); } }, true);
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-fvredo], [data-fvgo]")) S.l63ab = false; }, true);
+async function l63Save(){ try { if (L63.saved || !S.user || !(L63.g || L63.a) || localStorage.getItem("pl-about-ok") === (L63.g + L63.a)) return; L63.saved = true;
+  const r = await sb.rpc("about_set", {p_gender: L63.g || "", p_age: L63.a || ""}); if (!r.error) localStorage.setItem("pl-about-ok", L63.g + L63.a); } catch (e) {} }
+{ const _r63 = render; render = function(){ const r = _r63.apply(this, arguments); l63Wel(); l63About(); l63Save(); return r; }; }
+
+/* ===== lit64 (9 Dec 13:25): Talal 13:19 (checkout screenshot) — top card in the club's design; game type = the squad floodlight buttons; chips in PlayPal blue. ===== */
+function l64Top(){ try { if (S.view !== "checkout") return; const tk = document.querySelector("#app main.l8-co .l8-tk"); if (!tk || tk.dataset.l64) return; const c = S.club; if (!c) return;
+  const cov = typeof clubCover === "function" ? clubCover(c) : "", sk = typeof clubSkin === "function" ? clubSkin(c) : {}; if (!cov && !sk.logo) return; tk.dataset.l64 = "1";
+  tk.classList.add("l64-tk"); tk.style.setProperty("--a", "1"); tk.style.setProperty("--ka", sk.a || "#2B6EE8"); tk.style.setProperty("--kb", sk.b || "#F2C14E");
+  const art = tk.querySelector(":scope > :not(.l8-tt)"); if (art) art.remove();
+  tk.insertAdjacentHTML("afterbegin", `${cov ? `<img class="l64-cv" src="${esc(cov)}" alt="" onerror="this.remove()">` : ""}<span class="l64-sh"></span>${sk.logo ? `<img class="l64-lg" src="${esc(sk.logo)}" alt="" onerror="this.remove()">` : ""}`); } catch (e) {} }
+function l64Flood(){ try { if (S.view !== "checkout") return; const st = document.querySelector("#app main.l8-co .fl-st"); if (st) st.closest(".gtype, .card") && st.closest(".gtype, .card").style.setProperty("--a", "1"); } catch (e) {} }
+{ const _r64 = render; render = function(){ const r = _r64.apply(this, arguments); l64Top(); l64Flood(); return r; }; }
+
+/* ===== lit65 (9 Dec 13:50): Talal 13:42 — club pages built to mock club_final A–E; every day strip = Yesterday · Today · Tomorrow · then day + month. ===== */
+/* ---------- 1 · day strips everywhere ---------- */
+function l65Iso(d){ return new Intl.DateTimeFormat("en-CA", {timeZone: typeof TZ !== "undefined" ? TZ : "Asia/Damascus"}).format(d); }
+function l65Add(iso, n){ const [y, m, d] = iso.split("-").map(Number); const t = new Date(Date.UTC(y, m - 1, d + n)); return t.toISOString().slice(0, 10); }
+function l65Lbl(iso){ const today = l65Iso(new Date()), [y, m, d] = iso.split("-").map(Number), dt = new Date(Date.UTC(y, m - 1, d, 12)), ar = document.documentElement.dir === "rtl";
+  const loc = ar ? "ar-u-nu-latn" : "en-GB", dm = new Intl.DateTimeFormat(loc, {day: "numeric", month: "short", timeZone: "UTC"}).format(dt), wd = new Intl.DateTimeFormat(loc, {weekday: "short", timeZone: "UTC"}).format(dt);
+  const top = iso === today ? kL("Today", "اليوم") : iso === l65Add(today, -1) ? kL("Yesterday", "مبارح") : iso === l65Add(today, 1) ? kL("Tomorrow", "بكرا") : wd;
+  return {top, dm}; }
+function l65Days(){ try { const today = l65Iso(new Date());
+  document.querySelectorAll("#app button.day[data-day], #app button.day[data-fday], #app button.om4-dy[data-om^='day|'], .pl-day[data-pl^='wday|'], #app .ds-days button[data-mday]").forEach(b => {
+    let iso = b.dataset.day || b.dataset.fday || b.dataset.mday; if (!iso){ const n = +String(b.dataset.om || b.dataset.pl || "").split("|")[1]; if (!isFinite(n)) return; iso = l65Add(today, n); }
+    if (b.dataset.l65 === iso + document.documentElement.dir) return; const L = l65Lbl(iso);
+    const sm = b.querySelector(":scope > small"), bb = b.querySelector(":scope > b");
+    if (sm && bb){ sm.textContent = L.top; bb.textContent = L.dm; }
+    else { const extra = b.querySelector(".ds-spd"); b.innerHTML = `<small>${esc(L.top)}</small><b>${esc(L.dm)}</b>`; if (extra) b.appendChild(extra); b.classList.add("l65-dc"); }
+    b.dataset.l65 = iso + document.documentElement.dir; b.classList.add("l65-d"); if (b.parentElement && !b.parentElement.classList.contains("l65-row")) b.parentElement.classList.add("l65-row"); });
+  document.querySelectorAll(".l65-row").forEach(r => { const on = r.querySelector('[aria-pressed=true].l65-d, .on.l65-d'); if (on && !r.dataset.l65c){ r.dataset.l65c = "1"; try { r.scrollLeft = 0; const rr = r.getBoundingClientRect(), br = on.getBoundingClientRect(); if (br.right > rr.right || br.left < rr.left) r.scrollLeft += br.left - rr.left - 20; } catch (x) {} } }); } catch (e) {} }
+/* ---------- 2 · club manager header: one club dropdown (mock A) ---------- */
+function l65Club(){ try { const mn = document.querySelector("#app main.mgr-wrap"); if (!mn) return; const chips = mn.querySelector(".chips.mclubs"), cl = mn.querySelector(".l19-cl"); if (!cl) return;
+  const list = chips ? [...chips.querySelectorAll("[data-mclub]")] : []; if (chips) chips.classList.add("l65-hide");
+  if (cl.dataset.l65 === String(list.length)) return; cl.dataset.l65 = String(list.length);
+  if (list.length > 1){ cl.classList.add("l65-cl"); cl.setAttribute("role", "button"); cl.setAttribute("tabindex", "0"); cl.setAttribute("aria-haspopup", "true");
+    const b = cl.querySelector("b"); if (b && !b.querySelector(".l65-cv")) b.insertAdjacentHTML("beforeend", '<svg class="l65-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'); } } catch (e) {} }
+function l65Menu(cl){ const old = document.querySelector(".l65-dd"); if (old){ old.remove(); return; } const mn = document.querySelector("#app main.mgr-wrap"); if (!mn) return;
+  const list = [...mn.querySelectorAll(".chips.mclubs [data-mclub]")]; if (list.length < 2) return; const cur = (cl.querySelector("b") || {}).textContent || "";
+  const dd = document.createElement("div"); dd.className = "l65-dd"; dd.style.setProperty("--a", "1");
+  dd.innerHTML = `<small>${esc(kL("Your clubs", "نواديك"))}</small>` + list.map(c => { const nm = c.textContent.trim(), on = c.classList.contains("on") || c.getAttribute("aria-pressed") === "true" || cur.trim().toLowerCase().startsWith(nm.toLowerCase());
+    const sk = typeof clubSkin === "function" ? clubSkin({name: nm}) : {}; return `<button type="button" data-l65c="${esc(c.dataset.mclub)}" class="${on ? "on" : ""}">${sk.logo ? `<img src="${esc(sk.logo)}" alt="" onerror="this.remove()">` : `<i></i>`}<span>${esc(nm)}</span>${on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>' : ""}</button>`; }).join("");
+  document.body.appendChild(dd); const r = cl.getBoundingClientRect(); dd.style.top = (r.bottom + scrollY + 8) + "px"; dd.style.insetInlineStart = Math.max(12, document.documentElement.dir === "rtl" ? innerWidth - r.right : r.left) + "px"; }
+document.addEventListener("click", e => { const t = e.target.closest && e.target; if (!t) return;
+  const it = t.closest(".l65-dd [data-l65c]"); if (it){ e.preventDefault(); e.stopPropagation(); const id = it.dataset.l65c; document.querySelector(".l65-dd").remove(); const c = document.querySelector(`#app .chips.mclubs [data-mclub="${CSS.escape(id)}"]`); if (c) c.click(); return; }
+  const cl = t.closest("#app .l65-cl"); if (cl){ e.preventDefault(); e.stopPropagation(); l65Menu(cl); return; }
+  if (!t.closest(".l65-dd")){ const d = document.querySelector(".l65-dd"); if (d) d.remove(); } }, true);
+document.addEventListener("keydown", e => { const c = e.target.closest && e.target.closest(".l65-cl"); if (c && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); l65Menu(c); } });
+/* ---------- 3 · desk calendar layout (mock A) ---------- */
+function l65Desk(){ try { const mn = document.querySelector("#app main.mgr-wrap"); if (!mn) return; const ds = mn.querySelector(".ds"); if (!ds) return;
+  const leg = ds.querySelector(".ds-leg"), hd = ds.querySelector(".ds-head"); if (leg && hd && leg.nextElementSibling !== hd) hd.before(leg);
+  const seg = mn.querySelector(".ds-view"); if (seg){ const today = l65Iso(new Date()), sel = mn.querySelector(".ds-days [data-mday][aria-pressed=true]"), away = !sel || sel.dataset.mday !== today;
+    let bt = seg.querySelector(".l65-bt"); if (away && !bt){ bt = document.createElement("button"); bt.type = "button"; bt.className = "linkbtn l65-bt"; bt.textContent = kL("Back to today", "رجوع لليوم"); seg.appendChild(bt); } else if (!away && bt) bt.remove();
+    if (bt) bt.onclick = () => { const t = mn.querySelector(`.ds-days [data-mday="${today}"]`); if (t) t.click(); }; }
+  const shc = mn.querySelector(".card.shc"); if (shc){ const n = shc.querySelector(".shc-n"), me = shc.querySelector(".shc-me"); if (n && me && !n.dataset.l65){ n.dataset.l65 = "1"; n.textContent = n.textContent.trim() + " · " + me.textContent.trim(); me.style.setProperty("display", "none", "important"); } }
+} catch (e) {} }
+/* ---------- 4 · Money: "Not paid yet" in yellow (mock D) ---------- */
+function l65Money(){ try { document.querySelectorAll("#app main.mgr-wrap .card.kp-red").forEach(c => { c.classList.add("l65-unp"); const k = c.querySelector(".kp-k"); if (k) k.style.removeProperty("color"); }); } catch (e) {} }
+/* ---------- 5 · Customers: no-shows folded into one row (mock C keeps the list first) ---------- */
+function l65Cust(){ try { const ns = document.querySelector("#app main.mgr-wrap .card.nscard"); if (!ns || ns.dataset.l65) return; ns.dataset.l65 = "1"; ns.classList.add("l65-fold");
+  const h = ns.querySelector("h2"); if (!h) return; const t = document.createElement("button"); t.type = "button"; t.className = "l65-ft"; t.setAttribute("aria-expanded", "false"); t.innerHTML = `<span>${esc(h.textContent.trim())}</span><em>${esc(kL("Show", "اعرض"))} ›</em>`;
+  t.onclick = () => { const o = ns.classList.toggle("open"); t.setAttribute("aria-expanded", String(o)); t.querySelector("em").textContent = o ? kL("Hide", "خبّي") : kL("Show", "اعرض") + " ›"; }; ns.prepend(t); } catch (e) {} }
+{ const _r65 = render; render = function(){ const r = _r65.apply(this, arguments); l65Days(); l65Club(); l65Desk(); l65Money(); l65Cust(); return r; }; }
+new MutationObserver(() => { if (document.querySelector(".pl-day:not([data-l65])")) l65Days(); }).observe(document.body, {childList: true, subtree: true});
 
 render();
 boot();
