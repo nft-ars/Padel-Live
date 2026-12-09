@@ -7829,6 +7829,43 @@ main.n70-omp .l7-hero.n70-hero{background:radial-gradient(120% 110% at 50% 0%,rg
 main.n70-omp .l7-hero.n70-hero b,main.n70-omp .l7-hero.n70-hero .l7-tm{color:#fff!important}
 main.n70-omp .l7-hero.n70-hero small,main.n70-omp .l7-hero.n70-hero span{color:rgba(255,255,255,.78)!important}
 main.n70-omp .l7-hero.n70-hero .k{color:#F2C14E!important}
+
+/* Home top cards: a stacked deck */
+.l71-deck{position:relative;margin:4px 0 14px}
+.l71-st{position:relative}
+.l71-deck.multi .l71-st{margin-inline-end:24px}
+.l71-it{position:relative;transition:transform .22s ease,opacity .22s ease}
+.l71-it>.l53-c,.l71-it>.l36-nx,.l71-it>.l53-tw,.l71-it>.wt2,.l71-it>*{margin:0!important}
+.l71-it[data-p="0"]{z-index:5}
+.l71-it[data-p="0"]>*{position:relative;z-index:1;transform:translateY(-5px);box-shadow:0 2px 0 rgba(0,0,0,.18),0 20px 26px -12px rgba(11,18,32,.55),0 5px 12px rgba(11,18,32,.12),inset 0 1.5px 0 rgba(255,255,255,.35)!important}
+.l71-it[data-p="0"]>*::selection{background:rgba(255,255,255,.3)}
+.l71-it[data-p="0"]::after{content:"";position:absolute;left:5%;right:5%;bottom:-14px;height:30px;border-radius:50%;filter:blur(11px);z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(11,18,32,.5),rgba(11,18,32,.2) 60%,transparent)}
+html[data-theme=dark] .l71-it[data-p="0"]>*{box-shadow:0 2px 0 rgba(0,0,0,.35),0 18px 26px -10px rgba(0,0,0,.65),inset 0 1.5px 0 rgba(255,255,255,.3)!important}
+html[data-theme=dark] .l71-it[data-p="0"]::after{bottom:-20px;height:44px;filter:blur(15px);background:radial-gradient(closest-side,rgba(255,232,80,.95),rgba(255,214,40,.55) 55%,transparent);animation:l71g 3.2s ease-in-out infinite}
+html[data-theme=dark] .l71-it[data-p="0"]::before{content:"";position:absolute;left:16%;right:16%;bottom:-3px;height:3px;border-radius:3px;background:#FFF3A6;box-shadow:0 0 12px 4px rgba(255,230,80,.9),0 0 26px 8px rgba(255,214,40,.4);z-index:0}
+@keyframes l71g{50%{opacity:.6;transform:scaleX(.92)}}
+/* the cards underneath: only a thin edge of their colour shows on the right */
+.l71-it:not([data-p="0"]){position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:auto;cursor:pointer}
+.l71-it:not([data-p="0"])>*{height:100%;overflow:hidden;box-shadow:0 4px 10px -6px rgba(11,18,32,.4)!important}
+.l71-it:not([data-p="0"])>* *{visibility:hidden}
+.l71-it[data-p="1"]{z-index:4;transform:translate(11px,9px) scaleY(.9);transform-origin:right center}
+.l71-it[data-p="2"]{z-index:3;transform:translate(22px,18px) scaleY(.8);transform-origin:right center}
+.l71-it[data-p="3"],.l71-it[data-p="4"],.l71-it[data-p="5"]{display:none}
+[dir=rtl] .l71-it[data-p="1"]{transform:translate(-11px,9px) scaleY(.9);transform-origin:left center}
+[dir=rtl] .l71-it[data-p="2"]{transform:translate(-22px,18px) scaleY(.8);transform-origin:left center}
+.l71-it.out-l{transform:translateX(-110%) rotate(-4deg);opacity:0}
+.l71-it.out-r{transform:translateX(110%) rotate(4deg);opacity:0}
+.l71-nav{display:flex;align-items:center;justify-content:space-between;margin:14px 4px 0}
+.l71-dots{display:flex;gap:5px;min-height:24px;align-items:center;cursor:pointer}.l71-dots i{width:6px;height:6px;border-radius:99px;background:rgba(127,140,160,.35);transition:width .2s}.l71-dots i.on{width:16px;background:#2B6EE8}
+.l71-sw{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:700 13px var(--body);color:#6B7689;cursor:pointer}.l71-sw svg{width:16px;height:16px;animation:l71s 1.6s ease-in-out infinite}
+html[data-theme=dark] .l71-sw{color:#AEB8C8}
+[dir=rtl] .l71-sw svg{transform:scaleX(-1);animation:none}
+@keyframes l71s{50%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.l71-it,.l71-it[data-p="0"]::after,.l71-sw svg{animation:none;transition:none}}
+
+/* same height for every card in the deck: the tallest one sets it; content stays at the top, buttons sit at the bottom */
+.l71-deck.multi .l71-it[data-p="0"]>*{min-height:var(--l71h,0px);display:flex;flex-direction:column}
+.l71-deck.multi .l71-it[data-p="0"]>.l53-c .l53-pl,.l71-deck.multi .l71-it[data-p="0"]>* .wt2-foot{margin-top:auto}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8085,7 +8122,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby76";
+const VERSION = "v294-lobby77";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -20591,6 +20628,52 @@ document.addEventListener("click", e => { const t = e.target.closest && e.target
   if (L70.dd && !(e.target.closest && e.target.closest(".n70-pw"))){ L70.dd = ""; render(); } }, true);
 { const _r70 = render; render = function(){ const r = _r70.apply(this, arguments); l70Squad(); l70Open(); return r; }; }
 setInterval(() => { if (S.view === "community" && document.querySelector("#app .n70-gold, #app .n70-bright")) l70Squad(); }, 30000);
+
+/* ===== lit71 (9 Dec 19:05): Talal 18:56 "yes, slim but popped" (mock home_cards_deck / home_cards_3d A without the thick edge):
+   Home top cards = a stacked deck, most urgent on top; the cards under it show a thin edge of their colour on the right; swipe (or tap the edge) for the next;
+   slim raised look; light mode = dark shadow under, dark mode = neon yellow light under; dots + "← Swipe". ===== */
+const L71 = {i: 0, n: 0, sig: ""};
+l53Top = function(){ try { if (S.view !== "home") return;
+  if (!S.user){ const m0 = document.querySelector("#app main"), w = m0 && m0.querySelector(".wt2"), f = m0 && m0.querySelector(".fv-lc"); if (w && f && (f.compareDocumentPosition(w) & 4)) f.before(w); return; }
+  const m = document.querySelector("#app main"); if (!m) return; const hi = m.querySelector(".l5-hi"); if (!hi) return; if (m.querySelector(".l71-deck")) { l71Lay(); return; }
+  const need = m.querySelector(".l5-need"), rows = need ? [...need.querySelectorAll(".l5-nr")] : [], rowBy = sel => rows.find(r => r.querySelector(sel));
+  const card = (col, k, tag, big, info, row) => { const c = document.createElement("div"); c.className = `l53-pr l53-c l53-${col}`; c.style.setProperty("--a", "1");
+    c.innerHTML = `<span class="l53-sq"></span><span class="l53-hd"><span class="l53-k">${k}</span>${tag ? `<span class="l53-tg">${tag}</span>` : ""}</span>${big}${info ? `<span class="l53-in">${info}</span>` : ""}<span class="l53-pl r"></span>`;
+    if (row){ const pl = c.querySelector(".l53-pl"); row.querySelectorAll("button").forEach((b, i) => { b.classList.add("l53-b"); if (i) b.classList.add("g"); pl.appendChild(b); }); row.remove(); } return c; };
+  const items = [];
+  const ns = m.querySelector(".nsl-card"); if (ns){ ns.classList.add("l53-red", "l53-c"); ns.style.setProperty("--a", "1"); items.push(ns); }
+  const hero = m.querySelector(".l36-nx, .l53-tw, .wt2"); if (hero) items.push(hero);
+  const ps = typeof pendingScores === "function" ? pendingScores()[0] : null, cf = (S.cf || []).filter(x => x.status !== "booked" && !x.in), rp = (S.ratePend || []).filter(x => !ls.get("pl-rtx-" + x.id))[0], sq = m.querySelector(".pl-hc");
+  if (ps){ const d = new Date(ps.starts_at); items.push(card("coral", kL("A score is waiting", "في نتيجة ناطرة"), kL("Confirm", "أكّد"), `<b class="l53-big">${esc(fmtDay(d))}</b>`, esc(ps.club_name || ""), rowBy(`[data-match="${ps.id}"]`))); }
+  if (cf.length){ const x = cf[0]; items.push(card("green", t("cfT"), x.n ? esc(tf("cfIn", {n: x.n})) : "", `<b class="l53-big">${esc(cfWhen(x.starts))}</b>`, esc(x.club || ""), rowBy('[data-go="cf"]'))); }
+  if (sq){ sq.classList.add("l53-violet", "l53-c"); sq.style.setProperty("--a", "1"); items.push(sq); }
+  if (rp) items.push(card("sky", t("scRate"), esc(fmtDay(new Date(rp.starts_at))), `<b class="l53-big l53-stars">★★★★★</b>`, esc(rp.club || ""), rowBy(`[data-rtx="${rp.id}"]`)));
+  if (!items.length){ const g = typeof l53Best === "function" ? l53Best() : null; if (g){ const d = new Date(g.starts_at), pl = Math.max(1, 4 - (+g.open_spots || 0));
+      const c = card("green", kL("Nothing booked · tonight at your level", "ما في حجز · على قد مستواك"), (+g.open_spots === 1) ? kL("1 spot", "مكان واحد") : kL((+g.open_spots) + " spots", (+g.open_spots) + " أماكن"),
+        `<b class="l53-big">${esc((omDayOf(g.starts_at) === 0 ? "" : fmtDay(d) + " · ") + fmtTime(d))} · ${esc(g.club_name || g.club || "")}</b>`, esc([`${pl} ${kL("of 4 in", "من 4 جوّا")}`, g.court_name || g.court || ""].filter(Boolean).join(" · ")));
+      c.querySelector(".l53-pl").innerHTML = `<button class="l53-b" data-match="${esc(g.id)}">${+g.open_spots === 1 ? kL("Join · last spot", "انضم · آخر مكان") : kL("Join", "انضم")}</button><button class="l53-b g" data-go="matches">${kL("Other games", "ماتشات تانية")}</button>`;
+      items.push(c); } }
+  const rk = m.querySelector(".l5-rk"); if (rk && typeof l5RankRow === "function" && items.some(x => x.classList.contains("l53-pr"))){ const rr = l5RankRow(); if (rr) rk.outerHTML = rr; }
+  if (!items.length) return;
+  const dk = document.createElement("div"); dk.className = "l71-deck"; dk.style.setProperty("--a", "1");
+  dk.innerHTML = `<div class="l71-st"></div>${items.length > 1 ? `<div class="l71-nav"><span class="l71-dots">${items.map(() => "<i></i>").join("")}</span><span class="l71-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(kL("Swipe", "اسحب"))}</span></div>` : ""}`;
+  const st = dk.querySelector(".l71-st"); items.forEach(el => { const it = document.createElement("div"); it.className = "l71-it"; it.appendChild(el); st.appendChild(it); });
+  hi.after(dk); const sig = items.map(x => x.className + (x.textContent || "").slice(0, 30)).join("|"); if (sig !== L71.sig){ L71.sig = sig; L71.i = 0; } L71.n = items.length; l71Lay();
+} catch (e) {} };
+function l71Lay(){ const dk = document.querySelector("#app .l71-deck"); if (!dk) return; const its = [...dk.querySelectorAll(".l71-it")], n = its.length; if (!n) return; L71.i = ((L71.i % n) + n) % n;
+  its.forEach((it, k) => { const p = (k - L71.i + n) % n; it.dataset.p = p; it.setAttribute("aria-hidden", p ? "true" : "false"); it.inert = !!p; });
+  dk.classList.toggle("multi", n > 1); dk.querySelectorAll(".l71-dots i").forEach((d, k) => d.classList.toggle("on", k === L71.i));
+  /* every card in the deck gets the height of the tallest one, so nothing jumps and the edges behind line up */
+  if (n > 1) requestAnimationFrame(() => { try { dk.style.removeProperty("--l71h"); const hs = its.map(it => { const el = it.firstElementChild; if (!el) return 0; const old = el.style.minHeight; el.style.minHeight = "0px"; const h = el.scrollHeight; el.style.minHeight = old; return h; });
+    const mx = Math.max(...hs); if (mx > 0) dk.style.setProperty("--l71h", mx + "px"); } catch (e) {} }); }
+function l71Go(dir){ const dk = document.querySelector("#app .l71-deck"); if (!dk || L71.n < 2) return; const top = dk.querySelector('.l71-it[data-p="0"]');
+  if (top){ top.classList.add(dir > 0 ? "out-l" : "out-r"); setTimeout(() => { top.classList.remove("out-l", "out-r"); L71.i += dir; l71Lay(); }, 220); } else { L71.i += dir; l71Lay(); } }
+{ let x0 = null, y0 = null; const rtl = () => document.documentElement.dir === "rtl";
+  document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#app .l71-deck")){ x0 = e.clientX; y0 = e.clientY; } else x0 = null; }, {passive: true});
+  document.addEventListener("pointerup", e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ L71.sw = Date.now(); l71Go((dx < 0) !== rtl() ? 1 : -1); } }, {passive: true});
+  document.addEventListener("click", e => { if (L71.sw && Date.now() - L71.sw < 400){ if (e.target.closest && e.target.closest("#app .l71-deck")){ e.preventDefault(); e.stopPropagation(); } return; }
+    const it = e.target.closest && e.target.closest('#app .l71-it:not([data-p="0"])'); if (it){ e.preventDefault(); e.stopPropagation(); l71Go(1); return; }
+    const sw = e.target.closest && e.target.closest("#app .l71-sw, #app .l71-dots"); if (sw){ e.preventDefault(); l71Go(1); } }, true); }
 
 render();
 boot();
