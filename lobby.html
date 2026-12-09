@@ -4319,9 +4319,12 @@ body.pass-off .l66-hid,body.pass-off #app .hd2:has([data-hpass]),body.pass-off #
 .l66-card{border:1.5px solid rgba(43,110,232,.35)!important}
 .l66-row{display:flex;align-items:center;gap:12px}
 .l66-t{flex:1;display:flex;flex-direction:column;gap:2px}.l66-t b{font:800 16px var(--body)}.l66-t small{font:500 13px var(--body);color:var(--ink-2,#6B7689)}
-.l66-sw{position:relative;width:58px;height:34px;border-radius:99px;border:0;background:#9AA5B8;cursor:pointer;flex:none;transition:background .2s;padding:0}
-.l66-sw i{position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:inset-inline-start .2s}
-.l66-sw.on{background:#2FA866}.l66-sw.on i{inset-inline-start:28px}
+.l66-seg{display:inline-flex;flex:none;padding:3px;border-radius:14px;background:rgba(127,140,160,.16);gap:3px}
+html body .l66-seg button{min-height:40px!important;min-width:58px;padding:0 12px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:var(--ink-2,#6B7689)!important;font:800 14px var(--body)!important;box-shadow:none!important;transform:none!important;cursor:pointer;white-space:nowrap}
+html body .l66-seg button.on{background:#2FA866!important;color:#fff!important}
+html body .l66-seg button.off{background:#E5484D!important;color:#fff!important}
+html body .l66-seg button.arm{background:#E5484D!important;color:#fff!important;min-width:0;font-size:13px!important}
+html[data-theme=dark] .l66-seg{background:rgba(255,255,255,.08)}
 .l66-n{margin:8px 0 0!important;font-size:13px!important}
 /* clubs on / off */
 .l67-card .l67-h{margin:0 0 4px;font:italic 900 20px var(--disp);text-transform:uppercase}
@@ -7841,9 +7844,7 @@ main.n70-omp .l7-hero.n70-hero .k{color:#F2C14E!important}
 .l71-it[data-p="0"]>*::selection{background:rgba(255,255,255,.3)}
 .l71-it[data-p="0"]::after{content:"";position:absolute;left:5%;right:5%;bottom:-14px;height:30px;border-radius:50%;filter:blur(11px);z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(11,18,32,.5),rgba(11,18,32,.2) 60%,transparent)}
 html[data-theme=dark] .l71-it[data-p="0"]>*{box-shadow:0 2px 0 rgba(0,0,0,.35),0 18px 26px -10px rgba(0,0,0,.65),inset 0 1.5px 0 rgba(255,255,255,.3)!important}
-html[data-theme=dark] .l71-it[data-p="0"]::after{bottom:-20px;height:44px;filter:blur(15px);background:radial-gradient(closest-side,rgba(255,232,80,.95),rgba(255,214,40,.55) 55%,transparent);animation:l71g 3.2s ease-in-out infinite}
-html[data-theme=dark] .l71-it[data-p="0"]::before{content:"";position:absolute;left:16%;right:16%;bottom:-3px;height:3px;border-radius:3px;background:#FFF3A6;box-shadow:0 0 12px 4px rgba(255,230,80,.9),0 0 26px 8px rgba(255,214,40,.4);z-index:0}
-@keyframes l71g{50%{opacity:.6;transform:scaleX(.92)}}
+html[data-theme=dark] .l71-it[data-p="0"]::after{bottom:-16px;height:34px;filter:blur(12px);background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.35) 60%,transparent)}
 /* the cards underneath: only a thin edge of their colour shows on the right */
 .l71-it:not([data-p="0"]){position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:auto;cursor:pointer}
 .l71-it:not([data-p="0"])>*{height:100%;overflow:hidden;box-shadow:0 4px 10px -6px rgba(11,18,32,.4)!important}
@@ -7866,6 +7867,9 @@ html[data-theme=dark] .l71-sw{color:#AEB8C8}
 /* same height for every card in the deck: the tallest one sets it; content stays at the top, buttons sit at the bottom */
 .l71-deck.multi .l71-it[data-p="0"]>*{min-height:var(--l71h,0px);display:flex;flex-direction:column}
 .l71-deck.multi .l71-it[data-p="0"]>.l53-c .l53-pl,.l71-deck.multi .l71-it[data-p="0"]>* .wt2-foot{margin-top:auto}
+
+/* lit72: hide the PlayPal fire ball, its blue base, beam, shadow and docked copy */
+body.l72-noball #pb, body.l72-noball #pb.on, body.l72-noball nav.tabs .l45-pb{display:none!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8122,7 +8126,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby77";
+const VERSION = "v294-lobby79";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -16484,14 +16488,17 @@ async function l66Load(force){ if (L66.fly || (!force && L66.ok && Date.now() - 
 function l66Admin(){ try { if (S.view !== "admin" || S.admTab !== "points" || !(S.profile && S.profile.is_admin)) return; const mn = document.querySelector("#app main"); if (!mn || mn.querySelector(".l66-card")) return;
   const on = !l66Off(), c = document.createElement("div"); c.className = "card l66-card"; c.style.setProperty("--a", "1");
   c.innerHTML = `<div class="l66-row"><span class="l66-t"><b>${esc(kL("PlayPal Pass", "باس PlayPal"))}</b><small>${esc(on ? kL("On · players see the Pass, its prizes and XP", "شغّال · اللاعبين بيشوفوا الباس وجوائزه والـXP") : kL("Off · the Pass is hidden for every player", "مطفي · الباس مخفي عن كل اللاعبين"))}</small></span>
-    <button type="button" class="l66-sw${on ? " on" : ""}" role="switch" aria-checked="${on}" aria-label="${esc(kL("PlayPal Pass on or off", "تشغيل أو إطفاء باس PlayPal"))}" data-l66sw><i></i></button></div>
+    <span class="l66-seg" role="group" aria-label="${esc(kL("PlayPal Pass", "باس PlayPal"))}"><button type="button" class="${on ? "on" : ""}" data-l66sw="on" aria-pressed="${on}">${esc(kL("On", "شغّال"))}</button><button type="button" class="${on ? "" : "off"}" data-l66sw="off" aria-pressed="${!on}">${esc(kL("Off", "مطفي"))}</button></span></div>
     <p class="note l66-n">${esc(kL("Points, the Shop and wallets keep working. XP still counts in the background, so turning it back on loses nothing.", "النقاط والمتجر والمحافظ بيضلوا شغالين. الـXP بينحسب بالخلفية، فلما ترجّعه ما بيضيع شي."))}</p>`;
   const anchor = mn.querySelector(".card, section, h2"); if (anchor) anchor.before(c); else mn.appendChild(c); } catch (e) {} }
 document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-l66sw]"); if (!b) return; e.preventDefault(); e.stopPropagation(); if (L66.busy) return;
-  const to = l66Off() ? "on" : "off"; if (to === "off" && !(await confirm(kL("Turn off the PlayPal Pass for every player?", "تطفي باس PlayPal عن كل اللاعبين؟")))) return;
-  L66.busy = true; try { const r = await sb.rpc("admin_set_flag", {p_k: "pass_on", p_v: to}); if (r.error){ toast(/function|exist/i.test(r.error.message || "") ? kL("Run SQL Step 170 first", "شغّل خطوة SQL رقم 170 أول") : (r.error.message || kL("Couldn't save", "ما انحفظ"))); }
-    else { L66.f = r.data; localStorage.setItem("pl-flags", JSON.stringify(r.data)); toast(to === "on" ? kL("PlayPal Pass is on ✓", "باس PlayPal شغّال ✓") : kL("PlayPal Pass is off ✓", "باس PlayPal مطفي ✓")); const old = document.querySelector(".l66-card"); if (old) old.remove(); render(); } }
-  catch (x) {} finally { L66.busy = false; } }, true);
+  const to = b.dataset.l66sw; if ((to === "off") === l66Off()) return;
+  if (to === "off" && !(L66.arm && Date.now() - L66.arm < 4000)){ L66.arm = Date.now(); b.textContent = kL("Tap again to turn off", "دق مرة تانية لتطفي"); b.classList.add("arm"); setTimeout(() => { if (b.isConnected && b.classList.contains("arm")){ b.classList.remove("arm"); b.textContent = kL("Off", "مطفي"); } }, 4000); return; }
+  L66.arm = 0; L66.busy = true; b.textContent = kL("Saving…", "عم يحفظ…");
+  try { const r = await sb.rpc("admin_set_flag", {p_k: "pass_on", p_v: to}); if (r.error){ toast(/function|exist|schema cache/i.test(r.error.message || "") ? kL("Run SQL Step 170 first, then try again", "شغّل خطوة SQL رقم 170 أول وبعدين جرّب") : (r.error.message || kL("Couldn't save", "ما انحفظ"))); }
+    else { L66.f = r.data; localStorage.setItem("pl-flags", JSON.stringify(r.data)); if (typeof l67Flags === "function") l67Flags(r.data); toast(to === "on" ? kL("PlayPal Pass is on ✓", "باس PlayPal شغّال ✓") : kL("PlayPal Pass is off for everyone ✓", "باس PlayPal انطفى عن الكل ✓")); } }
+  catch (x) { toast(kL("No answer from the server, try again", "ما في رد من السيرفر، جرّب مرة تانية")); }
+  finally { L66.busy = false; const old = document.querySelector(".l66-card"); if (old) old.remove(); render(); } }, true);
 document.addEventListener("click", e => { if (!l66Off()) return; const b = e.target.closest && e.target.closest("[data-pttab='pass'], [data-hpass]"); if (b){ e.preventDefault(); e.stopImmediatePropagation(); S.ptTab = "spend"; if (S.view !== "rewards") go("rewards"); else render(); } }, true);
 if (V.rewards){ const _v66 = V.rewards; V.rewards = function(){ if (l66Off()) S.ptTab = "spend"; return _v66.apply(this, arguments); }; }
 { const _r66 = render; render = function(){ const r = _r66.apply(this, arguments); l66Apply(); l66Admin(); l66Load(); return r; }; }
@@ -16521,7 +16528,7 @@ function l67Admin(){ try { if (S.view !== "admin" || S.admTab !== "clubs" || !(S
   const anchor = mn.querySelector(".card, section, h2"); if (anchor) anchor.before(c); else mn.appendChild(c); } catch (e) {} }
 document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-l67]"); if (!b) return; e.preventDefault(); e.stopPropagation(); if (L67.busy) return;
   const [id, to] = b.dataset.l67.split("|"), cl = (L67.list || []).find(x => x.id === id) || {};
-  if (to === "off" && !(await confirm(kL(`Disable ${cl.name} in the whole app?`, `تطفي ${cl.name} من كل التطبيق؟`)))) return;
+  if (to === "off" && !(L67.arm === id && Date.now() - L67.at < 4000)){ L67.arm = id; L67.at = Date.now(); b.textContent = kL("Tap again", "دق مرة تانية"); setTimeout(() => { if (b.isConnected && L67.arm === id){ L67.arm = ""; b.textContent = kL("Disable", "طفّي"); } }, 4000); return; } L67.arm = "";
   let ids = new Set(L67.ids && L67.ids.length ? L67.ids : (L67.list || []).filter(x => { try { return HIDDEN_CLUBS.test(x.name); } catch (z) { return false; } }).map(x => x.id));
   if (to === "off") ids.add(id); else ids.delete(id);
   L67.busy = true; try { const r = await sb.rpc("admin_set_flag", {p_k: "hidden_clubs", p_v: [...ids].join(",")});
@@ -20674,6 +20681,9 @@ function l71Go(dir){ const dk = document.querySelector("#app .l71-deck"); if (!d
   document.addEventListener("click", e => { if (L71.sw && Date.now() - L71.sw < 400){ if (e.target.closest && e.target.closest("#app .l71-deck")){ e.preventDefault(); e.stopPropagation(); } return; }
     const it = e.target.closest && e.target.closest('#app .l71-it:not([data-p="0"])'); if (it){ e.preventDefault(); e.stopPropagation(); l71Go(1); return; }
     const sw = e.target.closest && e.target.closest("#app .l71-sw, #app .l71-dots"); if (sw){ e.preventDefault(); l71Go(1); } }, true); }
+
+/* ===== lit72 (9 Dec 21:05): Talal 21:03 — remove the PlayPal fire ball and its blue base for now (he will check it later). Turn back on by deleting lit72 from the build. ===== */
+document.body.classList.add("l72-noball");
 
 render();
 boot();
