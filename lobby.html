@@ -8159,9 +8159,12 @@ html[data-theme="dark"] body #app main .hm-top.l80-top .hm-dock .bell,html[data-
 html body #app .l71-deck.multi .l71-st{touch-action:pan-y;-webkit-user-select:none;user-select:none}
 html body #app .l71-it[data-p="g"]{display:none!important}
 html body #app .l71-deck.l81-end .l71-sw{visibility:hidden}
-html body #app .l71-it.l81-in{animation:l81in .25s ease-out}
-@keyframes l81in{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
-[dir=rtl] .l71-it.l81-in{animation-name:l81inr}@keyframes l81inr{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+html body #app .l71-deck.multi .l71-it[data-p="0"]>*{min-height:var(--l71h,0px)!important}
+html body #app .l71-deck.multi .l71-st{min-height:calc(var(--l71h,0px) - 5px)}
+/* the card coming back is drawn on top, fully visible, while it slides in */
+html body #app .l71-it.l81-back,html body #app .l71-it[data-p="g"].l81-back{display:block!important;position:absolute!important;top:0;left:0;right:0;bottom:auto;z-index:9!important;pointer-events:none}
+html body #app .l71-it.l81-back>*{height:auto!important;min-height:var(--l71h,0px)!important;box-shadow:0 20px 30px -12px rgba(11,18,32,.5)!important;transform:translateY(-5px)}
+html body #app .l71-it.l81-back>* *{visibility:visible!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8418,7 +8421,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby92";
+const VERSION = "v294-lobby95";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -21237,7 +21240,7 @@ function l77Head(mine){ try {
       ${fi.follows_me && !f ? `<p class="l77-fm">${esc(kL("Follows you", "بيتابعك"))}</p>` : fi.friends ? `<p class="l77-fm ok">${esc(kL("You follow each other · you can chat and invite", "بتتابعوا بعض · فيكن تحكوا وتعزموا بعض"))}</p>` : ""}`; }
   const passOn = !document.body.classList.contains("pass-off"), cur = S.meTab || "card";
   const tabs = mine ? `<div class="l77-tb" role="tablist">${[["card", t("meCard")], ["games", t("meGames")]].map(([k, l]) => `<button type="button" data-metab="${k}" class="${cur === k ? "on" : ""}">${esc(l)}</button>`).join("")}
-    <button type="button" data-profile="me">${kL("Stats", "إحصائياتي")}</button><button type="button" data-go="wallet">${kL("Wallet", "المحفظة")}</button>${passOn ? `<button type="button" data-go="rewards">${kL("Pass", "الباس")}</button>` : ""}</div>` : "";
+    <button type="button" data-l77="stats" class="${cur === "stats" ? "on" : ""}">${kL("Stats", "إحصائياتي")}</button><button type="button" data-go="wallet">${kL("Wallet", "المحفظة")}</button>${passOn ? `<button type="button" data-go="rewards">${kL("Pass", "الباس")}</button>` : ""}</div>` : "";
   return `<div class="l77-ph" style="--a:1">${top}<div class="l77-id">${typeof l35Av === "function" ? l35Av(esc(initials(name || "?")), lv != null ? +lv : null, 84) : ""}<b class="l77-nm">${esc(name)}</b><span class="l77-lv">${lv != null && typeof l37Chip === "function" ? l37Chip(+lv) : ""}<span>${sub}</span></span></div>${stats}${btns}${tabs}</div>`;
 } catch (e) { return ""; } }
 function l77Paint(){ try {
@@ -21245,6 +21248,10 @@ function l77Paint(){ try {
   if (S.view === "me" && mn.classList.contains("l10")){ const h = l77Head(true); let el = mn.querySelector(":scope > .l77-ph"); if (!h) return;
     if (!el){ mn.classList.add("l77-me"); mn.insertAdjacentHTML("afterbegin", h); } else if (el.dataset.h !== String(h.length)) { el.outerHTML = h; }
     const n = mn.querySelector(":scope > .l77-ph"); if (n) n.dataset.h = String(h.length); }
+  if (S.view === "me" && S.meTab === "stats"){ [...mn.children].forEach(c => { if (!c.matches(".l77-ph, .l77-sts")) c.classList.add("l77-hid"); });
+    let box = mn.querySelector(":scope > .l77-sts"); if (!box){ box = document.createElement("div"); box.className = "l77-sts"; mn.appendChild(box); }
+    const h = L77.pfHtml || `<div class="card note">${esc(kL("Loading your stats…", "عم نحمّل إحصائياتك…"))}</div>`; if (box.dataset.h !== String(h.length)){ box.innerHTML = h; box.dataset.h = String(h.length); }
+    if (!L77.pfHtml && !L77.pfBusy) l77Stats(); }
   if (S.view === "me" && S.meTab === "set"){ const g = mn.querySelectorAll(".l55-g")[1]; if (g && !g.querySelector(".l77-push")){
       g.insertAdjacentHTML("afterbegin", `<button type="button" class="l55-r l77-push" data-l77="alerts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b>${kL("Phone notifications", "إشعارات التلفون")}</b>${S.pushOn ? `<small class="l55-v l77-on">${kL("On ✓", "شغّالة ✓")}</small>` : `<span class="l77-tn">${kL("Turn on", "شغّل")}</span>`}</button>`); } }
   if (S.view === "profile" && S.pf && S.pfId && S.pfId !== "me" && S.pfId !== S.user.id){ const h = l77Head(false); let el = mn.querySelector(":scope > .l77-ph"); if (!h) return;
@@ -21262,6 +21269,7 @@ document.addEventListener("click", async e => { const b = e.target.closest && e.
   const a = b.dataset.l77;
   if (a === "back"){ const x = document.querySelector("#app main .top.kh button, #app main [data-back]"); if (x) x.click(); else go("me"); return; }
   if (a === "share"){ const x = document.querySelector("#app [data-sharecard]"); if (x){ x.click(); return; } S.meTab = "card"; render(); setTimeout(() => { const y = document.querySelector("#app [data-sharecard]"); if (y) y.click(); }, 250); return; }
+  if (a === "stats"){ S.meTab = "stats"; render(); window.scrollTo(0, 0); l77Stats(); return; }
   if (a === "set"){ S.meTab = S.meTab === "set" ? "card" : "set"; render(); window.scrollTo(0, 0); return; }
   if (a === "alerts"){ if (S.pushOn){ toast(kL("Notifications are on", "الإشعارات شغّالة")); return; }
     const x = document.createElement("button"); x.type = "button"; x.dataset.pushon = ""; x.style.display = "none"; document.querySelector("#app").appendChild(x); x.click(); setTimeout(() => { x.remove(); render(); }, 1500); return; }
@@ -21269,6 +21277,13 @@ document.addEventListener("click", async e => { const b = e.target.closest && e.
   if (a === "msg"){ const fi = L77.fi[S.pfId] || {};
     if (!fi.friends){ toast(kL("Follow each other to chat", "تابعوا بعض لتقدروا تحكوا")); return; }
     S.com = Object.assign(S.com || {}, {tab: "lobbies", ct: "chats"}); PM.k = "dm:" + S.pfId; PM.big = true; go("community"); return; } }, true);
+/* Stats tab: the old "My profile & stats" page (form, streaks, partners, rivals, season numbers) shown inside Profile */
+async function l77Stats(force){ if (L77.pfBusy || (L77.pfHtml && !force && Date.now() - (L77.pfAt || 0) < 60000)) return; L77.pfBusy = true;
+  try { const keepId = S.pfId, keepPf = S.pf, keepMore = S.pfMore; S.pfId = null; await loadProfile(null);
+    const d = document.createElement("div"); d.innerHTML = V.profile(); const m = d.querySelector("main") || d;
+    m.querySelectorAll(".top, .kh, .pfhero, .fr-bar, .pfsoc, nav, .l77-ph, .backbar, [data-back]").forEach(x => { if (x.closest("main") === m || x.parentElement === m) x.remove(); });
+    L77.pfHtml = m.innerHTML; L77.pfAt = Date.now(); S.pfId = keepId; S.pf = keepPf; S.pfMore = keepMore; } catch (e) { L77.pfHtml = `<div class="card note">${esc(kL("Couldn't load your stats. Try again.", "ما قدرنا نحمّل إحصائياتك. جرّب مرة تانية."))}</div>`; }
+  L77.pfBusy = false; if (S.view === "me" && S.meTab === "stats") render(); }
 /* the old friend words: following language */
 try { if (W && W.en){ W.en.nFriendReq = "{n} started following you"; W.en.nFriendOk = "{n} follows you back · you can chat now"; } if (W && W.ar){ W.ar.nFriendReq = "{n} بلّش يتابعك"; W.ar.nFriendOk = "{n} تابعك بالمقابل · فيكن تحكوا هلّق"; } } catch (e) {}
 { const _lc77 = l38Chats; l38Chats = function(){ let h = _lc77.apply(this, arguments); try {
@@ -21345,26 +21360,49 @@ l71Lay = function(){ const dk = document.querySelector("#app .l71-deck"); if (!d
   its.forEach((it, k) => { const p = k - L71.i; it.dataset.p = p < 0 ? "g" : String(p); it.setAttribute("aria-hidden", p ? "true" : "false"); it.inert = !!p; it.style.transform = ""; });
   dk.classList.toggle("multi", n > 1); dk.classList.toggle("l81-end", L71.i >= n - 1); dk.classList.toggle("l81-start", L71.i <= 0);
   dk.querySelectorAll(".l71-dots i").forEach((d, k) => d.classList.toggle("on", k === L71.i));
-  if (n > 1) requestAnimationFrame(() => { try { dk.style.removeProperty("--l71h"); const hs = its.map(it => { const el = it.firstElementChild; if (!el) return 0; const old = el.style.minHeight; el.style.minHeight = "0px"; const h = el.scrollHeight; el.style.minHeight = old; return h; });
-    const mx = Math.max(...hs); if (mx > 0) dk.style.setProperty("--l71h", mx + "px"); } catch (e) {} }); };
-l71Go = function(dir){ const dk = document.querySelector("#app .l71-deck"); if (!dk) return; const n = dk.querySelectorAll(".l71-it").length, to = (L71.i || 0) + dir;
+  /* every card gets the height of the tallest one, measured once for the whole deck (hidden cards too), so the page never jumps while swiping */
+  if (n > 1 && !dk.dataset.l81h) requestAnimationFrame(() => { try {
+    const hs = its.map(it => { const el = it.firstElementChild; if (!el) return 0; const sv = [it.style.display, it.style.position, it.style.visibility, el.style.minHeight];
+      it.style.setProperty("display", "block", "important"); it.style.position = "absolute"; it.style.visibility = "hidden"; el.style.minHeight = "0px";
+      const h = el.scrollHeight; it.style.display = sv[0]; it.style.position = sv[1]; it.style.visibility = sv[2]; el.style.minHeight = sv[3]; return h; });
+    const mx = Math.max(...hs); if (mx > 0){ dk.style.setProperty("--l71h", mx + "px"); dk.dataset.l81h = String(mx); } } catch (e) {} }); };
+const l81Rtl = () => document.documentElement.dir === "rtl";
+const l81Its = dk => [...dk.querySelectorAll(".l71-it")];
+/* the card coming back (previous one): shown on top, off to the side, ready to slide in */
+function l81Back(dk){ const p = l81Its(dk)[(L71.i || 0) - 1]; if (!p) return null; p.classList.add("l81-back"); return p; }
+function l81Out(){ return l81Rtl() ? "110%" : "-110%"; }
+l71Go = function(dir){ const dk = document.querySelector("#app .l71-deck"); if (!dk) return; const n = l81Its(dk).length, to = (L71.i || 0) + dir;
   if (n < 2 || to < 0 || to > n - 1){ l71Lay(); return; }
-  const top = dk.querySelector('.l71-it[data-p="0"]');
-  if (dir > 0 && top){ top.classList.add(document.documentElement.dir === "rtl" ? "out-r" : "out-l"); setTimeout(() => { top.classList.remove("out-l", "out-r"); L71.i = to; l71Lay(); }, 200); }
-  else { L71.i = to; l71Lay(); const nt = dk.querySelector('.l71-it[data-p="0"]'); if (nt){ nt.classList.add("l81-in"); setTimeout(() => nt.classList.remove("l81-in"), 260); } } };
-/* finger drag (window capture: the old lit71 swipe never starts, so a swipe moves one card only) */
+  if (dir > 0){ const top = dk.querySelector('.l71-it[data-p="0"]'); if (!top){ L71.i = to; l71Lay(); return; }
+    top.style.transition = "transform .26s ease, opacity .26s ease"; top.style.transform = `translateX(${l81Out()}) rotate(${l81Rtl() ? 6 : -6}deg)`; top.style.opacity = "0";
+    setTimeout(() => { top.style.transition = ""; top.style.opacity = ""; L71.i = to; l71Lay(); }, 240); }
+  else { const p = l81Back(dk); if (!p){ L71.i = to; l71Lay(); return; }
+    p.style.transition = "none"; p.style.transform = `translateX(${l81Out()}) rotate(${l81Rtl() ? 6 : -6}deg)`; p.style.opacity = "0"; void p.offsetWidth;
+    p.style.transition = "transform .26s ease, opacity .26s ease"; p.style.transform = "translateX(0) rotate(0)"; p.style.opacity = "1";
+    setTimeout(() => { p.classList.remove("l81-back"); p.style.transition = ""; p.style.opacity = ""; L71.i = to; l71Lay(); }, 240); } };
+/* finger drag: forward = the top card follows the finger off to the side; back = the previous card follows the finger in from the side */
 window.addEventListener("pointerdown", e => { const dk = e.target.closest && e.target.closest("#app .l71-deck"); if (!dk || !dk.classList.contains("multi")) return; e.stopPropagation();
-  L81.x0 = e.clientX; L81.y0 = e.clientY; L81.dx = 0; L81.drag = false; L81.el = dk.querySelector('.l71-it[data-p="0"]'); }, true);
+  L81.x0 = e.clientX; L81.y0 = e.clientY; L81.dx = 0; L81.drag = false; L81.dk = dk; L81.el = dk.querySelector('.l71-it[data-p="0"]'); L81.pv = null; L81.w = (L81.el && L81.el.offsetWidth) || 340; }, true);
 window.addEventListener("pointermove", e => { if (L81.x0 == null || !L81.el) return; const dx = e.clientX - L81.x0, dy = e.clientY - L81.y0;
-  if (!L81.drag){ if (Math.abs(dx) < 8) return; if (Math.abs(dy) > Math.abs(dx)){ L81.x0 = null; return; } L81.drag = true; L81.el.style.transition = "none"; }
-  const rtl = document.documentElement.dir === "rtl", next = (dx < 0) !== rtl, dk = L81.el.closest(".l71-deck"), n = dk.querySelectorAll(".l71-it").length;
-  const blocked = next ? L71.i >= n - 1 : L71.i <= 0; L81.dx = blocked ? dx * 0.25 : dx;
-  L81.el.style.transform = `translateX(${L81.dx}px) rotate(${L81.dx / 40}deg)`; }, {passive: true});
-const l81End = () => { if (L81.x0 == null || !L81.el){ L81.x0 = null; return; } const el = L81.el, dx = L81.dx, was = L81.drag; L81.x0 = null; L81.el = null; el.style.transition = "";
+  if (!L81.drag){ if (Math.abs(dx) < 8) return; if (Math.abs(dy) > Math.abs(dx)){ L81.x0 = null; return; } L81.drag = true; }
+  const n = l81Its(L81.dk).length, fwd = (dx < 0) !== l81Rtl();
+  if (fwd){ if (L81.pv){ L81.pv.classList.remove("l81-back"); L81.pv.style.transform = ""; L81.pv = null; }
+    const end = L71.i >= n - 1; L81.dx = end ? dx * 0.25 : dx; L81.el.style.transition = "none"; L81.el.style.transform = `translateX(${L81.dx}px) rotate(${L81.dx / 40}deg)`; }
+  else { L81.el.style.transform = "";
+    if (L71.i <= 0){ L81.dx = dx * 0.25; L81.el.style.transition = "none"; L81.el.style.transform = `translateX(${L81.dx}px)`; return; }
+    if (!L81.pv) L81.pv = l81Back(L81.dk); if (!L81.pv) return; L81.dx = dx;
+    const off = (l81Rtl() ? 1 : -1) * (L81.w + 20) + dx; L81.pv.style.transition = "none"; L81.pv.style.transform = `translateX(${off}px) rotate(${off / 40}deg)`; } }, {passive: true});
+const l81End = () => { if (L81.x0 == null || !L81.el){ L81.x0 = null; return; } const el = L81.el, pv = L81.pv, dx = L81.dx, was = L81.drag; L81.x0 = null; L81.el = null; L81.pv = null;
+  const back = "transform .26s ease, opacity .26s ease";
   if (!was){ el.style.transform = ""; return; } L71.sw = Date.now();
-  const rtl = document.documentElement.dir === "rtl", dir = (dx < 0) !== rtl ? 1 : -1, n = el.closest(".l71-deck").querySelectorAll(".l71-it").length, ok = dir > 0 ? L71.i < n - 1 : L71.i > 0;
-  if (Math.abs(dx) > 60 && ok){ if (dir > 0){ el.style.transform = `translateX(${dx < 0 ? -120 : 120}%) rotate(${dx < 0 ? -6 : 6}deg)`; el.style.opacity = "0"; setTimeout(() => { el.style.opacity = ""; L71.i += 1; l71Lay(); }, 180); } else { el.style.transform = ""; l71Go(-1); } }
-  else el.style.transform = ""; };
+  const n = l81Its(L81.dk).length, fwd = (dx < 0) !== l81Rtl(), far = Math.abs(dx) > 60;
+  if (fwd){ if (far && L71.i < n - 1){ el.style.transition = back; el.style.transform = `translateX(${dx < 0 ? -120 : 120}%) rotate(${dx < 0 ? -6 : 6}deg)`; el.style.opacity = "0";
+      setTimeout(() => { el.style.transition = ""; el.style.opacity = ""; L71.i += 1; l71Lay(); }, 240); }
+    else { el.style.transition = back; el.style.transform = ""; setTimeout(() => { el.style.transition = ""; }, 260); } return; }
+  el.style.transition = back; el.style.transform = ""; setTimeout(() => { el.style.transition = ""; }, 260);
+  if (!pv) return;
+  if (far){ pv.style.transition = back; pv.style.transform = "translateX(0) rotate(0)"; setTimeout(() => { pv.classList.remove("l81-back"); pv.style.transition = ""; L71.i -= 1; l71Lay(); }, 240); }
+  else { pv.style.transition = back; pv.style.transform = `translateX(${l81Out()}) rotate(${l81Rtl() ? 6 : -6}deg)`; setTimeout(() => { pv.classList.remove("l81-back"); pv.style.transition = ""; pv.style.transform = ""; }, 240); } };
 window.addEventListener("pointerup", l81End, true); window.addEventListener("pointercancel", l81End, true);
 
 render();
