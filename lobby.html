@@ -7989,6 +7989,9 @@ html body #app .n70 .l74-wn div{display:flex;gap:8px;margin-top:8px}html body #a
 html body #app .n70 .l74-wn button.p{background:#F2C14E!important;color:#2A1C00!important;border-color:transparent}
 @media (max-width:370px){html body #app main .l37k.l74k.l74k .l37s.l37s{width:46px}html body #app .l74av,html body #app .l74k .l6-em{width:34px!important;height:34px!important;min-height:34px!important;font-size:12px}
 html body #app main .l37k.l74k.l74k .l37tm.l37tm{padding:6px 3px 4px;gap:2px}html body #app main .l37k.l74k.l74k .l37row.l37row{gap:4px}html body #app main.l74>.n70{padding-inline:12px}html body #app .l74k .l37s>b{max-width:46px;font-size:11.5px}}
+/* 10 Dec 04:00 · Community title centred */
+html body #app .l74-top{position:relative;justify-content:flex-end;min-height:46px}
+html body #app .l74-top h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none}
 
 /* ===== lit75 · soft flat value-climb badge (replaces every shield) ===== */
 html body .l35-a.l75b.l75b{position:relative;display:inline-grid!important;place-items:center!important;align-items:center!important;justify-content:center!important;flex:none;width:var(--s)!important;height:var(--s)!important;min-width:var(--s);clip-path:none!important;border-radius:50%!important;padding:0!important;filter:none!important;
@@ -8070,6 +8073,27 @@ html body #app .l77-tb button{min-height:40px;padding:0 0 8px;border:0;border-bo
 html body #app .l77-tb button.on{color:var(--ink,#0B1220)!important;border-bottom-color:#2B6EE8!important}
 html[data-theme="dark"] body #app .l77-tb button.on{color:#fff!important}
 
+/* 10 Dec 03:45 · Talal 03:39: Stats · Wallet · Pass · Alerts as tabs next to Card · Schedule (one swipe row); the old box under the card hidden */
+html body #app main.l77-me .l10-box{display:none!important}
+html body #app .l77-tb{overflow-x:auto;scrollbar-width:none;gap:20px;flex-wrap:nowrap}
+html body #app .l77-tb::-webkit-scrollbar{display:none}
+html body #app .l77-tb button{flex:none;white-space:nowrap}
+html body #app .l77-tb .l77-al{position:relative;color:#2B6EE8!important}
+html body #app .l77-tb .l77-al:not(.ok)::after{content:"";position:absolute;top:2px;inset-inline-end:-9px;width:7px;height:7px;border-radius:50%;background:#E5484D}
+html body #app .l77-tb .l77-al.ok{color:#1E9E5A!important}
+html body #app .l77-push .l77-tn{margin-inline-start:auto;padding:7px 14px;border-radius:10px;background:#2B6EE8;color:#fff!important;font:800 13.5px var(--body)}
+html body #app .l77-push .l77-on{margin-inline-start:auto;color:#1E9E5A!important;font-weight:800}
+/* 10 Dec 04:00 · Talal 03:55: Profile top-right buttons = icons only; Profile + Community titles centred */
+html body #app .l77-tp{position:relative;min-height:46px}
+html body #app .l77-tp h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;padding:0!important;text-align:center;pointer-events:none}
+html body #app .l77-tp .l77-sp{display:none}
+html body #app .l77-tp .l77-ib:first-of-type{margin-inline-start:auto}
+html body #app .l77-tp .l77-ib[data-l77="back"]{margin-inline-start:0;margin-inline-end:auto}
+html body #app .l77-ib,html[data-theme="dark"] body #app .l77-ib{background:none!important;border:0!important;box-shadow:none!important;border-radius:50%!important;color:var(--ink,#0B1220)!important}
+html[data-theme="dark"] body #app .l77-ib{color:#fff!important}
+html body #app .l77-ib.on{background:rgba(43,110,232,.12)!important;color:#2B6EE8!important}
+html body #app .l77-ib:active{background:rgba(11,18,32,.07)!important}
+
 /* lit78 · tappable names */
 html body #app [data-l78p]:not(.l37s){cursor:pointer}
 html body #app .l74k .l37s[data-l78p]:not([data-l78p=""])>b{text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
@@ -8130,6 +8154,14 @@ html body #app main .hm-top.l80-top .hm-dock .bell:active,html body #app .l80-mb
 html body #app .l80-dot{top:9px;inset-inline-end:9px;border-color:#EEF2F8}
 html[data-theme="dark"] body #app .l80-dot{border-color:#0B1220}
 html[data-theme="dark"] body #app main .hm-top.l80-top .hm-dock .bell,html[data-theme="dark"] body #app .l80-mb:not(.on){background:none!important;border:0!important;box-shadow:none!important}
+
+/* lit81 · finger swipe on the Home deck, no wrap */
+html body #app .l71-deck.multi .l71-st{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+html body #app .l71-it[data-p="g"]{display:none!important}
+html body #app .l71-deck.l81-end .l71-sw{visibility:hidden}
+html body #app .l71-it.l81-in{animation:l81in .25s ease-out}
+@keyframes l81in{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+[dir=rtl] .l71-it.l81-in{animation-name:l81inr}@keyframes l81inr{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8386,7 +8418,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby88";
+const VERSION = "v294-lobby92";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -21194,7 +21226,7 @@ function l77Head(mine){ try {
   l77Load(id); const fi = L77.fi[id] || {}, lv = mine ? (typeof myLevel === "function" ? myLevel() : p.level) : p.level, cat = lv != null ? lvCat(+lv) : "";
   const name = mine ? (p.full_name || "") : (p.name || ""), club = mine && p.home_club ? ((S.clubs || []).find(c => c.id === p.home_club) || {}).name : "";
   const sub = [cat ? esc(tierName(cat)) + (mine && S.card && typeof subTier === "function" ? " " + esc(subTier(S.card)) : "") : "", club ? esc(club) : (!mine && p.since ? esc(tf("pfSince", {d: p.since})) : "")].filter(Boolean).join(" · ");
-  const top = mine ? `<div class="l77-tp"><h1>${kL("Profile", "ملفي")}</h1><button type="button" class="l77-ib" data-l77="share" aria-label="${kL("Share", "شارك")}">${L77I.share}</button><button type="button" class="l77-ib${S.meTab === "set" ? " on" : ""}" data-metab="set" aria-label="${kL("Settings", "الإعدادات")}">${L77I.gear}</button></div>`
+  const top = mine ? `<div class="l77-tp"><h1>${kL("Profile", "ملفي")}</h1><button type="button" class="l77-ib" data-l77="share" aria-label="${kL("Share", "شارك")}">${L77I.share}</button><button type="button" class="l77-ib${S.meTab === "set" ? " on" : ""}" data-l77="set" aria-pressed="${S.meTab === "set"}" aria-label="${kL("Settings", "الإعدادات")}">${L77I.gear}</button></div>`
     : `<div class="l77-tp"><button type="button" class="l77-ib" data-l77="back" aria-label="${kL("Back", "رجوع")}">${L77I.back}</button><h1>${kL("Player", "لاعب")}</h1><span class="l77-sp"></span></div>`;
   const mt = fi.matches != null ? fi.matches : (mine ? (S.card && S.card.played) : p.played);
   const stats = `<div class="l77-st"><span><b>${l77N(mt)}</b>${kL("Matches", "ماتشات")}</span>${L77.off ? "" : `<span><b>${l77N(fi.followers)}</b>${kL("Followers", "متابعين")}</span><span><b>${l77N(fi.following)}</b>${kL("Following", "بتابع")}</span>`}</div>`;
@@ -21203,7 +21235,9 @@ function l77Head(mine){ try {
   else { const f = !!fi.i_follow, back = !f && fi.follows_me;
     btns = `<div class="l77-bt">${L77.off ? `<button type="button" class="p" data-l77="addf">${L77I.plus}${kL("Add friend", "ضيف صديق")}</button>` : `<button type="button" class="${f ? "on" : "p"}" data-l77f="${esc(id)}|${f ? 0 : 1}">${f ? L77I.ok + kL("Following", "عم تتابع") : L77I.plus + (back ? kL("Follow back", "تابع بالمقابل") : kL("Follow", "تابع"))}</button>`}<button type="button" data-l77="msg">${L77I.msg}${kL("Message", "رسالة")}</button><button type="button" class="g" data-pl="invite|${esc(id)}" aria-label="${kL("Invite to My Pals", "اعزم على شلّتك")}">${L77I.inv}</button></div>
       ${fi.follows_me && !f ? `<p class="l77-fm">${esc(kL("Follows you", "بيتابعك"))}</p>` : fi.friends ? `<p class="l77-fm ok">${esc(kL("You follow each other · you can chat and invite", "بتتابعوا بعض · فيكن تحكوا وتعزموا بعض"))}</p>` : ""}`; }
-  const tabs = mine ? `<div class="l77-tb">${[["card", t("meCard")], ["games", t("meGames")]].map(([k, l]) => `<button type="button" data-metab="${k}" class="${(S.meTab || "card") === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>` : "";
+  const passOn = !document.body.classList.contains("pass-off"), cur = S.meTab || "card";
+  const tabs = mine ? `<div class="l77-tb" role="tablist">${[["card", t("meCard")], ["games", t("meGames")]].map(([k, l]) => `<button type="button" data-metab="${k}" class="${cur === k ? "on" : ""}">${esc(l)}</button>`).join("")}
+    <button type="button" data-profile="me">${kL("Stats", "إحصائياتي")}</button><button type="button" data-go="wallet">${kL("Wallet", "المحفظة")}</button>${passOn ? `<button type="button" data-go="rewards">${kL("Pass", "الباس")}</button>` : ""}</div>` : "";
   return `<div class="l77-ph" style="--a:1">${top}<div class="l77-id">${typeof l35Av === "function" ? l35Av(esc(initials(name || "?")), lv != null ? +lv : null, 84) : ""}<b class="l77-nm">${esc(name)}</b><span class="l77-lv">${lv != null && typeof l37Chip === "function" ? l37Chip(+lv) : ""}<span>${sub}</span></span></div>${stats}${btns}${tabs}</div>`;
 } catch (e) { return ""; } }
 function l77Paint(){ try {
@@ -21211,6 +21245,8 @@ function l77Paint(){ try {
   if (S.view === "me" && mn.classList.contains("l10")){ const h = l77Head(true); let el = mn.querySelector(":scope > .l77-ph"); if (!h) return;
     if (!el){ mn.classList.add("l77-me"); mn.insertAdjacentHTML("afterbegin", h); } else if (el.dataset.h !== String(h.length)) { el.outerHTML = h; }
     const n = mn.querySelector(":scope > .l77-ph"); if (n) n.dataset.h = String(h.length); }
+  if (S.view === "me" && S.meTab === "set"){ const g = mn.querySelectorAll(".l55-g")[1]; if (g && !g.querySelector(".l77-push")){
+      g.insertAdjacentHTML("afterbegin", `<button type="button" class="l55-r l77-push" data-l77="alerts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b>${kL("Phone notifications", "إشعارات التلفون")}</b>${S.pushOn ? `<small class="l55-v l77-on">${kL("On ✓", "شغّالة ✓")}</small>` : `<span class="l77-tn">${kL("Turn on", "شغّل")}</span>`}</button>`); } }
   if (S.view === "profile" && S.pf && S.pfId && S.pfId !== "me" && S.pfId !== S.user.id){ const h = l77Head(false); let el = mn.querySelector(":scope > .l77-ph"); if (!h) return;
     if (!el){ mn.classList.add("l77-pf"); mn.insertAdjacentHTML("afterbegin", h);
       const hero = mn.querySelector(".pfhero"); if (hero) [...hero.children].forEach(c => { if (!c.matches(".gcard-wrap, .pcard, .l35-rkw") && !c.querySelector(".gcard-wrap, .pcard, canvas")) c.classList.add("l77-hid"); }); }
@@ -21226,6 +21262,9 @@ document.addEventListener("click", async e => { const b = e.target.closest && e.
   const a = b.dataset.l77;
   if (a === "back"){ const x = document.querySelector("#app main .top.kh button, #app main [data-back]"); if (x) x.click(); else go("me"); return; }
   if (a === "share"){ const x = document.querySelector("#app [data-sharecard]"); if (x){ x.click(); return; } S.meTab = "card"; render(); setTimeout(() => { const y = document.querySelector("#app [data-sharecard]"); if (y) y.click(); }, 250); return; }
+  if (a === "set"){ S.meTab = S.meTab === "set" ? "card" : "set"; render(); window.scrollTo(0, 0); return; }
+  if (a === "alerts"){ if (S.pushOn){ toast(kL("Notifications are on", "الإشعارات شغّالة")); return; }
+    const x = document.createElement("button"); x.type = "button"; x.dataset.pushon = ""; x.style.display = "none"; document.querySelector("#app").appendChild(x); x.click(); setTimeout(() => { x.remove(); render(); }, 1500); return; }
   if (a === "addf"){ const x = document.querySelector("#app [data-fadd], #app .fr-bar button"); if (x) x.click(); return; }
   if (a === "msg"){ const fi = L77.fi[S.pfId] || {};
     if (!fi.friends){ toast(kL("Follow each other to chat", "تابعوا بعض لتقدروا تحكوا")); return; }
@@ -21296,6 +21335,37 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 { const _lc80 = l38Chats; l38Chats = function(){ let h = _lc80.apply(this, arguments); try { if (typeof meBoardCard !== "function") return h; const card = `<div class="l80-lb">${meBoardCard()}</div>`;
   const k = `<div class="l38-h"><b>${kL("Friends", "الرفقات")}</b>`; h = h.includes(k) ? h.replace(k, card + k) : h.replace(/(<div class="l38-em">)/, card + "$1"); } catch (e) {} return h; }; }
 { const _r80 = render; render = function(){ const r = _r80.apply(this, arguments); l80Bar(); return r; }; }
+
+/* ===== lit81 (10 Dec 04:25): Talal 04:18 "I really want to swipe the Home cards, not tap Swipe; stop at the most / least important card, don't go round forever".
+   The top card follows the finger; let go past ~60 px = next / previous card. The deck stops at the first and the last card (a short rubber pull, no wrap).
+   Cards already swiped away are hidden; swipe back the other way to bring them back. "← Swipe" only shows while there is a next card. ===== */
+const L81 = {x0: null, y0: 0, dx: 0, drag: false, el: null};
+l71Lay = function(){ const dk = document.querySelector("#app .l71-deck"); if (!dk) return; const its = [...dk.querySelectorAll(".l71-it")], n = its.length; if (!n) return;
+  L71.i = Math.max(0, Math.min(n - 1, L71.i || 0));
+  its.forEach((it, k) => { const p = k - L71.i; it.dataset.p = p < 0 ? "g" : String(p); it.setAttribute("aria-hidden", p ? "true" : "false"); it.inert = !!p; it.style.transform = ""; });
+  dk.classList.toggle("multi", n > 1); dk.classList.toggle("l81-end", L71.i >= n - 1); dk.classList.toggle("l81-start", L71.i <= 0);
+  dk.querySelectorAll(".l71-dots i").forEach((d, k) => d.classList.toggle("on", k === L71.i));
+  if (n > 1) requestAnimationFrame(() => { try { dk.style.removeProperty("--l71h"); const hs = its.map(it => { const el = it.firstElementChild; if (!el) return 0; const old = el.style.minHeight; el.style.minHeight = "0px"; const h = el.scrollHeight; el.style.minHeight = old; return h; });
+    const mx = Math.max(...hs); if (mx > 0) dk.style.setProperty("--l71h", mx + "px"); } catch (e) {} }); };
+l71Go = function(dir){ const dk = document.querySelector("#app .l71-deck"); if (!dk) return; const n = dk.querySelectorAll(".l71-it").length, to = (L71.i || 0) + dir;
+  if (n < 2 || to < 0 || to > n - 1){ l71Lay(); return; }
+  const top = dk.querySelector('.l71-it[data-p="0"]');
+  if (dir > 0 && top){ top.classList.add(document.documentElement.dir === "rtl" ? "out-r" : "out-l"); setTimeout(() => { top.classList.remove("out-l", "out-r"); L71.i = to; l71Lay(); }, 200); }
+  else { L71.i = to; l71Lay(); const nt = dk.querySelector('.l71-it[data-p="0"]'); if (nt){ nt.classList.add("l81-in"); setTimeout(() => nt.classList.remove("l81-in"), 260); } } };
+/* finger drag (window capture: the old lit71 swipe never starts, so a swipe moves one card only) */
+window.addEventListener("pointerdown", e => { const dk = e.target.closest && e.target.closest("#app .l71-deck"); if (!dk || !dk.classList.contains("multi")) return; e.stopPropagation();
+  L81.x0 = e.clientX; L81.y0 = e.clientY; L81.dx = 0; L81.drag = false; L81.el = dk.querySelector('.l71-it[data-p="0"]'); }, true);
+window.addEventListener("pointermove", e => { if (L81.x0 == null || !L81.el) return; const dx = e.clientX - L81.x0, dy = e.clientY - L81.y0;
+  if (!L81.drag){ if (Math.abs(dx) < 8) return; if (Math.abs(dy) > Math.abs(dx)){ L81.x0 = null; return; } L81.drag = true; L81.el.style.transition = "none"; }
+  const rtl = document.documentElement.dir === "rtl", next = (dx < 0) !== rtl, dk = L81.el.closest(".l71-deck"), n = dk.querySelectorAll(".l71-it").length;
+  const blocked = next ? L71.i >= n - 1 : L71.i <= 0; L81.dx = blocked ? dx * 0.25 : dx;
+  L81.el.style.transform = `translateX(${L81.dx}px) rotate(${L81.dx / 40}deg)`; }, {passive: true});
+const l81End = () => { if (L81.x0 == null || !L81.el){ L81.x0 = null; return; } const el = L81.el, dx = L81.dx, was = L81.drag; L81.x0 = null; L81.el = null; el.style.transition = "";
+  if (!was){ el.style.transform = ""; return; } L71.sw = Date.now();
+  const rtl = document.documentElement.dir === "rtl", dir = (dx < 0) !== rtl ? 1 : -1, n = el.closest(".l71-deck").querySelectorAll(".l71-it").length, ok = dir > 0 ? L71.i < n - 1 : L71.i > 0;
+  if (Math.abs(dx) > 60 && ok){ if (dir > 0){ el.style.transform = `translateX(${dx < 0 ? -120 : 120}%) rotate(${dx < 0 ? -6 : 6}deg)`; el.style.opacity = "0"; setTimeout(() => { el.style.opacity = ""; L71.i += 1; l71Lay(); }, 180); } else { el.style.transform = ""; l71Go(-1); } }
+  else el.style.transform = ""; };
+window.addEventListener("pointerup", l81End, true); window.addEventListener("pointercancel", l81End, true);
 
 render();
 boot();
