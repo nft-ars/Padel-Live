@@ -8246,6 +8246,9 @@ html body #app .l84-sel{outline:3px solid #F2C14E;outline-offset:2px;border-radi
 html body #app .l84-ft{display:inline-flex;align-items:center;height:26px;margin:2px 0 8px;padding:0 10px;border-radius:8px;background:#1E9E5A;color:#fff;font:800 13px var(--body)}
 html body #app .l84-ft.no{background:rgba(255,255,255,.14);color:#fff}
 html body #app .l74-jb.l84-jw{flex:1}
+
+/* lit85: in-app "Are you sure?" always above every sheet */
+html body .l25-ov{z-index:10050}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8502,7 +8505,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby103";
+const VERSION = "v294-lobby104";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -21402,6 +21405,26 @@ async function l84Click(e){ const b = e.target.closest("[data-l84]"); if (!b) re
 window.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-l84v]")){ const b = e.target.closest("[data-l84v]"); e.preventDefault(); e.stopPropagation(); l84SlSet(b.closest(".l84-sl"), b.dataset.l84v); return; }
   const t = e.target.closest && e.target.closest("#app main.l74 .l74-tm [data-l78p], #app main.l74 .l74-tm .l37s.me"); if (!t) return;
   const id = t.dataset.l78p || (S.user && S.user.id); if (l84Tap(id, t)){ e.preventDefault(); e.stopPropagation(); } }, true);
+
+/* ===== lit85 · club desk: Cancel this booking closes the booking sheet first, then asks once on top; the cancel runs straight from the answer (Talal 11 Dec 17:58) ===== */
+const L85 = {busy: false};
+async function l85Cancel(id){ const b = dsFind(id); if (!b || L85.busy) return; L85.busy = true;
+  const blk = b.status === "blocked", was = b.status; b.status = "cancelled"; render();
+  try { const r = await sb.rpc("staff_set_status", {p_booking: id, p_status: "cancelled"});
+    if (r.error){ b.status = was; render(); toast(errMsg(r.error)); return; }
+    toast(blk ? kL("Block removed ✓", "انشال التسكير ✓") : kL("Booking cancelled ✓ · players told", "انلغى الحجز ✓ · انبلغ اللاعبين"));
+    await dsReload(); const nb = dsFind(id); if (nb && nb.status !== "cancelled"){ nb.status = "cancelled"; render(); }
+  } catch (e) { b.status = was; render(); toast(kL("No answer from the server · try again", "ما في رد من السيرفر · جرّب مرة تانية")); }
+  finally { L85.busy = false; } }
+window.addEventListener("click", e => { const el = e.target.closest && e.target.closest("#ds-sh [data-dscx]"); if (!el) return;
+  e.stopPropagation(); e.preventDefault(); const id = el.dataset.dscx, b = dsFind(id); if (!b) return;
+  const blk = b.status === "blocked", who = (dsKind(b) || {}).t || "";
+  DS.sel = null; dsSheet(null);
+  const o = l25Box(`<div class="l25-ic bad">${l25Svg(L25I.trash)}</div><h4>${blk ? kL("Remove this block?", "تشيل التسكير؟") : kL("Cancel this booking?", "تلغي الحجز؟")}</h4>
+    <p>${blk ? "" : esc(who ? kL(`${who} · the players will be told.`, `${who} · رح ينبلغ اللاعبين.`) : kL("The players will be told.", "رح ينبلغ اللاعبين."))}</p>
+    <button class="l25-go bad">${blk ? kL("Yes, remove it", "إي، شيلو") : kL("Yes, cancel it", "إي، ألغيه")}</button><button class="l25-no">${kL("Keep it", "خلّيه")}</button>`);
+  o.querySelector(".l25-no").onclick = l25Close;
+  o.querySelector(".l25-go").onclick = () => { l25Close(); l85Cancel(id); }; }, true);
 
 /* ===== home.js — the signed-in Home page in one place (clean-up round 1, 10 Dec).
    Before: lit5 drew Home, then lit22/36/41/53 rewrote the match card, and after every draw lit53/71/73/80/81 moved cards into a deck,
