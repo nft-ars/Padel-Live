@@ -7836,7 +7836,7 @@ main.n70-omp .l7-hero.n70-hero .k{color:#F2C14E!important}
 /* Home top cards: a stacked deck */
 .l71-deck{position:relative;margin:4px 0 14px}
 .l71-st{position:relative}
-.l71-deck.multi .l71-st{margin-inline-end:24px}
+.l71-deck.multi .l71-st{margin-inline-end:8px}
 .l71-it{position:relative;transition:transform .22s ease,opacity .22s ease}
 .l71-it>.l53-c,.l71-it>.l36-nx,.l71-it>.l53-tw,.l71-it>.wt2,.l71-it>*{margin:0!important}
 .l71-it[data-p="0"]{z-index:5}
@@ -7849,11 +7849,11 @@ html[data-theme=dark] .l71-it[data-p="0"]::after{bottom:-16px;height:34px;filter
 .l71-it:not([data-p="0"]){position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:auto;cursor:pointer}
 .l71-it:not([data-p="0"])>*{height:100%;overflow:hidden;box-shadow:0 4px 10px -6px rgba(11,18,32,.4)!important}
 .l71-it:not([data-p="0"])>* *{visibility:hidden}
-.l71-it[data-p="1"]{z-index:4;transform:translate(11px,9px) scaleY(.9);transform-origin:right center}
-.l71-it[data-p="2"]{z-index:3;transform:translate(22px,18px) scaleY(.8);transform-origin:right center}
+.l71-it[data-p="1"]{z-index:4;transform:translate(4px,9px) scaleY(.9);transform-origin:right center}
+.l71-it[data-p="2"]{z-index:3;transform:translate(8px,18px) scaleY(.8);transform-origin:right center}
 .l71-it[data-p="3"],.l71-it[data-p="4"],.l71-it[data-p="5"]{display:none}
-[dir=rtl] .l71-it[data-p="1"]{transform:translate(-11px,9px) scaleY(.9);transform-origin:left center}
-[dir=rtl] .l71-it[data-p="2"]{transform:translate(-22px,18px) scaleY(.8);transform-origin:left center}
+[dir=rtl] .l71-it[data-p="1"]{transform:translate(-4px,9px) scaleY(.9);transform-origin:left center}
+[dir=rtl] .l71-it[data-p="2"]{transform:translate(-8px,18px) scaleY(.8);transform-origin:left center}
 
 
 .l71-nav{display:flex;align-items:center;justify-content:space-between;margin:14px 4px 0}
@@ -8165,6 +8165,83 @@ html body #app .l71-deck.multi .l71-st{min-height:calc(var(--l71h,0px) - 5px)}
 html body #app .l71-it.l81-back,html body #app .l71-it[data-p="g"].l81-back{display:block!important;position:absolute!important;top:0;left:0;right:0;bottom:auto;z-index:9!important;pointer-events:none}
 html body #app .l71-it.l81-back>*{height:auto!important;min-height:var(--l71h,0px)!important;box-shadow:0 20px 30px -12px rgba(11,18,32,.5)!important;transform:translateY(-5px)}
 html body #app .l71-it.l81-back>* *{visibility:visible!important}
+/* lobby99: the next card is already shown while the top one moves away */
+html body #app .l71-it.l81-up{transform:none!important;transition:transform .2s ease!important}
+html body #app .l71-it.l81-up>* *{visibility:visible!important}
+
+/* lit82: admin → message one player */
+html body #app .l82-adm{margin:12px 0 0;border:1.5px dashed #C9A23A;border-radius:14px;padding:10px;background:rgba(242,193,78,.12);text-align:start}
+html body #app .l82-adm>span{display:block;font-size:13px;font-weight:800;color:#7A5208;margin-bottom:8px}
+html[data-theme="dark"] body #app .l82-adm>span{color:#F2C14E}
+html body #app .l82-adm>button{width:100%;min-height:46px;border-radius:14px;border:0;background:#2B6EE8;color:#fff;font:800 15px var(--body);display:flex;align-items:center;justify-content:center;gap:8px}
+html body #app .l82-adm>button svg{width:18px;height:18px}
+#l82-sh{position:fixed;inset:0;z-index:9000}
+#l82-sh .l82-bg{position:absolute;inset:0;background:rgba(11,18,32,.45)}
+#l82-sh .l82-p{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#0B1220);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.2);font-family:var(--body)}
+#l82-sh .l82-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#l82-sh .l82-h b{flex:1;font-size:17px}
+#l82-sh .l82-cl{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink-2,#3A4558);font-size:18px}
+#l82-sh .l82-k{font-size:13px;font-weight:800;color:var(--ink-3,#5B6677);margin:12px 0 6px}
+#l82-sh .l82-ch{display:flex;flex-wrap:wrap;gap:6px}
+#l82-sh .l82-ch button,#l82-sh .l82-bk button{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line,#D8DFEA);background:var(--bg2,#F7F9FC);color:var(--ink,#0B1220);font:700 13px var(--body)}
+#l82-sh .l82-ch button.on,#l82-sh .l82-bk button.on{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+#l82-sh textarea{width:100%;box-sizing:border-box;margin-top:10px;min-height:110px;border:1.5px solid var(--line,#D8DFEA);border-radius:12px;padding:10px;font:500 15px/1.45 var(--body);background:var(--card,#fff);color:var(--ink,#0B1220)}
+#l82-sh .l82-bk{display:flex;flex-direction:column;gap:6px}
+#l82-sh .l82-bk button{text-align:start;font-weight:600}
+#l82-sh .l82-rp{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--bg2,#F7F9FC)}
+#l82-sh .l82-rp span{flex:1}#l82-sh .l82-rp b{display:block;font-size:15px}#l82-sh .l82-rp small{display:block;font-size:13px;color:var(--ink-3,#5B6677);margin-top:2px}
+#l82-sh .l82-n{font-size:13px;color:var(--ink-3,#5B6677);margin:10px 0}
+#l82-sh .l82-go{width:100%;min-height:50px;border:0;border-radius:14px;background:#2B6EE8;color:#fff;font:800 16px var(--body)}
+#l82-sh .l82-go[disabled]{opacity:.6}
+html body #app .l82-hb{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin-top:8px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 13px var(--body);text-align:start}
+html body #app .l82-hb span{margin-inline-start:auto;font-size:18px;color:var(--ink-3)}
+html body #app .l82-cz{margin:8px 0 0;font-size:13px;color:var(--ink-3)}
+html body #app .hp-t.l82-pp{border-inline-start:4px solid #2B6EE8}
+html[data-theme="dark"] #l82-sh .l82-p{background:#111A2B;color:#E8EEF7}
+html[data-theme="dark"] #l82-sh .l82-ch button,html[data-theme="dark"] #l82-sh .l82-bk button{background:#0B1322;border-color:#1F2B40;color:#E8EEF7}
+html[data-theme="dark"] #l82-sh .l82-ch button.on,html[data-theme="dark"] #l82-sh .l82-bk button.on{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+html[data-theme="dark"] #l82-sh textarea{background:#0B1322;border-color:#1F2B40;color:#E8EEF7}
+html[data-theme="dark"] #l82-sh .l82-rp{background:#0B1322}
+html[data-theme="dark"] #l82-sh .l82-k,html[data-theme="dark"] #l82-sh .l82-n,html[data-theme="dark"] #l82-sh .l82-rp small,html[data-theme="dark"] #l82-sh .l82-cl{color:#A5B1C4}
+#l82-sh .tg{position:relative;flex:none;width:46px;height:28px;border-radius:14px;border:0;background:#C3CCD9;padding:0}
+#l82-sh .tg.on{background:#1E9E5A}
+html[data-theme="dark"] #l82-sh .tg{background:#2A3850}html[data-theme="dark"] #l82-sh .tg.on{background:#3CCB7F}
+
+/* lit84: side picker on Profile, side tags, player menu in My Pals */
+html body #app main.l77-me > section.l10-hero{background:transparent!important;box-shadow:none!important;border:0!important;padding:4px 0 0!important;margin-top:6px!important}
+html body #app main.l77-me > section.l10-hero::before,html body #app main.l77-me > section.l10-hero::after{display:none!important}
+html body #app .l84-pk{margin:-16px 4px 14px;text-align:center}
+html body #app .l84-pk>small{display:block;margin-top:6px;font:600 12.5px var(--body);color:var(--ink-3)}
+.l84-sl,.l84-sl *{direction:ltr!important}
+.l84-sl{position:relative;user-select:none;-webkit-user-select:none}
+.l84-sll{flex-direction:row!important}
+.l84-sll{display:flex;justify-content:space-between;margin:0 2px 4px}
+.l84-sll button{flex:1;min-height:30px;border:0;background:transparent;font:800 12.5px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3,#5B6677);padding:0}
+.l84-sll button.on{color:#2B6EE8}
+html[data-theme="dark"] .l84-sll button.on{color:#7AAEFF}
+.l84-tr{position:relative;height:44px;border-radius:22px;background:linear-gradient(90deg,rgba(43,110,232,.16),rgba(43,110,232,.05) 50%,rgba(43,110,232,.16));border:1px solid var(--line,#D8DFEA);touch-action:none;cursor:pointer}
+html[data-theme="dark"] .l84-tr{background:linear-gradient(90deg,rgba(122,174,255,.18),rgba(122,174,255,.05) 50%,rgba(122,174,255,.18));border-color:#1F2B40}
+.l84-kn{position:absolute;top:3px;left:3px;width:calc(33.333% - 4px);height:36px;border-radius:18px;background:#2B6EE8;box-shadow:0 3px 0 #173F8F,0 6px 14px rgba(43,110,232,.35);display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font:800 14px var(--body);transition:left .22s ease;pointer-events:none}
+.l84-kn .l35-a{flex:none}
+.l84-sl[data-v="E"] .l84-kn{left:calc(33.333% + 1px)}.l84-sl[data-v="R"] .l84-kn{left:calc(66.666% + 1px)}
+.l84-ask{margin:14px 0 10px}
+#l84-dd{position:fixed;z-index:9000;width:236px;background:#fff;color:#0B1220;border-radius:16px;padding:6px;box-shadow:0 12px 32px rgba(11,18,32,.28),0 1px 0 rgba(11,18,32,.06);font-family:var(--body);animation:l84in .14s ease}
+@keyframes l84in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#l84-dd .l84-ar{position:absolute;top:-6px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px}
+#l84-dd.up .l84-ar{top:auto;bottom:-6px}
+html[data-theme="dark"] #l84-dd,html[data-theme="dark"] #l84-dd .l84-ar{background:#1A2538;color:#E8EEF7}
+#l84-dd .l84-h{padding:6px 10px;font:800 13px var(--body);color:#5B6677;border-bottom:1px solid #EEF1F5;margin-bottom:2px}
+html[data-theme="dark"] #l84-dd .l84-h{color:#A5B1C4;border-color:#26324A}
+#l84-dd .l84-r{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:inherit;font:700 14.5px var(--body);text-align:start}
+#l84-dd .l84-r:active{background:rgba(43,110,232,.08)}
+#l84-dd .l84-r i{display:flex;color:#2B6EE8}#l84-dd .l84-r i svg{width:18px;height:18px}
+#l84-dd .l84-r.red,#l84-dd .l84-r.red i{color:#C2353A}
+#l84-dd .l84-r[disabled]{color:#A0AAB8}#l84-dd .l84-r[disabled] i{color:#C3CAD4}
+#l84-dd .l84-n{margin:4px 10px 6px;font:600 12.5px var(--body);color:#5B6677}
+html body #app .l84-sel{outline:3px solid #F2C14E;outline-offset:2px;border-radius:14px}
+html body #app .l84-ft{display:inline-flex;align-items:center;height:26px;margin:2px 0 8px;padding:0 10px;border-radius:8px;background:#1E9E5A;color:#fff;font:800 13px var(--body)}
+html body #app .l84-ft.no{background:rgba(255,255,255,.14);color:#fff}
+html body #app .l74-jb.l84-jw{flex:1}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8421,7 +8498,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby96";
+const VERSION = "v294-lobby102";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -14503,14 +14580,7 @@ function bkHandle(){ BK.tok++;
    so only a 3rd press inside that 0.3 s closes the app. */
 const BK_FAST = 300;
 function bkRestore(){ if (!BK.has) return; BK.restoring = true; try { history.go(1); } catch (e) { BK.restoring = false; } setTimeout(() => { BK.restoring = false; }, 600); }
-window.addEventListener("popstate", () => {
-  BK.pop = true; setTimeout(() => { BK.pop = false; }, 150);
-  if (BK.restoring){ BK.restoring = false; return; }        // our own step forward onto the guard
-  if (history.state && history.state.plg) return;          // another overlay's history entry closed (tournament view)
-  const now = Date.now(); BK.n = now - BK.last < BK_FAST ? BK.n + 1 : 1; BK.last = now; clearTimeout(BK.t);
-  if (!bkHandle() && BK.n === 1) toast(kL("Press back 3 times quickly to close PlayPal","اكبس رجوع ٣ مرات بسرعة لتسكّر PlayPal"));
-  if (BK.n >= 2){ BK.t = setTimeout(() => { BK.n = 0; bkRestore(); }, BK_FAST); return; }   // a 3rd press in the next 0.3 s closes the app
-  bkRestore(); });
+/* (the back-button listener lives in lit83 since 11 Dec) */
 ["pointerdown", "keydown", "click"].forEach(k => document.addEventListener(k, () => { if (!(BK.n >= 2 && Date.now() - BK.last < BK_FAST)) bkArm(); }, {capture: true, passive: true}));
 
 /* the trail: remember where you were on each page; landing on Home clears it */
@@ -20724,14 +20794,15 @@ function l70Open(){ try { if (S.view !== "matches") return; const mn = document.
   /* squad matches as night cards */
   const lead = mn.querySelector(".sq4-lead"); if (lead) lead.classList.add("n70-hid"); const hero = mn.querySelector(".l7-hero"); if (hero) hero.classList.add("n70-hid");
   mn.querySelectorAll(".om4-r").forEach(r => r.classList.add("n70-hid"));
-  if (typeof l7Base === "function"){ const {base} = l7Base(); const L = base.filter(x => omDayOf(x.match.starts_at) === OM.day && l70TierOk(x.avg)).sort((a, c) => new Date(a.match.starts_at) - new Date(c.match.starts_at));
+  if (typeof l7Base === "function"){ const {base} = l7Base(); const L = base.filter(x => omDayOf(x.match.starts_at) === OM.day && l70TierOk(x.avg)).sort((a, c) => { const fo = x => typeof l84Fit === "function" && l84Fit(["AL", "AR", "BL", "BR"].filter(z => !(x.seats || {})[z])).ok ? 1 : 0; return (fo(c) - fo(a)) || (new Date(a.match.starts_at) - new Date(c.match.starts_at)); });
     let cards = L.map((x, i) => { const m2 = x.match, s0 = new Date(m2.starts_at), free = ["AL", "AR", "BL", "BR"].filter(z => !(x.seats || {})[z]), ps2 = ["AL", "AR", "BL", "BR"].map(z => (x.seats || {})[z]).filter(Boolean), sk2 = typeof clubSkin === "function" ? clubSkin({name: m2.club}) : {};
+      const fit = typeof l84Fit === "function" ? l84Fit(free) : {ok: true, s: ""};
       const sides = free.map(z => z[1]), sideTx = sides.length === 2 && sides[0] !== sides[1] ? sqL("1 left · 1 right free", "يسار ويمين فاضيين") : sides.length === 1 ? (sides[0] === "L" ? sqL("left side free", "اليسار فاضي") : sqL("right side free", "اليمين فاضي")) : sqL("any side", "أي جهة");
       const day = omDayOf(m2.starts_at) === 0 ? sqL("Today", "اليوم") : omDayOf(m2.starts_at) === 1 ? sqL("Tomorrow", "بكرا") : fmtDay(s0);
       return `<div class="n70 n70-card ${x.kind === "fr" ? "n70-blue" : "n70-warm"}" style="--a:1">${i === 0 ? `<span class="n70-best">${sqL("Best for you", "الأنسب إلك")}</span>` : ""}<span class="n70-lp"><i></i><i></i><i></i><i></i></span><span class="n70-cn"></span>
         <div class="n70-rw"><span style="min-width:0"><small class="n70-k">${esc(m2.club)} · ${esc(String(m2.court || ""))}</small><b class="n70-big">${esc(day)} · ${esc(fmtTime(s0))}</b></span>${sk2.logo ? `<img class="n70-lg" src="${esc(sk2.logo)}" alt="">` : ""}</div>
-        <div class="n70-fx">${l70Faces(ps2, free.length)}<span class="n70-st"><b>${free.length === 1 ? sqL("1 spot open", "مكان واحد فاضي") : tfL("{n} spots open", "{n} أماكن فاضية", free.length)}</b> · ${x.kind === "fr" ? sqL("Friendly", "ودية") : sqL("Competitive", "تنافسية")}<br>${x.avg != null ? `${sqL("Avg", "معدل")} <bdi dir="ltr">${(+x.avg).toFixed(2)}</bdi> · ` : ""}${esc(sideTx)}</span></div>
-        <div class="n70-act"><button type="button" class="p" data-pl="pjoin|${esc(x.id)}">${L70I.plus}<span>${sqL("Join", "انضم")}</span></button>${m2.open_until ? `<button type="button" disabled><span>${sqL("Closes", "بيسكّر")} ${esc(fmtTime(new Date(m2.open_until)))}</span></button>` : ""}</div></div>`; }).join("");
+        <div class="n70-fx">${l70Faces(ps2, free.length)}<span class="n70-st"><b>${free.length === 1 ? sqL("1 spot open", "مكان واحد فاضي") : tfL("{n} spots open", "{n} أماكن فاضية", free.length)}</b> · ${x.kind === "fr" ? sqL("Friendly", "ودية") : sqL("Competitive", "تنافسية")}<br>${x.avg != null ? `${sqL("Avg", "معدل")} <bdi dir="ltr">${(+x.avg).toFixed(2)}</bdi> · ` : ""}${esc(sideTx)}</span></div>${fit.s === "L" || fit.s === "R" ? `<span class="l84-ft${fit.ok ? "" : " no"}">${esc(fit.ok ? kL("You'll play " + (fit.s === "L" ? "left" : "right"), "رح تلعب " + (fit.s === "L" ? "يسار" : "يمين")) : kL("Not your side · you play " + (fit.s === "L" ? "left" : "right"), "مش جهتك · إنت بتلعب " + (fit.s === "L" ? "يسار" : "يمين")))}</span>` : ""}
+        <div class="n70-act">${fit.ok ? `<button type="button" class="p" data-pl="pjoin|${esc(x.id)}">${L70I.plus}<span>${sqL("Join", "انضم")}</span></button>` : `<button type="button" disabled><span>${esc(kL("Not your side", "مش جهتك"))}</span></button>`}${m2.open_until ? `<button type="button" disabled><span>${sqL("Closes", "بيسكّر")} ${esc(fmtTime(new Date(m2.open_until)))}</span></button>` : ""}</div></div>`; }).join("");
     let box = mn.querySelector(".n70-list"); if (!box){ box = document.createElement("div"); box.className = "n70-list"; const anchor = mn.querySelector(".n70-dd") || mn.querySelector(".om4-ch"); if (anchor) anchor.after(box); else body.prepend(box); }
     const now2 = Date.now(), clN = OM.club ? ((S.clubs || []).find(c => c.id === OM.club) || {}).name : "";
     const bk = (S.matches || []).filter(m => (+m.open_spots || 0) >= n && !m.joined && new Date(m.starts_at).getTime() > now2 && omDayOf(m.starts_at) === OM.day && (!clN || (m.club_name || m.club) === clN)
@@ -20821,7 +20892,7 @@ function l74Inv(x){ try {
     <div class="l74-ik">${k.logo ? `<img src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}<span>${esc(sqL("Pals invite", "دعوة للشلّة"))}${club ? " · " + esc(club) : ""}</span></div>
     <b class="n70-h" data-l78p="${esc(String(x.host || ""))}">${esc(tfL("{n} invited you", "{n} عزمك", first(x.from || "") || sqL("A friend", "رفيق")))}</b>
     <p class="l74-wh"><b>${esc(fmtDay(f))} · ${esc(fmtTime(f))}</b> · ${x.minutes || 90} ${sqL("min", "د")} · ${x.kind === "fr" ? sqL("Friendly", "ودية") : sqL("Competitive", "تنافسية")}${ids.length > 1 && typeof plClubNames === "function" ? " · " + esc(plClubNames(ids)) : ""}</p>
-    ${card}<div class="l74-jr">${btn("L")}${btn("R")}</div><button type="button" class="l74-no" data-l58x="${esc(x.id)}">${sqL("Not now", "مش هلأ")}</button></div>`;
+    ${card}<div class="l74-jr">${typeof l84InvJoin === "function" ? l84InvJoin(x, far, av) : btn("L") + btn("R")}</div><button type="button" class="l74-no" data-l58x="${esc(x.id)}">${sqL("Not now", "مش هلأ")}</button></div>`;
 } catch (e) { return ""; } }
 
 /* 2 · no squad yet */
@@ -20883,7 +20954,7 @@ function l74Ban(){ try { if (S.view !== "community") return; const mn = document
   const dt = document.createElement("button"); dt.type = "button"; dt.className = "l74-dt"; dt.dataset.n74 = "menu"; dt.setAttribute("aria-label", kL("More", "المزيد")); dt.setAttribute("aria-expanded", String(!!L74.menu)); dt.innerHTML = L74I.dots;
   const rw = b.querySelector(".n70-rw"); (rw || b).appendChild(dt);
   if (L74.menu){ const s = L.seats || {}, my = Object.keys(s).find(z => s[z] && s[z].me), canMove = L.status === "open" && !L.match && my;
-    let sw = null; if (canMove){ const o = my[1] === "L" ? "R" : "L", cand = [my[0] + o, (my[0] === "A" ? "B" : "A") + o, (my[0] === "A" ? "B" : "A") + my[1]]; sw = cand.find(z => !s[z]) || null; }
+    let sw = null; if (canMove){ const o = my[1] === "L" ? "R" : "L", cand = (typeof l84Side === "function" && (l84Side() === "L" || l84Side() === "R")) ? [(my[0] === "A" ? "B" : "A") + my[1]] : [my[0] + o, (my[0] === "A" ? "B" : "A") + o, (my[0] === "A" ? "B" : "A") + my[1]]; sw = cand.find(z => !s[z]) || null; }
     const it = (ic, t2, attr, cls) => `<button type="button" class="${cls || ""}" ${attr}>${L74I[ic]}<span>${t2}</span></button>`;
     const m = document.createElement("div"); m.className = "l74-mn"; m.setAttribute("role", "menu");
     m.innerHTML = (canMove ? (sw ? it("sw", esc(sw[1] !== my[1] ? (sw[1] === "L" ? kL("Switch to left", "انتقل لليسار") : kL("Switch to right", "انتقل لليمين")) : kL("Move to the other team", "انتقل للفريق التاني")) + (sw[1] !== my[1] ? `<small>${esc(sw[0] === my[0] ? kL("same team", "نفس الفريق") : kL("other team", "الفريق التاني"))}</small>` : ""), `data-pl="move|${sw}"`) : `<button type="button" class="off" disabled>${L74I.sw}<span>${esc(my[1] === "L" ? kL("Right side is full", "اليمين مليان") : kL("Left side is full", "اليسار مليان"))}</span></button>`) : "")
@@ -20990,6 +21061,7 @@ function l77Head(mine){ try {
   if (mine) btns = `<div class="l77-bt"><button type="button" class="p" data-metab="set">${L77I.edit}${kL("Edit profile", "عدّل ملفك")}</button><button type="button" data-l77="share">${L77I.share}${kL("Share card", "شارك البطاقة")}</button></div>`;
   else { const f = !!fi.i_follow, back = !f && fi.follows_me;
     btns = `<div class="l77-bt">${L77.off ? `<button type="button" class="p" data-l77="addf">${L77I.plus}${kL("Add friend", "ضيف صديق")}</button>` : `<button type="button" class="${f ? "on" : "p"}" data-l77f="${esc(id)}|${f ? 0 : 1}">${f ? L77I.ok + kL("Following", "عم تتابع") : L77I.plus + (back ? kL("Follow back", "تابع بالمقابل") : kL("Follow", "تابع"))}</button>`}<button type="button" data-l77="msg">${L77I.msg}${kL("Message", "رسالة")}</button><button type="button" class="g" data-pl="invite|${esc(id)}" aria-label="${kL("Invite to My Pals", "اعزم على شلّتك")}">${L77I.inv}</button></div>
+      ${S.profile && S.profile.is_admin ? `<div class="l82-adm"><span>${esc(kL("Admin only", "للأدمن بس"))}</span><button type="button" data-l82="open|${esc(id)}">${L77I.msg}${esc(kL("Message as PlayPal", "راسل باسم PlayPal"))}</button></div>` : ""}
       ${fi.follows_me && !f ? `<p class="l77-fm">${esc(kL("Follows you", "بيتابعك"))}</p>` : fi.friends ? `<p class="l77-fm ok">${esc(kL("You follow each other · you can chat and invite", "بتتابعوا بعض · فيكن تحكوا وتعزموا بعض"))}</p>` : ""}`; }
   const passOn = !document.body.classList.contains("pass-off"), cur = S.meTab || "card";
   const tabs = mine ? `<div class="l77-tb" role="tablist">${[["card", t("meCard")], ["games", t("meGames")]].map(([k, l]) => `<button type="button" data-metab="${k}" class="${cur === k ? "on" : ""}">${esc(l)}</button>`).join("")}
@@ -21056,7 +21128,7 @@ function l78Open(id){ if (!id || !L78ID.test(id)) return false; if (S.user && id
   const L = (PM.msgs || {})[PM.k]; if (!Array.isArray(L) || PM.k !== "all") return h; const ids = L.filter(m => !m.me && m.body).map(m => m.from); let i = 0;
   h = h.replace(/<span class="pf-who">/g, () => `<span class="pf-who l78-n" data-l78p="${esc(String(ids[i++] || ""))}" role="button" tabindex="0">`); } catch (e) {} return h; }; }
 window.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-l78p], .pf-cb.big .l52-who, #app .l38-fr .m b"); if (!t) return;
-  if (t.matches("[data-l78p]")){ if (S.view === "match" || t.closest(".l50-wrap") && S.view === "match") return; if (t.closest(".l37s") && e.target.closest(".l6-em, .l69-mv, .l50-hit")) return;
+  if (t.matches("[data-l78p]")){ if (t.closest("#app main.l74 .l74-tm")) return; if (S.view === "match" || t.closest(".l50-wrap") && S.view === "match") return; if (t.closest(".l37s") && e.target.closest(".l6-em, .l69-mv, .l50-hit")) return;
     if (l78Open(t.dataset.l78p)){ e.preventDefault(); e.stopPropagation(); } return; }
   if (t.matches(".l52-who, .pf-cb.big .l52-who") || t.closest(".l52-who")){ const id = String(PM.k || "").startsWith("dm:") ? PM.k.slice(3) : ""; if (l78Open(id)){ e.preventDefault(); e.stopPropagation(); } return; }
   const row = t.closest(".l38-fr"); if (row && row.dataset.l38h && l78Open(row.dataset.l38h)){ e.preventDefault(); e.stopPropagation(); } }, true);
@@ -21073,6 +21145,247 @@ window.addEventListener("click", e => { const t = e.target.closest && e.target.c
   const k = `<div class="l38-h"><b>${kL("Friends", "الرفقات")}</b>`; h = h.includes(k) ? h.replace(k, card + k) : h.replace(/(<div class="l38-em">)/, card + "$1"); } catch (e) {} return h; }; }
 
 /* ===== lit81: Home deck code. Moved into home.js in clean-up round 1, 10 Dec. ===== */
+
+/* ===== lit82 (11 Dec): admin → message one player (Talal 01:41–02:00, pick B). Needs SQL Step 173.
+   Profile of another player → "Message as PlayPal" (admins only) → sheet: quick starts, text, link one of their bookings, "Let them reply" (off by default) → Send.
+   The player gets a notification + buzz; the message sits in their Help page as a chat with PlayPal (reply box only when replies are on and the chat is open).
+   Closing: Admin → Support "Close" · 48 h without a word after PlayPal answered → closed by itself (Step 173). ===== */
+const L82 = {u: null, name: "", bks: null, bk: null, reply: false, tpl: "sorry", busy: false};
+const L82T = [
+  ["sorry", ["Sorry · booking cancelled", "آسفين · انلغى الحجز"], ["Hi {n}, we're really sorry, we had to cancel your booking{w}. Message us here if you'd like another time.", "مرحبا {n}، نحنا آسفين كتير، اضطرينا نلغي حجزك{w}. احكينا هون إذا بدك وقت تاني."], false],
+  ["match", ["Problem with your match", "مشكلة بماتشك"], ["Hi {n}, there's a problem with your match{w}. Can you tell us what happened?", "مرحبا {n}، في مشكلة بماتشك{w}. فيك تحكيلنا شو صار؟"], true],
+  ["level", ["Your level changed", "تغيّر مستواك"], ["Hi {n}, we checked your level and changed it. Open your profile to see it.", "مرحبا {n}، راجعنا مستواك وغيّرناه. افتح ملفك لتشوفه."], false],
+  ["score", ["Score fixed", "تصلّحت النتيجة"], ["Hi {n}, we fixed the score of your match{w}. Thanks for your patience.", "مرحبا {n}، صلّحنا نتيجة ماتشك{w}. شكراً على صبرك."], false],
+  ["blank", ["Blank", "فاضي"], ["", ""], false]];
+const l82W = () => { const b = (L82.bks || []).find(x => x.id === L82.bk); if (!b) return ""; const d = new Date(b.at);
+  return lang === "ar" ? ` يوم ${fmtDay(d)} الساعة ${fmtTime(d)} بـ ${b.club}` : ` on ${fmtDay(d)} at ${fmtTime(d)} at ${b.club}`; };
+const l82Txt = k => { const x = L82T.find(t => t[0] === k); if (!x) return ""; return x[2][lang === "ar" ? 1 : 0].replace("{n}", first(L82.name || "") || "").replace("{w}", l82W()); };
+function l82Sheet(){ let el = document.getElementById("l82-sh"); if (!L82.u){ if (el) el.remove(); return; }
+  if (!el){ el = document.createElement("div"); el.id = "l82-sh"; document.body.appendChild(el); }
+  const ta = el.querySelector("textarea"), txt = ta ? ta.value : l82Txt(L82.tpl), ar = lang === "ar";
+  const bk = L82.bks == null ? `<p class="l82-n">${esc(kL("Loading their bookings…", "عم نجيب حجوزاته…"))}</p>`
+    : `<div class="l82-bk"><button type="button" data-l82="bk|" class="${L82.bk ? "" : "on"}">${esc(kL("No link", "بلا رابط"))}</button>${L82.bks.map(b => { const d = new Date(b.at);
+        return `<button type="button" data-l82="bk|${esc(b.id)}" class="${L82.bk === b.id ? "on" : ""}"><b>${esc(fmtDay(d))} · ${esc(fmtTime(d))}</b> · ${esc(b.club)} · ${esc(b.court || "")} · ${b.min}′${b.st === "cancelled" ? ` · ${esc(kL("cancelled", "ملغى"))}` : ""}</button>`; }).join("")}</div>`;
+  el.innerHTML = `<div class="l82-bg" data-l82="x"></div><div class="l82-p" dir="${ar ? "rtl" : "ltr"}">
+    <div class="l82-h">${typeof l35Av === "function" ? l35Av(esc(initials(L82.name || "?")), L82.lv, 40) : ""}<b>${esc(kL("Message", "راسل"))} ${esc(L82.name)}</b><button type="button" class="l82-cl" data-l82="x" aria-label="${kL("Close", "سكّر")}">✕</button></div>
+    <div class="l82-k">${esc(kL("Quick start", "بداية جاهزة"))}</div>
+    <div class="l82-ch">${L82T.map(t => `<button type="button" data-l82="tpl|${t[0]}" class="${L82.tpl === t[0] ? "on" : ""}">${esc(t[1][ar ? 1 : 0])}</button>`).join("")}</div>
+    <textarea maxlength="1000" rows="5" dir="auto" placeholder="${esc(kL("Write your message…", "اكتب رسالتك…"))}">${esc(txt)}</textarea>
+    <div class="l82-k">${esc(kL("Link one of their bookings (optional)", "اربط حجز إلو (اختياري)"))}</div>${bk}
+    <div class="l82-rp"><span><b>${esc(kL("Let them reply", "خلّيه يرد"))}</b><small>${esc(L82.reply ? kL("Their answers come to Admin → Support. Close the chat there when you're done; it also closes by itself after 48 h of silence.", "ردوده بتوصل عالأدمن ← الدعم. سكّر المحادثة من هونيك لما تخلص، وبتتسكّر لحالها بعد 48 ساعة بلا رسائل.") : kL("Off: they read it, no reply box.", "مسكّر: بيقرأها، بلا خانة رد."))}</small></span><button type="button" class="tg${L82.reply ? " on" : ""}" aria-pressed="${L82.reply}" data-l82="reply" aria-label="${esc(kL("Let them reply", "خلّيه يرد"))}"></button></div>
+    <p class="l82-n">${esc(kL("They get a notification and a phone buzz from PlayPal; the message stays in their Help page.", "بيوصله إشعار ورنّة من PlayPal، والرسالة بتضل بصفحة المساعدة عنده."))}</p>
+    <button type="button" class="l82-go" data-l82="send"${L82.busy ? " disabled" : ""}>${esc(L82.busy ? kL("Sending…", "عم يبعت…") : kL("Send", "ابعت"))}</button></div>`;
+  const t2 = el.querySelector("textarea"); if (t2 && ta) t2.value = txt; }
+function l82Open(id){ const p = S.pf || {}; Object.assign(L82, {u: id, name: p.name || p.full_name || "", lv: p.level != null ? +p.level : null, bks: null, bk: null, reply: false, tpl: "sorry", busy: false}); l82Sheet();
+  sb.rpc("admin_player_bookings", {p_user: id}).then(r => { if (L82.u !== id) return; L82.bks = r.error ? [] : (r.data || []);
+    const now = Date.now(), near = L82.bks.filter(b => new Date(b.at) > now - 3 * 3600e3)[0]; if (near){ L82.bk = near.id; const ta = document.querySelector("#l82-sh textarea"); if (ta && L82.tpl !== "blank") ta.value = l82Txt(L82.tpl); } l82Sheet(); }).catch(() => { L82.bks = []; l82Sheet(); }); }
+window.addEventListener("click", async e => { const el = e.target.closest && e.target.closest("[data-l82]"); if (!el) return; e.preventDefault(); e.stopPropagation();
+  const [a, v] = el.dataset.l82.split("|");
+  if (a === "open"){ if (v) l82Open(v); return; }
+  if (a === "x"){ L82.u = null; l82Sheet(); return; }
+  if (a === "tpl"){ L82.tpl = v; const x = L82T.find(t => t[0] === v); if (x) L82.reply = x[3]; const ta = document.querySelector("#l82-sh textarea"); if (ta) ta.value = l82Txt(v); l82Sheet(); return; }
+  if (a === "bk"){ L82.bk = v || null; const ta = document.querySelector("#l82-sh textarea"); if (ta && L82.tpl !== "blank") ta.value = l82Txt(L82.tpl); l82Sheet(); return; }
+  if (a === "reply"){ L82.reply = !L82.reply; l82Sheet(); return; }
+  if (a === "send"){ const ta = document.querySelector("#l82-sh textarea"), body = ta ? ta.value.trim() : ""; if (body.length < 2){ toast(kL("Write a message first", "اكتب رسالة أول")); return; }
+    L82.busy = true; l82Sheet(); let r; try { r = await sb.rpc("admin_msg_player", {p_user: L82.u, p_body: body, p_reply: L82.reply, p_booking: L82.bk}); } catch (x) { r = {error: x}; }
+    L82.busy = false; if (r.error){ const m = errMsg(r.error); toast(/admin_msg_player|function|schema cache/i.test(m) ? kL("Run SQL Step 173 first", "شغّل خطوة SQL رقم 173 أول") : m); l82Sheet(); return; }
+    toast(kL("Sent to ", "انبعتت لـ") + (first(L82.name) || "")); L82.u = null; l82Sheet(); return; } }, true);
+
+/* Help page: chats PlayPal started show "PlayPal", the linked booking, and why there is no reply box */
+V.help = () => { if (!S.user) return V.auth(); if (S.hpData === undefined){ S.hpData = null; hpLoad(); }
+  const tp = S.hpTopic || "", H = Array.isArray(S.hpData) ? S.hpData : [];
+  const bkCard = b => { const d = new Date(b.at); return `<button type="button" class="l82-hb" data-match="${esc(b.id)}"><b>${esc(fmtDay(d))} · ${esc(fmtTime(d))}</b> · ${esc(b.club || "")}${b.court ? " · " + esc(b.court) : ""}${b.st === "cancelled" ? ` · ${esc(kL("cancelled", "ملغى"))}` : ""}<span>›</span></button>`; };
+  return `<main>${backBar(t("hpT"), "me")}
+    <div class="hp"><div class="hp-k">${t("hpK")}</div><h1 class="hp-h">${t("hpH")}</h1><p class="note" style="margin:0">${t("hpS")}</p>
+    <div class="card hp-f"><b>${t("hpQ")}</b><div class="hp-ch">${HP_TOPICS.map(k => `<button class="chip" data-hptopic="${k}" aria-pressed="${tp === k}">${t("hp_" + k)}</button>`).join("")}</div>
+     <textarea id="hp-body" rows="4" maxlength="1000" placeholder="${esc(t("hpPh"))}">${esc(S.hpDraft || "")}</textarea>
+     ${tp && t("hpa_" + tp) ? `<span class="note">${t("hpa_" + tp)}</span>` : ""}
+     <button class="cta blue wide" data-hpsend>${t("hpSend")}</button></div>
+    ${H.length ? `<h2>${t("hpMine")}</h2>${H.map(x => `<div class="card hp-t${x.pp ? " l82-pp" : ""}"><div class="hp-th"><b>${x.pp ? esc(kL("Message from PlayPal", "رسالة من PlayPal")) : t("hp_" + x.topic)}</b>${x.pp && x.status === "closed" ? "" : `<span class="tag ${x.status === "answered" ? "g" : x.status === "open" ? "pend" : ""}">${t(x.status === "answered" ? "hpAns" : x.status === "open" ? "hpOpen" : "hpClosed")}</span>`}</div>
+      ${(x.msgs || []).map(m => `<div class="hp-m${m.a ? " a" : ""}"><small>${m.a ? t("hpPP") : t("hpYou")} · ${esc(hpWhen(m.at))}</small><span dir="auto" style="display:block">${esc(m.b)}</span></div>`).join("")}
+      ${x.bk ? bkCard(x.bk) : ""}
+      ${x.status !== "closed" ? `<div class="hp-more"><input data-hpin="${x.id}" placeholder="${esc(t("hpMore"))}…"><button class="sbtn ok" data-hpmore="${x.id}">${t("hpSend")}</button></div>`
+        : `<p class="l82-cz">${esc(x.pp && (x.msgs || []).length < 2 ? kL("No reply needed · need help? Write a new message above.", "ما بدها رد · بدك مساعدة؟ اكتب رسالة جديدة فوق.") : kL("This chat is closed · need more help? Write a new message above.", "المحادثة تسكّرت · بدك مساعدة كمان؟ اكتب رسالة جديدة فوق."))}</p>`}</div>`).join("")}` : ""}
+    </div></main>`; };
+
+/* ===== lit83 (11 Dec): phone back (Android button, iPhone swipe) — Talal 02:58 "when I press back it keeps backing forever".
+   Before: every page you passed went on one long trail (up to 30, tab switches too), so back walked through all of them;
+   on Home back never left the app (only 3 presses inside 0.3 s did).
+   Now, one press does the first thing that applies:
+   1 close what is open on top (admin message sheet, ☰ menu, booking / desk sheets, bill sheet, full-screen chat, squad When / Where, any sheet)
+   2 Profile → Settings or another tab → back to Card
+   3 go back one page; the bottom tabs (Home · Community · Profile) start a new trail, so back from a tab goes to Home
+   4 on Home: scrolled down → to the top; at the top → "Press back again to close PlayPal" (2 s), a second press leaves the app. ===== */
+const BK_ROOTS = ["home", "community", "me"];
+const BK2 = {exit: 0, t: null};
+function bkClick(sel){ const b = document.querySelector(sel); if (b){ b.click(); return true; } return false; }
+function bkOverlay(){
+  if (typeof L82 === "object" && L82.u){ L82.u = null; l82Sheet(); return true; }
+  if (document.getElementById("l84-dd")){ l84Sheet(null); return true; }
+  if (typeof HM === "object" && HM.open){ HM.open = false; homeMenuSync(); return true; }
+  if (document.querySelector(".kp-ov")){ kpSheetClose(); return true; }
+  if (document.querySelector(".wbx")){ try { wbClose(); } catch (e) { document.querySelectorAll(".wbx").forEach(x => x.remove()); S.wbOpen = false; } return true; }
+  const ds = document.getElementById("ds-sh"); if (ds && ds.classList.contains("on")){ dsSheet(null); return true; }
+  if (typeof PM === "object" && PM.big){ if (!bkClick('#app [data-pf="big|0"]')){ PM.big = false; render(); } return true; }
+  if (typeof PL === "object" && PL.sheet){ PL.sheet = 0; PL.w = null; render(); return true; }
+  if (S.sheet){ S.sheet = null; render(); return true; }
+  return false; }
+bkHandle = function(){ BK.tok++;
+  if (bkOverlay()) return true;
+  if (S.view === "me" && S.meTab && S.meTab !== "card"){ S.meTab = "card"; render(); window.scrollTo(0, 0); return true; }
+  if (S.view === "home"){ if (bkY() > 8){ bkTop(); return true; } return false; }
+  const SKIP = ["auth", "pickclub", "reset", "pushguide"];
+  S.navStack = (S.navStack || []).filter(v => v && V[v] && !SKIP.includes(v));
+  let v = null; while (S.navStack.length){ v = S.navStack.pop(); if (v !== S.view) break; v = null; }
+  if (!v) v = "home";
+  const y = (S.bkScroll || {})[v] || 0; S.sheet = null; S._back = true;
+  const tk = ++BK.tok; Promise.resolve(go(v)).then(() => { let n = 0; const f = () => { if (tk !== BK.tok) return; window.scrollTo(0, y); if (++n < 4 && Math.abs(window.scrollY - y) > 30) setTimeout(f, 120); }; setTimeout(f, 60); });
+  return true; };
+/* the bottom tabs start a new trail */
+{ const _g83 = go; go = function(v){ const fresh = BK_ROOTS.includes(v) && !S._back && S.view !== v; const r = _g83.apply(this, arguments); if (fresh){ S.navStack = []; S.bkScroll = {}; } return r; }; }
+/* the back listener (the old one was removed from the base file; the tournament view keeps its own) */
+window.addEventListener("popstate", e => {
+  if (typeof TF === "object" && (TF.skipPop || (TF.el && TF.el.classList.contains("on")))) return;
+  BK.pop = true; setTimeout(() => { BK.pop = false; }, 150);
+  if (BK.restoring){ BK.restoring = false; return; }
+  if (history.state && history.state.plg) return;
+  clearTimeout(BK2.t);
+  if (bkHandle()){ BK2.exit = 0; bkRestore(); return; }
+  /* on Home with nothing to close */
+  if (Date.now() - BK2.exit < 2000){ BK2.exit = 0; BK.has = false; try { history.back(); } catch (x) {} return; }   // second press: leave
+  BK2.exit = Date.now(); toast(kL("Press back again to close PlayPal", "اكبس رجوع كمان مرة لتسكّر PlayPal"));
+  BK2.t = setTimeout(() => { BK2.exit = 0; bkRestore(); }, 2000);   // no second press: stay, ready for the next back
+});
+
+/* ===== lit84 (11 Dec): your side decides your spot (Talal 04:24–04:31). Needs SQL Step 174.
+   · Profile → Card: "Your side on court" Left · Both · Right right above the tier card (the white box behind the card is gone).
+   · Joining (pals invite, squad cards in Open matches, booked open matches): you are seated on your side by yourself. Not set yet → asked once.
+   · ⋯ menu: no more "Switch to left / right" for left / right players (Both players keep it); "Move to the other team" keeps your side.
+   · Tap a player in My Pals: you → Move to the other team · I'm ready · Leave; the leader → View profile · Message · Swap with me · Move to the other team · Take out of My Pals;
+     a pal → View profile · Message. ===== */
+const L84 = {busy: false};
+const l84Side = () => { const s = (S.profile || {}).side; return s === "L" || s === "R" || s === "E" ? s : ""; };
+const l84Nm = s => s === "L" ? kL("left", "يسار") : s === "R" ? kL("right", "يمين") : kL("both sides", "الجهتين");
+const L84I = {
+  court: on => `<svg viewBox="0 0 32 22" width="30" height="21" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>${on.includes("L") ? '<rect x="3" y="3" width="12" height="16" rx="1.5" fill="currentColor" opacity=".9"/>' : ""}${on.includes("R") ? '<rect x="17" y="3" width="12" height="16" rx="1.5" fill="currentColor" opacity=".9"/>' : ""}<path d="M16 1.5v19" stroke="currentColor" stroke-width="2" stroke-dasharray="2.5 2"/></svg>`,
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>',
+  msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>',
+  move: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+
+/* ---------- Profile → Card: the side picker ---------- */
+/* the side slider: LEFT · BOTH · RIGHT, your badge is the knob (Talal 11 Dec 12:25, P2 without the card) */
+function l84Slider(v, ctx){ const s = v || "E", p = S.profile || {}, ini = typeof initials === "function" ? initials(p.full_name || p.name || "") : "", lv = p.level != null ? +p.level : null;
+  const lab = k => k === "L" ? kL("Left", "يسار") : k === "R" ? kL("Right", "يمين") : kL("Both", "الجهتين");
+  return `<div class="l84-sl" data-v="${s}" data-ctx="${ctx || "pf"}" dir="ltr" style="--a:1">
+    <div class="l84-sll">${["L", "E", "R"].map(k => `<button type="button" data-l84v="${k}" class="${s === k ? "on" : ""}">${esc(lab(k))}</button>`).join("")}</div>
+    <div class="l84-tr" data-l84tr><span class="l84-kn">${typeof l35Av === "function" ? l35Av(esc(ini), lv, 30) : ""}<b class="l84-kt">${esc(lab(s))}</b></span></div></div>`; }
+function l84Picker(){ return `<div class="l84-pk">${l84Slider(l84Side(), "pf")}<small>${esc(l84Side() ? kL("Slide to your side · new games put you there", "اسحب لجهتك · الماتشات الجديدة بتحطك هونيك") : kL("Pick your side once · change it any time", "اختار جهتك مرة · غيّرها بأي وقت"))}</small></div>`; }
+/* set the slider to k (tap a word, tap the track, or let go after dragging) */
+function l84SlSet(sl, k){ if (!sl || !k) return; sl.dataset.v = k; sl.querySelectorAll("[data-l84v]").forEach(b => b.classList.toggle("on", b.dataset.l84v === k));
+  const kb = sl.querySelector(".l84-kt"); if (kb) kb.textContent = k === "L" ? kL("Left", "يسار") : k === "R" ? kL("Right", "يمين") : kL("Both", "الجهتين");
+  const kn = sl.querySelector(".l84-kn"); if (kn) kn.style.transform = "";
+  if (sl.dataset.ctx === "pf"){ if (k !== l84Side()) l84Save(k); }
+  else { const go = document.querySelector("[data-l84a='go']"); if (go) go.textContent = k === "E" ? kL("Save · I play both", "احفظ · بلعب الجهتين") : kL(`Save · I play ${l84Nm(k)}`, `احفظ · بلعب ${l84Nm(k)}`); } }
+const L84D = {sl: null, x0: 0, w: 0, at: 0, moved: false};
+window.addEventListener("pointerdown", e => { const tr = e.target.closest && e.target.closest("[data-l84tr]"); if (!tr) return; const sl = tr.closest(".l84-sl");
+  Object.assign(L84D, {sl, x0: e.clientX, w: tr.getBoundingClientRect().width, at: ["L", "E", "R"].indexOf(sl.dataset.v), moved: false}); }, true);
+window.addEventListener("pointermove", e => { if (!L84D.sl) return; const dx = e.clientX - L84D.x0; if (Math.abs(dx) > 4) L84D.moved = true; if (!L84D.moved) return;
+  const step = L84D.w / 3, max = (2 - L84D.at) * step, min = -L84D.at * step, kn = L84D.sl.querySelector(".l84-kn"); if (kn) kn.style.transform = `translateX(${Math.max(min, Math.min(max, dx))}px)`; }, {passive: true});
+window.addEventListener("pointerup", e => { if (!L84D.sl) return; const sl = L84D.sl, tr = sl.querySelector("[data-l84tr]"); L84D.sl = null; const r = tr.getBoundingClientRect();
+  let i; if (L84D.moved){ i = Math.round(L84D.at + (e.clientX - L84D.x0) / (r.width / 3)); } else { i = Math.floor((e.clientX - r.left) / (r.width / 3)); }
+  l84SlSet(sl, ["L", "E", "R"][Math.max(0, Math.min(2, i))]); }, true);
+{ const _vme84 = V.me; V.me = function(){ const h = _vme84.apply(this, arguments);
+    if (!S.user || (S.meTab && S.meTab !== "card")) return h;
+    const i = h.indexOf('<section class="l10-hero'); if (i < 0) return h; const j = h.indexOf(">", i); if (j < 0) return h;
+    return h.slice(0, j + 1) + l84Picker() + h.slice(j + 1); }; }
+async function l84Save(v, after){ if (L84.busy) return; L84.busy = true; let r; try { r = await sb.rpc("set_my_side", {p_side: v}); } catch (e) { r = {error: e}; } L84.busy = false;
+  if (r.error){ const m = errMsg(r.error); toast(/set_my_side|function|schema cache/i.test(m) ? kL("Run SQL Step 174 first", "شغّل خطوة SQL رقم 174 أول") : m); return false; }
+  S.profile = Object.assign({}, S.profile, {side: v}); S.mySide = v;
+  if (!after) toast(v === "E" ? kL("You play both sides ✓", "بتلعب الجهتين ✓") : kL(`You play ${l84Nm(v)} ✓ · new games put you on the ${l84Nm(v)}`, `بتلعب ${l84Nm(v)} ✓ · الماتشات الجديدة بتحطك ${l84Nm(v)}`));
+  render(); if (after) after(); return true; }
+
+/* ---------- not set yet: ask once, then do what was tapped ---------- */
+function l84Ask(then){ if (typeof l25Box !== "function"){ then && then(); return; }
+  const o = l25Box(`<h4>${esc(kL("Which side do you play?", "على أي جهة بتلعب؟"))}</h4><p>${esc(kL("Slide to your side. We'll always put you there; change it on your profile any time.", "اسحب لجهتك. رح نحطك دايماً هونيك، وفيك تغيّرها من ملفك."))}</p>
+    <div class="l84-ask">${l84Slider("E", "ask")}</div>
+    <button type="button" class="l25-go" data-l84a="go" style="width:100%">${esc(kL("Save · I play both", "احفظ · بلعب الجهتين"))}</button>
+    <button type="button" class="l25-no" data-l84a="" style="width:100%">${esc(kL("Not now", "مش هلأ"))}</button>`);
+  o.addEventListener("click", async e => { const b = e.target.closest("[data-l84a]"); if (!b) return; e.stopPropagation(); const sl = o.querySelector(".l84-sl"), v = b.dataset.l84a ? (sl ? sl.dataset.v : "E") : ""; l25Close(); if (!v) return; await l84Save(v, then); }); }
+let l84Pass = false;
+window.addEventListener("click", e => { if (l84Pass) return; const t = e.target.closest && e.target.closest('[data-join], [data-pl^="pjoin|"], [data-l84j]'); if (!t || !S.user || l84Side()) return;
+  e.preventDefault(); e.stopImmediatePropagation(); l84Ask(() => { l84Pass = true; try { (document.querySelector(t.dataset.l84j ? `[data-l84j="${t.dataset.l84j}"]` : t.dataset.join ? `[data-join="${t.dataset.join}"]` : `[data-pl="${t.dataset.pl}"]`) || t).click(); } finally { l84Pass = false; } }); }, true);
+
+/* ---------- pals invite: one Join, seated on your side ---------- */
+function l84Seat(x){ const s = l84Side(); if (typeof l69Pick !== "function") return null;
+  if (s === "L" || s === "R") return l69Pick(x, s);
+  const a = l69Pick(x, "L"), b = l69Pick(x, "R"), seats = x.seats || {}, mate = k => k && seats[k[0] + (k[1] === "L" ? "R" : "L")];
+  return mate(a) ? a : mate(b) ? b : a || b; }
+function l84InvJoin(x, far, av){ const s = l84Side();
+  if (far) return `<button type="button" class="l74-jb off" disabled><b>${sqL("Join", "انضم")}</b><small>${esc(sqL("For levels ", "للمستويات ") + (av - 0.5).toFixed(2) + " – " + (av + 0.5).toFixed(2))}</small></button>`;
+  const k = s ? l84Seat(x) : (l69Pick(x, "L") || l69Pick(x, "R"));
+  if (!k) return `<button type="button" class="l74-jb off" disabled><b>${esc(kL("No " + l84Nm(s) + " spot", "ما في مكان " + l84Nm(s)))}</b><small>${esc(kL("Change your side on your profile", "غيّر جهتك من ملفك"))}</small></button>`;
+  const seats = x.seats || {}, mate = seats[k[0] + (k[1] === "L" ? "R" : "L")];
+  return `<button type="button" class="l74-jb b l84-jw" data-l84j="${esc(x.id)}"><b>${sqL("Join", "انضم")}${s ? ` · ${esc(kL("you'll play " + l84Nm(k[1]), "رح تلعب " + l84Nm(k[1])))}` : ""}</b><small>${mate ? esc(sqL("with " + first(mate.name || ""), "مع " + first(mate.name || ""))) : esc(sqL("new team", "فريق جديد"))}</small></button>`; }
+window.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-l84j]"); if (!t || !l84Side()) return; e.preventDefault(); e.stopImmediatePropagation();
+  const x = ((PL.d || {}).invites || []).find(i => String(i.id) === String(t.dataset.l84j)); const k = x && l84Seat(x);
+  if (!k){ toast(kL("No spot on your side in this game", "ما في مكان على جهتك بهالماتش")); return; }
+  const b = document.createElement("button"); b.hidden = true; b.setAttribute("data-l69s", `${x.id}|${k}`); document.getElementById("app").appendChild(b); b.click(); b.remove(); }, true);
+
+/* ---------- Open matches: squad cards say where you'd play ---------- */
+function l84Fit(free){ const s = l84Side(); if (s !== "L" && s !== "R") return {ok: free.length > 0, s};
+  return {ok: free.some(z => z[1] === s), s}; }
+
+/* ---------- tap a player in My Pals ---------- */
+function l84Sheet(html, at){ let el = document.getElementById("l84-dd"); if (html == null){ if (el) el.remove(); document.querySelectorAll(".l84-sel").forEach(x => x.classList.remove("l84-sel")); return; }
+  if (!el){ el = document.createElement("div"); el.id = "l84-dd"; document.body.appendChild(el); el.addEventListener("click", l84Click); }
+  el.innerHTML = `<i class="l84-ar"></i>${html}`; el.dir = lang === "ar" ? "rtl" : "ltr";
+  const r = at.getBoundingClientRect(), w = 236, vw = document.documentElement.clientWidth, x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), vw - w - 8);
+  const below = r.bottom + 8 + el.offsetHeight < window.innerHeight - 70, y = below ? r.bottom + 8 : Math.max(8, r.top - 8 - el.offsetHeight);
+  el.style.left = x + "px"; el.style.top = y + "px"; el.classList.toggle("up", !below); el.querySelector(".l84-ar").style.left = (r.left + r.width / 2 - x - 7) + "px";
+  at.classList.add("l84-sel"); }
+document.addEventListener("pointerdown", e => { const d = document.getElementById("l84-dd"); if (d && !d.contains(e.target) && !(e.target.closest && e.target.closest(".l84-sel"))) l84Sheet(null); }, true);
+window.addEventListener("scroll", () => { if (document.getElementById("l84-dd")) l84Sheet(null); }, {passive: true});
+const l84Row = (ic, t, sub, act, cls) => `<button type="button" class="l84-r${cls ? " " + cls : ""}" data-l84="${act}"${act ? "" : " disabled"}${sub ? ` title="${esc(sub)}"` : ""}><i>${L84I[ic]}</i><b>${esc(t)}</b></button>`;
+function l84Tap(id, at){ const L = PL.d && PL.d.mine; if (!L) return false; const seats = L.seats || {}, mySeat = Object.keys(seats).find(k => seats[k] && seats[k].me), seat = Object.keys(seats).find(k => seats[k] && String(seats[k].id) === String(id)); if (!seat) return false;
+  const p = seats[seat], me = !!p.me, lead = !!L.host_me, open = L.status === "open" && !L.match, other = t => (t === "A" ? "B" : "A");
+  const sideOf = k => k[1] === "L" ? kL("left", "يسار") : kL("right", "يمين"), teamOf = k => k[0] === mySeat?.[0] ? kL("your team", "فريقك") : kL("other team", "الفريق التاني");
+  const ini = typeof initials === "function" ? initials(p.name || "?") : "?", av = typeof l35Av === "function" ? l35Av(esc(ini), p.level != null ? +p.level : null, 44) : "";
+  let rows = "";
+  if (me){ const to = other(seat[0]) + seat[1], ready = !!document.querySelector('#app main.l74 [data-l35="ready|0"]');
+    rows += open ? l84Row("move", kL("Move to other team", "انتقل للفريق التاني"), seats[to] ? kL(`The ${sideOf(seat)} spot there is taken`, `مكان ${sideOf(seat)} هونيك مأخود`) : kL(`You stay on the ${sideOf(seat)}`, `بتضل ${sideOf(seat)}`), seats[to] ? "" : `move|${to}`) : "";
+    if (!L.host_me) rows += l84Row("ok", ready ? kL("Not ready", "مش جاهز") : kL("I'm ready", "أنا جاهز"), ready ? "" : kL("Tell your pals you're in", "خبّر شلّتك إنك جاهز"), `ready|${ready ? 0 : 1}`);
+    rows += l84Row("out", kL("Leave My Pals", "اطلع من الشلّة"), "", "leave", "red"); }
+  else { rows += l84Row("user", kL("View profile", "شوف الملف"), "", `pf|${id}`);
+    rows += l84Row("msg", kL("Message", "راسل"), "", `dm|${id}`);
+    if (lead && open){ const to = other(seat[0]) + seat[1];
+      rows += l84Row("swap", kL("Swap with me", "بدّل معي"), kL(`${first(p.name || "")} takes your spot, you take theirs (only if you play the same side)`, `${first(p.name || "")} بياخد مكانك وإنت بتاخد مكانه (إذا بتلعبوا نفس الجهة)`), `swap|${id}`);
+      rows += l84Row("move", kL("Move to other team", "انقله للفريق التاني"), seats[to] ? kL(`The ${sideOf(seat)} spot there is taken`, `مكان ${sideOf(seat)} هونيك مأخود`) : kL(`Stays on the ${sideOf(seat)}`, `بيضل ${sideOf(seat)}`), seats[to] ? "" : `lmove|${id}|${to}`);
+      rows += l84Row("out", kL("Take out", "طلّعه"), kL("They get a short, kind note", "بيوصله إشعار لطيف"), `kick|${id}`, "red"); }
+    else if (lead) rows += `<p class="l84-n">${esc(kL("Court held · spots are fixed", "الملعب محجوز · الأماكن ثابتة"))}</p>`; }
+  l84Sheet(`<div class="l84-h">${esc((me ? kL("You", "إنت") : first(p.name || "")) + " · " + sideOf(seat) + (p.level != null ? " · " + (+p.level).toFixed(2) : ""))}</div>${rows}`, at);
+  return true; }
+async function l84Click(e){ const b = e.target.closest("[data-l84]"); if (!b) return; e.preventDefault(); e.stopPropagation(); const [a, x, y] = b.dataset.l84.split("|");
+  if (a === "x"){ l84Sheet(null); return; }
+  l84Sheet(null);
+  const tap = attr => { const t = document.createElement("button"); t.hidden = true; const [k, v] = attr; t.setAttribute(k, v); document.getElementById("app").appendChild(t); t.click(); t.remove(); };
+  if (a === "pf"){ tap(["data-profile", x]); return; }
+  if (a === "dm"){ tap(["data-l38", "dm|" + x]); return; }
+  if (a === "move"){ tap(["data-pl", "move|" + x]); return; }
+  if (a === "ready"){ tap(["data-l35", "ready|" + x]); return; }
+  if (a === "leave"){ tap(["data-pl", "leave"]); return; }
+  const rpc = async (fn, args, ok) => { let r; try { r = await sb.rpc(fn, args); } catch (z) { r = {error: z}; }
+    if (r.error){ const m = errMsg(r.error); toast(/pl_lead|function|schema cache/i.test(m) ? kL("Run SQL Step 174 first", "شغّل خطوة SQL رقم 174 أول") : m); return; }
+    if (r.data && PL.d) PL.d = r.data; toast(ok); render(); };
+  if (a === "swap") return rpc("pl_lead_swap", {p_player: x}, kL("Swapped ✓", "تبدّلتوا ✓"));
+  if (a === "lmove") return rpc("pl_lead_move", {p_player: x, p_seat: y}, kL("Moved ✓", "انتقل ✓"));
+  if (a === "kick"){ if (!confirm(kL("Take this player out of My Pals?", "بدك تطلّع هاللاعب من الشلّة؟"))) return; return rpc("pl_lead_remove", {p_player: x}, kL("Done · their spot is open", "تمام · مكانه صار فاضي")); } }
+window.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-l84v]")){ const b = e.target.closest("[data-l84v]"); e.preventDefault(); e.stopPropagation(); l84SlSet(b.closest(".l84-sl"), b.dataset.l84v); return; }
+  const t = e.target.closest && e.target.closest("#app main.l74 .l74-tm [data-l78p], #app main.l74 .l74-tm .l37s.me"); if (!t) return;
+  const id = t.dataset.l78p || (S.user && S.user.id); if (l84Tap(id, t)){ e.preventDefault(); e.stopPropagation(); } }, true);
 
 /* ===== home.js — the signed-in Home page in one place (clean-up round 1, 10 Dec).
    Before: lit5 drew Home, then lit22/36/41/53 rewrote the match card, and after every draw lit53/71/73/80/81 moved cards into a deck,
@@ -21139,6 +21452,23 @@ function homeHero(nc){ try {
   } catch (e) { return ""; } }
 const l5MatchHero = homeHero;
 
+/* ---------- My Pals card: same layout as the match card, in violet (Talal 11 Dec 02:26) ---------- */
+function homeSquad(){ try { const L = PL.d && PL.d.mine; if (!L || !L.match) return ""; const m = L.match, at = new Date(m.starts_at), n = Math.max(1, Math.min(4, sqN(L))), left = 4 - n;
+  const today = dayKey(at) === dayKey(new Date()), rel = m.open_until ? new Date(m.open_until) : null, mins = rel ? Math.round((rel - Date.now()) / 60000) : null;
+  const len = +(L.minutes || L.len || m.minutes || 0), comp = L.kind === "comp";
+  const kind = typeof L76I === "object" ? `<span class="l76k ${comp ? "cp" : "fr"}">${comp ? L76I.cp : L76I.fr}${esc(comp ? kL("Competitive", "تنافسية") : kL("Friendly", "ودية"))}</span>` : "";
+  const left2 = mins != null && mins > 0 && mins < 24 * 60 ? (lang === "ar" ? (mins >= 60 ? `${Math.floor(mins / 60)}س ${mins % 60}د` : `${mins}د`) : (mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`)) : "";
+  const P = [["open", kL("Open", "افتح")], ["inv", kL("Invite", "اعزم")], ["share", kL("Share", "شارك")]];
+  return `<button type="button" style="--a:1" class="l36-nx l53 l53-violet open l53-pals" data-go="community"><span class="l36-sq"></span>
+    <span class="l36-hd"><span class="l36-k">${esc(kL("My Pals · filling", "شلّتي · عم تتعبّى"))}</span><span class="l36-tg on">${esc(kL("Court held", "الملعب محجوز"))}</span></span>
+    <span class="l36-big">${esc((today ? kL("Today", "اليوم") : fmtDay(at)) + " · " + fmtTime(at))}</span>
+    <span class="l36-ln">${esc([m.club, sqCt(m.court), len ? len + " " + t("min") : ""].filter(Boolean).join(" · "))} ${kind}</span>
+    <span class="l36-bl"><span>${esc(kL("Pals in", "الشلّة جوّا"))}</span><b dir="ltr">${n} / 4</b></span>
+    <span class="l36-bar">${[0, 1, 2, 3].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>
+    <span class="l36-sm">${left === 1 ? kL("1 spot open", "مكان واحد فاضي") : kL(left + " spots open", left + " أماكن فاضية")}${rel ? ` · ${kL("not full by", "إذا ما اكتمل لـ")} <b dir="ltr">${esc(fmtTime(rel))}</b> → ${kL("released", "الملعب بيتحرر")}${left2 ? ` <b class="l53-sql" dir="ltr">${esc(left2)}</b>` : ""}` : ""}</span>
+    <span class="l53-pl">${P.map((p, i) => `<span class="l53-p${i ? " g" : ""}" data-hmsq="${p[0]}">${esc(p[1])}</span>`).join("")}</span></button>`;
+  } catch (e) { return ""; } }
+
 /* ---------- your rank: big card (nothing on) or the thin row ---------- */
 function homeAv(size){ const p = S.profile || {}, ini = typeof l35Ini === "function" ? l35Ini(p.full_name || p.name || "") : "", me = l5Me(), lv = me && me.lv != null ? +me.lv : (p.level != null ? +p.level : null);
   return size > 40 ? l35AvC(esc(ini), lv, size) : l35Av(esc(ini), lv, size); }
@@ -21172,7 +21502,7 @@ function homeDeck(nc, heroM, pre){
     `<button class="l53-b l5-sb g" data-match="${ps.id}">${t("scOpen")}</button>`)); }
   if (cf.length){ used.cf = 1; const x = cf[0]; items.push(homeCard("green", t("cfT"), x.n ? esc(tf("cfIn", {n: x.n})) : "", `<b class="l53-big">${esc(cfWhen(x.starts))}</b>`, esc(x.club || ""),
     `<button class="l53-b l5-sb b" data-go="cf">${t("cfOpen")}</button>`)); }
-  if (sq){ sq.classList.add("l53-violet", "l53-c"); sq.style.setProperty("--a", "1"); items.push(sq.outerHTML); sq.remove(); }
+  if (sq){ const h = homeSquad(); if (h) items.push(h); else { sq.classList.add("l53-violet", "l53-c"); sq.style.setProperty("--a", "1"); items.push(sq.outerHTML); } sq.remove(); }
   if (rp){ used.rp = 1; items.push(homeCard("sky", t("scRate"), esc(fmtDay(new Date(rp.starts_at))), `<b class="l53-big l53-stars">★★★★★</b>`, esc(rp.club || ""),
     `<button class="l53-b l5-sb" data-match="${rp.id}">${kL("Rate", "قيّم")}</button><button class="l53-b g l5-x" data-rtx="${rp.id}" aria-label="Close">×</button>`)); }
   if (!items.length){ const g = l53Best(); if (g){ const d = new Date(g.starts_at), pl = Math.max(1, 4 - (+g.open_spots || 0)); used.best = 1;
@@ -21249,17 +21579,19 @@ function homeMeasure(){ requestAnimationFrame(() => { try { const dk = document.
 /* show card i without redrawing the page */
 function homeLay(){ const dk = document.querySelector("#app .l71-deck"); if (!dk) return; const its = [...dk.querySelectorAll(".l71-it")], n = its.length; if (!n) return;
   HM.i = Math.max(0, Math.min(n - 1, HM.i || 0));
-  its.forEach((it, k) => { const p = k - HM.i; it.dataset.p = p < 0 ? "g" : String(p); it.setAttribute("aria-hidden", p ? "true" : "false"); it.inert = !!p; it.style.transform = ""; });
+  its.forEach((it, k) => { const p = k - HM.i; it.dataset.p = p < 0 ? "g" : String(p); it.setAttribute("aria-hidden", p ? "true" : "false"); it.inert = !!p; it.style.transform = ""; it.classList.remove("l81-up"); });
   dk.classList.toggle("l81-end", HM.i >= n - 1); dk.classList.toggle("l81-start", HM.i <= 0);
   dk.querySelectorAll(".l71-dots i").forEach((d, k) => d.classList.toggle("on", k === HM.i)); }
 const hmRtl = () => document.documentElement.dir === "rtl", hmOut = () => hmRtl() ? "110%" : "-110%", hmRot = () => hmRtl() ? 6 : -6;
 const hmIts = dk => [...dk.querySelectorAll(".l71-it")];
 function hmBack(dk){ const p = hmIts(dk)[(HM.i || 0) - 1]; if (!p) return null; p.classList.add("l81-back"); return p; }
 const HM_T = "transform .26s ease, opacity .26s ease";
+/* the next card shows its content and grows to full size as soon as the top card starts to move */
+const hmUp = (dk, on) => { const nx = dk && dk.querySelector('.l71-it[data-p="1"]'); if (nx) nx.classList.toggle("l81-up", on); };
 function homeGo(dir){ const dk = document.querySelector("#app .l71-deck"); if (!dk) return; const n = hmIts(dk).length, to = (HM.i || 0) + dir;
   if (n < 2 || to < 0 || to > n - 1){ homeLay(); return; }
   if (dir > 0){ const top = dk.querySelector('.l71-it[data-p="0"]'); if (!top){ HM.i = to; homeLay(); return; }
-    top.style.transition = HM_T; top.style.transform = `translateX(${hmOut()}) rotate(${hmRot()}deg)`; top.style.opacity = "0";
+    hmUp(dk, true); top.style.transition = HM_T; top.style.transform = `translateX(${hmOut()}) rotate(${hmRot()}deg)`; top.style.opacity = "0";
     setTimeout(() => { top.style.transition = ""; top.style.opacity = ""; HM.i = to; homeLay(); }, 240); }
   else { const p = hmBack(dk); if (!p){ HM.i = to; homeLay(); return; }
     p.style.transition = "none"; p.style.transform = `translateX(${hmOut()}) rotate(${hmRot()}deg)`; p.style.opacity = "0"; void p.offsetWidth;
@@ -21274,8 +21606,8 @@ window.addEventListener("pointermove", e => { if (HD.x0 == null || !HD.el) retur
   if (!HD.drag){ if (Math.abs(dx) < 8) return; if (Math.abs(dy) > Math.abs(dx)){ HD.x0 = null; return; } HD.drag = true; }
   const n = hmIts(HD.dk).length, fwd = (dx < 0) !== hmRtl();
   if (fwd){ if (HD.pv){ HD.pv.classList.remove("l81-back"); HD.pv.style.transform = ""; HD.pv = null; }
-    HD.dx = HM.i >= n - 1 ? dx * 0.25 : dx; HD.el.style.transition = "none"; HD.el.style.transform = `translateX(${HD.dx}px) rotate(${HD.dx / 40}deg)`; return; }
-  HD.el.style.transform = "";
+    HD.dx = HM.i >= n - 1 ? dx * 0.25 : dx; if (HM.i < n - 1) hmUp(HD.dk, true); HD.el.style.transition = "none"; HD.el.style.transform = `translateX(${HD.dx}px) rotate(${HD.dx / 40}deg)`; return; }
+  HD.el.style.transform = ""; hmUp(HD.dk, false);
   if (HM.i <= 0){ HD.dx = dx * 0.25; HD.el.style.transition = "none"; HD.el.style.transform = `translateX(${HD.dx}px)`; return; }
   if (!HD.pv) HD.pv = hmBack(HD.dk); if (!HD.pv) return; HD.dx = dx;
   const off = (hmRtl() ? 1 : -1) * (HD.w + 20) + dx; HD.pv.style.transition = "none"; HD.pv.style.transform = `translateX(${off}px) rotate(${off / 40}deg)`; }, {passive: true});
@@ -21284,7 +21616,7 @@ const hmEnd = () => { if (HD.x0 == null || !HD.el){ HD.x0 = null; return; } cons
   const n = hmIts(HD.dk).length, fwd = (dx < 0) !== hmRtl(), far = Math.abs(dx) > 60;
   if (fwd){ if (far && HM.i < n - 1){ el.style.transition = HM_T; el.style.transform = `translateX(${dx < 0 ? -120 : 120}%) rotate(${dx < 0 ? -6 : 6}deg)`; el.style.opacity = "0";
       setTimeout(() => { el.style.transition = ""; el.style.opacity = ""; HM.i += 1; homeLay(); }, 240); }
-    else { el.style.transition = HM_T; el.style.transform = ""; setTimeout(() => { el.style.transition = ""; }, 260); } return; }
+    else { hmUp(HD.dk, false); el.style.transition = HM_T; el.style.transform = ""; setTimeout(() => { el.style.transition = ""; }, 260); } return; }
   el.style.transition = HM_T; el.style.transform = ""; setTimeout(() => { el.style.transition = ""; }, 260);
   if (!pv) return;
   if (far){ pv.style.transition = HM_T; pv.style.transform = "translateX(0) rotate(0)"; setTimeout(() => { pv.classList.remove("l81-back"); pv.style.transition = ""; HM.i -= 1; homeLay(); }, 240); }
@@ -21295,6 +21627,10 @@ window.addEventListener("pointerup", hmEnd, true); window.addEventListener("poin
 document.addEventListener("click", e => { const T = e.target.closest ? e.target : null; if (!T) return;
   if (HM.sw && Date.now() - HM.sw < 400 && T.closest("#app .l71-deck")){ e.preventDefault(); e.stopPropagation(); return; }
   if (T.closest('#app .l71-it:not([data-p="0"])') || T.closest("#app .l71-sw, #app .l71-dots")){ e.preventDefault(); e.stopPropagation(); homeGo(1); return; }
+  const q = T.closest("[data-hmsq]"); if (q){ e.preventDefault(); e.stopPropagation(); const a = q.dataset.hmsq;
+    if (a === "inv"){ S.com = S.com || {}; S.com.ct = "chats"; if (typeof L74 === "object") L74.scr = "fr"; go("community"); toast(kL("Tap Invite next to a pal", "دق اعزم جنب رفيقك")); return; }
+    if (a === "share"){ const b = document.createElement("button"); b.hidden = true; b.setAttribute("data-pl", "share"); document.getElementById("app").appendChild(b); b.click(); b.remove(); return; }
+    go("community"); return; }
   const p = T.closest("[data-l53a]"); if (p){ e.preventDefault(); e.stopPropagation(); const [a, id] = p.dataset.l53a.split("|"); if (!id) return; S.matchId = id; go("match"); if (a === "open") return;
     let n = 0; const tick = setInterval(() => { n++; const el = document.querySelector("#app " + (a === "pass" ? "[data-passqr]" : a === "inv" ? "[data-lbmore]" : "[data-lbshare]"));
       if (el){ clearInterval(tick); el.scrollIntoView({block: "center"}); el.click(); } else if (n > 30) clearInterval(tick); }, 150); return; }
