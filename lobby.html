@@ -8168,6 +8168,9 @@ html body #app .l71-it.l81-back>* *{visibility:visible!important}
 /* lobby99: the next card is already shown while the top one moves away */
 html body #app .l71-it.l81-up{transform:none!important;transition:transform .2s ease!important}
 html body #app .l71-it.l81-up>* *{visibility:visible!important}
+/* lobby103: deck cards a little shorter (Talal 11 Dec 15:29) */
+html body #app .l71-deck .l71-it>.l36-nx,html body #app .l71-deck .l71-it>.l53-pr,html body #app .l71-deck .l71-it>.nsl-card,html body #app .l71-deck .l71-it>.pl-hc{padding-top:12px!important;padding-bottom:12px!important;row-gap:6px!important}
+html body #app .l71-deck .l71-it>.wt2{min-height:160px!important;padding-top:12px!important;padding-bottom:11px!important}
 
 /* lit82: admin → message one player */
 html body #app .l82-adm{margin:12px 0 0;border:1.5px dashed #C9A23A;border-radius:14px;padding:10px;background:rgba(242,193,78,.12);text-align:start}
@@ -8221,9 +8224,10 @@ html body #app .l84-pk>small{display:block;margin-top:6px;font:600 12.5px var(--
 html[data-theme="dark"] .l84-sll button.on{color:#7AAEFF}
 .l84-tr{position:relative;height:44px;border-radius:22px;background:linear-gradient(90deg,rgba(43,110,232,.16),rgba(43,110,232,.05) 50%,rgba(43,110,232,.16));border:1px solid var(--line,#D8DFEA);touch-action:none;cursor:pointer}
 html[data-theme="dark"] .l84-tr{background:linear-gradient(90deg,rgba(122,174,255,.18),rgba(122,174,255,.05) 50%,rgba(122,174,255,.18));border-color:#1F2B40}
-.l84-kn{position:absolute;top:3px;left:3px;width:calc(33.333% - 4px);height:36px;border-radius:18px;background:#2B6EE8;box-shadow:0 3px 0 #173F8F,0 6px 14px rgba(43,110,232,.35);display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font:800 14px var(--body);transition:left .22s ease;pointer-events:none}
+.l84-kn{position:absolute;top:3px;left:3px;width:calc(33.333% - 4px);height:36px;border-radius:18px;background:#2B6EE8;box-shadow:0 3px 0 #173F8F,0 6px 14px rgba(43,110,232,.35);display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font:800 14px var(--body);pointer-events:none;will-change:transform}
 .l84-kn .l35-a{flex:none}
-.l84-sl[data-v="E"] .l84-kn{left:calc(33.333% + 1px)}.l84-sl[data-v="R"] .l84-kn{left:calc(66.666% + 1px)}
+.l84-sl[data-v="E"] .l84-kn{transform:translateX(calc(100% + 4px))}.l84-sl[data-v="R"] .l84-kn{transform:translateX(calc(200% + 8px))}
+.l84-sll button{transition:color .15s ease}
 .l84-ask{margin:14px 0 10px}
 #l84-dd{position:fixed;z-index:9000;width:236px;background:#fff;color:#0B1220;border-radius:16px;padding:6px;box-shadow:0 12px 32px rgba(11,18,32,.28),0 1px 0 rgba(11,18,32,.06);font-family:var(--body);animation:l84in .14s ease}
 @keyframes l84in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -8498,7 +8502,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby102";
+const VERSION = "v294-lobby103";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -21284,20 +21288,32 @@ function l84Slider(v, ctx){ const s = v || "E", p = S.profile || {}, ini = typeo
     <div class="l84-sll">${["L", "E", "R"].map(k => `<button type="button" data-l84v="${k}" class="${s === k ? "on" : ""}">${esc(lab(k))}</button>`).join("")}</div>
     <div class="l84-tr" data-l84tr><span class="l84-kn">${typeof l35Av === "function" ? l35Av(esc(ini), lv, 30) : ""}<b class="l84-kt">${esc(lab(s))}</b></span></div></div>`; }
 function l84Picker(){ return `<div class="l84-pk">${l84Slider(l84Side(), "pf")}<small>${esc(l84Side() ? kL("Slide to your side · new games put you there", "اسحب لجهتك · الماتشات الجديدة بتحطك هونيك") : kL("Pick your side once · change it any time", "اختار جهتك مرة · غيّرها بأي وقت"))}</small></div>`; }
-/* set the slider to k (tap a word, tap the track, or let go after dragging) */
-function l84SlSet(sl, k){ if (!sl || !k) return; sl.dataset.v = k; sl.querySelectorAll("[data-l84v]").forEach(b => b.classList.toggle("on", b.dataset.l84v === k));
-  const kb = sl.querySelector(".l84-kt"); if (kb) kb.textContent = k === "L" ? kL("Left", "يسار") : k === "R" ? kL("Right", "يمين") : kL("Both", "الجهتين");
-  const kn = sl.querySelector(".l84-kn"); if (kn) kn.style.transform = "";
-  if (sl.dataset.ctx === "pf"){ if (k !== l84Side()) l84Save(k); }
+/* smooth slider: the knob follows the finger 1:1, the word under it lights up as you pass, then it glides to the nearest spot (Talal 11 Dec 15:29) */
+const L84K = ["L", "E", "R"], l84Lab = k => k === "L" ? kL("Left", "يسار") : k === "R" ? kL("Right", "يمين") : kL("Both", "الجهتين");
+function l84Hi(sl, k){ sl.querySelectorAll("[data-l84v]").forEach(b => b.classList.toggle("on", b.dataset.l84v === k)); const kb = sl.querySelector(".l84-kt"); if (kb && kb.textContent !== l84Lab(k)) kb.textContent = l84Lab(k); }
+function l84SlSet(sl, k, fromX){ if (!sl || !k) return; const kn = sl.querySelector(".l84-kn"), tr = sl.querySelector(".l84-tr"); const step = tr ? tr.clientWidth / 3 : 0;
+  const was = sl.dataset.v; sl.dataset.v = k; l84Hi(sl, k);
+  if (kn){ const to = L84K.indexOf(k) * step; kn.style.transition = "none"; kn.style.transform = `translateX(${fromX != null ? fromX : L84K.indexOf(was) * step}px)`; void kn.offsetWidth;
+    kn.style.transition = "transform .32s cubic-bezier(.22,1.2,.36,1)"; kn.style.transform = `translateX(${to}px)`; }
+  if (k !== was && navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
+  if (sl.dataset.ctx === "pf"){ if (k !== l84Side()){ clearTimeout(L84.t); L84.t = setTimeout(() => l84Save(k), 340); } }
   else { const go = document.querySelector("[data-l84a='go']"); if (go) go.textContent = k === "E" ? kL("Save · I play both", "احفظ · بلعب الجهتين") : kL(`Save · I play ${l84Nm(k)}`, `احفظ · بلعب ${l84Nm(k)}`); } }
-const L84D = {sl: null, x0: 0, w: 0, at: 0, moved: false};
-window.addEventListener("pointerdown", e => { const tr = e.target.closest && e.target.closest("[data-l84tr]"); if (!tr) return; const sl = tr.closest(".l84-sl");
-  Object.assign(L84D, {sl, x0: e.clientX, w: tr.getBoundingClientRect().width, at: ["L", "E", "R"].indexOf(sl.dataset.v), moved: false}); }, true);
-window.addEventListener("pointermove", e => { if (!L84D.sl) return; const dx = e.clientX - L84D.x0; if (Math.abs(dx) > 4) L84D.moved = true; if (!L84D.moved) return;
-  const step = L84D.w / 3, max = (2 - L84D.at) * step, min = -L84D.at * step, kn = L84D.sl.querySelector(".l84-kn"); if (kn) kn.style.transform = `translateX(${Math.max(min, Math.min(max, dx))}px)`; }, {passive: true});
-window.addEventListener("pointerup", e => { if (!L84D.sl) return; const sl = L84D.sl, tr = sl.querySelector("[data-l84tr]"); L84D.sl = null; const r = tr.getBoundingClientRect();
-  let i; if (L84D.moved){ i = Math.round(L84D.at + (e.clientX - L84D.x0) / (r.width / 3)); } else { i = Math.floor((e.clientX - r.left) / (r.width / 3)); }
-  l84SlSet(sl, ["L", "E", "R"][Math.max(0, Math.min(2, i))]); }, true);
+/* place knobs without animation when a slider is drawn */
+function l84Place(){ document.querySelectorAll(".l84-sl").forEach(sl => { if (sl.dataset.pl) return; const kn = sl.querySelector(".l84-kn"), tr = sl.querySelector(".l84-tr"); if (!kn || !tr || !tr.clientWidth) return;
+  sl.dataset.pl = "1"; kn.style.transition = "none"; kn.style.transform = `translateX(${L84K.indexOf(sl.dataset.v) * tr.clientWidth / 3}px)`; }); }
+new MutationObserver(() => requestAnimationFrame(l84Place)).observe(document.documentElement, {childList: true, subtree: true});
+const L84D = {sl: null, x0: 0, base: 0, step: 0, moved: false, x: 0, raf: 0, id: null};
+window.addEventListener("pointerdown", e => { const tr = e.target.closest && e.target.closest("[data-l84tr]"); if (!tr) return; const sl = tr.closest(".l84-sl"), kn = sl.querySelector(".l84-kn"), step = tr.clientWidth / 3;
+  const m = /translateX\((-?[\d.]+)px\)/.exec(kn.style.transform || ""), cur = m ? +m[1] : L84K.indexOf(sl.dataset.v) * step;
+  Object.assign(L84D, {sl, x0: e.clientX, base: cur, step, moved: false, x: cur, id: e.pointerId}); kn.style.transition = "none"; kn.style.transform = `translateX(${cur}px)`;
+  try { tr.setPointerCapture(e.pointerId); } catch (z) {} }, true);
+window.addEventListener("pointermove", e => { if (!L84D.sl || e.pointerId !== L84D.id) return; const dx = e.clientX - L84D.x0; if (!L84D.moved && Math.abs(dx) < 3) return; L84D.moved = true;
+  const max = 2 * L84D.step, raw = L84D.base + dx; L84D.x = raw < 0 ? raw * 0.25 : raw > max ? max + (raw - max) * 0.25 : raw;
+  if (!L84D.raf) L84D.raf = requestAnimationFrame(() => { L84D.raf = 0; const sl = L84D.sl; if (!sl) return; sl.querySelector(".l84-kn").style.transform = `translateX(${L84D.x}px)`; l84Hi(sl, L84K[Math.max(0, Math.min(2, Math.round(L84D.x / L84D.step)))]); }); }, {passive: true});
+const l84Up = e => { if (!L84D.sl || (e.pointerId != null && e.pointerId !== L84D.id)) return; const sl = L84D.sl, tr = sl.querySelector("[data-l84tr]"); L84D.sl = null; if (L84D.raf){ cancelAnimationFrame(L84D.raf); L84D.raf = 0; }
+  let i; if (L84D.moved) i = Math.round(L84D.x / L84D.step); else { const r = tr.getBoundingClientRect(); i = Math.floor((e.clientX - r.left) / (r.width / 3)); }
+  l84SlSet(sl, L84K[Math.max(0, Math.min(2, i))], L84D.moved ? L84D.x : null); };
+window.addEventListener("pointerup", l84Up, true); window.addEventListener("pointercancel", l84Up, true);
 { const _vme84 = V.me; V.me = function(){ const h = _vme84.apply(this, arguments);
     if (!S.user || (S.meTab && S.meTab !== "card")) return h;
     const i = h.indexOf('<section class="l10-hero'); if (i < 0) return h; const j = h.indexOf(">", i); if (j < 0) return h;
