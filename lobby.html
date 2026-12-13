@@ -8384,6 +8384,20 @@ html[data-theme="dark"] .fl-more{border-color:#2A3446;color:#7FA8FF}
 #flg .grow .plink{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:rgba(127,140,160,.5);text-underline-offset:2px}
 html body #app #flg .fl-c{display:inline-flex!important;align-items:center!important;justify-content:center;line-height:1.2!important;padding-top:0!important;padding-bottom:0!important;min-height:44px!important;height:44px}
 html body #app #flg .fl-sel{padding:0!important}
+/* ptw.js · Private booking | Open match */
+html body #app .ptw-seg{display:flex;gap:6px;padding:4px;background:#EEF1F6;border-radius:16px}
+html body #app .ptw-seg button{flex:1 1 0;min-height:56px;border:0;border-radius:12px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#5B6678;padding:6px 4px}
+html body #app .ptw-seg button b{font:800 15px var(--body)}
+html body #app .ptw-seg button small{font:600 12.5px var(--body);opacity:.9}
+html body #app .ptw-seg button.on{background:#0B1220;color:#fff}
+html[data-theme="dark"] body #app .ptw-seg{background:#141B28}
+html[data-theme="dark"] body #app .ptw-seg button{color:#9AA7BC}
+html[data-theme="dark"] body #app .ptw-seg button.on{background:#2B6EE8;color:#fff}
+html body #app .ptw-pv{font:600 13.5px/1.4 var(--body);color:#5B6678}
+html[data-theme="dark"] body #app .ptw-pv{color:#9AA7BC}
+html body #app .ptw-home{display:block;margin:8px auto 0;min-height:44px;padding:0 18px;border:0;background:none;font:700 14px var(--body);color:#5B6678}
+/* My Pals hidden (PALS_ON = false): invite-to-pals buttons on profiles and in the games-together sheet */
+html body .l89-inv,html body #app .l77-bt [data-pl^="invite|"]{display:none!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8640,7 +8654,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby127";
+const VERSION = "v294-lobby128";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -20365,7 +20379,7 @@ function l59Banner(n){ if (document.querySelector(".l59-bn")) return; const d = 
         if (m.in){ toast(kL("You're already in ✓", "إنت جوّا من قبل ✓")); return; }
         l59Join(m.id, ["AL", "AR", "BL", "BR"].find(x => m.seats && m.seats[x] == null) || null); } else if (i > 40) clearInterval(t); }, 250); } }; }
 async function l59Check(){ try { if (!S.user || document.hidden || !sb || S.view === "inbox") return; const r = await sb.rpc("my_notifications"); const L = (r && r.data) || [];
-  const n = L.find(x => x.unread && (x.kind === "pl_invite" || x.kind === "lobby_invite") && Date.now() - new Date(x.created_at) < 864e5 && !(() => { try { return localStorage.getItem("l59b-" + x.id); } catch (e) { return false; } })());
+  const n = L.find(x => x.unread && ((PALS_ON && x.kind === "pl_invite") || x.kind === "lobby_invite") && Date.now() - new Date(x.created_at) < 864e5 && !(() => { try { return localStorage.getItem("l59b-" + x.id); } catch (e) { return false; } })());
   if (n) l59Banner(n); } catch (e) {} }
 setInterval(l59Check, 25000); setTimeout(l59Check, 4000); document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(l59Check, 800); });
 { const _r59 = render; render = function(){ const r = _r59.apply(this, arguments); l59Spots(); l59Name(); return r; }; }
@@ -20425,7 +20439,7 @@ function l62Sides(){ try { document.querySelectorAll("#app .l37k .l37row").forEa
 function l62Create(root){ try { const p = (root || document).querySelector((root ? "" : "#app ") + "p.om4-own"); if (!p) return; const d = document.createElement("div"); d.className = "l62-own";
   const lam = '<div class="fl-lamp"><i></i><i></i><i></i><i></i></div><div class="fl-pole"></div><div class="fl-beam"></div>';
   const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
-  d.innerHTML = `<div class="pl-fl fl-c l62-cr" style="--a:1"><div class="fl-st"><div class="fl-row" style="--n:1"><div class="fl-col on">${lam}<button type="button" class="fl-pad" data-go="community">${ic}<span>${esc(kL("Create a match", "اعمل ماتش"))}</span><small>${esc(kL("Pick a time · we fill it with players", "اختار وقت · ونحنا منعبّيه لاعبين"))}</small></button></div></div></div></div>`; p.replaceWith(d); } catch (e) {} }
+  d.innerHTML = `<div class="pl-fl fl-c l62-cr" style="--a:1"><div class="fl-st"><div class="fl-row" style="--n:1"><div class="fl-col on">${lam}<button type="button" class="fl-pad" ${PALS_ON ? 'data-go="community"' : 'data-ptw="start"'}>${ic}<span>${esc(PALS_ON ? kL("Create a match", "اعمل ماتش") : kL("Start a match", "ابدأ ماتش"))}</span><small>${esc(PALS_ON ? kL("Pick a time · we fill it with players", "اختار وقت · ونحنا منعبّيه لاعبين") : kL("Book a court · players at your level join you", "احجز ملعب · ولاعبين بمستواك بينضمّوا"))}</small></button></div></div></div></div>`; p.replaceWith(d); } catch (e) {} }
 { const _r62 = render; render = function(){ const r = _r62.apply(this, arguments); l62Sides(); return r; }; }
 
 /* ===== lit63 (9 Dec 12:45): Talal 12:38 — PlayPal ball floats again on its blue base (above Profile); welcome floodlight; club photos on Choose your club; Ace Padel hidden; gender + age in the quiz. ===== */
@@ -20597,7 +20611,7 @@ const l70Sh = k => k && L70T[k] ? `<i class="n70-ms" style="background:linear-gr
 const l70MyCat = () => { try { const lv = S.profile && S.profile.level; return lv == null ? "" : (typeof lvCat === "function" ? lvCat(+lv) || "" : ""); } catch (e) { return ""; } };
 function l70TierOk(avg){ if (!L70.tier || avg == null) return true; const t = L70T[L70.tier]; return +avg >= t[1] && +avg < t[2]; }
 function l70Open(mn0){ try { if (S.view !== "matches") return; const mn = mn0 || document.querySelector("#app main.om4"); if (!mn) return;
-  const body = mn.querySelector(".lb-body") || mn; const d = PL.d || {}, n = typeof plPartyN === "function" ? plPartyN() : 1, me = d.mine, open = Math.max(0, 4 - n);
+  const body = mn.querySelector(".lb-body") || mn; const d = PL.d || {}, n = PALS_ON && typeof plPartyN === "function" ? plPartyN() : 1, me = d.mine, open = Math.max(0, 4 - n);
   /* banner with the days inside */
   const dys = mn.querySelector(".om4-dys"); if (dys) dys.classList.add("n70-hid");
   let b = mn.querySelector(":scope > .n70"); const mps = me && me.seats ? ["AL", "AR", "BL", "BR"].map(k => me.seats[k]).filter(Boolean) : [{name: (S.profile || {}).full_name}];
@@ -20624,7 +20638,7 @@ function l70Open(mn0){ try { if (S.view !== "matches") return; const mn = mn0 ||
   /* squad matches as night cards */
   const lead = mn.querySelector(".sq4-lead"); if (lead) lead.classList.add("n70-hid"); const hero = mn.querySelector(".l7-hero"); if (hero) hero.classList.add("n70-hid");
   mn.querySelectorAll(".om4-r").forEach(r => r.classList.add("n70-hid"));
-  if (typeof l7Base === "function"){ const {base} = l7Base(); const L = base.filter(x => omDayOf(x.match.starts_at) === OM.day && l70TierOk(x.avg)).sort((a, c) => { const fo = x => typeof l84Fit === "function" && l84Fit(["AL", "AR", "BL", "BR"].filter(z => !(x.seats || {})[z])).ok ? 1 : 0; return (fo(c) - fo(a)) || (new Date(a.match.starts_at) - new Date(c.match.starts_at)); });
+  if (typeof l7Base === "function"){ const {base} = l7Base(); const L = (PALS_ON ? base : []).filter(x => omDayOf(x.match.starts_at) === OM.day && l70TierOk(x.avg)).sort((a, c) => { const fo = x => typeof l84Fit === "function" && l84Fit(["AL", "AR", "BL", "BR"].filter(z => !(x.seats || {})[z])).ok ? 1 : 0; return (fo(c) - fo(a)) || (new Date(a.match.starts_at) - new Date(c.match.starts_at)); });
     let cards = L.map((x, i) => { const m2 = x.match, s0 = new Date(m2.starts_at), free = ["AL", "AR", "BL", "BR"].filter(z => !(x.seats || {})[z]), ps2 = ["AL", "AR", "BL", "BR"].map(z => (x.seats || {})[z]).filter(Boolean), sk2 = typeof clubSkin === "function" ? clubSkin({name: m2.club}) : {};
       const fit = typeof l84Fit === "function" ? l84Fit(free) : {ok: true, s: ""};
       const sides = free.map(z => z[1]), sideTx = sides.length === 2 && sides[0] !== sides[1] ? sqL("1 left · 1 right free", "يسار ويمين فاضيين") : sides.length === 1 ? (sides[0] === "L" ? sqL("left side free", "اليسار فاضي") : sqL("right side free", "اليمين فاضي")) : sqL("any side", "أي جهة");
@@ -21697,7 +21711,7 @@ function homeHero(nc){ try {
 const l5MatchHero = homeHero;
 
 /* ---------- My Pals card: same writing as the match card, in violet ---------- */
-function homeSquad(){ try { const L = PL.d && PL.d.mine; if (!L || !L.match) return ""; const m = L.match, at = new Date(m.starts_at), n = Math.max(1, Math.min(4, sqN(L))), left = 4 - n;
+function homeSquad(){ try { if (!PALS_ON) return ""; const L = PL.d && PL.d.mine; if (!L || !L.match) return ""; const m = L.match, at = new Date(m.starts_at), n = Math.max(1, Math.min(4, sqN(L))), left = 4 - n;
   const today = dayKey(at) === dayKey(new Date()), rel = m.open_until ? new Date(m.open_until) : null, mins = rel ? Math.round((rel - Date.now()) / 60000) : null;
   const len = +(L.minutes || L.len || m.minutes || 0), comp = L.kind === "comp";
   const left2 = mins != null && mins > 0 && mins < 24 * 60 ? (lang === "ar" ? (mins >= 60 ? `${Math.floor(mins / 60)}س ${mins % 60}د` : `${mins}د`) : (mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`)) : "";
@@ -21994,8 +22008,8 @@ function cmTags(html){ try { const t = document.createElement("template"); t.inn
   const chips = `<div class="l74-ch" role="tablist">${[["chats", kL("Chats & friends", "الشات والرفقات")], ["groups", kL("Groups", "المجموعات")], ["feed", kL("Feed", "المنشورات")]].map(([v, t2]) => `<button type="button" role="tab" aria-selected="${ct === v}" class="${ct === v ? "on" : ""}" data-l74ct="${v}">${esc(t2)}${v === "chats" && l38Un() ? `<em>${l38Un()}</em>` : ""}</button>`).join("")}</div>`;
   let body = "";
   try { body = ct === "feed" ? `<div class="l74-fd">${cmFeedTab()}</div>` : ct === "groups" ? `<div class="l74-gp">${cmGroupsTab()}</div>` : `<div class="l74-cc l38">${l38Chats()}</div>`; } catch (e) { body = ""; }
-  const pals = PL.d ? cmTags(`${iv.length ? `<div class="l74-ivw">${iv.map(l74Inv).join("")}</div>` : ""}${mine ? cmBan(mine) : (iv.length ? "" : `<div class="l74-stw">${l74Start()}</div>`)}`) : "";
-  const sheets = PL.d ? (plSheet() + sqTimes()).replace(/👥 |🔒 |🎾 /g, "") : "";
+  const pals = PL.d && PALS_ON ? cmTags(`${iv.length ? `<div class="l74-ivw">${iv.map(l74Inv).join("")}</div>` : ""}${mine ? cmBan(mine) : (iv.length ? "" : `<div class="l74-stw">${l74Start()}</div>`)}`) : "";
+  const sheets = PL.d && PALS_ON ? (plSheet() + sqTimes()).replace(/👥 |🔒 |🎾 /g, "") : "";
   return `<main class="fm lbx plx pfx l6 l74 n70-sq"><div class="l74-top"><h1>${kL("Community", "المجتمع")}</h1><button type="button" class="l74-ng" data-go="ngroup">+ ${kL("Group", "مجموعة")}</button></div>
     ${pals}${ct === "chats" ? l38Lfp() : ""}${chips}${body}${sheets}</main>${nav("community")}`; }; }
 
@@ -22248,6 +22262,50 @@ window.addEventListener("click", e => { const b = e.target.closest && e.target.c
   if (k === "r"){ f.r = v; f.n = 12; } else if (k === "more") f.n += 20; flRedraw(uid); }, true);
 window.addEventListener("change", e => { const s = e.target.closest && e.target.closest("#flg select[data-flg]"); if (!s) return;
   const uid = s.closest("#flg").dataset.u, f = FL.f[uid] || (FL.f[uid] = {r: "all", o: "", c: "", n: 12}); f[s.dataset.flg] = s.value; f.n = 12; flRedraw(uid); }, true);
+
+/* ===== ptw.js (14 Dec, Talal 00:45 "I'll go with the Playtomic one" + picks: hide My Pals keep the data · cash + release if not full · no club auto matches yet · test page first):
+   two kinds of game, like Playtomic.
+   · Book a court = a PRIVATE booking (you bring your players, share the link). Missing players? on the match page "Make it an open match".
+   · Find a match = open matches (join one seat) + "Start a match" = Book a court with Open match already picked.
+   · Checkout: Private booking | Open match at the top; Open match = how many players you need, your side, level range, who pays, and the 90-min release (cash at the club).
+   · Court booked → "Open your game" (the match page).
+   · My Pals is hidden everywhere (Community banner + start card, Home card, squad cards on Open matches, pals invites, Invite to My Pals); data and code stay.
+     To bring it back: PALS_ON = true. ===== */
+const PALS_ON = false;
+const PTW = {};
+/* Start a match → Book a court with Open match picked */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ptw]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const k = b.dataset.ptw;
+  if (k === "start"){ PTW.open = true; S.openSpots = 3; S.vis = "public"; S.lvRange = "0.5"; go("clubs"); return; }
+  if (k === "priv"){ S.openSpots = 0; render(); return; }
+  if (k === "open"){ if (!S.openSpots){ S.openSpots = 3; S.lvRange = "0.5"; } S.vis = "public"; render(); return; } }, true);
+/* checkout: Private booking | Open match */
+{ const _gp = go; go = function(v){ if (PTW.open && !["clubs", "club", "checkout", "auth"].includes(v)) PTW.open = false; return _gp.apply(this, arguments); }; }
+{ const _ck = V.checkout; V.checkout = function(){ if (PTW.open){ S.openSpots = 3; S.vis = "public"; S.lvRange = "0.5"; PTW.open = false; } const h = _ck.apply(this, arguments); try {
+  const tp = document.createElement("template"); tp.innerHTML = h; const card = tp.content.querySelector(".np-c"); if (!card || card.classList.contains("np-off")) return h;
+  const open = (+S.openSpots || 0) > 0;
+  const seg = `<div class="ptw-seg" role="tablist"><button type="button" role="tab" class="${open ? "" : "on"}" data-ptw="priv"><b>${esc(kL("Private booking", "حجز خاص"))}</b><small>${esc(kL("You bring your players", "إنت بتجيب لاعبينك"))}</small></button><button type="button" role="tab" class="${open ? "on" : ""}" data-ptw="open"><b>${esc(kL("Open match", "ماتش مفتوح"))}</b><small>${esc(kL("Players at your level join", "لاعبين بمستواك بينضمّوا"))}</small></button></div>`;
+  const first = card.querySelector(":scope > b"), note = card.querySelector(":scope > .note");
+  if (open){ if (first) first.textContent = kL("How many players do you need?", "قديش لاعب ناقصك؟"); if (note) note.remove();
+    const z = card.querySelector('[data-spots="0"]'); if (z) z.remove();
+    /* open matches are public: the Public / Private / Friends first choice is not shown */
+    const wj = card.querySelector(".wj"); if (wj){ const pb = wj.previousElementSibling; if (pb && pb.tagName === "B") pb.remove(); let nx = wj.nextElementSibling; while (nx && !nx.matches("b") && !nx.matches(".chips") && !nx.matches(".np-rel")) { const n2 = nx.nextElementSibling; if (nx.matches(".note, .pv-fr, .wjf")) nx.remove(); nx = n2; } wj.remove(); } }
+  else { if (first) first.remove(); if (note) note.remove(); const ch = card.querySelector(":scope > .chips"); if (ch) ch.remove();
+    card.insertAdjacentHTML("beforeend", `<span class="ptw-pv">${esc(kL("After booking, share the link: your friends take a seat. Missing players later? Make it an open match from your game.", "بعد الحجز، شارك الرابط: رفقاتك بياخدوا مكان. إذا نقصك لاعبين بعدين، حوّله لماتش مفتوح من صفحة ماتشك."))}</span>`); }
+  card.insertAdjacentHTML("afterbegin", seg); card.classList.add("ptw-c");
+  return tp.innerHTML; } catch (e) { console.warn("ptw checkout", e); return h; } }; }
+/* Court booked → Open your game */
+{ const _dn = V.done; V.done = function(){ const h = _dn.apply(this, arguments); try { const b = S.last; if (!b || !b.id) return h;
+  return h.replace(/<button([^>]*)data-go="home"([^>]*)>[^<]*<\/button>/, `<button$1data-match="${esc(b.id)}"$2>${esc(kL("Open your game", "افتح ماتشك"))}</button><button type="button" class="ptw-home" data-go="home">${esc(kL("Back to Home", "رجوع للرئيسية"))}</button>`); } catch (e) { return h; } }; }
+/* match page: "Need players?" reads the Playtomic way */
+{ const _vm = V.match; V.match = function(){ const h = _vm.apply(this, arguments); try { const m = S.match; if (!m || !h.includes("opcard")) return h;
+  const tp = document.createElement("template"); tp.innerHTML = h; const c = tp.content.querySelector(".opcard"); if (!c) return h;
+  const pub = (+m.open_spots || 0) > 0, b = c.querySelector(":scope > b"), n = c.querySelector(":scope > .note");
+  if (b) b.textContent = pub ? kL("Open match", "ماتش مفتوح") : kL("Missing players?", "ناقصك لاعبين؟");
+  if (n) n.textContent = pub ? kL("Players at your level can find it and join. Not full 90 min before? The court is released, nobody pays.", "اللاعبين بمستواك بيلاقوه وبينضمّوا. إذا ما اكتمل قبل ٩٠ دقيقة، الملعب بيتحرر وما حدا بيدفع.")
+    : kL("Make it an open match: pick how many players you need and players at your level can join.", "حوّله لماتش مفتوح: اختار قديش لاعب ناقصك واللاعبين بمستواك بينضمّوا.");
+  const z = c.querySelector('[data-opn="0"]'); if (z) z.textContent = kL("Keep private", "خليه خاص");
+  c.classList.add("ptw-op"); return tp.innerHTML; } catch (e) { return h; } }; }
 
 /* ===== fixes.js (12 Dec): small app-wide fixes found by the tap-every-button check ===== */
 /* Copying a link never fails silently: when the phone refuses the copy (no permission, desktop browser without a share sheet),
