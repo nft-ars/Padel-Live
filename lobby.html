@@ -4894,6 +4894,11 @@ main.plx .pl-lc .pl-tg{background:#fff}
 .pl-ct i{position:absolute;top:2px;right:18%;font:800 9px var(--body);font-style:normal;color:#94A3B8}
 .pl-ct.on{transform:scale(1.25)}
 .pl-ct.on::after{content:"";position:absolute;left:30%;right:30%;bottom:-2px;height:3px;border-radius:2px;background:currentColor;box-shadow:0 0 8px currentColor}
+.pl-ct.cA.on{color:#7B5CF0;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(123,92,240,.6)}
+.pl-ct.cB.on{color:#E8A400;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(255,200,0,.6)}
+.pl-ct.cC.on{color:#5F7FB0;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(150,180,230,.7)}
+.pl-ct.cD.on{color:#FF7A1F;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(255,122,31,.6)}
+.pl-ct.cE.on{color:#8E78F0;text-shadow:0 2px 0 #0B1220,0 0 14px rgba(142,120,240,.6)}
 .pl-ct.mine::before{content:"you";position:absolute;top:-6px;left:0;right:0;font:800 8px var(--body);letter-spacing:.1em;color:#2B6EE8;font-style:normal;text-transform:uppercase}
 /* party rule strip + rows */
 .pl-pr{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
@@ -5503,14 +5508,6 @@ html[dir=rtl]
 .l10-hero .pc-prog .lbl span,.l10-hero .pc-prog .lbl em{font-size:13px}.l10-hero .pc-prog .lbl span{color:#C9D2E0}
 .l10-hero .row{margin-top:12px}.l10-hero [data-sharecard]{min-height:50px;border-radius:14px;box-shadow:none}
 .l10 .pf-st>div{border:0;background:var(--card);border-radius:16px}.l10 .pf-st small{font-size:12.5px}
-.l10-box{border-radius:20px;background:var(--card);overflow:hidden}
-.l10-box>*{display:flex!important;align-items:center;gap:12px;width:100%;min-height:64px;margin:0!important;padding:10px 14px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ink)!important;text-align:start}
-.l10-box>*+*{border-top:1px solid var(--line)!important}
-.l10-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--ink-2)}
-.l10-box b{font:700 15px var(--body)!important;text-transform:none!important;color:var(--ink)!important}
-.l10-box .note,.l10-box small{font-size:13px!important;color:var(--ink-3)!important}
-.l10-box .gt{padding:5px 12px;border-radius:99px;background:var(--lime);color:#fff;font:800 12.5px var(--body)}
-.l10-box em,.l10-box .tn-go{font-style:normal;color:var(--ink-3)}
 .l10-h,.l10-g{font:italic 900 18px var(--disp);text-transform:uppercase;margin:6px 2px 0}html[dir=rtl] .l10-h,html[dir=rtl] .l10-g{font-style:normal}
 .l10-g{font-size:14px;color:var(--ink-3);margin-top:14px}
 .l10 .bd i{display:grid;place-items:center;font-style:normal}.l10 .bd i svg{width:26px;height:26px}
@@ -5771,6 +5768,10 @@ main.l11 .pttabs>button[aria-pressed=true],main.l11 .pttabs>button.on{background
 .l16-np .np-aud,.l16-np .np-tags button{min-height:40px}
 .l16-np textarea{font-size:16px}
 .l16-wn .wn-cta{font-size:13px!important}.l16-np .ng-fld small{font-size:12.5px!important}.l16-np .np-att button{font-size:13px!important}.l16-np .np-att button *{font-size:13px}
+/* Booking done (Talal 13 Dec 11:49 "the card that's empty"): the court drawing sat in its own dark rounded box with a second pair of lights → one stage, courts standing on its floor */
+html body #app .l16-stage>.l8-cv{background:none!important;border-radius:0!important;box-shadow:none!important;border:0!important;left:0;right:0;bottom:0}
+html body #app .l16-stage>.l8-cv .l5-sp{display:none!important}
+html body #app .l16-stage{padding-bottom:140px}
 /* ===== lit17: Batch 2 ===== */
 .l17 .l17-sp{position:absolute;left:50%;top:-10px;width:280px;height:240px;margin-left:-140px;pointer-events:none;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,236,180,.17),transparent 85%)}
 .l17 .l17-sp.r{left:auto;right:-30px;margin:0;width:180px;height:200px;clip-path:polygon(55% 0,75% 0,100% 100%,0 100%);background:linear-gradient(200deg,rgba(255,236,180,.14),transparent 70%)}
@@ -6783,12 +6784,21 @@ html[data-theme=light] .l35-rd,html[data-theme=light] .l35-lf:not(.on),html[data
 .l37 .hx::before{content:"";position:absolute;inset:2px;clip-path:inherit;background:linear-gradient(180deg,var(--h2),var(--h1))}
 .l35-a.l37 .hx b{position:relative;width:auto!important;height:auto!important;clip-path:none!important;background:none!important;font:italic 900 calc(var(--s) * .27)/1 var(--disp)!important;color:var(--t)!important;text-shadow:0 1px 0 var(--ts)!important}
 .l37 .gem{position:absolute;left:50%;bottom:calc(var(--s) * .16);width:calc(var(--s) * .15);height:calc(var(--s) * .15);margin-left:calc(var(--s) * -.075);transform:rotate(45deg);background:linear-gradient(135deg,#fff,var(--g))}
+.mE{--r1:#C9CFD9;--r2:#6E7686;--r3:#2B303A;--f0:rgba(255,255,255,.35);--f1:#9AA3B2;--f2:#5E6676;--f3:#323843;--h1:#D5DAE2;--h2:#8A93A3;--t:#1E232C;--ts:rgba(255,255,255,.5);--g:#B9C2D0}
+.mD{--r1:#FFD0A0;--r2:#B8642A;--r3:#4E2208;--f0:rgba(255,220,180,.55);--f1:#E58A44;--f2:#A9521C;--f3:#5A2A0B;--h1:#FFD6AE;--h2:#C9763A;--t:#3A1603;--ts:rgba(255,230,200,.6);--g:#FFB070}
+.mC{--r1:#FFFFFF;--r2:#A9B6C8;--r3:#4B586C;--f0:rgba(255,255,255,.75);--f1:#E6EDF6;--f2:#AEBBCD;--f3:#6C7A90;--h1:#FFFFFF;--h2:#C3CEDD;--t:#1E2A3D;--ts:rgba(255,255,255,.8);--g:#DDE6F2}
+.mB{--r1:#FFF4B0;--r2:#D9A21E;--r3:#6A4300;--f0:rgba(255,250,200,.8);--f1:#FFE06A;--f2:#E0A514;--f3:#8A5800;--h1:#FFF6C2;--h2:#F0BE3A;--t:#4A2E00;--ts:rgba(255,250,210,.8);--g:#FFE27A}
+.mA{--r1:#E9FFFF;--r2:#5FD2F2;--r3:#3A2A9C;--f0:rgba(230,255,255,.85);--f1:#9EEBFF;--f2:#6BA8FF;--f3:#5B3FD6;--h1:#F0FFFF;--h2:#9CCBFF;--t:#1B1460;--ts:rgba(255,255,255,.8);--g:#9EEBFF}
+.mN{--r1:#8792A6;--r2:#56637A;--r3:#2A3344;--f0:rgba(255,255,255,.2);--f1:#6B778C;--f2:#4A5568;--f3:#2A3344;--h1:#AEB8C8;--h2:#6B778C;--t:#fff;--ts:rgba(0,0,0,.4);--g:#AEB8C8}
+.mA.l37 .face{background:radial-gradient(120% 80% at 30% 10%,var(--f0),transparent 55%),conic-gradient(from 210deg at 50% 45%,#9EEBFF,#C8B6FF,#7FD8FF,#B48CFF,#9EEBFF)}
 /* chip */
 .l37c{position:relative;z-index:2;display:inline-grid;place-items:center;height:22px;padding:0 11px;margin-top:2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 .l37c::before,.l37c::after{content:"";position:absolute;clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)}
 .l37c::before{inset:0;background:linear-gradient(180deg,var(--r1),var(--r3))}
 .l37c::after{inset:2px;background:linear-gradient(180deg,var(--h1) 0%,var(--f1) 45%,var(--f2) 55%,var(--f3) 100%)}
+.mA.l37c::after{background:linear-gradient(180deg,#F0FFFF,#9EEBFF 45%,#8C7BFF 55%,#5B3FD6)}
 .l37c b{position:relative;z-index:1;font:italic 900 14px/1 var(--disp);color:var(--t);text-shadow:0 1px 0 var(--ts)}
+.mA.l37c b,.mE.l37c b{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.5)}
 .l37c s{position:absolute;z-index:1;left:12%;right:12%;top:3px;height:5px;border-radius:5px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0))}
 .l35-ac{gap:3px!important}
 .l35-ac .l37c{margin-top:1px}
@@ -6804,7 +6814,7 @@ html[data-theme=light] .l35-rd,html[data-theme=light] .l35-lf:not(.on),html[data
 .l36-tg{flex:none;font:700 13px var(--body);padding:4px 10px;border-radius:999px;background:rgba(31,85,196,.14);color:#0B1220;white-space:nowrap}
 
 .l36-big{position:relative;font:italic 900 32px/1 var(--disp);text-transform:uppercase;color:#0B1220}
-.l36-cd b{font:italic 900 34px/1 var(--disp)}.l36-cd small{font:800 14px var(--body);margin:0 6px 0 2px;color:#1F3D7A}
+.l36-cd b{font:italic 900 34px/1 var(--disp)}.l36-cd small{font:800 14px var(--body);margin:0;margin-inline:2px 6px;color:#1F3D7A}
 .l36-ln{position:relative;font:600 14px var(--body);color:#1E2A40}
 .l36-bl{position:relative;display:flex;justify-content:space-between;align-items:baseline;margin-top:2px;font:700 13px var(--body);color:#0B1220}.l36-bl b{font:italic 900 17px var(--disp)}
 .l36-bar{position:relative;display:flex;gap:5px}.l36-bar i{flex:1;height:10px;border-radius:6px;background:rgba(31,85,196,.18)}
@@ -7217,6 +7227,70 @@ html body .fv-lc .fv-lcb{background:rgba(255,255,255,.22)!important;border:0!imp
 
 .l53-c .l5-x{min-width:44px;min-height:44px;border-radius:50%!important;background:rgba(255,255,255,.2)!important;color:#fff!important;border:0!important;font:800 20px var(--body)}
 
+/* ===== Home cards · writing A + short status block (Talal 13 Dec 11:49) — same card size and colours ===== */
+html body #app .hA{gap:0!important}
+html body #app .hA .l36-k,html body #app .hA .l53-k{font:800 14px var(--body)!important;letter-spacing:0!important;text-transform:none!important;opacity:.95}
+html body #app .hA .l36-hd,html body #app .hA .l53-hd{min-height:30px}
+/* the status block: says the fact; red = needs you, dark = waiting, green = done */
+html body #app .hA .hcs{display:inline-flex;align-items:center;gap:5px;flex:none;font:800 13px var(--body)!important;padding:6px 10px 6px 9px!important;border-radius:10px!important;color:#fff!important;-webkit-text-fill-color:#fff;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.16)!important;border:0!important;letter-spacing:0!important;text-transform:none!important}
+html body #app .hA .hcs.hcs-act{background:#E5484D!important}
+html body #app .hA .hcs.hcs-wait{background:#141B28!important}
+html body #app .hA .hcs.hcs-ok{background:#1E9E5A!important}
+html body #app .hA .hcs .hci{flex:none}
+/* big headline: the fact you need (countdown / day and time) */
+html body #app .hA .l36-big,html body #app .hA .l53-big{font:italic 900 32px/1.05 var(--disp)!important;text-transform:none!important;margin-top:6px;letter-spacing:.01em}
+html body #app .hA .l36-cd b{font:italic 900 34px/1 var(--disp)!important}
+html body #app .hA .l36-cd small{font:800 16px var(--body)!important;text-transform:none!important;margin-inline:3px 8px!important;opacity:.9}
+html body #app .hA .l53-stars{font-style:normal!important;letter-spacing:4px!important}
+/* what it means */
+html body #app .hA .hcsub{position:relative;font:700 14.5px/1.3 var(--body);opacity:.95;margin-top:3px}
+/* details on icon lines */
+html body #app .hA .hcl{position:relative;display:flex;flex-wrap:wrap;gap:2px 16px;font:700 14px/1.35 var(--body);margin-top:6px}
+html body #app .hA .hcl+.hcl{margin-top:3px}
+html body #app .hA .hcl>span{display:inline-flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
+html body #app .hA .hcl .hci{flex:none;opacity:.85}
+html body #app .hA .hcl b{font-weight:900}
+/* players on one line */
+html body #app .hA .hcp{position:relative;display:flex;align-items:center;gap:8px;margin-top:8px;font:700 13.5px var(--body)}
+html body #app .hA .hcp .hcp-b{flex:none;display:flex;gap:3px}
+html body #app .hA .hcp .hcp-b i{flex:none;width:18px;height:8px;border-radius:4px}
+html body #app .hA .hcp>b{font:italic 900 16px var(--disp)}
+html body #app .hA .hcp .hcp-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app .hA .l53-sql{flex:none}
+/* buttons sit at the bottom of the card */
+html body #app .hA .l53-pl{margin-top:auto!important;padding-top:12px}
+html body #app .hA .l41-pass{margin-top:auto}
+/* gold / warm cards: dark text and dark bars */
+html body #app .hA.l53-gold .hcp .hcp-b i,html body #app .hA.l53-warm .hcp .hcp-b i{background:rgba(42,28,0,.18)!important}
+html body #app .hA.l53-gold .hcp .hcp-b i.on,html body #app .hA.l53-warm .hcp .hcp-b i.on{background:#2A1C00!important}
+html body #app .hA.l53-gold .l53-p:not(.g),html body #app .hA.l53-warm .l53-p:not(.g){background:#2A1C00!important;color:#FFE08A!important}
+html body #app .hA.l53-gold .l53-p.g,html body #app .hA.l53-warm .l53-p.g{background:rgba(255,255,255,.42)!important;color:#2A1C00!important}
+/* same card size as before (Talal 13 Dec 11:58): tighter spacing so the tallest card stays ≤ 238 px */
+html body #app .hA.l36-nx,html body #app .hA.l53-pr{padding:14px 18px!important}
+html body #app .hA .l36-hd,html body #app .hA .l53-hd{min-height:26px}
+html body #app .hA .hcs{padding:4px 9px 4px 8px!important}
+html body #app .hA .l36-big,html body #app .hA .l53-big{font-size:30px;line-height:1!important;margin-top:4px}
+html body #app .hA .l36-cd b{font-size:32px!important;line-height:1!important}
+html body #app .hA .hcsub{font-size:14px;line-height:1.25;margin-top:2px}
+html body #app .hA .hcl{line-height:1.3;margin-top:4px}
+html body #app .hA .hcl+.hcl{margin-top:2px}
+html body #app .hA .hcp{margin-top:5px;line-height:1.2}
+html body #app .hA .l53-pl{padding-top:8px}
+html body #app .hA .hcl{line-height:1.25}
+html body #app .hA .l53-pl{padding-top:6px}
+html[dir="rtl"] body #app .hA .hcl,html[dir="rtl"] body #app .hA .hcl *{line-height:1.25!important}
+html[dir="rtl"] body #app .hA .hcp,html[dir="rtl"] body #app .hA .hcp *{line-height:1.2!important}
+html[dir="rtl"] body #app .hA .hcsub{line-height:1.25!important}
+html[dir="rtl"] body #app .hA .l36-k,html[dir="rtl"] body #app .hA .l53-k{line-height:1.25!important}
+/* Arabic: the big line a bit smaller, like the rest of the Arabic text (lit54) */
+html[dir="rtl"] body #app .hA .l36-big,html[dir="rtl"] body #app .hA .l53-big{font-size:25px!important;margin-top:2px}
+html[dir="rtl"] body #app .hA .l36-cd b{font-size:28px!important}
+html[dir="rtl"] body #app .hA .hcs{padding-top:3px!important;padding-bottom:3px!important}
+html body #app .hA .l53-pl{padding-top:7px}
+html[dir="rtl"] body #app .hA .l36-hd,html[dir="rtl"] body #app .hA .l53-hd{min-height:22px}
+html[dir="rtl"] body #app .hA .l36-k,html[dir="rtl"] body #app .hA .l53-k{font-size:13.5px!important}
+html:not([dir="rtl"]) body #app .hA .l53-pl{padding-top:10px}
+
 /* lit54 · Arabic text rules live in lit54.js (inline, Arabic text only) */
 
 /* lit55 · Settings = grouped rows (mock profile_final C/D) */
@@ -7446,6 +7520,18 @@ html[data-theme=dark] .l63-ch.on{background:#2B6EE8;border-color:#2B6EE8}
 .l63-age span{font:600 15px var(--body);color:var(--ink-2,#6B7689)}
 html[data-theme=dark] .l63-age input{background:#141C2B;border-color:rgba(255,255,255,.1);color:#fff}
 .l63-go{margin-top:12px}.l63-go[disabled]{opacity:.45}
+/* Welcome (Talal 13 Dec): the floating sign-up assistant covered the intro text → on the welcome page it sits under the buttons, in the page, not floating */
+html body .chatfab.cf-low{position:relative!important;bottom:auto!important;left:auto!important;right:auto!important;top:auto!important;display:flex;justify-content:center;margin:8px auto calc(18px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100% - 32px)}
+html body:has(.chatfab.cf-low) .cf-space{display:none}
+/* Quiz (Talal 13 Dec "a lot of empty space"): one question per screen uses the screen — bigger answers, more room between them, the question a little lower */
+html body #app main.fv-q .fv-qs{gap:14px}
+html body #app main.fv-q .fv-qh{font-size:32px!important;margin-top:18px!important}
+html body #app main.fv-q .fv-opts{gap:12px}
+html body #app main.fv-q .fv-opt{min-height:68px!important;padding:16px 18px!important;border-radius:18px!important}
+html body #app main.fv-q .fv-opt b,html body #app main.fv-q .fv-opt{font-size:17px!important}
+html body #app main.fv-q .fv-opt i{width:24px;height:24px}
+html body #app main.fv-q .l63-ab .l63-ch{min-height:64px}
+html[dir="rtl"] body #app main.fv-q .fv-qh{font-size:26px!important}
 
 /* checkout top card = the club's own picture */
 main.l8-co .l8-tk.l64-tk{position:relative;overflow:hidden;min-height:150px;display:flex;align-items:flex-end;background:#0A0F18!important;border:0!important}
@@ -7845,7 +7931,7 @@ html[data-theme="dark"] body #app .l77-o .rt{background:rgba(255,255,255,.07)}
 html body #app .l77-o.x{justify-content:center;min-height:48px;font:700 15px var(--body)}
 html body #app .l77-qn{margin:10px 2px 0;font:600 13px/1.4 var(--body);color:#8792A6}
 /* profile B */
-html body #app main.l77-me>.top.kh,html body #app main.l77-me>.seg,html body #app main.l77-pf>.top.kh,html body #app main.l77-pf>.pfsoc,html body #app main.l77-pf .fr-bar,html body #app .l77-hid{display:none!important}
+html body #app main.l77-me>.seg,html body #app main.l77-pf .fr-bar{display:none!important}
 .l77-ph{margin:0 0 14px;font-family:var(--body)}
 .l77-tp{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 html body #app .l77-tp h1{flex:1;margin:0;text-align:center;font:italic 900 24px/1 var(--disp);text-transform:uppercase;color:var(--ink,#0B1220)!important}
@@ -7872,17 +7958,8 @@ html body #app .l77-bt button.p{background:#2B6EE8!important;border-color:#2B6EE
 html body #app .l77-bt button.on{background:rgba(43,110,232,.1)!important;border-color:rgba(43,110,232,.4)!important;color:#2B6EE8!important}
 html body #app .l77-bt button.g{flex:0 0 46px}
 html body #app .l77-fm{margin:8px 0 0;text-align:center;font:700 13px var(--body);color:#8792A6!important}html body #app .l77-fm.ok{color:#1E9E5A!important}
-.l77-tb{display:flex;gap:24px;margin:16px 2px 0;border-bottom:1px solid rgba(11,18,32,.08)}
-html[data-theme="dark"] .l77-tb{border-color:rgba(255,255,255,.08)}
-html body #app .l77-tb button{min-height:40px;padding:0 0 8px;border:0;border-bottom:3px solid transparent!important;margin-bottom:-1px;border-radius:0;background:none!important;font:800 15px var(--body);color:#8792A6!important;box-shadow:none}
-html body #app .l77-tb button.on{color:var(--ink,#0B1220)!important;border-bottom-color:#2B6EE8!important}
-html[data-theme="dark"] body #app .l77-tb button.on{color:#fff!important}
 
 /* 10 Dec 03:45 · Talal 03:39: Stats · Wallet · Pass · Alerts as tabs next to Card · Schedule (one swipe row); the old box under the card hidden */
-html body #app main.l77-me .l10-box{display:none!important}
-html body #app .l77-tb{overflow-x:auto;scrollbar-width:none;gap:20px;flex-wrap:nowrap}
-html body #app .l77-tb::-webkit-scrollbar{display:none}
-html body #app .l77-tb button{flex:none;white-space:nowrap}
 html body #app .l77-tb .l77-al{position:relative;color:#2B6EE8!important}
 html body #app .l77-tb .l77-al:not(.ok)::after{content:"";position:absolute;top:2px;inset-inline-end:-9px;width:7px;height:7px;border-radius:50%;background:#E5484D}
 html body #app .l77-tb .l77-al.ok{color:#1E9E5A!important}
@@ -7898,6 +7975,24 @@ html body #app .l77-ib,html[data-theme="dark"] body #app .l77-ib{background:none
 html[data-theme="dark"] body #app .l77-ib{color:#fff!important}
 html body #app .l77-ib.on{background:rgba(43,110,232,.12)!important;color:#2B6EE8!important}
 html body #app .l77-ib:active{background:rgba(11,18,32,.07)!important}
+
+/* Profile tabs = segmented bar like Competitive (Talal 13 Dec 04:57 "B"): one white bar, the open tab a dark block (blue in dark mode), all 5 fit */
+html body #app .l77-tb{display:flex;gap:0;margin:16px 0 4px;padding:4px;background:#fff;border:0;border-radius:16px;box-shadow:0 2px 10px rgba(15,30,60,.06)}
+html body #app .l77-tb button{flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;border:0!important;border-radius:12px;background:none!important;font:700 13.5px var(--body);color:#5B6678!important;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .18s,color .18s}
+html body #app .l77-tb button.on{background:#0B1220!important;color:#fff!important}
+html[data-theme="dark"] body #app .l77-tb{background:#141B28;box-shadow:none}
+html[data-theme="dark"] body #app .l77-tb button{color:#9AA7BC!important}
+html[data-theme="dark"] body #app .l77-tb button.on{background:#2B6EE8!important;color:#fff!important}
+/* Wallet and Pass inside Profile: their own big title bar is not drawn, the page content sits under the tabs like Schedule and Stats */
+html body #app .l77-in{display:block;margin-top:12px}
+html body #app .l77-in > .card:first-child,html body #app .l77-in > section:first-child{margin-top:0}/* Pass / Spend switch inside the Pass tab: the same segmented bar as the Profile tabs */
+html body #app .l77-in .pttabs{display:flex!important;gap:0!important;padding:4px!important;margin:0 0 12px!important;background:#fff!important;border:0!important;border-radius:16px;box-shadow:0 2px 10px rgba(15,30,60,.06)}
+html body #app .l77-in .pttabs>button{flex:1 1 0;height:44px!important;min-height:44px;border-radius:12px!important;box-shadow:none!important;border:0!important;background:none!important;color:#5B6678!important;font:700 14px var(--body)!important;font-style:normal!important;text-transform:none!important;letter-spacing:0!important;transform:none!important;text-shadow:none!important}
+html body #app .l77-in .pttabs>button[aria-pressed=true],html body #app .l77-in .pttabs>button.on{background:#0B1220!important;color:#fff!important}
+html[data-theme="dark"] body #app .l77-in .pttabs{background:#141B28!important;box-shadow:none!important}
+html[data-theme="dark"] body #app .l77-in .pttabs>button{color:#9AA7BC!important}
+html[data-theme="dark"] body #app .l77-in .pttabs>button[aria-pressed=true],html[data-theme="dark"] body #app .l77-in .pttabs>button.on{background:#2B6EE8!important;color:#fff!important}
+body.pass-off #app .l77-in .pttabs{display:none!important}
 
 /* lit78 · tappable names */
 html body #app [data-l78p]:not(.l37s){cursor:pointer}
@@ -7948,7 +8043,6 @@ html body #app .l80-sg button{min-width:40px;height:32px;min-height:32px!importa
 html body #app .l80-sg button.on{background:#fff!important;color:#0B1220!important;box-shadow:0 1px 2px rgba(11,18,32,.14)!important}
 html[data-theme="dark"] body #app .l80-sg button.on{background:#2B6EE8!important;color:#fff!important}
 /* leaderboard: hidden on Profile, shown in Community */
-html body #app main.l10 .lbme{display:none!important}
 .l80-lb{margin:12px 0 4px}
 html body #app .l80-lb .lbme{display:flex!important;width:100%}
 /* 10 Dec 03:30 · Talal 03:26 "Build the icons only" (mock home_buttons_ideas 4): bell + ☰ without boxes; open menu = soft round highlight */
@@ -8237,6 +8331,59 @@ html[data-theme=dark] .l89-tip{background:rgba(43,110,232,.18);color:#9CBDF7}
 html[data-theme=dark] .l89-pop{background:rgba(255,255,255,.06)}
 .l89-pop b{display:block;font:800 14px/1.3 var(--body)}.l89-pop b .up{color:#1E9E5A}.l89-pop b .dn{color:#E5484D}.l89-pop small{display:block;font:500 13px/1.4 var(--body);color:var(--mute,#5B6578);margin-top:2px}
 .l89-pop .linkbtn{min-height:40px;padding:0;margin-top:2px}
+/* follows.js: header numbers as buttons, followers sheet, All matches filters */
+html body #app .l77-st .fl-n{cursor:pointer;min-height:48px;justify-content:center;border-radius:14px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+html body #app .l77-st .fl-n:active,html body #app .l77-st .fl-n:focus-visible{background:rgba(43,110,232,.10);outline:none}
+.fl-sh{position:fixed;inset:0;z-index:10040;pointer-events:none}
+.fl-sh.on{pointer-events:auto}
+.fl-dim{position:absolute;inset:0;background:rgba(8,12,22,.45);opacity:0;transition:opacity .2s}
+.fl-sh.on .fl-dim{opacity:1}
+.fl-pn{position:absolute;left:0;right:0;bottom:0;top:12vh;max-width:560px;margin:0 auto;background:#F7F9FC;color:#0B1220;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s ease-out;font-family:var(--body)}
+.fl-sh.on .fl-pn{transform:none}
+.fl-gr{height:28px;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.fl-gr:before{content:"";width:42px;height:5px;border-radius:3px;background:#C5CCD8}
+.fl-tb{display:flex;border-bottom:1px solid #DDE3EC;margin:0 16px;flex:none}
+.fl-tb button{flex:1;min-height:48px;border:0;background:none;font:700 15px var(--body);color:#6B778C;position:relative;white-space:nowrap}
+.fl-tb button b{font:800 15px var(--body)}
+.fl-tb button.on{color:#0B1220}
+.fl-tb button.on:after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:3px;border-radius:3px;background:#2B6EE8}
+.fl-sr{display:block;margin:12px 16px 4px;flex:none}
+.fl-sr input{width:100%;box-sizing:border-box;height:44px;border-radius:12px;border:1px solid #DDE3EC;padding:0 14px;font:500 15px var(--body);background:#fff;color:inherit}
+.fl-ls{overflow:auto;flex:1;padding:0 16px calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.fl-r{display:flex;align-items:center;gap:12px;padding:10px 0;min-height:64px;border-bottom:1px solid #E7EBF2;cursor:pointer}
+.fl-av{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fl-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.fl-t b{font:700 15px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-t small{font:500 13px var(--body);color:#6B778C}
+.fl-b{flex:none;min-height:44px;min-width:104px;padding:0 14px;border-radius:22px;font:700 13px var(--body);border:1px solid #C9D2E0;background:#fff;color:#0B1220}
+.fl-b.p{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+.fl-e{padding:22px 4px;text-align:center;color:#6B778C;font:500 14px var(--body)}
+.fl-rt{display:block;margin:0 auto}
+html[data-theme="dark"] .fl-pn{background:#0E1420;color:#EAF0FA}
+html[data-theme="dark"] .fl-tb{border-color:#222B3A}
+html[data-theme="dark"] .fl-tb button.on{color:#fff}
+html[data-theme="dark"] .fl-sr input{background:#1A2230;border-color:#2A3446}
+html[data-theme="dark"] .fl-r{border-color:#1E2737}
+html[data-theme="dark"] .fl-t small,html[data-theme="dark"] .fl-e{color:#9AA7BC}
+html[data-theme="dark"] .fl-b{background:#1A2230;border-color:#2A3446;color:#EAF0FA}
+html[data-theme="dark"] .fl-b.p{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+/* All matches */
+.fl-cs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.fl-c{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #C9D2E0;background:#fff;color:#0B1220;font:700 13px var(--body);display:inline-flex;align-items:center;position:relative}
+.fl-c.on{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+.fl-sel{padding:0}
+.fl-sel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;min-height:44px;padding:0 30px 0 16px;max-width:180px;border-radius:22px}
+[dir="rtl"] .fl-sel select,html[lang="ar"] .fl-sel select{padding:0 16px 0 30px}
+.fl-sel:after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+html[data-theme="dark"] .fl-c{background:#1A2230;border-color:#2A3446;color:#EAF0FA}
+html[data-theme="dark"] .fl-c.on{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+html[data-theme="dark"] .fl-sel select option{background:#1A2230;color:#EAF0FA}
+.fl-more{display:block;width:100%;min-height:46px;margin-top:10px;border-radius:14px;border:1px solid #C9D2E0;background:transparent;font:700 14px var(--body);color:#2B6EE8}
+html[data-theme="dark"] .fl-more{border-color:#2A3446;color:#7FA8FF}
+#flg.fl-hi .card{box-shadow:0 0 0 3px #F2C14E;transition:box-shadow .3s}
+#flg .grow .plink{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:rgba(127,140,160,.5);text-underline-offset:2px}
+html body #app #flg .fl-c{display:inline-flex!important;align-items:center!important;justify-content:center;line-height:1.2!important;padding-top:0!important;padding-bottom:0!important;min-height:44px!important;height:44px}
+html body #app #flg .fl-sel{padding:0!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8493,7 +8640,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby114";
+const VERSION = "v294-lobby127";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -9187,7 +9334,7 @@ V.level = () => {
   return `<main>${backBar(t("lvTitle"), S.user ? "me" : "home")}
    <p class="note" style="margin:-6px 0 0">${t("lvIntro")}</p>
    ${LV_Q.map(([q, opts]) => `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>${t(q)}</b>${opts.map(([k], i) => `<button class="opt" data-quiz="${q}|${i}" aria-pressed="${a[q] === i}"><i></i><span><b>${t(k)}</b></span></button>`).join("")}</div>`).join("")}
-   <div class="card" style="display:flex;flex-direction:column;gap:8px"><b>${t("q6")}</b><div class="chips" style="flex-wrap:wrap">${["E", "D", "C", "B", "A"].map((c, i) => `<button class="chip" data-quiz="q6|${i}" aria-pressed="${a.q6 === i}">${t("catU")} ${c}</button>`).join("")}<button class="chip" data-quiz="q6|5" aria-pressed="${a.q6 === 5}">${t("q6x")}</button></div>${R.aReq && a.q6 != null ? `<span class="note a-need">🔷 ${t("aNeed")}</span>` : ""}</div>
+   <div class="card" style="display:flex;flex-direction:column;gap:8px"><b>${t("q6")}</b><div class="chips" style="flex-wrap:wrap">${["E", "D", "C", "B", "A"].map((c, i) => `<button class="chip" data-quiz="q6|${i}" aria-pressed="${a.q6 === i}">${t("catU")} ${c}</button>`).join("")}<button class="chip" data-quiz="q6|5" aria-pressed="${a.q6 === 5}">${t("q6x")}</button></div>${R.aReq && a.q6 != null ? `<span class="note a-need">${t("aNeed")}</span>` : ""}</div>
    <div class="card" style="display:flex;flex-direction:column;gap:8px"><b>${t("q7")}</b><span class="note" style="margin-top:-4px">${t("q7s")}</span><input id="q-pt" inputmode="decimal" placeholder="${t("q7ph")}" value="${a.pt != null ? esc(a.pt) : ""}" style="height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px"></div>
    <div class="card lvres${done ? " lvstart" : ""}"><span class="note">${done ? t("stT") : t("lvYour")}</span>${done ? `<b class="lvbig"><bdi dir="ltr">${lvl2(score)}<small class="of7">${t("of7")}</small></bdi></b><span class="tag l">${esc(tierName(R.startCat))} ${divName(divIdx(score, R.startCat))} · ${t("lvCat")} ${R.startCat}</span>
      <div class="st-bar" dir="ltr"><i style="left:${Math.round((score - Math.floor(score - 0.5) - 0.5) * 100)}%"></i></div><span class="note">${tf("stInfo", {t: esc(tierName(R.startCat))})}</span>
@@ -9518,7 +9665,7 @@ function adminPlayers(){ if (!S.profile || !S.profile.is_admin) return "";
   const cl = S.claims || [];
   return `${cl.length ? `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>⚑ ${t("clT")} · ${cl.length}</b><span class="note" style="margin-top:-4px">${t("clS")}</span>${cl.map(p => `<div class="aprow"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(p.name)}</b><span class="note" dir="ltr">${esc(p.phone || "")}</span></div>
      <span class="note">${t("clNow")} ${(+p.level).toFixed(2)} · ${p.rated} ${t("ratedN")} — ${p.claim ? `${t("clSaid")}: ${p.claim.cat ? t("catU") + " " + esc(p.claim.cat) : "–"}${p.claim.src === "invite" ? " (invite)" : ""}${p.claim.pt ? ` · Playtomic ${esc(p.claim.pt)}` : ""} · ${t("clEst")} ${(+p.claim.raw).toFixed(2)}` : ""}</span>${p.start != null && +p.level >= +p.start + 0.5 ? `<span class="note" style="color:#E8A23A">${tf("clFast", {s: lvl2(p.start), n: lvl2(p.level), r: p.rated})}</span>` : ""}
-     ${p.claim && p.claim.a_req && p.category !== "A" ? `<span class="note" style="color:#2C5FAE;font-weight:800">🔷 ${t("aWants")}</span><div class="row" style="gap:8px"><button class="sbtn" type="button" data-adec="${p.id}|1" style="background:#2C5FAE;color:#fff">✅ ${t("aYes")}</button><button class="sbtn" type="button" data-adec="${p.id}|0">${t("aNo")}</button></div>`
+     ${p.claim && p.claim.a_req && p.category !== "A" ? `<span class="note" style="color:#2C5FAE;font-weight:800">${t("aWants")}</span><div class="row" style="gap:8px"><button class="sbtn" type="button" data-adec="${p.id}|1" style="background:#2C5FAE;color:#fff">✅ ${t("aYes")}</button><button class="sbtn" type="button" data-adec="${p.id}|0">${t("aNo")}</button></div>`
        : `<div class="row" style="gap:8px"><button class="sbtn" type="button" data-clset="${p.id}">${t("clSet")}</button><button class="sbtn" type="button" data-cldone="${p.id}">${t("clOk")}</button></div>`}</div>`).join("")}</div>` : ""}<form id="apF" class="card" style="display:flex;flex-direction:column;gap:10px"><b>${t("apTitle")}</b><div class="row" style="gap:8px"><input id="ap-q" placeholder="${t("apSearch")}" style="flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px"><button class="cta blue sm" type="submit">${t("apFind")}</button></div>
    ${(S.apList || []).map(p => `<div class="aprow"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(p.name)}</b><span class="note" dir="ltr">${esc(p.phone || "")}</span></div>
      ${S.apEdit === p.id ? `<div class="grid2"><label class="fld"><span>${t("lvl")}</span><input id="ap-l" inputmode="decimal" value="${(+p.level).toFixed(2)}"></label><label class="fld"><span>${t("catU")}</span><select id="ap-c">${["E","D","C","B","A"].map(x => `<option${p.category === x ? " selected" : ""}>${x}</option>`).join("")}</select></label></div>
@@ -11479,8 +11626,8 @@ Object.assign(W.en, {snT:"Coming soon", snLock:"Unlocking next", snSoon:"Soon", 
 Object.assign(W.ar, {snT:"قريباً", snLock:"عم ينفتح", snSoon:"قريباً", snM:"مباريات مفتوحة", snMs:"انضم لمباريات بمستواك بأي ليلة بالأسبوع.", snB:"حجز الملاعب", snBs:"احجز ملاعب Core وTrio وLet's Padel وAce بثواني.", snL:"الدوريات", snLs:"دوريات أسبوعية. اطلع، ترقّى، واربح جوايز.", snUnl:"عم ينفتح قريباً", snLt:"🏆 الدوريات جايّة قريباً. خليك متابع!"});
 Object.assign(W.en, {rsQk:"Your rank", rsQt:"What's your rank?", rsQs:"Take the 60-second quiz and get your tier card.", rsK:"Your rank"});
 Object.assign(W.ar, {rsQk:"تصنيفك", rsQt:"شو تصنيفك؟", rsQs:"اعمل اختبار الـ٦٠ ثانية وخود بطاقتك.", rsK:"تصنيفك"});
-Object.assign(W.en, {aNeed:"Category A needs approval from PlayPal. You start in Gold (B) and we check your request.", aPend:"Category A request sent. You'll get a notification when it's approved.", aWants:"Wants Category A", aYes:"Approve A", aNo:"Not now", aYesQ:"Approve this player for Category A? They get their Diamond card right away.", aNoQ:"Keep this player in their current category? They can still earn A by winning.", nAReq:"🔷 {n} ({x}) asks for Category A. Open Me → Settings → Levels to check.", nANo:"Your Category A request wasn't approved for now. Keep winning matches to climb there!"});
-Object.assign(W.ar, {aNeed:"الفئة A بدها موافقة من بلاي بال. بتبلش بالذهبي (B) ومنراجع طلبك.", aPend:"انبعت طلب الفئة A. رح يوصلك إشعار لما ينقبل.", aWants:"بده الفئة A", aYes:"وافق على A", aNo:"مو هلأ", aYesQ:"توافق على هاللاعب بالفئة A؟ بتوصله بطاقته الماسية فوراً.", aNoQ:"تخلّي هاللاعب بفئته الحالية؟ فيه يوصل A بالربح.", nAReq:"🔷 {n} ({x}) طالب الفئة A. افتح أنا ← الإعدادات ← مستويات لازم تتأكد.", nANo:"طلبك للفئة A ما انقبل هلأ. كفّي ربح لتوصل لهونيك!"});
+Object.assign(W.en, {aNeed:"Category A needs approval from PlayPal. You start in Gold (B) and we check your request.", aPend:"Category A request sent. You'll get a notification when it's approved.", aWants:"Wants Category A", aYes:"Approve A", aNo:"Not now", aYesQ:"Approve this player for Category A? They get their Diamond card right away.", aNoQ:"Keep this player in their current category? They can still earn A by winning.", nAReq:"{n} ({x}) asks for Category A. Open Me → Settings → Levels to check.", nANo:"Your Category A request wasn't approved for now. Keep winning matches to climb there!"});
+Object.assign(W.ar, {aNeed:"الفئة A بدها موافقة من بلاي بال. بتبلش بالذهبي (B) ومنراجع طلبك.", aPend:"انبعت طلب الفئة A. رح يوصلك إشعار لما ينقبل.", aWants:"بده الفئة A", aYes:"وافق على A", aNo:"مو هلأ", aYesQ:"توافق على هاللاعب بالفئة A؟ بتوصله بطاقته الماسية فوراً.", aNoQ:"تخلّي هاللاعب بفئته الحالية؟ فيه يوصل A بالربح.", nAReq:"{n} ({x}) طالب الفئة A. افتح أنا ← الإعدادات ← مستويات لازم تتأكد.", nANo:"طلبك للفئة A ما انقبل هلأ. كفّي ربح لتوصل لهونيك!"});
 
 /* ---------- levels the Playtomic way (v139) ---------- */
 Object.assign(W.en, {of7:"/ 7", relRing:"reliable", lvRelT:"Level reliability", lvRelS:"How sure PlayPal is about your level. New players move more; it grows with every competitive match.",
@@ -11567,7 +11714,7 @@ V.reveal = () => { const L = S.revealLevel != null ? S.revealLevel : myLevel(); 
     <div class="rk2-res">
       <h1>${esc(tierName(cat))} <em>${divName(divIdx(L, cat))}</em></h1>
       <div class="rk2-meta"><div class="rk2-cat"><small>${t("catU")}</small><b>${cat}</b></div><div class="rk2-lv"><small>${t("lvlU")}</small><b>${lvl2(L)}</b></div></div>
-      ${S.quizAReq ? `<div class="rk2-areq">🔷 ${t("aPend")}</div>` : ""}<p>${t("rkSub")}</p>
+      ${S.quizAReq ? `<div class="rk2-areq">${t("aPend")}</div>` : ""}<p>${t("rkSub")}</p>
       <div class="rk2-btns">${S.user ? `<button class="rk2-share" data-rvnext>${t("rvNext")} →</button>` : `<button class="rk2-share" data-rvkeep>${t("rvKeep")}</button>`}</div>
       <button class="rk2-redo" data-go="level">${t("rvRedo")}</button>
     </div>
@@ -11611,7 +11758,7 @@ app.addEventListener("click", async e => {
   if ("rvkeep" in d){ ls.set("pl-plevel", String(S.revealLevel)); try { ls.set("pl-pclaim", JSON.stringify(S.quizClaim || null)); } catch (e) {} ls.set("pl-seen", "1"); S.authMode = "up"; go("auth"); return; }
   if ("rvnext" in d){ go(nextOnboard()); return; }
   if (d.homeclub){ const r = await sb.rpc("set_home_club", {p_club: d.homeclub}); if (r.error){ toast(errMsg(r.error)); return; }
-    S.profile.home_club = d.homeclub; S.club = S.clubs.find(c => c.id === d.homeclub) || S.club; await loadClubPosts(); toast("✓"); go("home"); return; }
+    S.profile.home_club = d.homeclub; S.club = S.clubs.find(c => c.id === d.homeclub) || S.club; await loadClubPosts(); go("home"); setTimeout(() => toast((lang === "ar" ? "ناديك: " : "Your club: ") + ((S.club && S.club.name) || "") + " ✓"), 900); return; }
   if ("pcskip" in d){ ls.set("pl-noclub", "1"); go("home"); return; }
   if ("invite" in d){ invite(); return; }
   if ("qdone" in d){ ls.set("pl-qdone", "1"); if (d.qdone) go(d.qdone); else render(); return; }
@@ -13703,7 +13850,7 @@ function fvQuiz(){ S.quiz = S.quiz || {}; const a = S.quiz, p = Math.max(0, Math
    <div class="fv-qtop"><span class="fv-k">${tf("fvKick", {n: fvNum(p + 1)})}</span><button class="linkbtn fv-skip" data-fvskip>${t("fvSkip")}</button></div>
    <div class="fv-prog" dir="ltr">${[0, 1, 2, 3, 4].map(i => `<i class="${i <= p ? "on" : ""}"></i>`).join("")}</div>
    <span class="note fv-left">${tf("fvLeft", {n: fvNum((5 - p) * 12)})}</span>
-   ${FV_PAGES[p].map(q => `<section class="fv-qs"><h2 class="fv-qh">${t(q)}${q === "q7" ? ` <small>${t("fvOpt")}</small>` : ""}</h2>${fvOpts(q, a)}${q === "q6" && R.aReq && a.q6 != null ? `<span class="note a-need">🔷 ${t("aNeed")}</span>` : ""}</section>`).join("")}
+   ${FV_PAGES[p].map(q => `<section class="fv-qs"><h2 class="fv-qh">${t(q)}${q === "q7" ? ` <small>${t("fvOpt")}</small>` : ""}</h2>${fvOpts(q, a)}${q === "q6" && R.aReq && a.q6 != null ? `<span class="note a-need">${t("aNeed")}</span>` : ""}</section>`).join("")}
    <p class="note fv-help">${t("fvHelp")}</p>
   </main><div class="bar fv-bar"><button class="fv-bk" data-fvback aria-label="Back">${lang === "ar" ? "›" : "‹"}</button>${next}</div>`; }
 
@@ -13716,7 +13863,7 @@ function fvReveal(){ const L = S.revealLevel; if (L == null) return fvQuiz();
    <b class="fv-big" dir="ltr">${lvl2(L)}</b>
    <span class="fv-rank">${cat} · ${esc(tierName(cat))} ${divName(divIdx(L, cat))}</span>
    ${fvLadder(cat)}
-   ${S.quizAReq ? `<div class="rk2-areq">🔷 ${t("aPend")}</div>` : ""}
+   ${S.quizAReq ? `<div class="rk2-areq">${t("aPend")}</div>` : ""}
    <p class="fv-s">${t("fvRvLine")}</p>
    ${row ? `<div class="fv-cnt">🎾 <span>${row}</span></div>` : ""}
    <button class="cta blue wide fv-go" data-rvkeep>${t("fvSave")}</button>
@@ -17863,6 +18010,9 @@ function omPage(){
   return `<main class="fm lbx plx om4"><div class="top kh lb-kh pl-hd3"><button class="kh-bk" data-back="home" aria-label="Back">${IC.back}</button><div class="kh-t"><small>${sqL("PlayPal · for everyone", "PlayPal · للكل")}</small><h1>${sqL("Open matches", "ماتشات مفتوحة")}</h1></div>${plFriendsLink()}</div>
    <div class="lb-body pl-body${PL.act ? " lb-busy" : ""}"><p class="sq4-lead">${sub}</p><div class="om4-dys">${days}</div><div class="om4-ch">${chips}</div>${mine && mine.match ? `<button type="button" class="om4-my" data-go="community">⏳ ${sqL("Your squad's match", "ماتش فريقك")} · ${fmtTime(new Date(mine.match.starts_at))} · ${esc(mine.match.club)} · <bdi dir="ltr">${sqN(mine)}/4</bdi> ›</button>` : ""}${list}</div></main>${nav("matches")}`;
 }
+/* Friends link in the Open matches header (put back 12 Dec: removed by mistake in clean-up round 2) */
+function plFriendsLink(){ const pm = typeof PM !== "undefined" && PM.d ? PM.d : {}, on = (pm.friends || []).filter(f => f.online).length, un = ((pm.threads || []).reduce((a, x) => a + (x.unread || 0), 0)) + (pm.all_unread || 0);
+  return `<button type="button" class="pf-ftx" data-pf="tab|friends">${un ? `<u>${un}</u>` : on ? `<em><i></i>${on}</em>` : ""}${lbL("Friends", "الرفقات")}<span class="ar">›</span></button>`; }
 function plPage(){ return omPage(); }
 /* Home card on lobby.html → My squad */
 function plHomeCard(){
@@ -18064,10 +18214,8 @@ const l10Emo = h => h.replace(/(?:[\u{1F300}-\u{1FAFF}]|[\u2600-\u27BF]|[\u2B05-
       [gc, mn.querySelector(".pc-prog"), shRow || sh].filter(Boolean).forEach(x => hero.appendChild(x));
       seg.after(hero);
       const st = mn.querySelector(".pf-st"); if (st) hero.after(st);
-      const box = document.createElement("div"); box.className = "l10-box";
-      [[".ptme", L10i.pass], [".wcard", L10i.wal], [".pf-go", L10i.stats]].forEach(([q, ic]) => { const x = mn.querySelector(q); if (!x) return; box.appendChild(x);
-        const old = x.querySelector(".coin,.w-ic,.pf-gi"); if (old) old.outerHTML = `<span class="l10-ic">${ic}</span>`; });
-      (st || hero).after(box);
+      /* Pass, wallet and stats rows: they have their own Profile tabs now */
+      [".ptme", ".wcard", ".pf-go"].forEach(q => { const x = mn.querySelector(q); if (x) x.remove(); });
       const bd = mn.querySelector(".pc-badges"); if (bd){ const t2 = document.createElement("h2"); t2.className = "l10-h"; t2.textContent = kL("Badges", "الأوسمة"); bd.before(t2); } }
     /* schedule: real buttons with words */
     mn.querySelectorAll("[data-cal]").forEach(b => { b.innerHTML = `${L10i.cal}<span>${kL("Calendar", "التقويم")}</span>`; });
@@ -18479,9 +18627,13 @@ const L20T = {ap: ["Approvals", '<path d="m5 12.5 4.5 4.5L19 7.5"/>'], over: ["O
   push: ["Notify", '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>'], health: ["Health", '<path d="M3 12h4l2-4 3 8 2-4h7"/>'], clubs: ["Clubs", L19I.club]};
 const L20G = '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>';
 function l20Fix(){ const m = document.querySelector("main.l20"); if (!m) return;
-  m.querySelectorAll("*").forEach(e => { if (!e.offsetParent || e.closest(".l20-keep")) return; const cs = getComputedStyle(e);
-    if (parseFloat(cs.fontSize) < 12.9 && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())){ e.style.fontSize = "13px"; e.style.letterSpacing = "0"; }
-    if (e.matches("button,a[href],a[data-admtab],input:not([type=checkbox]):not([type=radio]),select,summary") && !e.closest(".l20-tabs,.l20-all")){ const r = e.getBoundingClientRect(); if (r.width && r.height < 44){ e.style.minHeight = "44px"; if (cs.display === "inline") e.style.display = "inline-flex"; e.style.alignItems = "center"; } } }); }
+  /* read every element first, then write (writing between reads made the browser re-measure the page for each element) */
+  const todo = [];
+  m.querySelectorAll("*").forEach(e => { if (!e.offsetParent || e.closest(".l20-keep")) return; const cs = getComputedStyle(e), w = {};
+    if (parseFloat(cs.fontSize) < 12.9 && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) w.fs = 1;
+    if (e.matches("button,a[href],a[data-admtab],input:not([type=checkbox]):not([type=radio]),select,summary") && !e.closest(".l20-tabs,.l20-all")){ const r = e.getBoundingClientRect(); if (r.width && r.height < 44){ w.mh = 1; w.d = cs.display; } }
+    if (w.fs || w.mh) todo.push([e, w]); });
+  todo.forEach(([e, w]) => { if (w.fs){ e.style.fontSize = "13px"; e.style.letterSpacing = "0"; } if (w.mh){ e.style.minHeight = "44px"; if (w.d === "inline") e.style.display = "inline-flex"; e.style.alignItems = "center"; } }); }
 { const _va = V.admin; V.admin = function(){ const h = _va.apply(this, arguments); if (!/class="adm"/.test(h) || S.view !== "admin") return h;
   const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main.adm"); if (!mn) return h; mn.classList.add("l20");
   const tab = S.admTab || "ap", apn = typeof apCount === "function" ? apCount() : 0, upd = mn.querySelector(".adm-upd");
@@ -18598,12 +18750,24 @@ const L23SKIP = ".av,.lb-av,.g4-av,.faces,.nav-num,.coin,.hx,.l17-hx,.l18-hx,.l5
 function l23Emoji(root){ const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const hit = []; let n;
   while ((n = w.nextNode())){ if (/\p{Extended_Pictographic}/u.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest("input,textarea,.cm-txt,.pm-b,.cm-b,.lb-msg,.l20-tabs"))) hit.push(n); }
   hit.forEach(t => { const v = t.nodeValue.replace(/(?:\p{Extended_Pictographic}|️|‍)+\s?/gu, m => L23KEEP.test(m) ? m : ""); if (v !== t.nodeValue) t.nodeValue = v; }); }
+/* data-k23 = already measured since it was drawn (a redraw that reuses the element clears it): skipped on the next pass */
 function l23Fix(){ const m = document.querySelector("#app main"); if (!m || m.classList.contains("l20")) return;
   l23Emoji(m);
-  const all = [...m.querySelectorAll("*")].concat([...document.querySelectorAll("#app nav *")]);
-  all.forEach(e => { if (!e.offsetParent || e.closest(".l20-tabs,.l20-all,svg")) return; const cs = getComputedStyle(e); const skipT = e.closest(L23SKIP);
-    if (!skipT && parseFloat(cs.fontSize) < 12.9 && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())){ e.style.fontSize = "13px"; if (parseFloat(cs.letterSpacing) > 0.5) e.style.letterSpacing = "0"; }
-    if (e.matches("button,a[href],a[data-go],input:not([type=checkbox]):not([type=radio]):not([type=range]),select") ){ const r = e.getBoundingClientRect(); if (r.width && r.height < 44){ e.style.minHeight = "44px"; if (cs.display === "inline") e.style.display = "inline-flex"; if (cs.display === "inline" || cs.display === "inline-flex" || cs.display === "flex") e.style.alignItems = "center"; if (r.width < 44 && cs.display !== "block") e.style.minWidth = "44px"; } } }); }
+  /* read, then write; then look again only at what was just changed and what is inside it (a bigger font can change its children),
+     until nothing changes. Before, the whole page was measured again and again, re-measuring the layout for every element. */
+  let list = [...m.querySelectorAll("*")].concat([...document.querySelectorAll("#app nav *")]).filter(e => !e.hasAttribute("data-k23"));
+  const seen = new Set(list), did = new Set();
+  for (let round = 0; round < 4 && list.length; round++){ const todo = [];
+    list.forEach(e => { if (!e.offsetParent || e.closest(".l20-tabs,.l20-all,svg")) return; const cs = getComputedStyle(e), skipT = e.closest(L23SKIP), w = {};
+      if (!skipT && !did.has(e) && parseFloat(cs.fontSize) < 12.9 && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())){ w.fs = 1; if (parseFloat(cs.letterSpacing) > 0.5) w.ls = 1; }
+      else if (did.has(e) && !e.style.letterSpacing && parseFloat(cs.letterSpacing) > 0.5) w.ls = 1;
+      if (!(did.has(e) && e.style.minHeight) && e.matches("button,a[href],a[data-go],input:not([type=checkbox]):not([type=radio]):not([type=range]),select")){ const r = e.getBoundingClientRect(); if (r.width && r.height < 44){ w.mh = 1; w.d = cs.display; if (r.width < 44 && cs.display !== "block") w.mw = 1; } }
+      if (w.fs || w.ls || w.mh) todo.push([e, w]); });
+    todo.forEach(([e, w]) => { did.add(e); if (w.fs) e.style.fontSize = "13px"; if (w.ls) e.style.letterSpacing = "0";
+      if (w.mh){ e.style.minHeight = "44px"; if (w.d === "inline") e.style.display = "inline-flex"; if (w.d === "inline" || w.d === "inline-flex" || w.d === "flex") e.style.alignItems = "center"; if (w.mw) e.style.minWidth = "44px"; } });
+    const nx = new Set(); todo.forEach(([e, w]) => { if (w.fs || w.ls){ nx.add(e); e.querySelectorAll("*").forEach(k => nx.add(k)); } });
+    list = [...nx]; }
+  seen.forEach(e => e.setAttribute("data-k23", "")); }
 { const _r23 = render; render = function(){ const o = _r23.apply(this, arguments); requestAnimationFrame(l23Fix); return o; }; }
 new MutationObserver(() => { clearTimeout(window.__l23t); window.__l23t = setTimeout(() => requestAnimationFrame(l23Fix), 60); }).observe(document.getElementById("app"), {childList: true, subtree: true});
 
@@ -18613,49 +18777,56 @@ const l23css = document.createElement("style"); l23css.textContent = ".hn-tx .hn
 const L24KEEP = ".chatfab,.chatfab *,[style*='--a:'],[style*='--a:'] *,[style*='--cv'],[style*='--cv'] *,.evc,.evc *,.sc-c,.sc-c *,.sc-next,.sc-next *,.m2-ph,.m2-ph *,.hf,.hf *,.bk3,.bk3 *,.g4-ph,.g4-ph *,.cm-gr img,.wn-big,.wn-big *,.cpop,.cpop *,.cpic,.cpic *,.pc-in,.gc-bg,.pc-av,.evc:not(.l13-hero),.g4-ph,.l8-cv,.cpic,.hn-th,img,video,canvas,.l11-prize,.lv,.av,.hx,.l17-hx,.l18-hx,.kp-av,.pn-av,.nav-num,button.on,.chip,.day,.seg button,.cta,.btn";
 function l24Lum(c){ const m = String(c).match(/[\d.]+/g); if (!m) return null; const a = m.length > 3 ? +m[3] : 1; return {l: (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255, a, r: +m[0], g: +m[1], b: +m[2]}; }
 function l24Light(){ return document.documentElement.dataset.theme === "light"; }
-function l24Undo(){ document.querySelectorAll(".l24-pan,.l24-sub,.l24-court,.l24-dim").forEach(e => e.classList.remove("l24-pan", "l24-sub", "l24-court", "l24-dim"));
+function l24Undo(){ document.querySelectorAll("[data-k24a],[data-k24b],[data-k24c],[data-k24d]").forEach(e => L24K.forEach(k => e.removeAttribute(k))); document.querySelectorAll(".l24-pan,.l24-sub,.l24-court,.l24-dim").forEach(e => e.classList.remove("l24-pan", "l24-sub", "l24-court", "l24-dim"));
   document.querySelectorAll("[data-l24c]").forEach(e => { e.style.removeProperty("color"); if (e.dataset.l24c !== "-") e.style.color = e.dataset.l24c; delete e.dataset.l24c; }); }
 function l24Roots(){ return [document.getElementById("app"), document.getElementById("ds-sh"), ...document.querySelectorAll(".kp-ov,.sheet-ov,.pt-ov,.ptopen")].filter(Boolean); }
+/* data-k24a..d = already looked at in that step since it was drawn (a redraw that reuses the element clears it) */
+const L24K = ["data-k24a", "data-k24b", "data-k24c", "data-k24d"];
 function l24Fix(){ if (!l24Light()) return; try {
-  const pans = [];
+  /* each step reads every element first, then writes (writing between reads made the browser re-measure for each element) */
+  const pans = [], W = [], Q = new Set(), mk = new Map(), flush = () => { W.splice(0).forEach(f => f()); };
   for (const root of l24Roots()) root.querySelectorAll("div,section,button,a,span,article,label,header,input,textarea,select").forEach(e => {
     if (e.classList.contains("l24-pan") || e.classList.contains("l24-sub") || e.classList.contains("l24-court") || e.classList.contains("l24-dim")) return;
-    if (e.matches(L24KEEP) || e.closest(".pc-in,.evc:not(.l13-hero),.g4-ph,.l8-cv,.cpic")) return;
-    const cs = getComputedStyle(e); if (cs.display === "none") return;
+    if (e.hasAttribute(L24K[0]) || e.matches(L24KEEP) || e.closest(".pc-in,.evc:not(.l13-hero),.g4-ph,.l8-cv,.cpic")) return;
+    const cs = getComputedStyle(e); if (cs.display === "none") return; W.push(() => e.setAttribute(L24K[0], ""));
     const bi = cs.backgroundImage || "";
-    if (/26,\s*79,\s*134|18,\s*61,\s*107/.test(bi)){ e.classList.add("l24-court"); return; }
+    if (/26,\s*79,\s*134|18,\s*61,\s*107/.test(bi)){ mk.set(e, "court"); W.push(() => e.classList.add("l24-court")); return; }
     const q = e.getBoundingClientRect(), area = q.width * q.height; if (area < 1500) return;
     const c = l24Lum(cs.backgroundColor); let dark = c && c.a > .5 && c.l < .16;
     if (!dark && bi !== "none" && !/url\(/.test(bi)){ const all = bi.match(/rgba?\([^)]+\)/g) || []; const ds = all.map(l24Lum).filter(x => x && x.a > .5); dark = ds.length && ds.filter(x => x.l < .16).length / ds.length >= .5; }
     if (!dark) return;
-    if ((cs.position === "fixed" || cs.position === "absolute") && q.width >= innerWidth * .9 && q.height >= innerHeight * .6 && c && c.a < 1){ e.classList.add("l24-dim"); return; }
-    const inPan = e.parentElement && e.parentElement.closest(".l24-pan"); const fld = e.matches("input,textarea,select");
-    if (!inPan && !fld && area < 6000) return; if (fld){ e.classList.add("l24-sub"); e.style.setProperty("color", "#0B1220"); return; }
-    e.classList.add(inPan ? "l24-sub" : "l24-pan"); pans.push(e); });
+    if ((cs.position === "fixed" || cs.position === "absolute") && q.width >= innerWidth * .9 && q.height >= innerHeight * .6 && c && c.a < 1){ W.push(() => e.classList.add("l24-dim")); return; }
+    let inPan = false; for (let a = e.parentElement; a; a = a.parentElement){ if (mk.get(a) === "pan" || a.classList.contains("l24-pan")){ inPan = true; break; } } const fld = e.matches("input,textarea,select");
+    if (!inPan && !fld && area < 6000) return; if (fld){ W.push(() => { e.classList.add("l24-sub"); e.style.setProperty("color", "#0B1220"); }); return; }
+    mk.set(e, inPan ? "sub" : "pan"); W.push(() => e.classList.add(inPan ? "l24-sub" : "l24-pan")); pans.push(e); });
+  flush();
   // text on the new white surfaces: light text -> ink / muted; bright gold & green -> readable tones
   document.querySelectorAll(".l24-pan,.l24-sub").forEach(p => { const courts = [...p.querySelectorAll(".l24-court")].map(c => c.getBoundingClientRect()); p.querySelectorAll("*").forEach(t => {
-    if (t.dataset.l24c != null || t.closest(".l24-court") || t.matches("svg,svg *,img,canvas,.hx,.lv,.av,[class*='-hx']")) return;
+    if (t.dataset.l24c != null || Q.has(t) || t.hasAttribute(L24K[1]) || t.closest(".l24-court") || t.matches("svg,svg *,img,canvas,.hx,.lv,.av,[class*='-hx']")) return;
     if (![...t.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && !t.querySelector(":scope > svg")) return;
     for (let a = t.parentElement, s = t; s && s !== p; s = s.parentElement){ if (s.classList && (s.classList.contains("l24-sub") || s.classList.contains("l24-pan"))) break; const b = l24Lum(getComputedStyle(s).backgroundColor); const bi = getComputedStyle(s).backgroundImage; if ((b && b.a > .5) || (bi && bi !== "none")) return; }
-    const k = l24Lum(getComputedStyle(t).color); if (!k) return; let to = null;
+    W.push(() => t.setAttribute(L24K[1], "")); const k = l24Lum(getComputedStyle(t).color); if (!k) return; let to = null;
     const tr = t.getBoundingClientRect(), cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2;
-    if (courts.some(r => cx > r.left && cx < r.right && cy > r.top - 6 && cy < r.bottom + 6)){ if (k.l < .7){ t.dataset.l24c = t.style.color || "-"; t.style.setProperty("color", "#fff", "important"); } return; }
+    if (courts.some(r => cx > r.left && cx < r.right && cy > r.top - 6 && cy < r.bottom + 6)){ if (k.l < .7){ Q.add(t); W.push(() => { if (t.dataset.l24c == null) t.dataset.l24c = t.style.color || "-"; t.style.setProperty("color", "#fff", "important"); }); } return; }
     if (k.r > 200 && k.g > 150 && k.b < 130) to = "#A8740F"; else if (k.g > 170 && k.r < 140 && k.b < 170) to = "#1E9E5A"; else if (k.l > .85) to = "#0B1220"; else if (k.l > .55) to = "#5B6678";
-    if (to){ t.dataset.l24c = t.style.color || "-"; t.style.setProperty("color", to, "important"); } }); });
+    if (to){ Q.add(t); } if (to) W.push(() => { if (t.dataset.l24c == null) t.dataset.l24c = t.style.color || "-"; t.style.setProperty("color", to, "important"); }); }); });
+  flush();
 
   // bright gold / lime / pale text sitting on a light surface anywhere on the page -> readable tones
   const bgOf = el => { for (let s = el; s && s.nodeType === 1; s = s.parentElement){ const cs = getComputedStyle(s); const b = l24Lum(cs.backgroundColor); if (cs.backgroundImage && cs.backgroundImage !== "none" && !s.classList.contains("l24-pan") && !s.classList.contains("l24-sub")) return 0; if (b && b.a > .5) return b.l; } return 1; };
   const allC = [...document.querySelectorAll(".l24-court")].map(c => c.getBoundingClientRect());
-  document.querySelectorAll("#app main *, .ptopen *").forEach(t => { if (t.dataset.l24c != null || t.matches("svg,svg *,img,canvas")) return;
+  document.querySelectorAll("#app main *, .ptopen *").forEach(t => { if (t.dataset.l24c != null || t.hasAttribute(L24K[2]) || t.matches("svg,svg *,img,canvas")) return; W.push(() => t.setAttribute(L24K[2], ""));
     { const r = t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (allC.some(q => x > q.left && x < q.right && y > q.top - 6 && y < q.bottom + 6)) return; }
     if (![...t.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
     const k = l24Lum(getComputedStyle(t).color); if (!k) return; const yel = k.r > 200 && k.g > 150 && k.b < 130, lime = k.g > 200 && k.r > 180 && k.b < 110;
     if (!(yel || lime || k.l > .8)) return; if (bgOf(t) < .8) return;
-    t.dataset.l24c = t.style.color || "-"; t.style.setProperty("color", (yel || lime) ? "#A8740F" : "#0B1220", "important"); });
+    W.push(() => { if (t.dataset.l24c == null) t.dataset.l24c = t.style.color || "-"; t.style.setProperty("color", (yel || lime) ? "#A8740F" : "#0B1220", "important"); }); });
+  flush();
 
   // dark selected tabs / chips that kept dark text -> white text
-  document.querySelectorAll("#app main button, #app main a, #app main [aria-pressed]").forEach(t => { if (t.dataset.l24c != null || t.closest(".l24-court")) return; const cs = getComputedStyle(t), b = l24Lum(cs.backgroundColor), k = l24Lum(cs.color);
-    if (b && b.a > .5 && b.l < .2 && k && k.l < .45){ t.dataset.l24c = t.style.color || "-"; t.style.setProperty("color", "#fff", "important"); } });
+  document.querySelectorAll("#app main button, #app main a, #app main [aria-pressed]").forEach(t => { if (t.dataset.l24c != null || t.hasAttribute(L24K[3]) || t.closest(".l24-court")) return; W.push(() => t.setAttribute(L24K[3], "")); const cs = getComputedStyle(t), b = l24Lum(cs.backgroundColor), k = l24Lum(cs.color);
+    if (b && b.a > .5 && b.l < .2 && k && k.l < .45) W.push(() => { if (t.dataset.l24c == null) t.dataset.l24c = t.style.color || "-"; t.style.setProperty("color", "#fff", "important"); }); });
+  flush();
 } catch (e) {} }
 { const _r24 = render; render = function(){ const o = _r24.apply(this, arguments); try { requestAnimationFrame(l24Fix); } catch (e) {} return o; }; }
 new MutationObserver(() => { clearTimeout(window.__l24t); window.__l24t = setTimeout(() => requestAnimationFrame(l24Fix), 80); }).observe(document.body, {childList: true, subtree: true});
@@ -18886,19 +19057,21 @@ const L29SKIP = "[style*='--a:'], [style*='--a:'] *, [style*='--cv'], [style*='-
 function l29Dark(c){ const m = String(c).match(/[\d.]+/g); if (!m) return false; const a = m.length > 3 ? +m[3] : 1; return a > .6 && (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255 < .16; }
 function l29Hard(sh){ if (!sh || sh === "none") return false; return /rgba?\((?:[^)]+)\)\s+0px\s+[2-9]px\s+0px(?:\s+0px)?/.test(sh) && (sh.match(/rgba?\([^)]+\)\s+0px\s+[2-9]px\s+0px/g) || []).some(x => l29Dark(x)); }
 function l29Big(e){ const r = e.getBoundingClientRect(); return r.height > 64 && r.width > 200; }
-function l29Fix(){ try { document.querySelectorAll(L29ROOT).forEach(root => root.querySelectorAll("button, a, label, div, span, section, input, select, textarea").forEach(e => {
+function l29Fix(){ const W = []; try { /* read every element first, then write */
+  document.querySelectorAll(L29ROOT).forEach(root => root.querySelectorAll("button, a, label, div, span, section, input, select, textarea").forEach(e => {
     if (e.dataset.l29 || e.matches(L29SKIP)) return; const cs = getComputedStyle(e); if (cs.display === "none") return;
     const bw = Math.max(parseFloat(cs.borderTopWidth), parseFloat(cs.borderLeftWidth), parseFloat(cs.borderBottomWidth)), thick = bw >= 1.8 && (l29Dark(cs.borderTopColor) || l29Dark(cs.borderLeftColor) || l29Dark(cs.borderBottomColor));
     const hard = l29Hard(cs.boxShadow); if (!thick && !hard) return;
-    e.dataset.l29 = "1"; const on = e.classList.contains("on") || e.getAttribute("aria-pressed") === "true" || e.getAttribute("aria-selected") === "true" || e.matches(":checked");
+    const cl = []; W.push([e, cl]); const on = e.classList.contains("on") || e.getAttribute("aria-pressed") === "true" || e.getAttribute("aria-selected") === "true" || e.matches(":checked");
     const bg = cs.backgroundColor.match(/[\d.]+/g) || [0, 0, 0, 0], gold = +bg[0] > 200 && +bg[1] > 150 && +bg[2] < 160 && (bg.length < 4 || +bg[3] > .3);
     const blueBg = +bg[2] > 180 && +bg[0] < 90 && (bg.length < 4 || +bg[3] > .5), green = +bg[1] > 140 && +bg[0] < 90 && +bg[2] < 150 && (bg.length < 4 || +bg[3] > .5);
-    const big = e.matches("button, a, label") ? "l29-b" : "l29-c"; e.classList.add(big);
-    if (blueBg && l29Big(e) && !e.matches(".pl-cta, .lb-cta, [class*='cta']")) e.classList.add("l29-sel");
-    else if (e.matches(".pl-cta, .lb-cta, [class*='cta']") || (blueBg && !on && e.matches("button,a"))) e.classList.add("l29-pri");
-    else if (green && e.matches("button,a")) e.classList.add("l29-grn");
-    else if (gold && (on || e.matches(".on, [aria-pressed=true]"))) e.classList.add("l29-gold");
-    else if (on || (l29Dark(cs.backgroundColor) && e.matches("button") && document.documentElement.dataset.theme === "light")) e.classList.add(l29Big(e) ? "l29-sel" : "l29-on"); }));
+    const big = e.matches("button, a, label") ? "l29-b" : "l29-c"; cl.push(big);
+    if (blueBg && l29Big(e) && !e.matches(".pl-cta, .lb-cta, [class*='cta']")) cl.push("l29-sel");
+    else if (e.matches(".pl-cta, .lb-cta, [class*='cta']") || (blueBg && !on && e.matches("button,a"))) cl.push("l29-pri");
+    else if (green && e.matches("button,a")) cl.push("l29-grn");
+    else if (gold && (on || e.matches(".on, [aria-pressed=true]"))) cl.push("l29-gold");
+    else if (on || (l29Dark(cs.backgroundColor) && e.matches("button") && document.documentElement.dataset.theme === "light")) cl.push(l29Big(e) ? "l29-sel" : "l29-on"); }));
+  W.forEach(([e, cl]) => { e.dataset.l29 = "1"; e.classList.add(...cl); });
   document.querySelectorAll("[data-l29]").forEach(e => { const on = e.classList.contains("on") || e.getAttribute("aria-pressed") === "true" || e.getAttribute("aria-selected") === "true"; if (e.classList.contains("l29-b") && !(e.classList.contains("l29-sel") && !e.classList.contains("on")) && !e.classList.contains("l29-pri") && !e.classList.contains("l29-grn") && !e.classList.contains("l29-gold")) e.classList.toggle(l29Big(e) ? "l29-sel" : "l29-on", on); });
 } catch (x) {} }
 { const _r29 = render; render = function(){ const o = _r29.apply(this, arguments); try { requestAnimationFrame(l29Fix); } catch (e) {} return o; }; }
@@ -18911,10 +19084,12 @@ const L30OFF = [[255,210,63,"gold"],[201,212,31,"gold"],[200,230,46,"lime"],[227
 function l30Rgb(c){ const m = String(c).match(/[\d.]+/g); return m ? m.map(Number) : null; }
 function l30Off(c){ const v = l30Rgb(c); if (!v || (v.length > 3 && v[3] < .3)) return null; for (const o of L30OFF) if (Math.abs(v[0] - o[0]) < 14 && Math.abs(v[1] - o[1]) < 14 && Math.abs(v[2] - o[2]) < 14) return o[3]; if (v[1] > 200 && v[0] > 180 && v[0] < 235 && v[2] < 90) return "lime"; return null; }
 const l30Lt = () => document.documentElement.dataset.theme === "light";
-function l30Set(e, p, v){ e.style.setProperty(p, v, "important"); }
-function l30Fix(){ try { const root = document.getElementById("app"); if (!root) return; const ar = document.documentElement.lang === "ar" || document.documentElement.dir === "rtl";
-  root.querySelectorAll("*").forEach(e => { if (e.dataset.l30 || e.closest("svg") || e.closest(".chatfab,.cpop,.cp-win,.cpic,.cp-card,[style*='--a:'],[style*='--cv'],.evc,.sc-c,.sc-next,.m2-ph,.hf,.bk3,.g4-ph,.wn-big") || !e.offsetParent && getComputedStyle(e).position !== "fixed") return;
-    const cs = getComputedStyle(e), light = e.matches(L30LIGHT) || !!e.closest("[class*=lamp]"), own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); let did = false;
+/* writes wait until every element has been read (writing between reads made the browser re-measure for each element) */
+let L30W = null;  /* data-k30 = already looked at since it was drawn (a redraw that reuses the element clears it): skipped on the next pass */
+function l30Set(e, p, v){ if (L30W) L30W.push([e, p, v]); else e.style.setProperty(p, v, "important"); }
+function l30Fix(){ L30W = []; try { const root = document.getElementById("app"); if (!root) return; const ar = document.documentElement.lang === "ar" || document.documentElement.dir === "rtl";
+  root.querySelectorAll("*").forEach(e => { if (e.dataset.l30 || e.hasAttribute("data-k30") || e.closest("svg") || e.closest(".chatfab,.cpop,.cp-win,.cpic,.cp-card,[style*='--a:'],[style*='--cv'],.evc,.sc-c,.sc-next,.m2-ph,.hf,.bk3,.g4-ph,.wn-big") || !e.offsetParent && getComputedStyle(e).position !== "fixed") return;
+    L30W.push([e, "k30", null]); const cs = getComputedStyle(e), light = e.matches(L30LIGHT) || !!e.closest("[class*=lamp]"), own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); let did = false;
     /* A · fonts */
     if (own && !/^\s*"?(Barlow|Cairo|IBM Plex Sans Arabic|system-ui|-apple-system)/i.test(cs.fontFamily)){ const disp = /Oswald|Condensed|Bebas|Anton/i.test(cs.fontFamily) || +cs.fontWeight >= 800 && parseFloat(cs.fontSize) >= 18; l30Set(e, "font-family", disp ? "var(--disp)" : "var(--body)"); if (/mono|Menlo|Consolas/i.test(cs.fontFamily)) l30Set(e, "letter-spacing", "0"); did = true; }
     /* B · colours */
@@ -18931,9 +19106,9 @@ function l30Fix(){ try { const root = document.getElementById("app"); if (!root)
     /* G · last black outlines / hard black shadows (not on the player card) */
     if (!e.closest(".pc-in,.gc-bg,.l5-court,.l24-court") ){ const bw = parseFloat(cs.borderTopWidth), bc = l30Rgb(cs.borderTopColor); if (bw >= 2 && bc && bc[0] + bc[1] + bc[2] < 120 && (bc.length < 4 || bc[3] > .3)){ l30Set(e, "border-color", l30Lt() ? "#E1E7F0" : "rgba(255,255,255,.1)"); l30Set(e, "border-width", "1px"); did = true; }
       if (/0px [3-9]px 0px/.test(cs.boxShadow) && (cs.boxShadow.match(/rgba?\([^)]+\)/g) || []).some(x => { const v = l30Rgb(x); return v[0] + v[1] + v[2] < 120 && (v.length < 4 || v[3] > .5); })){ l30Set(e, "box-shadow", l30Lt() ? "0 1px 0 #E1E7F0,0 6px 14px rgba(11,18,32,.06)" : "none"); did = true; } }
-    if (did) e.dataset.l30 = "1"; });
-} catch (x) {} }
-function l30Reset(){ document.querySelectorAll("[data-l30]").forEach(e => { ["font-family","letter-spacing","background","color","box-shadow","border-color","border-width","text-shadow","filter"].forEach(p => e.style.removeProperty(p)); delete e.dataset.l30; }); }
+    if (did) L30W.push([e, null, null]); });
+} catch (x) {} finally { const w = L30W; L30W = null; w.forEach(([e, p, v]) => { if (p === "k30") e.setAttribute("data-k30", ""); else if (p) e.style.setProperty(p, v, "important"); else e.dataset.l30 = "1"; }); } }
+function l30Reset(){ document.querySelectorAll("[data-k30]").forEach(e => e.removeAttribute("data-k30")); document.querySelectorAll("[data-l30]").forEach(e => { ["font-family","letter-spacing","background","color","box-shadow","border-color","border-width","text-shadow","filter"].forEach(p => e.style.removeProperty(p)); delete e.dataset.l30; }); }
 /* D · LED boards → gold text */
 if (typeof ppLed === "function"){ ppLed = function(txt){ return `<b class="l30-led">${esc(String(txt))}</b>`; }; }
 { const _r30 = render; render = function(){ const o = _r30.apply(this, arguments); try { requestAnimationFrame(() => requestAnimationFrame(l30Fix)); } catch (e) {} return o; }; }
@@ -19340,14 +19515,14 @@ function l40Seats(){ try {
 /* 5 · Approvals oldest first */
 function l40Age(t){ const m = String(t || "").match(/(\d+)\s*(d|h|min|m|w)/i); if (!m) return 0; const n = +m[1], u = m[2].toLowerCase();
   return n * (u === "w" ? 10080 : u === "d" ? 1440 : u === "h" ? 60 : 1); }
-function l40Ap(){ try {
-  if (S.view !== "admin") return; const top = document.querySelector("#app .ap-top"); if (!top) return; const box = top.parentElement;
+function l40Ap(mn){ try {
+  if (S.view !== "admin" || !mn) return; const top = mn.querySelector(".ap-top"); if (!top) return; const box = top.parentElement;
   const C = [...box.children].filter(c => c.classList.contains("ap-c")); if (C.length < 2) return;
   const s = C.slice().sort((a, b) => l40Age((b.querySelector(".ap-h em") || {}).textContent) - l40Age((a.querySelector(".ap-h em") || {}).textContent));
   if (s.every((c, i) => c === C[i])) return; let at = top; s.forEach(c => { at.after(c); at = c; });
 } catch (e) {} }
 
-{ const _r40 = render; render = function(){ const r = _r40.apply(this, arguments); l40Paint(); l40Seats(); l40Ap(); return r; }; }
+{ const _r40 = render; render = function(){ const r = _r40.apply(this, arguments); l40Paint(); l40Seats(); return r; }; }
 
 /* ===== lit41 (8 Dec 16:20): approved fix2 + fix3 mocks (Talal 16:13 "Yes for these fixes")
    1 The court fills on the lamp card (moment 1 back): gold pool on the last open spot, the newcomer's shield drops in + one quiet line + buzz, 4 of 4 → lamps brighten, "Court booked ✓".
@@ -19386,15 +19561,15 @@ setInterval(() => { try { if (L41.note && Date.now() > L41.note.until){ L41.note
 /* ---------- 2 · match day lights on the Home card: now in home.js (clean-up round 1) ---------- */
 
 /* ---------- 3 + 4 · Match page: split under the pass, chat as one row ---------- */
-function l41Match(){ try {
-  if (S.view !== "match") return; const mn = document.querySelector("#app main"); if (!mn) return;
+function l41Match(root){ try {
+  if (S.view !== "match") return; const mn = root; if (!mn) return;
   const pre = String(t("splitInfo") || "").split("{x}")[0].trim().slice(0, 12);
   const notes = pre ? [...mn.querySelectorAll("p.note")].filter(p => p.textContent.trim().startsWith(pre) && !p.classList.contains("l41-split")) : [];
   const pass = mn.querySelector(".l32-pass, .mx-pass");
   if (notes.length && pass && !mn.querySelector(".l41-split")){ const tx = notes[0].textContent.trim(), m = tx.match(/[$£€]\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s?(?:SYP|ل\.س|\$)/);
     const row = document.createElement("div"); row.className = "l41-split"; row.style.setProperty("--a", "1");
     row.innerHTML = `<span>${esc(m ? tx.replace(m[0], "").replace(/[:.\s]+$/, "") : tx)}</span>${m ? `<b dir="ltr">${esc(m[0])}</b>` : ""}`;
-    pass.after(row); notes.forEach(p => p.style.setProperty("display", "none", "important")); }
+    pass.after(row); notes.forEach(p => p.remove()); }
   const card = mn.querySelector(".card.chat"); if (!card) return; const h2 = card.previousElementSibling;
   const mid = S.matchId || (S.match && S.match.id) || "", seenK = "l41seen_" + mid, C = S.chat || [];
   let seen = 0; try { seen = +(localStorage.getItem(seenK) || 0); } catch (e) {}
@@ -19404,13 +19579,13 @@ function l41Match(){ try {
     if (!card.querySelector(".l41-ch")) card.insertAdjacentHTML("afterbegin", `<div class="l41-ch"><button type="button" data-l41chat="0" aria-label="${kL("Back", "رجوع")}">${document.documentElement.dir === "rtl" ? "›" : "‹"}</button><b>${esc(t("chat"))}</b></div>`);
     const ms = card.querySelector("#msgs"); if (ms) ms.scrollTop = ms.scrollHeight; return; }
   document.body.classList.remove("l41-chatopen");
-  if (h2 && h2.tagName === "H2") h2.style.setProperty("display", "none", "important");
-  card.style.setProperty("display", "none", "important");
+
   if (!mn.querySelector(".l41-row")){ const lastO = [...C].reverse().find(x => !x.mine), last = C[C.length - 1];
     const nw = C.slice(seen).filter(x => !x.mine).length;
     const r = document.createElement("button"); r.type = "button"; r.className = "l41-row"; r.dataset.l41chat = "1"; r.style.setProperty("--a", "1");
     r.innerHTML = `<span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="tx"><b>${esc(t("chat"))}${nw ? ` <em>${esc(kL(nw + " new", nw + " جديد"))}</em>` : ""}</b><small>${last ? esc((last.mine ? kL("You", "إنت") : first(last.name || "")) + ": " + String(last.body || "").slice(0, 60)) : esc(t("chatEmpty"))}</small></span><span class="go">${document.documentElement.dir === "rtl" ? "‹" : "›"}</span>`;
     (h2 && h2.tagName === "H2" ? h2 : card).before(r); }
+  if (h2 && h2.tagName === "H2") h2.remove(); card.remove();
 } catch (e) {} }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-l41chat]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
   const mid = S.matchId || (S.match && S.match.id) || ""; S.l41chat = b.dataset.l41chat === "1" ? mid : null; if (!S.l41chat) document.body.classList.remove("l41-chatopen"); render();
@@ -19437,6 +19612,12 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
     if (qi < Q.length - 1){ S.l41qi = qi + 1; render(); return; }
     if (p < 4){ const nx = document.querySelector(".fv-bar [data-fvnext]"); if (nx && !nx.disabled) nx.click(); } } catch (x) {} }, 260); }, true);
 
+/* the category list (lit77 sub-categories E … A+) moves on by itself too, like every other question (Talal 13 Dec: after tapping a category nothing happened, the button stayed hidden) */
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-l77sub]"); if (!b || !document.querySelector("#app .fv-qs")) return;
+  setTimeout(() => { try { const p = Math.max(0, Math.min(4, S.fvPage || 0)), Q = FV_PAGES[p] || [], qi = S.l41qi || 0; if (Q[qi] !== "q6") return;
+    if (qi < Q.length - 1){ S.l41qi = qi + 1; render(); return; }
+    const nx = document.querySelector(".fv-bar .fv-nx"); if (nx && !nx.disabled) nx.click(); } catch (x) {} }, 320); }, true);
+
 /* ---------- 6 · Choose your club: city chips ---------- */
 function l41Cities(){ try {
   if (S.view !== "pickclub" || typeof CITIES === "undefined") return; const mn = document.querySelector("#app main"); if (!mn) return; const grid = mn.querySelector(".pcl"); if (!grid || mn.querySelector(".l41-cc")) return;
@@ -19452,7 +19633,7 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 
 { const _r41 = render; render = function(){ const r = _r41.apply(this, arguments);
   try { const ln = document.querySelector("#app .l41-ln"), k = document.querySelector("#app .l37k:not(.l68-inv .l37k)"); if (ln && k && ln.previousElementSibling !== k) k.after(ln); } catch (e) {}
-  l41Match(); l41Quiz(); l41Cities(); if (S.view !== "match") document.body.classList.remove("l41-chatopen"); return r; }; }
+  l41Quiz(); l41Cities(); if (S.view !== "match") document.body.classList.remove("l41-chatopen"); return r; }; }
 
 /* ===== lit42 (8 Dec 17:20): batch 1 of the mock-vs-built audit, built (Talal 17:06 "fix and build what you showed me")
    1 Match page after the match = mock B/C/D: one dark scoreboard on top (sets, WON, Confirm / Not right, "X sent this · confirms by itself in 24 h"),
@@ -19518,8 +19699,8 @@ function l42Match(){ try {
 } catch (e) {} }
 
 /* ---------- 2 · Settings ---------- */
-function l42Settings(){ try {
-  if (S.view !== "me") return; const mn = document.querySelector("#app main.l10"); if (!mn) return; const secs = mn.querySelectorAll("details.st-sec"); if (!secs.length) return;
+function l42Settings(mn0){ try {
+  if (S.view !== "me") return; const mn = mn0 || document.querySelector("#app main.l10"); if (!mn) return; const secs = mn.querySelectorAll("details.st-sec"); if (!secs.length) return;
   const map = {acc: "user", lvl: "up", not: "bell", app: "phone", hlp: "chat", help: "chat", cc: "gift", more: "shield"};
   secs.forEach(d => { const ic = d.querySelector(".st-ic"); if (ic && !ic.dataset.l42){ ic.dataset.l42 = "1"; if (!ic.querySelector("svg") || !ic.querySelector("svg").innerHTML.trim()) ic.innerHTML = L42I.shield; } });
   const h = [...mn.querySelectorAll("h2.l10-g")]; const app = h.find(x => /THE APP|التطبيق|التطبيق/i.test(x.textContent) || x.nextElementSibling && x.nextElementSibling.matches("details[data-stsec=not]"));
@@ -19582,7 +19763,7 @@ function l42Lbl(){ try { document.querySelectorAll("#app .l27-row .l33-t").forEa
 setInterval(() => { if (S.view === "matches") l42Lbl(); }, 1200);
 function l42Dedup(){ try { if (S.view !== "matches") return; const h = document.querySelector("#app .l7-hero [data-join]"); if (!h) return; const id = h.getAttribute("data-join");
   document.querySelectorAll(`#app [data-join="${CSS.escape(id)}"]`).forEach(b => { if (b.closest(".l7-hero")) return; const c = b.closest(".lb-mc"); if (c) c.remove(); }); } catch (e) {} }
-{ const _r42 = render; render = function(){ const r = _r42.apply(this, arguments); l42Lbl(); l42Dedup(); l42Match(); l42Settings(); l42Reveal(); l42Clean(); return r; }; }
+{ const _r42 = render; render = function(){ const r = _r42.apply(this, arguments); l42Lbl(); l42Dedup(); l42Match(); l42Reveal(); l42Clean(); return r; }; }
 
 /* ===== lit43 (8 Dec 17:45): batch 2 of the mock audit, league page = approved mock league2 (Talal 17:26 "Yes build")
    A the climb: real steps rising to the summit, trophy under one warm light, every team as its two players' shields, your step lit blue, ▲ / ▼.
@@ -19594,8 +19775,8 @@ const l43Lv = () => { const c = ((document.querySelector("#app .lgme b") || {}).
 const l43Sh = (name, s) => typeof l35Av === "function" ? l35Av(esc(l43Ini(name)), l43Lv(), s) : "";
 const l43Team = (t, s) => { const P = String(t || "").split(/\s*[\/&+]\s*/).filter(Boolean); return `<span class="l43-tp">${P.slice(0, 2).map(p => l43Sh(p, s)).join("")}</span>`; };
 const l43Trophy = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3.5 3.5M16 6h3a3 3 0 0 1-3.5 3.5M12 13v4M8.5 20h7M9.5 20l.5-3h4l.5 3"/></svg>';
-function l43League(){ try {
-  if (S.view !== "league") return; const mn = document.querySelector("#app main.vlg"); if (!mn) return;
+function l43League(root){ try {
+  if (S.view !== "league") return; const mn = root || document.querySelector("#app main.vlg"); if (!mn) return;
   /* names of every team, from the box tables (full names) */
   const full = [...mn.querySelectorAll(".lgt tbody td:nth-child(2) b")].map(b => b.textContent.trim());
   const fullOf = short => { const a = String(short).split(/\s*&\s*/)[0].trim(); return full.find(f => f.startsWith(a)) || short; };
@@ -19639,7 +19820,7 @@ function l43League(){ try {
   /* stray joiner characters left from removed emoji */
   mn.querySelectorAll("button, span, b").forEach(e => { [...e.childNodes].forEach(n => { if (n.nodeType === 3 && /^[‍️]+/.test(n.textContent)) n.textContent = n.textContent.replace(/^[‍️]+/, ""); }); });
 } catch (e) {} }
-{ const _r43 = render; render = function(){ const r = _r43.apply(this, arguments); l43League(); return r; }; }
+
 
 /* ===== lit44 (8 Dec 18:00): batch 3 of the mock audit (club desk + Admin), built — Talal 17:41 "Build batch 3 · keep the agents map"
    1 Customers: the staff "No-shows" card was hidden by a second function with the same name (nsCard, No-show shield) — the desk showed
@@ -19659,12 +19840,12 @@ const L44 = {};
 
 const l44Emo = /(\p{Extended_Pictographic}|\p{Regional_Indicator})(️|‍(\p{Extended_Pictographic}))*\s?/gu;
 const l44Slug = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-function l44Desk(){ try {
-  const mn = document.querySelector("#app main.mgr-wrap");
+function l44Desk(root){ try {  /* root = a page before it is shown (club tools, Admin, Check in); no root = only the sheets, live */
+  const mn = root && root.matches && root.matches("main.mgr-wrap") ? root : null;
   if (mn){
     const ex = mn.querySelector("[data-kpcustcsv]"); if (ex && !ex.dataset.l44){ ex.dataset.l44 = "1"; ex.textContent = kL("Excel (no phone numbers)", "Excel (بدون أرقام)"); }
     /* 3 · values on the settings rows */
-    const v = id => { const e = document.getElementById(id); return e ? String(e.value || "").trim() : ""; };
+    const v = id => { const e = mn.querySelector("#" + id); return e ? String(e.value || "").trim() : ""; };
     const pr = k => { const e = mn.querySelector(`[data-price="${k}"]`); return e ? String(e.value || "").trim() : ""; };
     const cards = [...mn.querySelectorAll(".l19-off")];
     mn.querySelectorAll("[data-l19set]").forEach(b => { if (b.querySelector(".l44-v")) return; const k = b.dataset.l19set; let val = "";
@@ -19676,15 +19857,15 @@ function l44Desk(){ try {
       if (val){ const s = document.createElement("small"); s.className = "l44-v"; s.textContent = val.length > 26 ? val.slice(0, 25) + "…" : val; const em = b.querySelector("em"); em ? em.before(s) : b.appendChild(s); } });
   }
   /* 5 · emoji left in the club tools and sheets */
-  document.querySelectorAll("#ds-sh *, main.mgr-wrap h2, main.mgr-wrap b, main.mgr-wrap button, main.mgr-wrap small, main.mgr-wrap span, .sheet h2, .sheet b, .sheet button, .sheet span, .sheet small, [class*=shift] h2, [class*=shift] b, [class*=shift] span, [class*=shift] small").forEach(e => {
+  (root ? (mn ? mn.querySelectorAll("h2, b, button, small, span, [class*=shift] h2, [class*=shift] b, [class*=shift] span, [class*=shift] small") : []) : document.querySelectorAll("#ds-sh *, .sheet h2, .sheet b, .sheet button, .sheet span, .sheet small, [class*=shift] h2, [class*=shift] b, [class*=shift] span, [class*=shift] small")).forEach(e => {
     if (e.closest(".msg, .msgs, .cm-body, .pbody")) return;
     [...e.childNodes].forEach(n => { if (n.nodeType === 3 && /\p{Extended_Pictographic}/u.test(n.textContent)){ n.textContent = n.textContent.replace(l44Emo, ""); } l44Emo.lastIndex = 0; }); });
   /* 4 · Admin players */
-  document.querySelectorAll("#app .adm-pl .adm-hx:not([data-l44])").forEach(h => { h.dataset.l44 = "1"; const row = h.closest(".adm-pl"); const nm = (row.querySelector(".adm-pn b") || {}).textContent || "";
+  (root ? root.querySelectorAll(".adm-pl .adm-hx:not([data-l44])") : []).forEach(h => { h.dataset.l44 = "1"; const row = h.closest(".adm-pl"); const nm = (row.querySelector(".adm-pn b") || {}).textContent || "";
     const sm = (row.querySelector(".adm-pn small") || {}).textContent || "", lv = (sm.match(/(\d\.\d\d)/) || [])[1];
     if (typeof l35Av === "function"){ h.innerHTML = l35Av(esc(typeof l35Ini === "function" ? l35Ini(nm) : ""), lv != null ? +lv : null, 34); h.classList.add("l44-hx"); } });
   /* 6 · check in */
-  if (S.view === "checkin"){ const f = document.getElementById("ciF"), inp = document.getElementById("ci-code");
+  if (root && S.view === "checkin"){ const f = root.querySelector("#ciF"), inp = root.querySelector("#ci-code");
     if (f && inp && !f.dataset.l44){ f.dataset.l44 = "1"; f.classList.add("l44-ci"); inp.setAttribute("maxlength", "6"); inp.setAttribute("placeholder", "• • • •"); inp.setAttribute("aria-label", kL("Booking code or number", "كود أو رقم الحجز"));
       const lb = f.querySelector(".fld > span"); if (lb) lb.textContent = kL("Type the 4-digit code (or the booking number)", "اكتب الكود (٤ أرقام) أو رقم الحجز");
       const day = ((S.mData || {}).day || []).filter(b => b.status === "confirmed" && !b.checked_in && new Date(b.ends_at || b.starts_at) > new Date()).sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at)).slice(0, 3);
@@ -19853,8 +20034,8 @@ function l50Lobby(){ try {
 } catch (e) {} }
 
 /* 3 · Match page before the match */
-function l50Match(){ try {
-  if (S.view !== "match") return; const m = S.match, ct = document.querySelector("#app .l32-court:not([data-l50])"); if (!m || !ct || !m.seats) return;
+function l50Match(root){ try {
+  if (S.view !== "match") return; const m = S.match, ct = root.querySelector(".l32-court:not([data-l50])"); if (!m || !ct || !m.seats) return;
   const P = m.players || [], host = P.find(p => p.id === m.player_id) || P[0] || {};
   const seats = {}; ["AL", "AR", "BL", "BR"].forEach(k => { const v = m.seats[k]; if (!v) { seats[k] = null; return; }
     if (v === "h") seats[k] = {id: host.id, name: host.name, level: host.level, me: !!host.me};
@@ -19868,25 +20049,14 @@ function l50Match(){ try {
     else { const hit = document.createElement("button"); hit.type = "button"; hit.className = "l50-hit"; hit.dataset.seat = k; hit.setAttribute("aria-label", kL("Move this player", "حرّك هاللاعب")); s.appendChild(hit); }
     const o = s.querySelector("b.o"); if (o) o.textContent = kL("Open", "فاضي");
     if (seats[k] && String(seats[k].id).startsWith("f")){ const sm = s.querySelector("small"); if (sm) sm.remove(); const nm = s.querySelector(":scope > b"); if (nm) nm.textContent = kL("+1 Friend", "+1 رفيق"); } });
-  ct.dataset.l50 = "1"; const inn = document.querySelector("#app .l32-in"); if (inn) inn.remove(); ct.replaceWith(card); l50Paint();
+  ct.dataset.l50 = "1"; const inn = root.querySelector(".l32-in"); if (inn) inn.remove(); ct.replaceWith(card);
 } catch (e) {} }
 
 /* 4 · Open matches → Best for you: your squad vs the squad you'd join */
-function l50Open(){ try {
-  if (S.view !== "matches") return; const h = document.querySelector("#app .l7-hero:not([data-l50])"); if (!h) return; h.dataset.l50 = "1";
-  const jb = h.querySelector('[data-pl^="pjoin|"]'); if (!jb) return; const id = jb.dataset.pl.split("|")[1];
-  const x = ((PL.d || {}).list || []).find(y => y.id === id); if (!x) return; const mine = (PL.d || {}).mine || {};
-  const mySeats = Object.values(mine.seats || {}).filter(Boolean), their = x.seats || {};
-  const seats = {AL: null, AR: null, BL: null, BR: null}; const opp = ["AL", "AR", "BL", "BR"].map(k => their[k]).filter(Boolean);
-  seats.AL = mySeats[0] ? Object.assign({}, mySeats[0]) : {name: kL("You", "إنت"), me: true, level: S.profile && S.profile.level}; seats.AR = mySeats[1] ? Object.assign({}, mySeats[1]) : null;
-  seats.BL = opp[0] || null; seats.BR = opp[1] || null;
-  const w = document.createElement("div"); w.innerHTML = l50Card(seats, x.match && x.match.club, x.kind, {key: "om-" + id}); const card = w.firstElementChild; if (!card) return;
-  const mc = h.querySelector(".l7-mc"); if (mc) mc.remove(); h.after(card); l50Paint();
-} catch (e) {} }
 
 /* batch 6 · desk items: an on/off switch on every item */
-function l50Items(){ try {
-  if (S.view !== "manager") return; document.querySelectorAll("#app .l26-it:not([data-l50])").forEach(r => { r.dataset.l50 = "1";
+function l50Items(mn){ try {
+  if (S.view !== "manager" || !mn) return; mn.querySelectorAll(".l26-it:not([data-l50])").forEach(r => { r.dataset.l50 = "1";
     const ed = r.querySelector("[data-kpprod]"); if (!ed) return; const id = ed.dataset.kpprod, P = (S.kpProds || []).find(p => String(p.id) === String(id)); if (!P) return;
     const on = P.active !== false; const sw = document.createElement("button"); sw.type = "button"; sw.className = "l50-sw" + (on ? " on" : ""); sw.dataset.l50sw = id; sw.setAttribute("aria-pressed", String(on)); sw.setAttribute("aria-label", kL("On sale", "للبيع")); sw.innerHTML = "<i></i>";
     ed.before(sw); }); } catch (e) {} }
@@ -19897,7 +20067,7 @@ document.addEventListener("click", async e => { const b = e.target.closest && e.
 /* the Match-page seats: Enter / Space works like a tap */
 document.addEventListener("keydown", e => { const s = e.target.closest && e.target.closest(".l50-wrap .l37s[data-seat]"); if (s && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); s.click(); } });
 
-{ const _r50 = render; render = function(){ const r = _r50.apply(this, arguments); l50Lobby(); l50Match(); l50Open(); l50Items(); return r; }; }
+{ const _r50 = render; render = function(){ const r = _r50.apply(this, arguments); l50Lobby(); return r; }; }
 setInterval(() => { try { document.body.classList.toggle("l50-off", !!document.querySelector(".l25-net")); } catch (e) {} }, 800);
 /* hide a 0.00 team average (guest seats have no level) */
 { const _r50z = render; render = function(){ const r = _r50z.apply(this, arguments); try { document.querySelectorAll(".l50-wrap b, .l50-wrap span").forEach(e => { if (e.children.length === 0 && e.textContent.trim() === "0.00") e.textContent = "–"; }); } catch(_){} return r; }; }
@@ -19920,7 +20090,7 @@ S.l51inv = S.l51inv || {};
 
 /* ===== lit52 · final sweep fixes: 1a big times on one line · 1c one-to-one chat header · 3a Arabic dates in notifications · 4a Admin tabs in Arabic ===== */
 function l52Fit(){ try {
-  document.querySelectorAll("#app .l36-big, #app .l5-big, #app .l39-ww .t > b").forEach(el => {
+  document.querySelectorAll("#app .l36-big:not(.hA .l36-big), #app .l5-big, #app .l39-ww .t > b").forEach(el => {
     const box = el.closest(".l36-nx, .l21-hero, .l5-hero, .l39-ww") || el.parentElement; if (!box) return;
     if (el.dataset.l52tx != null && el.querySelector("br")) el.textContent = el.dataset.l52tx; if (el.dataset.l52tx == null) el.dataset.l52tx = el.textContent;
     if (!el.dataset.l52fs) el.dataset.l52fs = parseFloat(getComputedStyle(el).fontSize) || 0;
@@ -19950,9 +20120,9 @@ function l52Chat(){ try {
   } catch (e) {} }
 const L52AR = {ap: "الموافقات", over: "نظرة عامة", players: "اللاعبين", tours: "البطولات", eng: "التفاعل", points: "النقاط", ops: "اليوم", ag: "الوكلاء", fp: "اللعب النظيف", mo: "المصاري", su: "الدعم", sp: "الرعاة", push: "الإشعارات", health: "صحة التطبيق", clubs: "النوادي"};
 const L52EN = {}; try { Object.keys(L20T).forEach(k => L52EN[k] = L20T[k][0]); } catch (e) {}
-function l52Adm(){ try { if (S.view !== "admin") return; const k = document.querySelector("#app .l20-k"); if (k) k.textContent = kL("Admin · only you", "الإدارة · إلك بس"); } catch (e) {} }
+function l52Adm(mn){ try { if (S.view !== "admin" || !mn) return; const k = mn.querySelector(".l20-k"); if (k) k.textContent = kL("Admin · only you", "الإدارة · إلك بس"); } catch (e) {} }
 { const _r52 = render; render = function(){ try { const ar = lang === "ar"; Object.keys(L52EN).forEach(k => { if (L20T[k]) L20T[k][0] = ar && L52AR[k] ? L52AR[k] : L52EN[k]; }); } catch (e) {}
-    const r = _r52.apply(this, arguments); l52Fit(); l52Chat(); l52Adm(); requestAnimationFrame(l52Fit); return r; }; }
+    const r = _r52.apply(this, arguments); l52Fit(); l52Chat(); requestAnimationFrame(l52Fit); return r; }; }
 addEventListener("resize", () => l52Fit());
 try { document.fonts && document.fonts.ready.then(() => setTimeout(l52Fit, 50)); } catch (e) {}
 /* 3a · the server sends match times as English text ("Tue 08 Dec 09:00 PM"); show them in Arabic */
@@ -19975,11 +20145,23 @@ S.l52un = new Set();
    small text 13–14 px (weight ≤ 600–700, line height 1.5); titles in Cairo, small text stays IBM Plex Sans Arabic (both already loaded). Arabic-Indic digits → 0–9.
    Not touched: English text, tier cards, lamp card, club designs, tournament skins, the logo. ===== */
 const L54 = {busy: false};
+/* Arabic number + word agreement (Talal 13 Dec "make sure the Arabic is good everywhere"): 1 ساعة · 2 ساعتين · 3–10 ساعات · 11+ ساعة */
+const AR_UNITS = [["ساعة", "ساعتين", "ساعات", "ساعات|ساعة"], ["دقيقة", "دقيقتين", "دقايق", "دقايق|دقائق|دقيقة"], ["يوم", "يومين", "أيام", "أيام|ايام|يوم"], ["أسبوع", "أسبوعين", "أسابيع", "أسابيع|اسابيع|أسبوع"], ["جولة", "جولتين", "جولات", "جولات|جولة"], ["حجز", "حجزين", "حجوزات", "حجوزات|حجز"], ["ماتش", "ماتشين", "ماتشات", "ماتشات|ماتش"], ["مكان", "مكانين", "أماكن", "أماكن|اماكن|مكان"], ["نقطة", "نقطتين", "نقاط", "نقاط|نقطة"], ["سيت", "سيتين", "سيتات", "سيتات|سيت"]];
+const AR_RX = new RegExp("(^|[^\\d.:/،,])(\\d+) (" + AR_UNITS.map(u => u[3]).join("|") + ")(?![؀-ۿ])", "g");
+function arWord(n, i){ const u = AR_UNITS[i]; n = +n; return n === 2 ? u[1] : n >= 3 && n <= 10 ? u[2] : u[0]; }
+function arAgree(s){ if (!s || !/\d/.test(s)) return s; return s.replace(AR_RX, (m, pre, n, w) => { const i = AR_UNITS.findIndex(u => new RegExp("^(" + u[3] + ")$").test(w)); if (i < 0) return m; return pre + (+n === 2 ? arWord(n, i) : n + " " + arWord(n, i)); }).replace(/مكانين فاضية/g, "مكانين فاضيين"); }
 const L54SKIP = ".gcard-wrap,.wt2,.evc,.sc-c,.sc-next,.m2-ph,.cp-win,.cpic,.cpop,.l37k,.hf,.bk3,.g4-ph,.wn-big,.chatfab,.lgword,.l35-a,svg,input,textarea,select,.inv-p,#sp-report,#cos-sheet";
 const L54AR = /[؀-ۿ]/, L54DG = /[٠-٩۰-۹]/;
+/* a line that mixes Arabic and English names ("1:30 م · 90 د · Core Club · Blue Court"): each part in its own <bdi> so the words stay next to their numbers */
+function l54Bdi(e){ try { [...e.childNodes].forEach(n => { if (n.nodeType !== 3 || !/ · /.test(n.textContent) || !/[A-Za-z]/.test(n.textContent)) return;
+    const f = document.createDocumentFragment(); n.textContent.split(/( · )/).forEach(p => { if (p === " · " || !p.trim()) f.appendChild(document.createTextNode(p)); else { const sp = p.match(/^(\s*)(.*?)(\s*)$/), b = document.createElement("bdi"); if (sp[1]) f.appendChild(document.createTextNode(sp[1])); b.textContent = sp[2]; f.appendChild(b); if (sp[3]) f.appendChild(document.createTextNode(sp[3])); } });
+    n.replaceWith(f); }); } catch (x) {} }
 function l54Neat(root){ try {
   (root || document.body).querySelectorAll("*").forEach(e => { if (e.dataset.l54) return;
-    let own = ""; for (const n of e.childNodes) if (n.nodeType === 3) own += n.textContent; if (!L54AR.test(own) || e.closest(L54SKIP)) return; e.dataset.l54 = "1";
+    let own = ""; for (const n of e.childNodes) if (n.nodeType === 3) own += n.textContent; if (!L54AR.test(own)) return;
+    if (/\d\s/.test(own) && !e.closest("input,textarea,select")) for (const n of e.childNodes) if (n.nodeType === 3){ const v = arAgree(n.textContent); if (v !== n.textContent) n.textContent = v; }
+    if (/ · /.test(own) && /[A-Za-z]/.test(own) && e.tagName !== "BDI" && !e.closest("input,textarea,select,option,svg,title")) l54Bdi(e);
+    if (e.closest(L54SKIP)) return; e.dataset.l54 = "1";
     const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize) || 14, fw = +cs.fontWeight || 400, st = (p, v) => e.style.setProperty(p, v, "important");
     st("letter-spacing", "0"); st("font-style", "normal"); st("text-transform", "none");
     if (fs >= 19){ st("font-family", '"Cairo",Tahoma,sans-serif'); st("font-size", Math.max(18, Math.round(fs * (fs >= 40 ? .7 : fs >= 28 ? .76 : .84))) + "px"); st("font-weight", "800"); st("line-height", "1.3"); }
@@ -20010,8 +20192,8 @@ const L55I = {
   cards: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/>' };
 const l55svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${L55I[k]}</svg>`;
 const l55row = (cls, ic, title, right, attrs) => `<button type="button" class="l55-r ${cls || ""}" ${attrs || ""}><span class="ic">${l55svg(ic)}</span><b>${title}</b>${right || ""}</button>`;
-function l55Set(){ try {
-  if (S.view !== "me") return; const m = document.querySelector("#app main"); if (!m || !m.querySelector("[data-stsec]") || m.querySelector(".l55-g")) return;
+function l55Set(m0){ try {
+  if (S.view !== "me") return; const m = m0 || document.querySelector("#app main"); if (!m || !m.querySelector("[data-stsec]") || m.querySelector(".l55-g")) return;
   const q = s => m.querySelector(s), go = ' <i class="go">' + (lang === "ar" ? "‹" : "›") + "</i>";
   const sec = k => q(`[data-stsec="${k}"]`);
   /* values on the YOU rows */
@@ -20044,11 +20226,7 @@ function l55Set(){ try {
   m.querySelectorAll(".l55-g").forEach(g => { if (!g.children.length) g.remove(); else g.querySelectorAll(":scope > .l42-rows").forEach(r => { while (r.firstChild) g.insertBefore(r.firstChild, r); r.remove(); }); });
   m.querySelectorAll(".l55-hid").forEach(h => { const g = m.querySelector(".l55-g"); if (g && h.parentElement === m) m.appendChild(h); });
   } catch (e) { try { console.warn("l55", e); } catch (x) {} } }
-document.addEventListener("click", e => { if (S.view !== "me") return; const m = document.querySelector("#app main"); if (!m) return;
-  const nt = m.querySelector('[data-stsec="not"]');
-  const a = e.target.closest(".l55-al"); if (a && nt){ const sw = a.querySelector(".sw"), want = sw.classList.contains("on") ? "0" : "1"; const b = nt.querySelector(`[data-alert="${want}"]`); if (b){ b.click(); sw.classList.toggle("on", want === "1"); } return; }
-  const c = e.target.closest(".l55-cn"); if (c && nt){ const pb = nt.querySelector(".pushc button"); if (pb) pb.click(); else { nt.classList.remove("l55-hid"); nt.open = true; } } });
-{ const _r55 = render; render = function(){ const r = _r55.apply(this, arguments); l55Set(); return r; }; }
+
 
 /* ===== lit56 (9 Dec 03:10): squad When / Where sheet — Talal 03:07:
    1 no Competitive / Friendly in the sheet (they're on the page already) · 2 no Blue / Red court buttons on Where (any court of the picked clubs)
@@ -20103,10 +20281,10 @@ document.addEventListener("click", e => { const j = e.target.closest && e.target
     setTimeout(() => { const k = document.querySelector(".l37k:not(.l68-inv .l37k)"); if (k){ k.classList.remove("l58-in-fl"); void k.offsetWidth; k.classList.add("l58-in-fl"); } }, 80); });
   if (others) plCall("pl_leave", {}, () => setTimeout(seatIt, 0)); else seatIt(); }, true);
 /* live squad: keep the squad page fresh */
-{ const _r58 = render; render = function(){ const r = _r58.apply(this, arguments); try { if (S.user && (S.view === "community" || S.view === "matches") && typeof plPoll === "function") plPoll(); l58Seat(); } catch (e) {} return r; }; }
+{ const _r58 = render; render = function(){ const r = _r58.apply(this, arguments); try { if (S.user && (S.view === "community" || S.view === "matches") && typeof plPoll === "function") plPoll(); } catch (e) {} return r; }; }
 document.addEventListener("visibilitychange", () => { try { if (!document.hidden && S.user && (S.view === "community" || S.view === "matches") && typeof plLoad === "function") plLoad(); } catch (e) {} });
 /* Match page: seat tap look */
-function l58Seat(){ try { const w = document.querySelector(".l50-wrap"); if (!w) return; const on = !!S.seatSel; w.classList.toggle("l58-pick", on);
+function l58Seat(root){ try { const w = (root || document).querySelector(".l50-wrap"); if (!w) return; const on = !!S.seatSel; w.classList.toggle("l58-pick", on);
   w.querySelectorAll(".l37s[data-seat]").forEach(s => { s.classList.toggle("l58-up", S.seatSel === s.dataset.seat);
     const o = s.querySelector("b.o"); if (o){ if (!o.dataset.l58) o.dataset.l58 = o.textContent; o.textContent = on ? sqL("Move here", "انقل لهون") : o.dataset.l58; } }); } catch (e) {} }
 
@@ -20244,11 +20422,11 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 /* ===== lit62 (9 Dec 04:25): Talal 04:21 — L / R tags on top of every lamp-card slot; Find a match "Open your own match" link → blue floodlight Create a match button. ===== */
 function l62Sides(){ try { document.querySelectorAll("#app .l37k .l37row").forEach(r => { r.querySelectorAll(".l37s").forEach((s, i) => { if (s.querySelector(".l62-sd")) return; const L = i % 2 === 0;
   const t = document.createElement("span"); t.className = "l62-sd " + (L ? "l" : "r"); t.textContent = L ? "L" : "R"; t.title = L ? kL("Left-side player", "لاعب الجهة اليسار") : kL("Right-side player", "لاعب الجهة اليمين"); s.prepend(t); }); }); } catch (e) {} }
-function l62Create(){ try { const p = document.querySelector("#app p.om4-own"); if (!p) return; const d = document.createElement("div"); d.className = "l62-own";
+function l62Create(root){ try { const p = (root || document).querySelector((root ? "" : "#app ") + "p.om4-own"); if (!p) return; const d = document.createElement("div"); d.className = "l62-own";
   const lam = '<div class="fl-lamp"><i></i><i></i><i></i><i></i></div><div class="fl-pole"></div><div class="fl-beam"></div>';
   const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
   d.innerHTML = `<div class="pl-fl fl-c l62-cr" style="--a:1"><div class="fl-st"><div class="fl-row" style="--n:1"><div class="fl-col on">${lam}<button type="button" class="fl-pad" data-go="community">${ic}<span>${esc(kL("Create a match", "اعمل ماتش"))}</span><small>${esc(kL("Pick a time · we fill it with players", "اختار وقت · ونحنا منعبّيه لاعبين"))}</small></button></div></div></div></div>`; p.replaceWith(d); } catch (e) {} }
-{ const _r62 = render; render = function(){ const r = _r62.apply(this, arguments); l62Sides(); l62Create(); return r; }; }
+{ const _r62 = render; render = function(){ const r = _r62.apply(this, arguments); l62Sides(); return r; }; }
 
 /* ===== lit63 (9 Dec 12:45): Talal 12:38 — PlayPal ball floats again on its blue base (above Profile); welcome floodlight; club photos on Choose your club; Ace Padel hidden; gender + age in the quiz. ===== */
 l45Ball = function(){ try { document.body.classList.remove("l45-dock"); document.querySelectorAll("nav.tabs .l45-pb").forEach(b => b.remove()); document.querySelectorAll("nav.tabs.l45-nv").forEach(n => n.classList.remove("l45-nv")); } catch (e) {} };
@@ -20315,47 +20493,44 @@ function l65Lbl(iso){ const today = l65Iso(new Date()), [y, m, d] = iso.split("-
   const loc = ar ? "ar-u-nu-latn" : "en-GB", dm = new Intl.DateTimeFormat(loc, {day: "numeric", month: "short", timeZone: "UTC"}).format(dt), wd = new Intl.DateTimeFormat(loc, {weekday: "short", timeZone: "UTC"}).format(dt);
   const top = iso === today ? kL("Today", "اليوم") : iso === l65Add(today, -1) ? kL("Yesterday", "مبارح") : iso === l65Add(today, 1) ? kL("Tomorrow", "بكرا") : wd;
   return {top, dm}; }
-function l65Days(){ try { const today = l65Iso(new Date());
-  document.querySelectorAll("#app button.day[data-day], #app button.day[data-fday], #app button.om4-dy[data-om^='day|'], .pl-day[data-pl^='wday|'], #app .ds-days button[data-mday]").forEach(b => {
-    let iso = b.dataset.day || b.dataset.fday || b.dataset.mday; if (!iso){ const n = +String(b.dataset.om || b.dataset.pl || "").split("|")[1]; if (!isFinite(n)) return; iso = l65Add(today, n); }
-    if (b.dataset.l65 === iso + document.documentElement.dir) return; const L = l65Lbl(iso);
-    const sm = b.querySelector(":scope > small"), bb = b.querySelector(":scope > b");
-    if (sm && bb){ sm.textContent = L.top; bb.textContent = L.dm; }
-    else { const extra = b.querySelector(".ds-spd"); b.innerHTML = `<small>${esc(L.top)}</small><b>${esc(L.dm)}</b>`; if (extra) b.appendChild(extra); b.classList.add("l65-dc"); }
-    b.dataset.l65 = iso + document.documentElement.dir; b.classList.add("l65-d"); if (b.parentElement && !b.parentElement.classList.contains("l65-row")) b.parentElement.classList.add("l65-row"); });
-  document.querySelectorAll(".l65-row").forEach(r => { const on = r.querySelector('[aria-pressed=true].l65-d, .on.l65-d'); if (on && !r.dataset.l65c){ r.dataset.l65c = "1"; try { r.scrollLeft = 0; const rr = r.getBoundingClientRect(), br = on.getBoundingClientRect(); if (br.right > rr.right || br.left < rr.left) r.scrollLeft += br.left - rr.left - 20; } catch (x) {} } }); } catch (e) {} }
 /* ---------- 2 · club manager header: one club dropdown (mock A) ---------- */
-function l65Club(){ try { const mn = document.querySelector("#app main.mgr-wrap"); if (!mn) return; const chips = mn.querySelector(".chips.mclubs"), cl = mn.querySelector(".l19-cl"); if (!cl) return;
-  const list = chips ? [...chips.querySelectorAll("[data-mclub]")] : []; if (chips) chips.classList.add("l65-hide");
-  if (cl.dataset.l65 === String(list.length)) return; cl.dataset.l65 = String(list.length);
-  if (list.length > 1){ cl.classList.add("l65-cl"); cl.setAttribute("role", "button"); cl.setAttribute("tabindex", "0"); cl.setAttribute("aria-haspopup", "true");
+function l65Club(mn){ try { if (!mn) return; const chips = mn.querySelector(".chips.mclubs"), cl = mn.querySelector(".l19-cl"); if (!cl) return;
+  const list = chips ? [...chips.querySelectorAll("[data-mclub]")].map(c => ({id: c.dataset.mclub, nm: c.textContent.trim(), on: c.classList.contains("on") || c.getAttribute("aria-pressed") === "true"})) : [];
+  if (chips) chips.remove();
+  if (list.length > 1){ cl.classList.add("l65-cl"); cl.setAttribute("role", "button"); cl.setAttribute("tabindex", "0"); cl.setAttribute("aria-haspopup", "true"); cl.dataset.l65list = JSON.stringify(list);
     const b = cl.querySelector("b"); if (b && !b.querySelector(".l65-cv")) b.insertAdjacentHTML("beforeend", '<svg class="l65-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'); } } catch (e) {} }
-function l65Menu(cl){ const old = document.querySelector(".l65-dd"); if (old){ old.remove(); return; } const mn = document.querySelector("#app main.mgr-wrap"); if (!mn) return;
-  const list = [...mn.querySelectorAll(".chips.mclubs [data-mclub]")]; if (list.length < 2) return; const cur = (cl.querySelector("b") || {}).textContent || "";
+function l65Menu(cl){ const old = document.querySelector(".l65-dd"); if (old){ old.remove(); return; }
+  let list = []; try { list = JSON.parse(cl.dataset.l65list || "[]"); } catch (e) {} if (list.length < 2) return; const cur = (cl.querySelector("b") || {}).textContent || "";
   const dd = document.createElement("div"); dd.className = "l65-dd"; dd.style.setProperty("--a", "1");
-  dd.innerHTML = `<small>${esc(kL("Your clubs", "نواديك"))}</small>` + list.map(c => { const nm = c.textContent.trim(), on = c.classList.contains("on") || c.getAttribute("aria-pressed") === "true" || cur.trim().toLowerCase().startsWith(nm.toLowerCase());
-    const sk = typeof clubSkin === "function" ? clubSkin({name: nm}) : {}; return `<button type="button" data-l65c="${esc(c.dataset.mclub)}" class="${on ? "on" : ""}">${sk.logo ? `<img src="${esc(sk.logo)}" alt="" onerror="this.remove()">` : `<i></i>`}<span>${esc(nm)}</span>${on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>' : ""}</button>`; }).join("");
+  dd.innerHTML = `<small>${esc(kL("Your clubs", "نواديك"))}</small>` + list.map(c => { const nm = c.nm, on = c.on || cur.trim().toLowerCase().startsWith(nm.toLowerCase());
+    const sk = typeof clubSkin === "function" ? clubSkin({name: nm}) : {}; return `<button type="button" data-l65c="${esc(c.id)}" class="${on ? "on" : ""}">${sk.logo ? `<img src="${esc(sk.logo)}" alt="" onerror="this.remove()">` : `<i></i>`}<span>${esc(nm)}</span>${on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>' : ""}</button>`; }).join("");
   document.body.appendChild(dd); const r = cl.getBoundingClientRect(); dd.style.top = (r.bottom + scrollY + 8) + "px"; dd.style.insetInlineStart = Math.max(12, document.documentElement.dir === "rtl" ? innerWidth - r.right : r.left) + "px"; }
+/* picking a club = the club chip's own action (the chip row itself is no longer drawn) */
+function l65Pick(id){ const a = document.getElementById("app"), x = document.createElement("button"); x.type = "button"; x.dataset.mclub = id; x.className = "chip"; x.style.display = "none"; a.appendChild(x); x.click(); x.remove(); }
 document.addEventListener("click", e => { const t = e.target.closest && e.target; if (!t) return;
-  const it = t.closest(".l65-dd [data-l65c]"); if (it){ e.preventDefault(); e.stopPropagation(); const id = it.dataset.l65c; document.querySelector(".l65-dd").remove(); const c = document.querySelector(`#app .chips.mclubs [data-mclub="${CSS.escape(id)}"]`); if (c) c.click(); return; }
+  const it = t.closest(".l65-dd [data-l65c]"); if (it){ e.preventDefault(); e.stopPropagation(); const id = it.dataset.l65c; document.querySelector(".l65-dd").remove(); l65Pick(id); return; }
   const cl = t.closest("#app .l65-cl"); if (cl){ e.preventDefault(); e.stopPropagation(); l65Menu(cl); return; }
-  if (!t.closest(".l65-dd")){ const d = document.querySelector(".l65-dd"); if (d) d.remove(); } }, true);
+  if (!t.closest(".l65-dd")){ const d = document.querySelector(".l65-dd"); if (d) d.remove(); }
+  const bt = t.closest("#app .l65-bt"); if (bt){ e.preventDefault(); e.stopPropagation(); const d = document.querySelector(`#app .ds-days [data-mday="${l65Iso(new Date())}"]`); if (d) d.click(); return; }
+  const ft = t.closest("#app .l65-ft"); if (ft){ e.preventDefault(); e.stopPropagation(); S.l65ns = !S.l65ns; const ns = ft.closest(".nscard"); if (ns){ ns.classList.toggle("open", S.l65ns); ft.setAttribute("aria-expanded", String(S.l65ns)); ft.querySelector("em").textContent = S.l65ns ? kL("Hide", "خبّي") : kL("Show", "اعرض") + " ›"; } } }, true);
 document.addEventListener("keydown", e => { const c = e.target.closest && e.target.closest(".l65-cl"); if (c && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); l65Menu(c); } });
 /* ---------- 3 · desk calendar layout (mock A) ---------- */
-function l65Desk(){ try { const mn = document.querySelector("#app main.mgr-wrap"); if (!mn) return; const ds = mn.querySelector(".ds"); if (!ds) return;
+function l65Desk(mn){ try { if (!mn) return; const ds = mn.querySelector(".ds"); if (!ds) return;
   const leg = ds.querySelector(".ds-leg"), hd = ds.querySelector(".ds-head"); if (leg && hd && leg.nextElementSibling !== hd) hd.before(leg);
   const seg = mn.querySelector(".ds-view"); if (seg){ const today = l65Iso(new Date()), sel = mn.querySelector(".ds-days [data-mday][aria-pressed=true]"), away = !sel || sel.dataset.mday !== today;
-    let bt = seg.querySelector(".l65-bt"); if (away && !bt){ bt = document.createElement("button"); bt.type = "button"; bt.className = "linkbtn l65-bt"; bt.textContent = kL("Back to today", "رجوع لليوم"); seg.appendChild(bt); } else if (!away && bt) bt.remove();
-    if (bt) bt.onclick = () => { const t = mn.querySelector(`.ds-days [data-mday="${today}"]`); if (t) t.click(); }; }
-  const shc = mn.querySelector(".card.shc"); if (shc){ const n = shc.querySelector(".shc-n"), me = shc.querySelector(".shc-me"); if (n && me && !n.dataset.l65){ n.dataset.l65 = "1"; n.textContent = n.textContent.trim() + " · " + me.textContent.trim(); me.style.setProperty("display", "none", "important"); } }
+    if (away){ const bt = document.createElement("button"); bt.type = "button"; bt.className = "linkbtn l65-bt"; bt.textContent = kL("Back to today", "رجوع لليوم"); seg.appendChild(bt); } }
+  const shc = mn.querySelector(".card.shc"); if (shc){ const n = shc.querySelector(".shc-n"), me = shc.querySelector(".shc-me"); if (n && me){ n.textContent = n.textContent.trim() + " · " + me.textContent.trim(); me.remove(); } const bar = shc.querySelector(".shc-bar"); if (bar) bar.remove(); }
+  const hint = ds.querySelector(".ds-hint"); if (hint) hint.remove();
+  /* the calendar replaces the old timeline, bookings list and Add form: they are no longer drawn */
+  mn.querySelectorAll(":scope > .tl, :scope > .mg-bks, :scope > #addF").forEach(x => x.remove());
 } catch (e) {} }
 /* ---------- 4 · Money: "Not paid yet" in yellow (mock D) ---------- */
-function l65Money(){ try { document.querySelectorAll("#app main.mgr-wrap .card.kp-red").forEach(c => { c.classList.add("l65-unp"); const k = c.querySelector(".kp-k"); if (k) k.style.removeProperty("color"); }); } catch (e) {} }
-/* ---------- 5 · Customers: no-shows folded into one row (mock C keeps the list first) ---------- */
-function l65Cust(){ try { const ns = document.querySelector("#app main.mgr-wrap .card.nscard"); if (!ns || ns.dataset.l65) return; ns.dataset.l65 = "1"; ns.classList.add("l65-fold");
-  const h = ns.querySelector("h2"); if (!h) return; const t = document.createElement("button"); t.type = "button"; t.className = "l65-ft"; t.setAttribute("aria-expanded", "false"); t.innerHTML = `<span>${esc(h.textContent.trim())}</span><em>${esc(kL("Show", "اعرض"))} ›</em>`;
-  t.onclick = () => { const o = ns.classList.toggle("open"); t.setAttribute("aria-expanded", String(o)); t.querySelector("em").textContent = o ? kL("Hide", "خبّي") : kL("Show", "اعرض") + " ›"; }; ns.prepend(t); } catch (e) {} }
-{ const _r65 = render; render = function(){ const r = _r65.apply(this, arguments); l65Days(); l65Club(); l65Desk(); l65Money(); l65Cust(); return r; }; }
+function l65Money(mn){ try { (mn || document).querySelectorAll((mn ? "" : "#app main.mgr-wrap ") + ".card.kp-red").forEach(c => { c.classList.add("l65-unp"); const k = c.querySelector(".kp-k"); if (k) k.style.removeProperty("color"); }); } catch (e) {} }
+/* ---------- 5 · Customers: no-shows folded into one row (mock C keeps the list first); stays open after a refresh ---------- */
+function l65Cust(mn){ try { const ns = mn && mn.querySelector(".card.nscard"); if (!ns) return; ns.classList.add("l65-fold"); if (S.l65ns) ns.classList.add("open");
+  const h = ns.querySelector("h2"); if (!h) return; const t = document.createElement("button"); t.type = "button"; t.className = "l65-ft"; t.setAttribute("aria-expanded", String(!!S.l65ns)); t.innerHTML = `<span>${esc(h.textContent.trim())}</span><em>${esc(S.l65ns ? kL("Hide", "خبّي") : kL("Show", "اعرض") + " ›")}</em>`;
+  ns.prepend(t); } catch (e) {} }
+{ const _r65 = render; render = function(){ const r = _r65.apply(this, arguments); l65Days(); return r; }; }
 new MutationObserver(() => { if (document.querySelector(".pl-day:not([data-l65])")) l65Days(); }).observe(document.body, {childList: true, subtree: true});
 
 /* ===== lit68 (9 Dec 15:15): Talal 15:07 — When / Where sheet keeps its place (only Next and Set move); squad invite = the inviting squad's lamp card with a Join button sticking out; every tap shows it was pressed; bigger lamp card + floodlight buttons on My squad. ===== */
@@ -20421,7 +20596,7 @@ const L70T = {E: ["Iron", 0, 1.5, "#B7C0CE", "#6E7A8E"], D: ["Bronze", 1.5, 2.5,
 const l70Sh = k => k && L70T[k] ? `<i class="n70-ms" style="background:linear-gradient(160deg,${L70T[k][3]},${L70T[k][4]})"><b>${k}</b></i>` : `<i class="n70-ms any"><b>·</b></i>`;
 const l70MyCat = () => { try { const lv = S.profile && S.profile.level; return lv == null ? "" : (typeof lvCat === "function" ? lvCat(+lv) || "" : ""); } catch (e) { return ""; } };
 function l70TierOk(avg){ if (!L70.tier || avg == null) return true; const t = L70T[L70.tier]; return +avg >= t[1] && +avg < t[2]; }
-function l70Open(){ try { if (S.view !== "matches") return; const mn = document.querySelector("#app main.om4"); if (!mn) return;
+function l70Open(mn0){ try { if (S.view !== "matches") return; const mn = mn0 || document.querySelector("#app main.om4"); if (!mn) return;
   const body = mn.querySelector(".lb-body") || mn; const d = PL.d || {}, n = typeof plPartyN === "function" ? plPartyN() : 1, me = d.mine, open = Math.max(0, 4 - n);
   /* banner with the days inside */
   const dys = mn.querySelector(".om4-dys"); if (dys) dys.classList.add("n70-hid");
@@ -20431,7 +20606,7 @@ function l70Open(){ try { if (S.view !== "matches") return; const mn = document.
   const sig = sub + daysH;
   if (!b || b.dataset.sig !== sig){ if (!b){ b = document.createElement("div"); mn.prepend(b); } b.className = "n70 n70-warm n70-om"; b.dataset.sig = sig; b.style.setProperty("--a", "1");
     b.innerHTML = `<span class="n70-lp"><i></i><i></i><i></i><i></i></span><span class="n70-cn"></span><div class="n70-rw"><button type="button" class="n70-ch n70-bk" data-back="home" aria-label="Back">${L70I.back}</button><span style="flex:1;min-width:0"><small class="n70-k">${esc(sub)}</small><b class="n70-h">${sqL("Open matches", "ماتشات مفتوحة")}</b></span>${l70Faces(mps, n === 1 ? 0 : open)}</div><div class="n70-dys">${daysH}</div>`;
-    const on = b.querySelector(".n70-dy.on"); if (on) requestAnimationFrame(() => { try { const r = b.querySelector(".n70-dys"); r.scrollLeft = on.offsetLeft - 16; } catch (e) {} }); }
+    if (b.querySelector(".n70-dy.on")) requestAnimationFrame(() => { try { const r = document.querySelector("#app .n70-om .n70-dys"), on = r && r.querySelector(".n70-dy.on"); if (on) r.scrollLeft = on.offsetLeft - 16; } catch (e) {} }); }
   /* two small dropdowns instead of the chips */
   const ch = mn.querySelector(".om4-ch"); if (ch){ ch.classList.add("n70-hid");
     const clubs = [...ch.querySelectorAll("[data-om^='club|']")], cur = clubs.find(x => x.classList.contains("on")) || clubs[0], curId = cur ? cur.dataset.om.split("|")[1] : "", curName = cur ? cur.textContent.trim() : "";
@@ -20481,7 +20656,7 @@ document.addEventListener("click", e => { const t = e.target.closest && e.target
     if (v === "mine"){ OM.all = false; L70.tier = ""; } else if (v === "any"){ OM.all = true; L70.tier = ""; } else { OM.all = true; L70.tier = v; } render(); return; }
   if (e.target.closest && e.target.closest("[data-n70x]")){ L70.dd = ""; return; }
   if (L70.dd && !(e.target.closest && e.target.closest(".n70-pw"))){ L70.dd = ""; render(); } }, true);
-{ const _r70 = render; render = function(){ const r = _r70.apply(this, arguments); l70Open(); return r; }; }
+
 
 /* ===== lit71: Home deck code. Moved into home.js in clean-up round 1, 10 Dec. ===== */
 
@@ -20559,10 +20734,6 @@ function l74Start(){ const F = ((PM.d || {}).friends || []), on = F.filter(f => 
 
 /* chats under the banner: scroll to the friends list when Invite was tapped */
 function l74Scroll(){ try { if (!L74.scr || S.view !== "community") return; const t = document.querySelector("#app main.l74 .l74-cc .l38-h, #app main.l74 .l74-cc .l38-em"); if (!t) return; L74.scr = ""; setTimeout(() => t.scrollIntoView({block: "start", behavior: "smooth"}), 60); } catch (e) {} }
-/* bottom bar: Players → Community */
-function l74Nav(){ try { const b = document.querySelector('nav.tabs [data-go="community"]'); if (!b || b.dataset.l74) return; b.dataset.l74 = "1"; const num = b.querySelector(".nav-num"), svg = b.querySelector("svg");
-  if (svg) svg.outerHTML = L74I.chat.replace("<svg ", '<svg aria-hidden="true" '); [...b.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) n.textContent = kL("Community", "المجتمع"); }); if (num) b.appendChild(num); } catch (e) {} }
-setInterval(() => { try { l74Nav(); } catch (e) {} }, 1500);
 
 /* ===== lit75 (10 Dec 01:15): Talal 01:10 "Replace all shield shapes with soft flat value climb" (mock tier_colours 4 · soft flat).
    Every player badge = a round soft badge: light tint of the tier colour + a thin tier ring, initials in the tier's deep colour.
@@ -20651,26 +20822,9 @@ function l77Head(mine){ try {
       ${fi.follows_me && !f ? `<p class="l77-fm">${esc(kL("Follows you", "بيتابعك"))}</p>` : fi.friends ? `<p class="l77-fm ok">${esc(kL("You follow each other · you can chat and invite", "بتتابعوا بعض · فيكن تحكوا وتعزموا بعض"))}</p>` : ""}`; }
   const passOn = !document.body.classList.contains("pass-off"), cur = S.meTab || "card";
   const tabs = mine ? `<div class="l77-tb" role="tablist">${[["card", t("meCard")], ["games", t("meGames")]].map(([k, l]) => `<button type="button" data-metab="${k}" class="${cur === k ? "on" : ""}">${esc(l)}</button>`).join("")}
-    <button type="button" data-l77="stats" class="${cur === "stats" ? "on" : ""}">${kL("Stats", "إحصائياتي")}</button><button type="button" data-go="wallet">${kL("Wallet", "المحفظة")}</button>${passOn ? `<button type="button" data-go="rewards">${kL("Pass", "الباس")}</button>` : ""}</div>` : "";
+    <button type="button" data-l77="stats" class="${cur === "stats" ? "on" : ""}">${kL("Stats", "إحصائياتي")}</button><button type="button" data-metab="wallet" class="${cur === "wallet" ? "on" : ""}">${kL("Wallet", "المحفظة")}</button>${passOn ? `<button type="button" data-metab="pass" class="${cur === "pass" ? "on" : ""}">${kL("Pass", "الباس")}</button>` : ""}</div>` : "";
   return `<div class="l77-ph" style="--a:1">${top}<div class="l77-id">${typeof l35Av === "function" ? l35Av(esc(initials(name || "?")), lv != null ? +lv : null, 84) : ""}<b class="l77-nm">${esc(name)}</b><span class="l77-lv">${lv != null && typeof l37Chip === "function" ? l37Chip(+lv) : ""}<span>${sub}</span></span></div>${stats}${btns}${tabs}</div>`;
 } catch (e) { return ""; } }
-function l77Paint(){ try {
-  const mn = document.querySelector("#app main"); if (!mn || !S.user) return;
-  if (S.view === "me" && mn.classList.contains("l10")){ const h = l77Head(true); let el = mn.querySelector(":scope > .l77-ph"); if (!h) return;
-    if (!el){ mn.classList.add("l77-me"); mn.insertAdjacentHTML("afterbegin", h); } else if (el.dataset.h !== String(h.length)) { el.outerHTML = h; }
-    const n = mn.querySelector(":scope > .l77-ph"); if (n) n.dataset.h = String(h.length); }
-  if (S.view === "me" && S.meTab === "stats"){ [...mn.children].forEach(c => { if (!c.matches(".l77-ph, .l77-sts")) c.classList.add("l77-hid"); });
-    let box = mn.querySelector(":scope > .l77-sts"); if (!box){ box = document.createElement("div"); box.className = "l77-sts"; mn.appendChild(box); }
-    const h = L77.pfHtml || `<div class="card note">${esc(kL("Loading your stats…", "عم نحمّل إحصائياتك…"))}</div>`; if (box.dataset.h !== String(h.length)){ box.innerHTML = h; box.dataset.h = String(h.length); }
-    if (!L77.pfHtml && !L77.pfBusy) l77Stats(); }
-  if (S.view === "me" && S.meTab === "set"){ const g = mn.querySelectorAll(".l55-g")[1]; if (g && !g.querySelector(".l77-push")){
-      g.insertAdjacentHTML("afterbegin", `<button type="button" class="l55-r l77-push" data-l77="alerts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b>${kL("Phone notifications", "إشعارات التلفون")}</b>${S.pushOn ? `<small class="l55-v l77-on">${kL("On ✓", "شغّالة ✓")}</small>` : `<span class="l77-tn">${kL("Turn on", "شغّل")}</span>`}</button>`); } }
-  if (S.view === "profile" && S.pf && S.pfId && S.pfId !== "me" && S.pfId !== S.user.id){ const h = l77Head(false); let el = mn.querySelector(":scope > .l77-ph"); if (!h) return;
-    if (!el){ mn.classList.add("l77-pf"); mn.insertAdjacentHTML("afterbegin", h);
-      const hero = mn.querySelector(".pfhero"); if (hero) [...hero.children].forEach(c => { if (!c.matches(".gcard-wrap, .pcard, .l35-rkw") && !c.querySelector(".gcard-wrap, .pcard, canvas")) c.classList.add("l77-hid"); }); }
-    else if (el.dataset.h !== String(h.length)) el.outerHTML = h;
-    const n = mn.querySelector(":scope > .l77-ph"); if (n) n.dataset.h = String(h.length); }
-} catch (e) {} }
 document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-l77], [data-l77f]"); if (!b) return; e.preventDefault(); e.stopPropagation();
   if (b.dataset.l77f){ const [id, on] = b.dataset.l77f.split("|"); b.disabled = true;
     const r = await sb.rpc("follow_set", {p_user: id, p_on: on === "1"}); b.disabled = false;
@@ -20678,7 +20832,6 @@ document.addEventListener("click", async e => { const b = e.target.closest && e.
     L77.fi[id] = Object.assign({at: Date.now()}, r.data || {}); if (S.frStC) delete S.frStC[id];
     toast(on === "1" ? (r.data && r.data.friends ? kL("You follow each other now ✓", "صرتوا تتابعوا بعض ✓") : kL("Following ✓", "عم تتابع ✓")) : kL("Unfollowed", "لغيت المتابعة")); render(); return; }
   const a = b.dataset.l77;
-  if (a === "back"){ const x = document.querySelector("#app main .top.kh button, #app main [data-back]"); if (x) x.click(); else go("me"); return; }
   if (a === "share"){ const x = document.querySelector("#app [data-sharecard]"); if (x){ x.click(); return; } S.meTab = "card"; render(); setTimeout(() => { const y = document.querySelector("#app [data-sharecard]"); if (y) y.click(); }, 250); return; }
   if (a === "stats"){ S.meTab = "stats"; render(); window.scrollTo(0, 0); l77Stats(); return; }
   if (a === "set"){ S.meTab = S.meTab === "set" ? "card" : "set"; render(); window.scrollTo(0, 0); return; }
@@ -20701,7 +20854,7 @@ try { if (W && W.en){ W.en.nFriendReq = "{n} started following you"; W.en.nFrien
   h = h.replace(/(<div class="l38-rq">[\s\S]*?<\/div>)/g, m => m.replace(kL("wants to be friends", "بدو يصير صاحبك"), kL("started following you", "بلّش يتابعك")).replace(`>${kL("Accept", "قبول")}<`, `>${kL("Follow back", "تابع")}<`));
   h = h.replace(new RegExp(`data-fadd="([^"]+)">${kL("Add", "ضيف")}<`, "g"), `data-fadd="$1">${kL("Follow", "تابع")}<`).replace(new RegExp(`>${kL("Requested", "انبعت")}<`, "g"), `>${kL("Following", "عم تتابع")}<`);
   } catch (e) {} return h; }; }
-{ const _r77 = render; render = function(){ const r = _r77.apply(this, arguments); l77Paint(); return r; }; }
+
 
 /* ===== lit78 (10 Dec 02:35): Talal 02:29 "names anywhere in the app, when pressed, take you to their profile".
    Already linked before: feed posts, rankings, match players, people you may know. Added here: the night teams card spots (not on the Match page,
@@ -21186,14 +21339,19 @@ function l65Lbl(iso, base){ const today = base || l65Iso(new Date()), [y, m, d] 
   const loc = ar ? "ar-u-nu-latn" : "en-GB", dm = new Intl.DateTimeFormat(loc, {day: "numeric", month: "short", timeZone: "UTC"}).format(dt), wd = new Intl.DateTimeFormat(loc, {weekday: "short", timeZone: "UTC"}).format(dt);
   const top = iso === today ? kL("Today", "اليوم") : iso === l65Add(today, -1) ? kL("Yesterday", "مبارح") : iso === l65Add(today, 1) ? kL("Tomorrow", "بكرا") : wd;
   return {top, dm}; }
-function l65Days(){ try { const today = l65Iso(new Date());
-  document.querySelectorAll("#app button.day[data-day], #app button.day[data-fday], #app button.om4-dy[data-om^='day|'], .pl-day[data-pl^='wday|'], #app .ds-days button[data-mday]").forEach(b => {
+function l65Days(){ try { l65Lab(document);
+  l65Scroll(); } catch (e) {} }
+/* day labels (Yesterday · Today · Tomorrow · Fri 11 Dec): also run on a page before it is shown (root = the page) */
+function l65Lab(root){ try { const today = l65Iso(new Date()), pre = root === document ? "#app " : "";
+  root.querySelectorAll(`${pre}button.day[data-day], ${pre}button.day[data-fday], ${pre}button.om4-dy[data-om^='day|'], .pl-day[data-pl^='wday|'], ${pre}.ds-days button[data-mday]`).forEach(b => {
     let iso = b.dataset.day || b.dataset.fday || b.dataset.mday; if (!iso){ const n = +String(b.dataset.om || b.dataset.pl || "").split("|")[1]; if (!isFinite(n)) return; iso = l65Add(today, n); }
     const desk = !!b.dataset.mday && typeof opToday === "function", base = desk ? opToday() : today; if (b.dataset.l65 === iso + document.documentElement.dir + base) return; const L = l65Lbl(iso, base);
     const sm = b.querySelector(":scope > small"), bb = b.querySelector(":scope > b");
     if (sm && bb){ sm.textContent = L.top; bb.textContent = L.dm; }
     else { const extra = b.querySelector(".ds-spd"); b.innerHTML = `<small>${esc(L.top)}</small><b>${esc(L.dm)}</b>`; if (extra) b.appendChild(extra); b.classList.add("l65-dc"); }
-    b.dataset.l65 = iso + document.documentElement.dir + base; b.classList.add("l65-d"); if (b.parentElement && !b.parentElement.classList.contains("l65-row")) b.parentElement.classList.add("l65-row"); });
+    b.dataset.l65 = iso + document.documentElement.dir + base; b.classList.add("l65-d"); if (b.parentElement && !b.parentElement.classList.contains("l65-row")) b.parentElement.classList.add("l65-row"); }); } catch (e) {} }
+/* keep each day strip where it was, show the picked day */
+function l65Scroll(){ try {
   document.querySelectorAll(".l65-row").forEach(r => { const on = r.querySelector('[aria-pressed=true].l65-d, .on.l65-d'); if (on && !r.dataset.l65c){ r.dataset.l65c = "1"; try { const key = l87Key(r); r.style.scrollBehavior = "auto";
       const rr = r.getBoundingClientRect();
       if (L87.sx[key] != null) r.scrollLeft = L87.sx[key];
@@ -21398,7 +21556,7 @@ async function l89Rpc(fn, args){ if (L89.off) return null; try { const r = await
 
 /* ---------- A · games together ---------- */
 function l89GtLoad(uid){ if (L89.gt[uid] !== undefined || L89.gtBusy[uid] || !S.user) return; L89.gtBusy[uid] = true;
-  l89Rpc("games_together", {p_user: uid}).then(d => { L89.gtBusy[uid] = false; L89.gt[uid] = d; if (S.view === "profile" && S.pfId === uid) l89Paint(); }); }
+  l89Rpc("games_together", {p_user: uid}).then(d => { L89.gtBusy[uid] = false; L89.gt[uid] = d; if (S.view === "profile" && S.pfId === uid) softRender(); }); }
 function l89GtCard(uid){ const g = L89.gt[uid]; if (!g || !(+g.n > 0)) return "";
   const nm = esc(g.name || kL("them", "هو")), bits = [];
   if (+g.pw + +g.pl) bits.push(kL(`Partners ${g.pw}–${g.pl}`, `شركا ${g.pw}–${g.pl}`)); if (+g.aw + +g.al) bits.push(kL(`Against ${g.aw}–${g.al}`, `ضد بعض ${g.aw}–${g.al}`)); if (g.last) bits.push(kL("last", "آخر مرة") + " " + l89Day(g.last));
@@ -21412,9 +21570,9 @@ function l89GtSheet(uid){ const g = L89.gt[uid]; if (!g) return; const nm = esc(
 
 /* ---------- B · you vs the best at your level ---------- */
 function l89TopLoad(){ if (L89.topBusy || (L89.top && Date.now() - L89.topAt < 120000)) return; L89.topBusy = true;
-  l89Rpc("top_at_level").then(d => { L89.topBusy = false; L89.top = d || {}; L89.topAt = Date.now(); if (S.view === "me" && S.meTab === "stats") l89Paint(); }); }
+  l89Rpc("top_at_level").then(d => { L89.topBusy = false; L89.top = d || {}; L89.topAt = Date.now(); if (S.view === "me" && S.meTab === "stats") softRender(); }); }
 function l89TopCard(){ const T = L89.top; if (!T || !T.cat || !T.me || !(T.top || []).length) return "";
-  const tn = (typeof TIER !== "undefined" && TIER[T.cat] ? TIER[T.cat][0] : T.cat), A = T.avg || {}, M = T.me;
+  const tn = typeof tierName === "function" ? tierName(T.cat) : (typeof TIER !== "undefined" && TIER[T.cat] ? TIER[T.cat][0] : T.cat), A = T.avg || {}, M = T.me;
   const row = (lbl, me, av, unit, hi) => me == null && av == null ? "" : `<div class="l89-row"><span>${lbl}</span><b class="${me == null || av == null ? "" : (hi ? +me >= +av : +me <= +av) ? "up" : "dn"}">${me == null ? "–" : me + unit}</b><span>${av == null ? "–" : av + unit}</span></div>`;
   const gap = +A.gpm - +M.gpm, tip = gap >= 1 ? kL(`To catch up: play ${Math.round(gap)}–${Math.round(gap) + 1} more games a month.`, `لتلحقهن: العب ${Math.round(gap)}–${Math.round(gap) + 1} ماتشات زيادة بالشهر.`)
     : +M.wr < +A.wr ? kL("You play as much as they do. Win rate is the gap: try more Competitive games against stronger pairs.", "بتلعب قدهن. الفرق بنسبة الفوز: جرّب ماتشات تنافسية أكتر ضد فرق أقوى.") : kL("You're keeping up with the best at your level.", "إنت ماشي مع أحسن لاعبين بمستواك.");
@@ -21445,14 +21603,6 @@ function l89PtsLoad(uid){ if (!uid || L89.pts[uid] || L89.ptsBusy[uid]) return; 
     return `<div class="l89-gw">${h.replace(/<div class="lvg-k">/, `<div class="l89-dots">${dots}</div><div class="lvg-k">`)}</div>${pop}`; } catch (e) { return h; } }; }
 
 /* ---------- paint into the pages after each draw ---------- */
-function l89Paint(){ if (L89.off) return; const mn = document.querySelector("#app main"); if (!mn) return;
-  if (S.view === "profile" && S.pfId && S.user && S.pfId !== S.user.id){ l89GtLoad(S.pfId); const h = l89GtCard(S.pfId); let el = mn.querySelector(":scope > .l89-tg");
-    if (h){ if (!el || el.dataset.h !== String(h.length)){ if (el) el.remove(); const ph = mn.querySelector(":scope > .l77-ph"); const tp = document.createElement("template"); tp.innerHTML = h; el = tp.content.firstElementChild; el.dataset.h = String(h.length); if (ph) ph.after(el); else mn.prepend(el); } }
-    else if (el) el.remove(); }
-  if (S.view === "me" && S.meTab === "stats"){ l89TopLoad(); const box = mn.querySelector(":scope > .l77-sts"); if (!box) return; const h = l89TopCard(); let el = box.querySelector(".l89-top");
-    if (h && (!el || el.dataset.h !== String(h.length))){ if (el) el.remove(); const tp = document.createElement("template"); tp.innerHTML = h; el = tp.content.firstElementChild; el.dataset.h = String(h.length);
-      const ss = [...box.querySelectorAll("h2")].find(x => /season stats|إحصائيات الموسم|الموسم/i.test(x.textContent)); if (ss) ss.before(el); else box.appendChild(el); } } }
-{ const _r89 = render; render = function(){ const o = _r89.apply(this, arguments); try { l89Paint(); } catch (e) {} return o; }; }
 
 window.addEventListener("click", e => { const t = e.target; if (!t || !t.closest) return;
   const pt = t.closest("[data-l89pt]"); if (pt){ e.preventDefault(); e.stopPropagation(); const uid = l89Uid(), k = +pt.dataset.l89pt; L89.sel[uid] = L89.sel[uid] === k ? null : k; render(); return; }
@@ -21478,6 +21628,11 @@ const l5Next = homeNext;
 /* match day lights: -1 more than an hour away · 0 within the hour · 1 within 15 min · 2 started */
 function l41Stage(at){ const mins = (at - Date.now()) / 60000; return mins > 60 ? -1 : mins > 15 ? 0 : mins > 0 ? 1 : 2; }
 
+/* countdown words: in Arabic right to left (11 ساعة 46 دقيقة, Talal 13 Dec: it read "46 hours 11 minutes") with the right word for the number */
+function cdWord(n, i){ return lang === "ar" && typeof arWord === "function" ? arWord(n, i) : t(i ? "cdM" : "cdH"); }
+/* Arabic says 2 as one word (ساعتين / دقيقتين): the number is hidden then */
+const cdHide = n => lang === "ar" && +n === 2 ? " hidden" : "";
+setInterval(() => { try { document.querySelectorAll("[data-mcd] small[data-cdu]").forEach(s => { const b = s.previousElementSibling, w = b ? cdWord(b.textContent, +s.dataset.cdu) : ""; if (w && s.textContent !== w) s.textContent = w; if (b) b.hidden = !!cdHide(b.textContent.trim()); }); } catch (e) {} }, 20000);
 /* ---------- tournament card in the club's own look (your next tournament match, or a tournament running today) ---------- */
 function homeTour(x, at, live){ try { const k = clubSkin({name: x.club || x.name || ""}), cov = typeof WEL_COVER === "function" ? WEL_COVER(x.club || x.name || "") : "";
   let kick, meta, go;
@@ -21492,53 +21647,68 @@ function homeTour(x, at, live){ try { const k = clubSkin({name: x.club || x.name
     <span class="wt2-foot"><span></span><span class="wt2-go">${go} ${lang === "ar" ? "←" : "→"}</span></span></a>`; } catch (e) { return ""; } }
 
 /* ---------- "Your next match" card: one colour per situation, lobby bar for open matches, lamps on match day ---------- */
+/* ---------- card writing A + short status block (Talal 13 Dec 11:49 "Go A big headlines with 4 short status block"):
+   small label · one big headline (countdown / date and time) · what it means · details on icon lines · players on one line · buttons.
+   Status block top right says the fact: red = needs you, dark = waiting, green = done. Same card size and colours. ---------- */
+const HI = {pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', court: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 12h16M12 3v18"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', ticket: '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/>', users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M19 8v6M16 11h6"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', check: '<path d="M5 12l4.5 4.5L19 7"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+  trophy: '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8"/>', star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', cup: '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8 21h8"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', live: '<circle cx="12" cy="12" r="4"/><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>'};
+const hIc = (k, s) => `<svg class="hci" width="${s || 15}" height="${s || 15}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HI[k] || ""}</svg>`;
+/* the status block: kind act (needs you) · wait · ok (done) */
+const hSt = (kind, icon, text, cls) => `<span class="${cls || "l36-tg"} hcs hcs-${kind}">${hIc(icon, 14)}${esc(text)}</span>`;
+/* icon lines: rows of [icon, html] */
+const hLines = rows => rows.filter(r => r && r.length && r.some(x => x && x[1])).map(r => `<span class="hcl">${r.filter(x => x && x[1]).map(x => `<span>${hIc(x[0])}<bdi>${x[1]}</bdi></span>`).join("")}</span>`).join("");
+const hPl = (n, txt, extra) => `<span class="hcp"><span class="l36-bar hcp-b">${[0, 1, 2, 3].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span><b dir="ltr">${n}/4</b><span class="hcp-t">${txt}</span>${extra || ""}</span>`;
+const hLeft = left => left === 1 ? kL("1 spot open", "مكان واحد فاضي") : kL(left + " spots open", left + " أماكن فاضية");
 function homeHero(nc){ try {
   if (nc.k === "t"){ const tw = homeTour(nc.t, nc.at, false); if (tw) return tw; }
   const today = dayKey(nc.at) === dayKey(new Date()), started = nc.at <= new Date(), b = nc.k === "b" ? nc.b : null;
-  const x = b ? {open: "button", attr: `data-match="${b.id}"`, line: [b.club_name, b.court_name, b.minutes + " " + t("min")].join(" · "), code: b.code ? ` · <bdi dir="ltr">#${b.booking_no}</bdi> · <b dir="ltr">${esc(b.code)}</b>` : ""}
-    : nc.k === "l" ? {open: "button", attr: `data-league="${nc.l.id}"`, line: [nc.l.name, nc.l.next.club, nc.l.next.court].filter(Boolean).join(" · ") + ` · ${t("vsL")} ${nc.l.next.vs || ""}`, code: ""}
-    : {open: "a", attr: `href="t.html?${encodeURIComponent(nc.t.slug)}#schedule"`, line: [nc.t.name, nc.t.club, nc.t.court].filter(Boolean).join(" · ") + ` · ${t("vsL")} ${nc.t.vs || ""}`, code: ""};
+  const x = b ? {open: "button", attr: `data-match="${b.id}"`} : nc.k === "l" ? {open: "button", attr: `data-league="${nc.l.id}"`} : {open: "a", attr: `href="t.html?${encodeURIComponent(nc.t.slug)}#schedule"`};
   const n = b ? Math.max(1, Math.min(4, (+b.open_spots || 0) > 0 ? Math.max(+b.players || 1, 4 - (+b.open_spots || 0)) : (+b.players || 1))) : 0, /* friends you booked with (+1 Friend seats) count as in, like on the Match page (Talal 11 Dec 19:45) */ open = !!b && (+b.open_spots || 0) > 0 && n < 4 && b.status !== "cancelled";
   const pend = b && b.status === "deposit_pending", posted = b && ((S.matches || []).find(m => String(m.id) === String(b.id)) || {}).posted;
   const st = today ? l41Stage(nc.at) : -1, col = today ? (started ? "warm" : "gold") : nc.k === "l" ? "teal" : pend ? "slate" : open ? "violet" : "blue";
-  const tag = st >= 0 ? kL("Today", "اليوم") : pend ? kL("Not confirmed", "مو مأكّد") : open ? kL("Needs players", "ناقصه لاعبين") : nc.k === "l" ? kL("League", "دوري") : nc.k === "t" ? kL("Tournament", "بطولة") : t("confirmedS");
-  const kick = st === 2 ? `<span class="l41-on">${esc(kL("Lights on · Good luck", "الضو شغّال · بالتوفيق"))}</span>` : today ? (started ? t("mdNow") : kL("Match day · starts in", "يوم الماتش · بيبلش بعد")) : kL("Your next match", "ماتشك الجاي");
-  const [, H, M] = cdParts(nc.at);
-  const big = today && !started ? `<span class="l36-big l36-cd" data-mcd="${nc.at.toISOString()}" dir="ltr"><b>${H}</b><small>${t("cdH")}</small> <b>${M}</b><small>${t("cdM")}</small></span>`
-    : `<span class="l36-big">${esc(today ? fmtTime(nc.at) : fmtDay(nc.at) + " · " + fmtTime(nc.at))}</span>`;
   const left = 4 - n, rel = new Date(nc.at.getTime() - 90 * 60000);
-  const bar = open && st < 0 ? `<span class="l36-bar">${[0, 1, 2, 3].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>` : "";
-  const lobby = open && st < 0 ? `<span class="l36-bl"><span>${kL("Players in the lobby", "اللاعبين باللوبي")}</span><b dir="ltr">${n} / 4</b></span>${bar}
-    <span class="l36-sm">${left === 1 ? kL("1 spot open", "مكان واحد فاضي") : kL(left + " spots open", left + " أماكن فاضية")}${!posted && rel > new Date() ? ` · ${kL("not full by", "إذا ما اكتمل لـ")} <b dir="ltr">${esc(fmtTime(rel))}</b> → ${kL("released", "الملعب بيتحرر")}` : ""}</span>` : "";
+  const tag = open ? hSt("act", "users", kL("Needs " + left, "ناقص " + left)) : pend ? hSt("wait", "alert", kL("Not confirmed", "مو مأكّد")) : nc.k === "l" ? hSt("wait", "trophy", kL("League", "دوري")) : nc.k === "t" ? hSt("wait", "trophy", kL("Tournament", "بطولة")) : started ? hSt("ok", "live", kL("Playing", "عم تلعبوا")) : hSt("ok", "check", t("confirmedS"));
+  const kick = st === 2 ? `<span class="l41-on">${esc(kL("Lights on · Good luck", "الضو شغّال · بالتوفيق"))}</span>` : today ? (started ? t("mdNow") : esc(kL("Match day", "يوم الماتش"))) : esc(kL("Your next match", "ماتشك الجاي"));
+  const [, H, M] = cdParts(nc.at);
+  const big = today && !started ? `<span class="l36-big l36-cd" data-mcd="${nc.at.toISOString()}"${lang === "ar" ? "" : ' dir="ltr"'}><b${cdHide(H)}>${H}</b><small data-cdu="0">${cdWord(H, 0)}</small> <b${cdHide(M)}>${M}</b><small data-cdu="1">${cdWord(M, 1)}</small></span>`
+    : `<span class="l36-big">${esc(today ? fmtTime(nc.at) : fmtDay(nc.at) + " · " + fmtTime(nc.at))}</span>`;
+  const sub = today && !started ? kL("until your match", "لحتى يبلش ماتشك") : started ? kL("Good luck out there", "بالتوفيق") : pend ? kL("The club hasn't confirmed the deposit yet", "النادي ما أكّد العربون لسا")
+    : open ? (left === 1 ? kL("1 more player needed", "ناقص لاعب واحد") : kL(left + " more players needed", "ناقص " + left + " لاعبين")) : nc.k === "l" ? `${t("vsL")} ${nc.l.next.vs || ""}` : nc.k === "t" ? `${t("vsL")} ${nc.t.vs || ""}` : "";
+  const len = b && b.minutes ? b.minutes + " " + t("min") : "", tm = today ? fmtTime(nc.at) : "";
+  const lines = b ? hLines([[["pin", esc([b.club_name, b.court_name].filter(Boolean).join(" · "))], ["clock", esc([tm, len].filter(Boolean).join(" · "))]], [["ticket", b.code ? `<span dir="ltr">#${esc(b.booking_no)} · <b>${esc(b.code)}</b></span>` : (b.booking_no ? `<span dir="ltr">#${esc(b.booking_no)}</span>` : "")]]])
+    : nc.k === "l" ? hLines([[["trophy", esc(nc.l.name || "")], ["pin", esc([nc.l.next.club, nc.l.next.court].filter(Boolean).join(" · "))]]])
+    : hLines([[["trophy", esc(nc.t.name || "")], ["pin", esc([nc.t.club, nc.t.court].filter(Boolean).join(" · "))]]]);
+  const players = open && st < 1 ? hPl(n, esc(hLeft(left)) + (!posted && rel > new Date() ? ` · ${kL("fill by", "قبل")} <b dir="ltr">${esc(fmtTime(rel))}</b>` : "")) : "";
   const lamp = (l, on, beam) => `<span class="l41-lb${on ? " on" : ""}" style="left:${l}%"><i></i><i></i><i></i><i></i></span>${beam ? `<span class="l41-bm${st === 0 ? " dim" : ""}" style="left:${l}%"></span>` : ""}`;
   const lamps = st >= 0 ? lamp(52, true, true) + lamp(72, st >= 1, st >= 1) : "";
   let foot = "";
-  if (today && st < 1) foot = `<span class="l36-sm">${kL("Show your pass at the desk", "فرجي الباس عالمكتب")}</span>`;
   if (st >= 1) foot = `<span class="l41-pass${st === 2 ? " b" : ""}">${st === 1 ? kL("Show my pass", "فرجي الباس") : kL("Enter the score after", "حط النتيجة بعدين")}</span>`;
-  if (!today){ const id = b ? b.id : "", P = !b ? [["open", kL("Open", "افتح")]] : pend ? [["open", kL("Open", "افتح")], ["inv", kL("Invite", "اعزم")]]
-      : open ? [["open", kL("Open", "افتح")], ["inv", kL("Invite", "اعزم")], ["share", kL("Share", "شارك")]] : [["open", kL("Open", "افتح")], ["pass", kL("Show pass", "فرجي الباس")]];
+  else { const id = b ? b.id : "", P = !b ? [["open", kL("Open", "افتح")]] : today ? (open ? [["pass", kL("Show pass", "فرجي الباس")], ["inv", kL("Invite", "اعزم")], ["share", kL("Share", "شارك")]] : [["pass", kL("Show pass", "فرجي الباس")], ["open", kL("Open", "افتح")]])
+      : pend ? [["open", kL("Open", "افتح")], ["inv", kL("Invite", "اعزم")]] : open ? [["open", kL("Open", "افتح")], ["inv", kL("Invite", "اعزم")], ["share", kL("Share", "شارك")]] : [["open", kL("Open", "افتح")], ["pass", kL("Show pass", "فرجي الباس")]];
     foot = `<span class="l53-pl">${P.map((p, i) => `<span class="l53-p${i ? " g" : ""}"${b ? ` data-l53a="${p[0]}|${esc(id)}"` : ""}>${p[1]}</span>`).join("")}</span>`; }
-  return `<${x.open} style="--a:1"${st >= 0 ? ` data-l41st="${st}"` : ""} class="l36-nx l53 l53-${col}${st >= 0 ? ` l41-md l41-s${st}` : ""}${today ? " today" : ""}${open ? " open" : ""}" ${x.attr}><span class="l36-sq"></span>${lamps}
-    <span class="l36-hd"><span class="l36-k">${kick}</span><span class="l36-tg${open || pend || st >= 0 ? " on" : ""}">${tag}</span></span>
-    ${big}<span class="l36-ln">${esc(today ? fmtTime(nc.at) + " · " : "")}${esc(x.line)}${x.code}</span>${lobby}
+  return `<${x.open} style="--a:1"${st >= 0 ? ` data-l41st="${st}"` : ""} class="l36-nx l53 hA l53-${col}${st >= 0 ? ` l41-md l41-s${st}` : ""}${today ? " today" : ""}${open ? " open" : ""}" ${x.attr}><span class="l36-sq"></span>${lamps}
+    <span class="l36-hd"><span class="l36-k">${kick}</span>${tag}</span>
+    ${big}${players || !sub ? "" : `<span class="hcsub">${esc(sub)}</span>`}${lines}${players}
     ${foot}</${x.open}>`;
-  } catch (e) { try { console.warn("homeSquad", e && e.message); } catch (x) {} return ""; } }
+  } catch (e) { try { console.warn("homeHero", e && e.message); } catch (x) {} return ""; } }
 const l5MatchHero = homeHero;
 
-/* ---------- My Pals card: same layout as the match card, in violet (Talal 11 Dec 02:26) ---------- */
+/* ---------- My Pals card: same writing as the match card, in violet ---------- */
 function homeSquad(){ try { const L = PL.d && PL.d.mine; if (!L || !L.match) return ""; const m = L.match, at = new Date(m.starts_at), n = Math.max(1, Math.min(4, sqN(L))), left = 4 - n;
   const today = dayKey(at) === dayKey(new Date()), rel = m.open_until ? new Date(m.open_until) : null, mins = rel ? Math.round((rel - Date.now()) / 60000) : null;
   const len = +(L.minutes || L.len || m.minutes || 0), comp = L.kind === "comp";
-  const kind = typeof L76I === "object" ? `<span class="l76k ${comp ? "cp" : "fr"}">${comp ? L76I.cp : L76I.fr}${esc(comp ? kL("Competitive", "تنافسية") : kL("Friendly", "ودية"))}</span>` : "";
   const left2 = mins != null && mins > 0 && mins < 24 * 60 ? (lang === "ar" ? (mins >= 60 ? `${Math.floor(mins / 60)}س ${mins % 60}د` : `${mins}د`) : (mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`)) : "";
   const P = [["open", kL("Open", "افتح")], ["inv", kL("Invite", "اعزم")], ["share", kL("Share", "شارك")]];
-  return `<button type="button" style="--a:1" class="l36-nx l53 l53-violet open l53-pals" data-go="community"><span class="l36-sq"></span>
-    <span class="l36-hd"><span class="l36-k">${esc(kL("My Pals · filling", "شلّتي · عم تتعبّى"))}</span><span class="l36-tg on">${esc(kL("Court held", "الملعب محجوز"))}</span></span>
-    <span class="l36-big">${esc((today ? kL("Today", "اليوم") : fmtDay(at)) + " · " + fmtTime(at))}</span>
-    <span class="l36-ln">${esc([m.club, sqCt(m.court), len ? len + " " + t("min") : ""].filter(Boolean).join(" · "))} ${kind}</span>
-    <span class="l36-bl"><span>${esc(kL("Pals in", "الشلّة جوّا"))}</span><b dir="ltr">${n} / 4</b></span>
-    <span class="l36-bar">${[0, 1, 2, 3].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>
-    <span class="l36-sm">${left === 1 ? kL("1 spot open", "مكان واحد فاضي") : kL(left + " spots open", left + " أماكن فاضية")}${rel ? ` · ${kL("not full by", "إذا ما اكتمل لـ")} <b dir="ltr">${esc(fmtTime(rel))}</b> → ${kL("released", "الملعب بيتحرر")}${left2 ? ` <b class="l53-sql" dir="ltr">${esc(left2)}</b>` : ""}` : ""}</span>
+  const tag = rel && rel > new Date() ? hSt("wait", "lock", kL("Held till ", "محجوز لـ ") + fmtTime(rel)) : hSt("wait", "lock", kL("Court held", "الملعب محجوز"));
+  const sub = left === 0 ? kL("All 4 in · book the court", "الـ4 جوّا · احجز الملعب") : left === 1 ? kL("1 more pal needed", "ناقص واحد من الشلّة") : kL(left + " more pals needed", "ناقص " + left + " من الشلّة");
+  return `<button type="button" style="--a:1" class="l36-nx l53 hA l53-violet open l53-pals" data-go="community"><span class="l36-sq"></span>
+    <span class="l36-hd"><span class="l36-k">${esc(kL("My Pals", "شلّتي"))}</span>${tag}</span>
+    <span class="l36-big">${esc((today ? kL("Today", "اليوم") : fmtDay(at)) + " · " + fmtTime(at))}</span>${left === 0 ? `<span class="hcsub">${esc(sub)}</span>` : ""}
+    ${hLines([[["pin", esc([m.club, sqCt(m.court)].filter(Boolean).join(" · "))], ["clock", len ? esc(len + " " + t("min")) : ""], [comp ? "cup" : "heart", esc(comp ? kL("Competitive", "تنافسية") : kL("Friendly", "ودية"))]]])}
+    ${hPl(n, esc(hLeft(left)) + (rel ? ` · ${kL("fill by", "قبل")} <b dir="ltr">${esc(fmtTime(rel))}</b>` : ""), left2 ? ` <b class="l53-sql" dir="ltr">${esc(left2)}</b>` : "")}
     <span class="l53-pl">${P.map((p, i) => `<span class="l53-p${i ? " g" : ""}" data-hmsq="${p[0]}">${esc(p[1])}</span>`).join("")}</span></button>`;
   } catch (e) { try { console.warn("homeSquad", e && e.message); } catch (x) {} return ""; } }
 
@@ -21563,16 +21733,16 @@ function l53Best(){ try { const now = Date.now(), L = S.matches; if (!L){ if (ty
     .sort((a, b) => (+a.open_spots - +b.open_spots) || (new Date(a.starts_at) - new Date(b.starts_at)))[0] || null; } catch (e) { return null; } }
 
 /* ---------- the deck: most urgent card on top, swipe for the next ---------- */
-function homeCard(col, k, tag, big, info, btns){ return `<div class="l53-pr l53-c l53-${col}" style="--a: 1;"><span class="l53-sq"></span><span class="l53-hd"><span class="l53-k">${k}</span>${tag ? `<span class="l53-tg">${tag}</span>` : ""}</span>${big}${info ? `<span class="l53-in">${info}</span>` : ""}<span class="l53-pl r">${btns || ""}</span></div>`; }
+function homeCard(col, k, tag, big, sub, lines, btns){ return `<div class="l53-pr l53-c hA l53-${col}" style="--a: 1;"><span class="l53-sq"></span><span class="l53-hd"><span class="l53-k">${k}</span>${tag || ""}</span>${big}${lines || (sub ? `<span class="hcsub">${sub}</span>` : "")}<span class="l53-pl r">${btns || ""}</span></div>`; }
 /* a booked private lesson: same card, says lesson + coach */
 function homeLesson(h, b){ if (!h || !b || !b.coach) return h; const co = String(b.coach).replace(/^coach\s+/i, "");
-  return h.replace(kL("Your next match", "ماتشك الجاي"), kL("Your next lesson", "درسك الجاي") + " · " + esc(co)).replace(kL("Also booked", "كمان محجوز"), kL("Lesson", "درس") + " · " + esc(co))
-    .replace(`>${esc(t("confirmedS"))}<`, `>${esc(kL("Lesson", "درس"))}<`).replace(kL("Match day · starts in", "يوم الماتش · بيبلش بعد"), kL("Lesson day · starts in", "يوم الدرس · بيبلش بعد")); }
+  return h.replace(esc(kL("Your next match", "ماتشك الجاي")), esc(kL("Your next lesson", "درسك الجاي") + " · " + co)).replace(esc(kL("Also booked", "كمان محجوز")), esc(kL("Lesson", "درس") + " · " + co))
+    .replace(`>${esc(t("confirmedS"))}<`, `>${esc(kL("Lesson", "درس"))}<`).replace(esc(kL("Match day", "يوم الماتش")), esc(kL("Lesson day", "يوم الدرس"))).replace(esc(kL("until your match", "لحتى يبلش ماتشك")), esc(kL("until your lesson", "لحتى يبلش درسك"))); }
 /* a class you signed up for (my_classes) */
 function homeClass(k){ const at = new Date(k.starts_at), today = dayKey(at) === dayKey(new Date());
   const kick = esc(kL("Your class", "حصتك")) + (k.coach ? " · " + esc(String(k.coach).replace(/^coach\s+/i, "")) : "");
-  return homeCard("sky", kick, esc(k.paid === "paid" ? kL("Paid", "مدفوعة") : kL("Class", "حصة")), `<b class="l53-big">${esc((today ? kL("Today", "اليوم") : fmtDay(at)) + " · " + fmtTime(at))}</b>`,
-    esc([k.title, k.club, k.court, k.minutes ? k.minutes + " " + t("min") : ""].filter(Boolean).join(" · ")), `<button class="l53-b" data-go="me">${esc(kL("Open", "افتح"))}</button>`); }
+  return homeCard("sky", kick, k.paid === "paid" ? hSt("ok", "check", kL("Paid", "مدفوعة"), "l53-tg") : hSt("wait", "cal", kL("Class", "حصة"), "l53-tg"), `<b class="l53-big">${esc((today ? kL("Today", "اليوم") : fmtDay(at)) + " · " + fmtTime(at))}</b>`,
+    esc(k.title || ""), hLines([[["pin", esc([k.title, k.club].filter(Boolean).join(" · "))], ["clock", k.minutes ? esc(k.minutes + " " + t("min")) : ""]]]), `<button class="l53-b" data-go="me">${esc(kL("Open", "افتح"))}</button>`); }
 let HM_CLS = 0;
 function homeDeck(nc, heroM, pre){
   if (S.user && Date.now() - HM_CLS > 60000){ HM_CLS = Date.now(); sb.rpc("my_classes").then(r => { if (!r.error){ const was = JSON.stringify(S.myClasses || []); S.myClasses = r.data || []; if (JSON.stringify(S.myClasses) !== was && S.view === "home") softRender(); } }).catch(() => {}); }
@@ -21588,16 +21758,17 @@ function homeDeck(nc, heroM, pre){
       else later.push(homeClass(x.k)); }); } catch (e) {}
   const ps = typeof pendingScores === "function" ? pendingScores()[0] : null, cf = (S.cf || []).filter(x => x.status !== "booked" && !x.in), rp = (S.ratePend || []).filter(x => !ls.get("pl-rtx-" + x.id))[0];
   const sq = tp.content.querySelector(".pl-hc");
-  if (ps){ used.ps = 1; items.push(homeCard("coral", kL("A score is waiting", "في نتيجة ناطرة"), kL("Confirm", "أكّد"), `<b class="l53-big">${esc(fmtDay(new Date(ps.starts_at)))}</b>`, esc(ps.club_name || ""),
+  if (ps){ used.ps = 1; const pd = new Date(ps.starts_at); items.push(homeCard("coral", esc(kL("Score waiting", "في نتيجة ناطرة")), hSt("act", "pen", kL("Confirm", "أكّد"), "l53-tg"), `<b class="l53-big">${esc(fmtDay(pd))}</b>`, esc(kL("Confirm the result to update your level", "أكّد النتيجة ليتحدّث مستواك")),
+    hLines([[["pin", esc([ps.club_name, ps.court_name].filter(Boolean).join(" · "))], ["clock", esc(fmtTime(pd))]]]),
     `<button class="l53-b l5-sb g" data-match="${ps.id}">${t("scOpen")}</button>`)); }
-  if (cf.length){ used.cf = 1; const x = cf[0]; items.push(homeCard("green", t("cfT"), x.n ? esc(tf("cfIn", {n: x.n})) : "", `<b class="l53-big">${esc(cfWhen(x.starts))}</b>`, esc(x.club || ""),
+  if (cf.length){ used.cf = 1; const x = cf[0]; items.push(homeCard("green", t("cfT"), x.n ? hSt("wait", "users", tf("cfIn", {n: x.n}), "l53-tg") : "", `<b class="l53-big">${esc(cfWhen(x.starts))}</b>`, "", hLines([[["pin", esc(x.club || "")]]]),
     `<button class="l53-b l5-sb b" data-go="cf">${t("cfOpen")}</button>`)); }
   if (sq){ const h = homeSquad(); if (h) items.push(h); else { sq.classList.add("l53-violet", "l53-c"); sq.style.setProperty("--a", "1"); items.push(sq.outerHTML); } sq.remove(); }
-  if (rp){ used.rp = 1; items.push(homeCard("sky", t("scRate"), esc(fmtDay(new Date(rp.starts_at))), `<b class="l53-big l53-stars">★★★★★</b>`, esc(rp.club || ""),
+  if (rp){ used.rp = 1; items.push(homeCard("sky", t("scRate"), hSt("wait", "star", fmtDay(new Date(rp.starts_at)), "l53-tg"), `<b class="l53-big l53-stars">★★★★★</b>`, esc(kL("How was the game?", "كيف كان الماتش؟")), hLines([[["pin", esc(rp.club || "")]]]),
     `<button class="l53-b l5-sb" data-match="${rp.id}">${kL("Rate", "قيّم")}</button><button class="l53-b g l5-x" data-rtx="${rp.id}" aria-label="Close">×</button>`)); }
   if (!items.length){ const g = l53Best(); if (g){ const d = new Date(g.starts_at), pl = Math.max(1, 4 - (+g.open_spots || 0)); used.best = 1;
-    items.push(homeCard("green", (omDayOf(g.starts_at) === 0 ? kL("Nothing booked · tonight at your level", "ما في حجز · الليلة على قد مستواك") : omDayOf(g.starts_at) === 1 ? kL("Nothing booked · tomorrow at your level", "ما في حجز · بكرا على قد مستواك") : kL("Nothing booked · a game at your level", "ما في حجز · ماتش على قد مستواك")), (+g.open_spots === 1) ? kL("1 spot", "مكان واحد") : kL((+g.open_spots) + " spots", (+g.open_spots) + " أماكن"),
-      `<b class="l53-big">${esc((omDayOf(g.starts_at) === 0 ? "" : fmtDay(d) + " · ") + fmtTime(d))} · ${esc(g.club_name || g.club || "")}</b>`, esc([`${pl} ${kL("of 4 in", "من 4 جوّا")}`, g.court_name || g.court || ""].filter(Boolean).join(" · ")),
+    items.push(homeCard("green", (omDayOf(g.starts_at) === 0 ? kL("Nothing booked · tonight at your level", "ما في حجز · الليلة على قد مستواك") : omDayOf(g.starts_at) === 1 ? kL("Nothing booked · tomorrow at your level", "ما في حجز · بكرا على قد مستواك") : kL("Nothing booked · a game at your level", "ما في حجز · ماتش على قد مستواك")), hSt("ok", "users", (+g.open_spots === 1) ? kL("1 spot", "مكان واحد") : kL((+g.open_spots) + " spots", (+g.open_spots) + " أماكن"), "l53-tg"),
+      `<b class="l53-big">${esc((omDayOf(g.starts_at) === 0 ? "" : fmtDay(d) + " · ") + fmtTime(d))}</b>`, esc(kL("A game you can join", "ماتش فيك تنضم له")), hLines([[["pin", esc([g.club_name || g.club, g.court_name || g.court].filter(Boolean).join(" · "))], ["users", esc(`${pl} ${kL("of 4 in", "من 4 جوّا")}`)]]]),
       `<button class="l53-b" data-match="${esc(g.id)}">${+g.open_spots === 1 ? kL("Join · last spot", "انضم · آخر مكان") : kL("Join", "انضم")}</button><button class="l53-b g" data-go="matches">${kL("Other games", "ماتشات تانية")}</button>`)); } }
   items.push(...later);  /* your other bookings, lessons and classes come after the things waiting on you */
   /* tournaments: your next tournament match (when another card is on top) and every tournament running today, right after the match card */
@@ -21647,11 +21818,12 @@ V.home = () => { if (!S.user){ let h = homeGuest(); const ob = hmBar(); if (h.in
   const nc = homeNext(), heroM = !!(nc && nc.at > new Date(Date.now() - 90 * 60000));
   const name = S.profile && S.profile.full_name ? first(S.profile.full_name) : "";
   const D = homeDeck(nc, heroM, pre); if (D.deck) homeMeasure(); /* measured right after the page is on screen */
-  const top = D.deck ? (heroM ? "" : D.cards ? l5RankRow() : homeRankHero()) : (heroM ? homeHero(nc) : homeRankHero());
+  /* the big "Nothing booked yet" rank card only when Home has nothing else on top (Talal 13 Dec); with any card in the deck, the thin rank row */
+  const top = D.deck ? (heroM ? "" : l5RankRow()) : (heroM ? homeHero(nc) : homeRankHero());
   return `<main class="h3 l5">
   ${homeBar()}${typeof l22RankCard === "function" ? l22RankCard() : ""}
   ${homeInstall().replace('📲', L5('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'))}
-  <p class="l5-hi">${heroM && dayKey(nc.at) === dayKey(new Date()) ? kL("Today", "اليوم") : esc(l5Greet())}${name ? `, <b>${esc(name)}</b>` : ""}</p>
+  <p class="l5-hi">${heroM && dayKey(nc.at) === dayKey(new Date()) ? kL("Today", "اليوم") : esc(l5Greet())}${name ? `${lang === "ar" ? "،" : ","} <b>${esc(name)}</b>` : ""}</p>
   ${D.deck}${top}
   ${homeNeeds(D.rest, D.used)}
   ${l5Tiles()}
@@ -21661,9 +21833,13 @@ V.home = () => { if (!S.user){ let h = homeGuest(); const ob = hmBar(); if (h.in
  </main>${nav("home")}`; };
 
 /* every card gets the height of the tallest one, measured once per deck, so the page never jumps while swiping */
-function homeMeasure(){ requestAnimationFrame(() => { try { const dk = document.querySelector("#app .l71-deck.multi"); if (!dk || dk.dataset.l81h) return; const its = [...dk.querySelectorAll(".l71-it")];
+/* the big date / time stays on one line: shrinks a little when it is too long (long Arabic dates), never under 20 px */
+function hcFit(root){ try { (root || document).querySelectorAll(".hA .l36-big:not(.l36-cd), .hA .l53-big:not(.l53-stars)").forEach(el => { if (!el.clientWidth) return; if (el.dataset.hcf) return; el.dataset.hcf = "1"; el.style.whiteSpace = "nowrap";
+  let fs = parseFloat(getComputedStyle(el).fontSize) || 30; while (el.scrollWidth > el.clientWidth + 1 && fs > 20){ fs -= 2; el.style.setProperty("font-size", fs + "px", "important"); }
+  if (el.scrollWidth > el.clientWidth + 1){ el.style.whiteSpace = ""; } }); } catch (e) {} }
+function homeMeasure(){ requestAnimationFrame(() => { try { hcFit(document.querySelector("#app")); const dk = document.querySelector("#app .l71-deck.multi"); if (!dk || dk.dataset.l81h) return; const its = [...dk.querySelectorAll(".l71-it")];
     const hs = its.map(it => { const el = it.firstElementChild; if (!el) return 0; const sv = [it.style.display, it.style.position, it.style.visibility, el.style.minHeight];
-      it.style.setProperty("display", "block", "important"); it.style.position = "absolute"; it.style.visibility = "hidden"; el.style.minHeight = "0px";
+      it.style.setProperty("display", "block", "important"); it.style.position = "absolute"; it.style.visibility = "hidden"; el.style.minHeight = "0px"; hcFit(it);
       const h = el.scrollHeight; it.style.display = sv[0]; it.style.position = sv[1]; it.style.visibility = sv[2]; el.style.minHeight = sv[3]; return h; });
     const mx = Math.max(...hs); if (mx > 0){ dk.style.setProperty("--l71h", mx + "px"); dk.dataset.l81h = String(mx); } } catch (e) {} }); }
 
@@ -21835,9 +22011,250 @@ window.addEventListener("click", e => { if (S.view !== "community" || !e.target.
   if (k === "inv"){ PL.pick = null; S.com.ct = "chats"; L74.scr = "fr"; render(); toast(kL("Tap Invite next to a pal", "دق اعزم جنب رفيقك")); return; }
   if (k === "chat"){ S.com.ct = "chats"; L74.scr = "fr"; render(); }
 }, true);
-{ const _rcm = render; render = function(){ const r = _rcm.apply(this, arguments); l74Scroll(); l74Nav(); return r; }; }
+{ const _rcm = render; render = function(){ const r = _rcm.apply(this, arguments); l74Scroll(); return r; }; }
 /* the countdown ring on a held court / match day moves every 30 s */
 setInterval(() => { try { if (S.view !== "community" || document.hidden) return; const b = document.querySelector("#app main.l74 > .n70-gold, #app main.l74 > .n70-bright"), L = l74Mine(); if (b && L) b.outerHTML = cmTags(cmBan(L)); } catch (e) {} }, 30000);
+
+/* ===== profile.js (12 Dec, clean-up round 3): the Profile pages drawn once, already finished.
+   Before: after every draw, painters (lit77 header + tabs, lit55 / lit42 Settings rows, lit89 cards) changed the page again, and old parts stayed
+   in the page hidden (old header, old tab switch, old rows box, leaderboard, the whole Settings page under the Stats tab, the old player header).
+   Now: My profile (Card · Schedule · Stats · Settings) and another player's profile come out of V.me / V.profile finished, with nothing hidden.
+   Also: the bottom bar's Community button is drawn as Community straight away (it used to be relabelled after each draw and every 1.5 s). ===== */
+const pfLoading = () => `<div class="card note">${esc(kL("Loading your stats…", "عم نحمّل إحصائياتك…"))}</div>`;
+/* "You vs the best at your level" goes right above Season stats */
+function pfTopIn(box){ try { l89TopLoad(); const h = l89TopCard(); if (!h) return; const tp = document.createElement("template"); tp.innerHTML = h;
+  const ss = [...box.querySelectorAll("h2")].find(x => /season stats|إحصائيات الموسم|الموسم/i.test(x.textContent)); if (ss) ss.before(tp.content); else box.appendChild(tp.content); } catch (e) {} }
+const pfPush = () => `<button type="button" class="l55-r l77-push" data-l77="alerts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b>${kL("Phone notifications", "إشعارات التلفون")}</b>${S.pushOn ? `<small class="l55-v l77-on">${kL("On ✓", "شغّالة ✓")}</small>` : `<span class="l77-tn">${kL("Turn on", "شغّل")}</span>`}</button>`;
+
+/* My profile */
+{ const _vme = V.me; V.me = function(){
+  if (!S.user) return _vme.apply(this, arguments);
+  const tab = S.meTab || "card";
+  if (tab === "stats"){ if (!L77.pfHtml && !L77.pfBusy) setTimeout(l77Stats, 0);
+    const tp = document.createElement("template"); tp.innerHTML = `<div class="l77-sts">${L77.pfHtml || pfLoading()}</div>`; if (L77.pfHtml) pfTopIn(tp.content.firstElementChild);
+    return `<main class="l10 l77-me">${l77Head(true)}${tp.innerHTML}</main>${nav("me")}`; }
+  const h = _vme.apply(this, arguments), tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+  try { mn.querySelectorAll(":scope > .top.kh, :scope > .seg.popA, :scope > .lbme").forEach(x => x.remove());
+    mn.classList.add("l77-me"); mn.insertAdjacentHTML("afterbegin", l77Head(true));
+    if (tab === "set"){ l42Settings(mn); l55Set(mn); const g = mn.querySelectorAll(".l55-g")[1]; if (g) g.insertAdjacentHTML("afterbegin", pfPush());
+      /* the rows do the job themselves (before, they clicked buttons in hidden copies of the old sections) */
+      const nt = mn.querySelector('[data-stsec="not"]'), al = mn.querySelector(".l55-al"), cn = mn.querySelector(".l55-cn"), pb = nt && nt.querySelector(".pushc button");
+      if (al) al.setAttribute("data-alert", nt && nt.querySelector('[data-alert="1"][aria-pressed="true"]') ? "0" : "1");
+      if (cn && pb) [...pb.attributes].filter(a => /^data-/.test(a.name)).forEach(a => cn.setAttribute(a.name, a.value));
+      mn.querySelectorAll(":scope > details.l55-hid").forEach(x => x.remove()); }
+  } catch (e) { console.warn("V.me", e); }
+  return tp.innerHTML; }; }
+
+/* another player's profile */
+{ const _vpf = V.profile; V.profile = function(){ const h = _vpf.apply(this, arguments);
+  if (!S.user || S.view !== "profile" || !S.pf || !S.pfId || S.pfId === "me" || S.pfId === S.user.id) return h;
+  const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+  try { const bk = mn.querySelector(":scope > .top.kh [data-back]"), to = bk ? bk.getAttribute("data-back") : "me";
+    mn.querySelectorAll(":scope > .top.kh, :scope > .pfsoc").forEach(x => x.remove());
+    if (!L77.off) mn.querySelectorAll(".fr-bar").forEach(x => x.remove());
+    const hero = mn.querySelector(".pfhero"); if (hero) [...hero.children].forEach(c => { if (!c.matches(".gcard-wrap, .pcard, .l35-rkw, .fr-bar") && !c.querySelector(".gcard-wrap, .pcard, canvas")) c.remove(); });
+    mn.classList.add("l77-pf"); mn.insertAdjacentHTML("afterbegin", l77Head(false).replace('data-l77="back"', `data-l77="back" data-to="${esc(to)}"`));
+    if (!L89.off){ l89GtLoad(S.pfId); const g = l89GtCard(S.pfId); if (g) mn.querySelector(":scope > .l77-ph").insertAdjacentHTML("afterend", g); }
+  } catch (e) { console.warn("V.profile", e); }
+  return tp.innerHTML; }; }
+
+/* bottom bar: Players → Community, drawn that way */
+{ const _n3 = nav3; nav3 = function(){ const h = _n3.apply(this, arguments); try {
+  const tp = document.createElement("template"); tp.innerHTML = h; const b = tp.content.querySelector('[data-go="community"]'); if (!b) return h;
+  const num = b.querySelector(".nav-num"), svg = b.querySelector("svg"); b.dataset.l74 = "1";
+  if (svg) svg.outerHTML = L74I.chat.replace("<svg ", '<svg aria-hidden="true" ');
+  [...b.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) n.textContent = kL("Community", "المجتمع"); }); if (num) b.appendChild(num);
+  return tp.innerHTML; } catch (e) { return h; } }; }
+/* Back on a player's profile: the page's own back (data-back), as before */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest('#app .l77-ph [data-l77="back"]'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const x = document.createElement("button"); x.type = "button"; x.dataset.back = b.dataset.to || "me"; x.style.display = "none"; document.getElementById("app").appendChild(x); x.click(); x.remove(); }, true);
+
+/* Wallet and Pass open inside Profile like Schedule and Stats (Talal 13 Dec 04:57 "wallet opens and changes the visuals with a big page"):
+   same header and tabs stay, the page content comes under them; their own big title bar (back + "My wallet" / "Rewards") is not drawn.
+   Everything that opened the old pages (notifications, Home ☰ Points, Rewards buttons) now opens these tabs. With the Pass switched off, Rewards stays its own page. */
+function pfInner(h, cls){ const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return {body: "", after: ""};
+  mn.querySelectorAll(":scope > .top, :scope > .kh, :scope > .backbar, :scope > header").forEach(x => x.remove());
+  const after = [...tp.content.childNodes].filter(n => n !== mn && !(n.nodeType === 1 && n.matches("nav, .nav, .nav3"))).map(n => n.nodeType === 1 ? n.outerHTML : n.textContent).join("");
+  return {body: `<div class="l77-in ${esc([...mn.classList].join(" "))} ${cls}">${mn.innerHTML}</div>`, after}; }
+const pfPassOn = () => !(typeof l66Off === "function" && l66Off());
+{ const _vme2 = V.me; V.me = function(){ const tab = S.meTab;
+  if (!S.user || (tab !== "wallet" && tab !== "pass")) return _vme2.apply(this, arguments);
+  if (tab === "pass" && !pfPassOn()){ S.meTab = "card"; return _vme2.apply(this, arguments); }
+  try { const x = pfInner(tab === "wallet" ? V.wallet() : V.rewards(), "l77-" + tab);
+    return `<main class="l10 l77-me">${l77Head(true)}${x.body}</main>${nav("me")}${x.after}`; } catch (e) { console.warn("V.me " + tab, e); S.meTab = "card"; return _vme2.apply(this, arguments); } }; }
+function pfTabLoad(tab){ try { if (tab === "wallet"){ Promise.resolve(loadWallet()).then(() => { if (S.view === "me" && S.meTab === "wallet") render(); }).catch(() => {}); }
+  if (tab === "pass"){ Promise.all([loadPoints(), loadPass(), S.ptTab === "spend" ? loadShop() : null]).then(() => { if (S.view === "me" && S.meTab === "pass") render(); }).catch(() => {}); } } catch (e) {} }
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest('#app .l77-tb [data-metab="wallet"], #app .l77-tb [data-metab="pass"]'); if (b) pfTabLoad(b.dataset.metab); }, true);
+/* the Pass / Spend switch inside the Pass tab keeps working (it re-drew only on the Rewards page) */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app .l77-pass [data-pttab]"); if (!b) return; if (b.dataset.pttab === "spend") Promise.resolve(loadShop()).then(() => { if (S.view === "me" && S.meTab === "pass") render(); }).catch(() => {}); }, true);
+{ const _gpf = go; go = function(v){ if (S.user && (v === "wallet" || (v === "rewards" && pfPassOn()))){ const tab = v === "wallet" ? "wallet" : "pass";
+    const r = S.view === "me" ? (S.meTab = tab, render(), Promise.resolve()) : (S.meTab = tab, _gpf.call(this, "me")); window.scrollTo(0, 0); pfTabLoad(tab); return r; }
+  return _gpf.apply(this, arguments); }; }
+
+/* ===== matchbook.js (12 Dec, clean-up round 4): Open matches and the Match page drawn once, already finished.
+   Before: after every draw, lit70 rebuilt the Open matches banner, dropdowns and night cards from hidden copies of the old page
+   (old header, days, club chips, rows, hero), lit62 swapped in the Create a match button, and on the Match page lit50 swapped the court
+   for the teams card, lit58 marked the seats, lit41 moved the split line and hid the old chat card.
+   Now each page comes out finished, the hidden copies are not drawn, and the old players list / chat / top card are gone when unused. ===== */
+{ const _om = omPage; omPage = function(){ const h = _om.apply(this, arguments);
+  try { const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main.om4"); if (!mn) return h;
+    l65Lab(mn); l70Open(mn); l62Create(mn);
+    mn.querySelectorAll(":scope > .top.kh, .n70-hid").forEach(x => x.remove());
+    return tp.innerHTML; } catch (e) { console.warn("omPage", e); return h; } }; }
+
+{ const _vm = V.match; V.match = function(){ const h = _vm.apply(this, arguments);
+  if (!S.match || S.view !== "match") return h;
+  try { const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+    l50Match(mn); l58Seat(mn); l41Match(mn);
+    mn.querySelectorAll(".l32-hide, :scope > div[hidden], .l32-inv .lslots").forEach(x => x.remove());
+    return tp.innerHTML; } catch (e) { console.warn("V.match", e); return h; } }; }
+
+/* ===== tours.js (12 Dec, clean-up round 5): the league page drawn once, already finished.
+   Before: after every draw, lit43 rebuilt the climb (steps + trophy), the next match (team badges, If you win / If you lose) and your box.
+   Now V.league comes out finished. (Leagues & Tournaments, rankings and the new-tournament steps had nothing hidden or repainted.) ===== */
+{ const _vlg = V.league; V.league = function(){ const h = _vlg.apply(this, arguments); if (S.view !== "league") return h;
+  try { const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main.vlg"); if (!mn) return h;
+    l43League(mn); return tp.innerHTML; } catch (e) { console.warn("V.league", e); return h; } }; }
+
+/* ===== club.js (12 Dec, clean-up round 6): club tools, Check in and Admin drawn once, already finished.
+   Before: after every draw, lit65 (club dropdown, calendar layout, Money colours, folded no-shows), lit44 (settings values, admin player badges,
+   check-in boxes + Next arriving, emoji), lit50 (desk item switches), lit40 (approvals oldest first), lit52 (Admin title), lit66 / lit67 (Pass and
+   club switches) changed the page again; hidden copies stayed in it (club chips, old timeline, old bookings list, old Add form, shift bar, hints).
+   Now V.manager / V.admin / V.checkin come out finished. Sheets are still cleaned live (they open outside the page). ===== */
+const clFinish = (h, sel, fn) => { try { const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector(sel); if (!mn) return h; fn(mn); return tp.innerHTML; } catch (e) { console.warn("clFinish", e); return h; } };
+{ const _vman = V.manager; V.manager = function(){ const h = _vman.apply(this, arguments); if (S.view !== "manager") return h;
+  return clFinish(h, "main.mgr-wrap", mn => { l65Lab(mn); l65Club(mn); l65Desk(mn); l65Money(mn); l65Cust(mn); l50Items(mn); l44Desk(mn); }); }; }
+{ const _vadm = V.admin; V.admin = function(){ const h = _vadm.apply(this, arguments); if (S.view !== "admin") return h;
+  return clFinish(h, "main", mn => { l40Ap(mn); l52Adm(mn); l66Admin(mn); l67Admin(mn); l44Desk(mn); }); }; }
+{ const _vci = V.checkin; V.checkin = function(){ const h = _vci.apply(this, arguments); if (S.view !== "checkin") return h;
+  return clFinish(h, "main", mn => l44Desk(mn)); }; }
+/* "Book for this customer" (Customers): the old Add form is gone with the calendar, so open the calendar's booking sheet with the player picked */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-kpbookfor]"); if (!b || typeof DS === "undefined" || !DS.ok) return; e.preventDefault(); e.stopImmediatePropagation();
+  const C = S.kpCust1 || {}, a = document.getElementById("app"), x = document.createElement("button"); x.type = "button"; x.dataset.fabgo = "book"; x.style.display = "none"; a.appendChild(x); x.click(); x.remove();
+  if (DS.sel && C.id){ DS.sel.player = {id: C.id, name: C.name || "", level: C.level, visits: C.visits || 0, phone: C.phone}; dsSheet(dsNewHtml()); } }, true);
+
+/* ===== follows.js (13 Dec, Talal 03:41 "B bottom sheet · anyone signed in can see anyone's list · header all games" + 03:35 "M1"):
+   1 Profile header: Matches · Followers · Following are buttons. Followers / Following open a bottom sheet (tabs, search, rows with badge + level,
+     "You follow each other" / "Follows you" …, Follow back / Following / Follow). Tap a row = that player's profile. Anyone signed in can open anyone's lists.
+   2 Matches = the game list on Stats, renamed "All matches · N": every game (Step 178 player_games, up to 300), chips All · Won · Lost + Against… and
+     Club pickers, 12 shown then "Show older matches". Names open the player. Tapping Matches jumps there (own profile → Stats tab).
+   3 Header Matches number = every game played (Step 178 follow_info), the same as Stats → Played.
+   4 Arabic on Stats: results ف / خ instead of W / L, digits 0–9 in the Arabic texts, tier name in Arabic on the top-3 card (lit89).
+   Needs SQL Step 178 for the lists; without it the sheet says so and the game list keeps the last 12 games. ===== */
+const FL = {open: false, uid: null, tab: "er", q: "", rows: {}, busy: {}, off: false, g: {}, gBusy: {}, f: {}};
+/* Arabic texts: Arabic-Indic digits → 0–9 (e.g. "آخر ١٠") */
+try { Object.keys(W.ar).forEach(k => { if (typeof W.ar[k] === "string" && /[٠-٩]/.test(W.ar[k])) W.ar[k] = W.ar[k].replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)); }); } catch (e) {}
+const flRes = won => lang === "ar" ? (won ? "ف" : "خ") : (won ? "W" : "L");
+const flMissing = r => r && r.error && /function|exist|schema cache/i.test(r.error.message || "");
+
+/* ---------- 1 followers / following sheet ---------- */
+function flLoad(uid, tab, force){ const k = uid + "|" + tab; if (FL.busy[k] || (!force && FL.rows[k])) return; FL.busy[k] = 1;
+  Promise.resolve(sb.rpc("follow_list", {p_user: uid, p_kind: tab})).then(r => { FL.busy[k] = 0;
+    if (r.error){ if (flMissing(r)) FL.off = true; else FL.rows[k] = {err: errMsg(r.error)}; } else FL.rows[k] = {list: r.data || []}; flDraw(); }, () => { FL.busy[k] = 0; FL.rows[k] = {err: kL("No connection. Try again.", "ما في اتصال. جرّب مرة تانية.")}; flDraw(); }); }
+function flOpen(uid, tab){ FL.open = true; FL.uid = uid; FL.tab = tab; FL.q = ""; flLoad(uid, "er", true); flLoad(uid, "ing", true); flDraw(true); }
+function flClose(){ FL.open = false; const s = document.getElementById("fl-sh"); if (s){ s.classList.remove("on"); setTimeout(() => { if (!FL.open) s.remove(); }, 220); } }
+function flRow(x){ const ini = esc(initials(x.name || "?")), lv = x.level != null ? +x.level : null;
+  const sub = x.me ? kL("You", "إنت") : FL.uid === (S.user && S.user.id)
+    ? (FL.tab === "er" ? (x.i_follow ? kL("You follow each other", "بتتابعوا بعض") : kL("Follows you", "بيتابعك")) : (x.follows_me ? kL("Follows you back", "بيتابعك كمان") : kL("Doesn't follow you", "ما بيتابعك")))
+    : (x.i_follow && x.follows_me ? kL("You follow each other", "بتتابعوا بعض") : x.i_follow ? kL("You follow them", "عم تتابعه") : x.follows_me ? kL("Follows you", "بيتابعك") : "");
+  const btn = x.me ? "" : x.i_follow ? `<button type="button" class="fl-b on" data-flf="${esc(x.id)}|0">${kL("Following", "عم تتابع")}</button>`
+    : `<button type="button" class="fl-b p" data-flf="${esc(x.id)}|1">${x.follows_me ? kL("Follow back", "تابع بالمقابل") : kL("Follow", "تابع")}</button>`;
+  return `<div class="fl-r" data-flp="${esc(x.id)}" role="button" tabindex="0">${typeof l35Av === "function" ? `<span class="fl-av">${l35Av(ini, lv, 42)}${lv != null && typeof l37Chip === "function" ? l37Chip(lv) : ""}</span>` : ""}<span class="fl-t"><b>${esc(x.name || "")}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${btn}</div>`; }
+function flList(){ const d = FL.rows[FL.uid + "|" + FL.tab];
+  if (FL.off) return `<p class="fl-e">${esc(kL("Run SQL Step 178 to see the lists.", "شغّل خطوة SQL 178 لتشوف القوائم."))}</p>`;
+  if (!d) return `<p class="fl-e">${esc(kL("Loading…", "عم نحمّل…"))}</p>`;
+  if (d.err) return `<p class="fl-e">${esc(d.err)}</p><button type="button" class="fl-b p fl-rt" data-flt="${FL.tab}">${kL("Try again", "جرّب مرة تانية")}</button>`;
+  const q = FL.q.trim().toLowerCase(), L = d.list.filter(x => !q || String(x.name || "").toLowerCase().includes(q));
+  if (!d.list.length) return `<p class="fl-e">${esc(FL.tab === "er" ? kL("No followers yet", "ما في متابعين لسا") : kL("Not following anyone yet", "ما عم يتابع حدا لسا"))}</p>`;
+  return L.length ? L.map(flRow).join("") : `<p class="fl-e">${esc(kL("No one with that name", "ما في حدا بهالاسم"))}</p>`; }
+function flCount(tab){ const fi = (typeof L77 === "object" && L77.fi[FL.uid]) || {}, d = FL.rows[FL.uid + "|" + tab];
+  return d && d.list ? d.list.length : tab === "er" ? fi.followers : fi.following; }
+function flDraw(first){ if (!FL.open) return; let s = document.getElementById("fl-sh");
+  if (!s){ s = document.createElement("div"); s.id = "fl-sh"; s.className = "fl-sh"; s.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    s.innerHTML = `<div class="fl-dim" data-flx="1"></div><div class="fl-pn" role="dialog" aria-modal="true"><div class="fl-gr" data-flx="1"></div><div class="fl-tb" role="tablist"></div><label class="fl-sr"><input type="search" autocomplete="off" placeholder="${esc(kL("Search", "دوّر"))}"></label><div class="fl-ls"></div></div>`;
+    document.body.appendChild(s); requestAnimationFrame(() => s.classList.add("on"));
+    s.querySelector("input").addEventListener("input", e => { FL.q = e.target.value; s.querySelector(".fl-ls").innerHTML = flList(); }); }
+  const n = v => v == null ? "" : `<b>${+v}</b> `;
+  s.querySelector(".fl-tb").innerHTML = `<button type="button" role="tab" data-flt="er" class="${FL.tab === "er" ? "on" : ""}">${n(flCount("er"))}${kL("Followers", "متابعين")}</button><button type="button" role="tab" data-flt="ing" class="${FL.tab === "ing" ? "on" : ""}">${n(flCount("ing"))}${kL("Following", "بتابع")}</button>`;
+  s.querySelector(".fl-ls").innerHTML = flList(); if (first) s.querySelector(".fl-ls").scrollTop = 0; }
+document.addEventListener("click", async e => { const s = e.target.closest && e.target.closest("#fl-sh"); if (!s) return;
+  const x = e.target.closest("[data-flx]"), tb = e.target.closest("[data-flt]"), fb = e.target.closest("[data-flf]"), row = e.target.closest("[data-flp]");
+  if (x){ flClose(); return; }
+  if (tb){ FL.tab = tb.dataset.flt; if (!FL.rows[FL.uid + "|" + FL.tab] || FL.rows[FL.uid + "|" + FL.tab].err){ delete FL.rows[FL.uid + "|" + FL.tab]; flLoad(FL.uid, FL.tab, true); } flDraw(true); return; }
+  if (fb){ const [id, on] = fb.dataset.flf.split("|"); fb.disabled = true;
+    const r = await sb.rpc("follow_set", {p_user: id, p_on: on === "1"}); fb.disabled = false;
+    if (r.error){ toast(errMsg(r.error)); return; }
+    Object.values(FL.rows).forEach(d => (d.list || []).forEach(p => { if (p.id === id) p.i_follow = on === "1"; }));
+    if (typeof L77 === "object"){ L77.fi[id] = Object.assign({at: Date.now()}, r.data || {}); if (S.user) l77Load(S.user.id, true); if (FL.uid !== (S.user && S.user.id)) l77Load(FL.uid, true); }
+    toast(on === "1" ? kL("Following ✓", "عم تتابع ✓") : kL("Unfollowed", "لغيت المتابعة")); flDraw(); return; }
+  if (row){ const id = row.dataset.flp; flClose(); if (S.user && id === S.user.id){ S.meTab = "card"; go("me"); return; }
+    const b = document.createElement("button"); b.type = "button"; b.dataset.profile = id; b.style.display = "none"; document.getElementById("app").appendChild(b); b.click(); b.remove(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && FL.open) flClose(); });
+/* phone back closes the sheet first */
+{ const _bo = bkOverlay; bkOverlay = function(){ if (FL.open){ flClose(); return true; } return _bo.apply(this, arguments); }; }
+/* leaving the page closes it */
+{ const _r = render; render = function(){ if (FL.open && S.view !== "me" && S.view !== "profile") flClose(); return _r.apply(this, arguments); }; }
+
+/* ---------- header: the three numbers are buttons ---------- */
+{ const _h = l77Head; l77Head = function(mine){ const h = _h.apply(this, arguments); try { const id = mine ? (S.user && S.user.id) : S.pfId; if (!id) return h;
+  let i = 0; return h.replace(/<div class="l77-st">([\s\S]*?)<\/div>/, (m, inner) => `<div class="l77-st">${inner.replace(/<span>/g, () => { const k = ["m", "er", "ing"][i++]; return `<span role="button" tabindex="0" class="fl-n" data-fln="${k}|${esc(id)}|${mine ? 1 : 0}">`; })}</div>`);
+  } catch (e) { return h; } }; }
+function flToGames(){ let n = 0; const t0 = setInterval(() => { const g = document.getElementById("flg"); n++;
+  if (g){ clearInterval(t0); const to = sm => { const x = document.getElementById("flg"); if (!x) return; const y = x.getBoundingClientRect().top + window.scrollY - 64; if (Math.abs(x.getBoundingClientRect().top - 64) > 8) window.scrollTo({top: Math.max(0, y), behavior: sm ? "smooth" : "auto"}); };
+    to(true); setTimeout(() => to(false), 700); setTimeout(() => to(false), 1600); /* cards above it can still load in (top-3 card) */
+    g.classList.add("fl-hi"); setTimeout(() => { const x = document.getElementById("flg"); if (x) x.classList.remove("fl-hi"); }, 1800); }
+  else if (n > 40) clearInterval(t0); }, 100); }
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-fln]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const [k, id, mine] = b.dataset.fln.split("|");
+  if (k === "m"){ if (mine === "1"){ if (S.meTab !== "stats"){ S.meTab = "stats"; render(); l77Stats(); } } flToGames(); return; }
+  flOpen(id, k); }, true);
+
+/* ---------- 2 All matches (the game list on Stats and on a player's page) ---------- */
+function flGLoad(uid){ if (!uid || FL.gBusy[uid] || (FL.g[uid] && Date.now() - FL.g[uid].at < 60000)) return; FL.gBusy[uid] = 1;
+  Promise.resolve(sb.rpc("player_games", {p_user: uid})).then(r => { FL.gBusy[uid] = 0;
+    if (r.error){ FL.g[uid] = {at: Date.now(), off: flMissing(r)}; return; } FL.g[uid] = {at: Date.now(), list: r.data || []};
+    if (S.view === "me" && S.meTab === "stats" || S.view === "profile") render(); }, () => { FL.gBusy[uid] = 0; }); }
+function flGames(uid, recent){ const d = FL.g[uid] || {}, all = d.list || (recent || []).map(g => Object.assign({}, g, {mates: g.mate ? [{name: g.mate}] : [], opps: g.opps ? [{name: g.opps}] : []}));
+  const f = FL.f[uid] || (FL.f[uid] = {r: "all", o: "", c: "", n: 12}), full = !!d.list;
+  const sets = s => (s || []).map(x => `${x[0]}-${x[1]}`).join(" ");
+  const nm = p => p.id ? `<button type="button" class="plink" data-profile="${esc(p.id)}">${esc(p.name || "")}</button>` : esc(p.name || "");
+  const opps = new Map(), clubs = new Map(); all.forEach(g => { (g.opps || []).forEach(p => { if (p.id) opps.set(p.id, p.name); }); if (g.club) clubs.set(g.club, (clubs.get(g.club) || 0) + 1); });
+  const L = all.filter(g => (f.r === "all" || (f.r === "w") === !!g.won) && (!f.o || (g.opps || []).some(p => p.id === f.o)) && (!f.c || g.club === f.c));
+  const won = all.filter(g => g.won).length, shown = L.slice(0, f.n);
+  const chip = (k, l) => `<button type="button" class="fl-c${f.r === k ? " on" : ""}" data-flg="r|${k}">${l}</button>`;
+  const sel = (k, l, opts) => `<label class="fl-c fl-sel${f[k] ? " on" : ""}"><select data-flg="${k}" aria-label="${esc(l)}"><option value="">${esc(l)}</option>${opts.map(([v, t]) => `<option value="${esc(v)}"${f[k] === v ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+  const row = g => `<div class="grow ${g.won ? "w" : "l"}"><span class="res">${flRes(g.won)}</span><div style="flex:1;min-width:0"><b dir="ltr">${esc(sets(g.sets))}</b><span class="note">${(g.mates || []).length ? `${t("pfWith")} ${g.mates.map(nm).join(" &amp; ")} · ` : ""}${t("pfVs")} ${(g.opps || []).map(nm).join(" &amp; ")}</span><span class="note">${esc(fmtDay(new Date(g.at)))} · ${esc(g.club || "")}${g.kind === "league" ? ` · ${t("pfLeague")}` : g.kind === "tournament" ? ` · ${t("pfTourK")}` : ""}</span></div>${typeof ppRepFlag === "function" ? ppRepFlag(g) : ""}</div>`;
+  return `<h2>${esc(kL("All matches", "كل الماتشات"))} · <span dir="ltr">${full ? all.length : all.length + (all.length >= 12 ? "+" : "")}</span></h2>
+    ${all.length > 1 ? `<div class="fl-cs">${chip("all", kL("All", "الكل"))}${chip("w", kL("Won", "ربحت") + " " + won)}${chip("l", kL("Lost", "خسرت") + " " + (all.length - won))}${opps.size > 1 ? sel("o", kL("Against…", "ضد…"), [...opps].sort((a, b) => String(a[1]).localeCompare(String(b[1])))) : ""}${clubs.size > 1 ? sel("c", kL("Club", "النادي"), [...clubs.keys()].map(c => [c, c])) : ""}</div>` : ""}
+    <div class="card">${shown.map(row).join("") || `<p class="note">${esc(kL("No matches with these filters", "ما في ماتشات بهالفلتر"))}</p>`}
+    ${L.length > shown.length ? `<button type="button" class="fl-more" data-flg="more|1">${esc(kL("Show older matches", "فرجيني الماتشات الأقدم"))} · <span dir="ltr">${L.length - shown.length}</span></button>` : ""}</div>`; }
+function flFill(root, uid, recent){ try { const sec = root.querySelector("#flg"); if (!sec) return; sec.dataset.u = uid; sec.innerHTML = flGames(uid, recent); } catch (e) {} }
+/* the profile page draws its game list as #flg; results and digits in Arabic */
+{ const _vp = V.profile; V.profile = function(){ const h = _vp.apply(this, arguments); try {
+  const p = S.pf; if (!S.user || !p || !p.id) return h; const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+  const h2 = [...mn.querySelectorAll("h2")].find(x => x.textContent.trim() === t("pfRecent"));
+  if (h2 && h2.nextElementSibling && h2.nextElementSibling.classList.contains("card")){ h2.nextElementSibling.remove(); const sec = document.createElement("section"); sec.id = "flg"; sec.className = "fl-g"; h2.replaceWith(sec); FL.rc = FL.rc || {}; FL.rc[p.id] = p.recent; flGLoad(p.id); flFill(mn, p.id, p.recent); }
+  if (lang === "ar"){ mn.querySelectorAll(".form span").forEach(x => { x.textContent = x.classList.contains("w") ? "ف" : "خ"; });
+    /* scores stay left to right (6-1 6-2 read as played), level journey arrow points the Arabic way */
+    mn.querySelectorAll(".facts .card.wide > b").forEach(x => x.setAttribute("dir", "ltr"));
+    mn.querySelectorAll(".card .between .note").forEach(x => { if (/^\s*[\d.–-]+\s*→\s*[\d.–-]+\s*$/.test(x.textContent)){ const [a, b] = x.textContent.split("→").map(v => v.trim()); x.textContent = a + " ← " + b; x.setAttribute("dir", "rtl"); } }); }
+  return tp.innerHTML; } catch (e) { console.warn("fl V.profile", e); return h; } }; }
+/* Stats tab (cached page) and a player's page: the list is filled again on every draw, so filters and newly loaded games show */
+{ const _vm = V.me; V.me = function(){ const h = _vm.apply(this, arguments); if (!S.user || S.meTab !== "stats" || !h.includes('id="flg"')) return h;
+  try { const tp = document.createElement("template"); tp.innerHTML = h; const uid = S.user.id; flGLoad(uid); flFill(tp.content, uid, (FL.rc || {})[uid]); return tp.innerHTML; } catch (e) { return h; } }; }
+function flRedraw(uid){ const sec = document.getElementById("flg"); if (sec) sec.innerHTML = flGames(uid, (FL.rc || {})[uid]); }
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#flg [data-flg]"); if (!b || b.tagName === "SELECT") return; e.preventDefault();
+  const uid = b.closest("#flg").dataset.u, f = FL.f[uid] || (FL.f[uid] = {r: "all", o: "", c: "", n: 12}), [k, v] = b.dataset.flg.split("|");
+  if (k === "r"){ f.r = v; f.n = 12; } else if (k === "more") f.n += 20; flRedraw(uid); }, true);
+window.addEventListener("change", e => { const s = e.target.closest && e.target.closest("#flg select[data-flg]"); if (!s) return;
+  const uid = s.closest("#flg").dataset.u, f = FL.f[uid] || (FL.f[uid] = {r: "all", o: "", c: "", n: 12}); f[s.dataset.flg] = s.value; f.n = 12; flRedraw(uid); }, true);
+
+/* ===== fixes.js (12 Dec): small app-wide fixes found by the tap-every-button check ===== */
+/* Copying a link never fails silently: when the phone refuses the copy (no permission, desktop browser without a share sheet),
+   try the older copy way, and if that fails too, show the in-app box with the text to copy by hand. Before: an error, and some buttons still said "Link copied". */
+function fxCopyOld(tx){ try { const a = document.createElement("textarea"); a.value = tx; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } catch (e) { return false; } }
+try { const cb = navigator.clipboard, _w = cb && cb.writeText && cb.writeText.bind(cb);
+  if (_w) cb.writeText = function(tx){ return _w(tx).catch(() => { if (fxCopyOld(String(tx))) return; if (typeof l25CopyBox === "function") l25CopyBox(String(tx)); }); }; } catch (e) {}
 
 render();
 boot();
