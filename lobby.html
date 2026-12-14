@@ -8707,6 +8707,42 @@ html body #app main.d2-wal label.d2-amt:focus-within{border-color:#2B6EE8;box-sh
 html body #app main.d2-wal .l18-for{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
 html body #app main.d2-wal .l18-for button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:800 15px var(--body);color:var(--ink);box-shadow:none}
 html body #app main.d2-wal .l18-for button.on{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+/* ===== home2 (14 Dec, Talal 13:32 "Build the calm colours, one thing first with the cage mesh"): Home cards = P5 Calm colours · L1 one thing first · T3 cage mesh.
+   Same card size, same writing, lamps and countdown kept. Tournament cards keep the club's own look. ===== */
+html body #app .hA.l53-gold,html body #app .l36-nx.l53.l53-gold{background:linear-gradient(135deg,#E9C98A,#D4A85A)!important;color:#2A1D06!important}
+html body #app .hA.l53-warm,html body #app .l36-nx.l53.l53-warm,html body #app .l36-nx.l53.l53-warm.l41-s2{background:linear-gradient(135deg,#E3A887,#C9805F)!important;color:#2A1206!important}
+html body #app .hA.l53-blue{background:linear-gradient(135deg,#5FAE9D,#3E8A7A)!important}
+html body #app .hA.l53-violet{background:linear-gradient(135deg,#4A6890,#2E4A70)!important}
+html body #app .hA.l53-violet.l53-pals,html body #app .hA.hlsn:not(.today){background:linear-gradient(135deg,#9A7DA8,#6E5480)!important}
+html body #app .hA.l53-slate{background:linear-gradient(135deg,#909AAD,#6B7488)!important}
+html body #app .hA.l53-teal{background:linear-gradient(135deg,#99A867,#71813F)!important}
+html body #app .hA.l53-coral{background:linear-gradient(135deg,#CF8790,#A85A63)!important}
+html body #app .l53-red,html body #app .hA.l53-red{background:linear-gradient(135deg,#C2626A,#933B43)!important}
+html body #app .hA.l53-green{background:linear-gradient(135deg,#8DB496,#5E8A6A)!important}
+html body #app .hA.l53-sky{background:linear-gradient(135deg,#86A8C4,#5D85A6)!important}
+html body #app .hA.l53-gold .l53-p:not(.g),html body #app .hA.l53-warm .l53-p:not(.g),html body #app .hA.l53-gold .l53-b:not(.g),html body #app .hA.l53-warm .l53-b:not(.g){background:#2A1D06!important;color:#F4E2B8!important}
+html body #app .hA.l53-gold .l41-pass,html body #app .hA.l53-warm .l41-pass{background:#2A1D06!important;color:#F4E2B8!important}
+/* T3 cage mesh (replaces the faint court square) */
+html body #app .hA .l36-sq,html body #app .hA .l53-sq{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important;border:0!important;border-radius:0!important;opacity:1!important;pointer-events:none;z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M0 11 L11 0 L22 11 L11 22Z' fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='1.2'/%3E%3C/svg%3E")!important;
+  -webkit-mask:linear-gradient(105deg,transparent 35%,#000 88%);mask:linear-gradient(105deg,transparent 35%,#000 88%)}
+html[dir="rtl"] body #app .hA .l36-sq,html[dir="rtl"] body #app .hA .l53-sq{-webkit-mask:linear-gradient(-105deg,transparent 35%,#000 88%);mask:linear-gradient(-105deg,transparent 35%,#000 88%)}
+html body #app .hA.l53-gold .l36-sq,html body #app .hA.l53-warm .l36-sq,html body #app .hA.l53-gold .l53-sq,html body #app .hA.l53-warm .l53-sq{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M0 11 L11 0 L22 11 L11 22Z' fill='none' stroke='%232A1D06' stroke-opacity='.16' stroke-width='1.2'/%3E%3C/svg%3E")!important}
+/* L1 one thing first: bigger headline, bold meaning line, details in one row, one wide main button */
+html body #app .hA .l36-big,html body #app .hA .l53-big{font-size:40px!important;line-height:.98!important;margin-top:4px}
+html body #app .hA .l36-cd b{font-size:44px!important}
+html body #app .hA .l36-cd small{font-size:18px!important}
+html body #app .hA .hcsub{font:800 15px/1.25 var(--body)!important;opacity:1;margin-top:3px}
+html body #app .hA .hcl{flex-wrap:nowrap!important;overflow:hidden;gap:0 14px;margin-top:5px;opacity:.92}
+html body #app .hA .hcl+.hcl{display:none!important}
+html body #app .hA .hcl>span{min-width:0;flex:0 1 auto}
+html body #app .hA .hcl>span>bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+html body #app .hA .l53-pl{flex-wrap:nowrap!important;gap:8px}
+html body #app .hA .l53-pl>.l53-p:first-child,html body #app .hA .l53-pl>.l53-b:first-child{flex:1 1 auto;justify-content:center}
+html body #app .hA .l53-pl>.l53-p:not(:first-child),html body #app .hA .l53-pl>.l53-b:not(:first-child){flex:none;padding:0 14px}
+html body #app .hA .l53-pl>*{white-space:nowrap}
+html body #app .hA .l53-pl>.l53-p.g:first-child,html body #app .hA .l53-pl>.l53-b.g:first-child{background:#fff!important;color:#0B1220!important}
+html body #app .hA.l53-gold .l53-pl>.g:first-child,html body #app .hA.l53-warm .l53-pl>.g:first-child{background:#2A1D06!important;color:#F4E2B8!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8963,7 +8999,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby132";
+const VERSION = "v294-lobby133";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -22059,7 +22095,7 @@ function l53Best(){ try { const now = Date.now(), L = S.matches; if (!L){ if (ty
 function homeCard(col, k, tag, big, sub, lines, btns){ return `<div class="l53-pr l53-c hA l53-${col}" style="--a: 1;"><span class="l53-sq"></span><span class="l53-hd"><span class="l53-k">${k}</span>${tag || ""}</span>${big}${lines || (sub ? `<span class="hcsub">${sub}</span>` : "")}<span class="l53-pl r">${btns || ""}</span></div>`; }
 /* a booked private lesson: same card, says lesson + coach */
 function homeLesson(h, b){ if (!h || !b || !b.coach) return h; const co = String(b.coach).replace(/^coach\s+/i, "");
-  return h.replace(esc(kL("Your next match", "ماتشك الجاي")), esc(kL("Your next lesson", "درسك الجاي") + " · " + co)).replace(esc(kL("Also booked", "كمان محجوز")), esc(kL("Lesson", "درس") + " · " + co))
+  return h.replace('class="l36-nx l53 hA', 'class="l36-nx l53 hA hlsn').replace(esc(kL("Your next match", "ماتشك الجاي")), esc(kL("Your next lesson", "درسك الجاي") + " · " + co)).replace(esc(kL("Also booked", "كمان محجوز")), esc(kL("Lesson", "درس") + " · " + co))
     .replace(`>${esc(t("confirmedS"))}<`, `>${esc(kL("Lesson", "درس"))}<`).replace(esc(kL("Match day", "يوم الماتش")), esc(kL("Lesson day", "يوم الدرس"))).replace(esc(kL("until your match", "لحتى يبلش ماتشك")), esc(kL("until your lesson", "لحتى يبلش درسك"))); }
 /* a class you signed up for (my_classes) */
 function homeClass(k){ const at = new Date(k.starts_at), today = dayKey(at) === dayKey(new Date());
@@ -22086,7 +22122,7 @@ function homeDeck(nc, heroM, pre){
     `<button class="l53-b l5-sb g" data-match="${ps.id}">${t("scOpen")}</button>`)); }
   if (cf.length){ used.cf = 1; const x = cf[0]; items.push(homeCard("green", t("cfT"), x.n ? hSt("wait", "users", tf("cfIn", {n: x.n}), "l53-tg") : "", `<b class="l53-big">${esc(cfWhen(x.starts))}</b>`, "", hLines([[["pin", esc(x.club || "")]]]),
     `<button class="l53-b l5-sb b" data-go="cf">${t("cfOpen")}</button>`)); }
-  if (sq){ const h = homeSquad(); if (h) items.push(h); else { sq.classList.add("l53-violet", "l53-c"); sq.style.setProperty("--a", "1"); items.push(sq.outerHTML); } sq.remove(); }
+  if (sq && !PALS_ON) sq.remove(); else if (sq){ const h = homeSquad(); if (h) items.push(h); else { sq.classList.add("l53-violet", "l53-c"); sq.style.setProperty("--a", "1"); items.push(sq.outerHTML); } sq.remove(); }
   if (rp){ used.rp = 1; items.push(homeCard("sky", t("scRate"), hSt("wait", "star", fmtDay(new Date(rp.starts_at)), "l53-tg"), `<b class="l53-big l53-stars">★★★★★</b>`, esc(kL("How was the game?", "كيف كان الماتش؟")), hLines([[["pin", esc(rp.club || "")]]]),
     `<button class="l53-b l5-sb" data-match="${rp.id}">${kL("Rate", "قيّم")}</button><button class="l53-b g l5-x" data-rtx="${rp.id}" aria-label="Close">×</button>`)); }
   if (!items.length){ const g = l53Best(); if (g){ const d = new Date(g.starts_at), pl = Math.max(1, 4 - (+g.open_spots || 0)); used.best = 1;
