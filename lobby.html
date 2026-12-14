@@ -8743,6 +8743,127 @@ html body #app .hA .l53-pl>.l53-p:not(:first-child),html body #app .hA .l53-pl>.
 html body #app .hA .l53-pl>*{white-space:nowrap}
 html body #app .hA .l53-pl>.l53-p.g:first-child,html body #app .hA .l53-pl>.l53-b.g:first-child{background:#fff!important;color:#0B1220!important}
 html body #app .hA.l53-gold .l53-pl>.g:first-child,html body #app .hA.l53-warm .l53-pl>.g:first-child{background:#2A1D06!important;color:#F4E2B8!important}
+/* ===== prof2 (14 Dec): Profile A–E ===== */
+/* A compact header */
+html body #app main.p2 .l77-ph{padding-bottom:4px}
+html body #app main.p2 .l77-id{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px;text-align:start!important;padding:2px 0 10px!important;margin:0!important;min-height:0!important}
+html body #app main.p2 .l77-id>.l35-a{width:60px!important;height:60px!important;flex:none;margin:0!important}
+html body #app main.p2 .l77-id>.l35-a b{font-size:19px!important}
+html body #app main.p2 .p2-nm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+html body #app main.p2 .p2-nm .l77-nm{font:800 21px/1.15 var(--body)!important;margin:0!important;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body #app main.p2 .p2-nm .l77-lv{margin:0!important;justify-content:flex-start!important}
+html body #app main.p2 .p2-ed{flex:none;min-height:44px!important;height:44px;padding:0 14px!important;border-radius:12px!important;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;font:800 14px var(--body)!important;display:inline-flex;align-items:center;gap:6px;width:auto!important}
+html body #app main.p2 .p2-ed svg{width:16px;height:16px}
+html body #app main.p2 .l77-st{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px!important}
+html body #app main.p2 .l77-st>.fl-n{background:var(--card);border-radius:14px;padding:8px 10px!important;display:flex!important;flex-direction:column;align-items:flex-start!important;text-align:start;min-height:52px;border:0!important}
+html body #app main.p2 .l77-st>.fl-n b{font:800 19px/1.1 var(--body)!important}
+html body #app main.p2 .p2-hid{display:none!important}
+/* tabs: sticky + sliding pill */
+html body #app main.p2 .p2-tb{position:sticky!important;top:calc(56px + env(safe-area-inset-top,0px));z-index:20;margin:4px 0 12px!important;transition:box-shadow .2s}
+html body #app main.p2.p2-sc .p2-tb{box-shadow:0 8px 18px rgba(11,18,32,.12)!important}
+html body #app main.p2 .p2-tb{position:sticky}
+html body #app main.p2 .p2-tb>.p2-pill{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:12px;background:#0B1220;z-index:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1);opacity:0}
+html[data-theme="dark"] body #app main.p2 .p2-tb>.p2-pill{background:#2B6EE8}
+html body #app main.p2 .p2-tb.p2-pon>.p2-pill{opacity:1}
+html body #app main.p2 .p2-tb.p2-pon>button{position:relative;z-index:1}
+html body #app main.p2 .p2-tb.p2-pon>button.on{background:transparent!important}
+/* B slim bar */
+html body #app main.p2 .p2-slim{position:fixed;left:50%;transform:translate(-50%,-110%);top:0;width:min(100%,560px);height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;gap:10px;z-index:21;background:rgba(238,242,247,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .22s ease,opacity .22s;opacity:0;pointer-events:none}
+html[data-theme="dark"] body #app main.p2 .p2-slim{background:rgba(11,17,28,.94)}
+html body #app main.p2.p2-sc .p2-slim{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+html body #app main.p2 .p2-slim>.l35-a{width:34px!important;height:34px!important;flex:none}
+html body #app main.p2 .p2-slim>.l35-a b{font-size:12px!important}
+html body #app main.p2 .p2-slim>b{font:800 17px var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body #app main.p2 .p2-sl{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--body);color:var(--ink-2,#5B6678);flex:none;margin-inline-start:auto}
+/* C slide in */
+@keyframes p2r{from{transform:translateX(36px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes p2l{from{transform:translateX(-36px);opacity:.2}to{transform:none;opacity:1}}
+html body #app main.p2.p2-inr>:not(.l77-ph):not(.p2-tb):not(.p2-slim){animation:p2r .28s cubic-bezier(.2,.8,.2,1)}
+html body #app main.p2.p2-inl>:not(.l77-ph):not(.p2-tb):not(.p2-slim){animation:p2l .28s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){html body #app main.p2 *{animation:none!important;transition:none!important}}
+/* A side row */
+html body #app main.p2 .p2-side{display:flex!important;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:6px 6px 6px 14px;margin:12px 0 0!important;text-align:start}
+html body #app main.p2 .p2-side>small,html body #app main.p2 .p2-side .l84-tr{display:none!important}
+html body #app main.p2 .p2-sdl{font:800 15px var(--body);color:var(--ink);flex:1}
+html body #app main.p2 .p2-side .l84-sl{flex:none}
+html body #app main.p2 .p2-side .l84-sll{margin:0!important;background:var(--bg-2,#F2F5FA);border-radius:12px;padding:3px;gap:2px}
+html[data-theme="dark"] body #app main.p2 .p2-side .l84-sll{background:#1A2232}
+html body #app main.p2 .p2-side .l84-sll button{min-height:40px!important;padding:0 14px!important;border-radius:10px;text-transform:none!important;letter-spacing:0!important;font:800 14px var(--body)!important;color:var(--ink-2,#5B6678)!important}
+html body #app main.p2 .p2-side .l84-sll button.on{background:#2B6EE8!important;color:#fff!important}
+/* E flip */
+html body #app main.p2 .gcard-wrap[data-p2flip]{perspective:1100px;cursor:pointer}
+html body #app main.p2 .p2-fl{position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+html body #app main.p2 .p2-fl.on{transform:rotateY(180deg)}
+html body #app main.p2 .p2-fl>.g3d-f{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+html body #app main.p2 .p2-fl.on>.g3d-sh{opacity:.5}
+html body #app main.p2 .p2-back{position:absolute;inset:2% 3% 6%;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(9% 1%,91% 0,96% 8%,95% 80%,50% 100%,5% 80%,4% 8%);background:linear-gradient(160deg,#4C5A75,#232C3D);color:#fff;padding:13% 10% 0;display:flex;flex-direction:column;gap:10px;text-align:start}
+html body #app main.p2 .p2-back h3{font:italic 800 24px var(--disp);text-transform:uppercase;color:#C9D3E3;margin:0}
+html[dir="rtl"] body #app main.p2 .p2-back h3{font-style:normal;text-transform:none}
+html body #app main.p2 .p2-bk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body #app main.p2 .p2-bk span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 10px;font:700 13px var(--body);color:#C9D3E3;display:flex;flex-direction:column}
+html body #app main.p2 .p2-bk b{font:italic 800 28px/1.05 var(--disp);color:#fff}
+html body #app main.p2 .p2-pv{font:800 14px var(--body);color:#7BE0A6;margin:2px 0 0}
+html body #app main.p2 .p2-back small{font:600 13px var(--body);color:#9AA7BC}
+/* D shine while dragging */
+html body #app main.p2 .gcard-wrap.held .g3d-f::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) calc(var(--mx,50%) - 4%),transparent calc(var(--mx,50%) + 12%));mix-blend-mode:screen;border-radius:12px}
+html body #app main.p2 .p2-tb.p2-pon>button.on,html body #app main.p2 .p2-tb.p2-pon>button.on *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #app main.p2 .l77-id>.l35-a{flex:0 0 60px!important;min-width:60px!important;max-width:60px!important;min-height:60px!important;max-height:60px!important;aspect-ratio:1;padding:0!important}
+html body #app main.p2 .p2-slim>.l35-a{flex:0 0 34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;aspect-ratio:1;padding:0!important;border-width:2px!important}
+/* ===== move2 (14 Dec): Home + Community movement ===== */
+/* A cards rise in */
+@keyframes m2rise{from{transform:translateY(46px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+html.m2-rising body #app main.h3 .l71-deck{animation:m2rise .6s cubic-bezier(.2,.8,.2,1) both}
+/* B Home slim bar */
+html body #app main.h3 .m2-hs{position:fixed;left:50%;top:0;width:min(100%,560px);height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0 14px;transform:translate(-50%,-110%);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;z-index:40;background:rgba(238,242,247,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 6px 16px rgba(11,18,32,.08);transition:transform .22s ease,opacity .22s}
+html[data-theme="dark"] body #app main.h3 .m2-hs{background:rgba(11,17,28,.94)}
+html body #app main.h3.m2-sc .m2-hs{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+html body #app main.h3 .m2-hs .logo{flex:none;margin:0!important}
+html body #app main.h3 .m2-hs .logo img{height:20px!important;width:auto!important}
+html body #app main.h3 .m2-hs .m2-cw{flex:1;min-width:0;display:flex;justify-content:center}
+html body #app main.h3 .m2-hs>:last-child{flex:none}
+html body .m2-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:36px;padding:0 12px;border-radius:14px;border:0;font:800 13.5px var(--body);color:#fff;background:linear-gradient(135deg,#4A6890,#2E4A70);box-shadow:none}
+html body .m2-chip bdi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body .m2-chip i{flex:none;width:8px;height:8px;border-radius:50%;background:#3CCB7F;box-shadow:0 0 0 3px rgba(60,203,127,.25)}
+html body .m2-chip.c-gold{background:linear-gradient(135deg,#E9C98A,#D4A85A);color:#2A1D06}
+html body .m2-chip.c-warm{background:linear-gradient(135deg,#E3A887,#C9805F);color:#2A1206}
+html body .m2-chip.c-blue{background:linear-gradient(135deg,#5FAE9D,#3E8A7A)}
+html body .m2-chip.c-slate{background:linear-gradient(135deg,#909AAD,#6B7488)}
+html body .m2-chip.c-teal{background:linear-gradient(135deg,#99A867,#71813F)}
+/* C pull to refresh */
+
+html body #app main.h3 .m2-ptr{position:absolute;left:50%;top:0;transform:translate(-50%,-46px);opacity:0;z-index:30;pointer-events:none;width:36px;height:36px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.15))}
+html body #app main.h3 .m2-ptr.ready{filter:drop-shadow(0 0 8px rgba(216,240,106,.8))}
+@keyframes m2spin{to{transform:translate(-50%,24px) rotate(360deg)}}
+html body #app main.h3 .m2-ptr.spin{animation:m2spin .7s linear infinite;opacity:1!important}
+/* D Community slim bar + sticky tabs */
+html body #app main.cm2 .m2-cs{position:fixed;left:50%;top:0;width:min(100%,560px);height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0 16px;transform:translate(-50%,-110%);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;z-index:40;background:rgba(238,242,247,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--c2line);transition:transform .22s ease,opacity .22s}
+html[data-theme="dark"] body #app main.cm2 .m2-cs{background:rgba(11,17,28,.95)}
+html body #app main.cm2.m2-sc .m2-cs{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+html body #app main.cm2 .m2-cs>b{font:italic 800 21px var(--disp,"Barlow Condensed");text-transform:uppercase;color:var(--c2ink);flex:none}
+html[dir="rtl"] body #app main.cm2 .m2-cs>b{font-style:normal;text-transform:none}
+html body #app main.cm2 .m2-stk{display:flex;flex:none}
+html body #app main.cm2 .m2-stk>*{width:30px!important;height:30px!important;min-width:30px;border-radius:50%;margin-inline-start:-9px;box-shadow:0 0 0 2px var(--c2bg)}
+html body #app main.cm2 .m2-stk>*:first-child{margin-inline-start:0}
+html body #app main.cm2 .m2-stk>* b{font-size:11px!important}
+html body #app main.cm2 .m2-in{min-height:36px;padding:0 12px;border-radius:12px;border:1.5px dashed #1E9E5A;background:transparent;color:#1E9E5A;font:800 13px var(--body);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body #app main.cm2 .m2-in.on{background:#1E9E5A;color:#fff;border-style:solid}
+html body #app main.cm2 .m2-cs .cm2-ib{margin-inline-start:auto;width:40px;height:40px;min-height:40px}
+html body #app main.cm2 .cm2-seg{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:30;box-shadow:0 0 0 6px var(--c2bg),0 1px 0 6px var(--c2bg)!important}
+html body #app main.cm2.m2-sc .cm2-seg{box-shadow:0 0 0 6px var(--c2bg),0 10px 18px 2px rgba(11,18,32,.12)!important}
+/* E pill + slide in */
+html body #app main.cm2 .cm2-seg{position:sticky}
+html body #app main.cm2 .cm2-seg .m2-pill{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:12px;background:#0B1220;opacity:0;z-index:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1)}
+html[data-theme="dark"] body #app main.cm2 .cm2-seg .m2-pill{background:#2B6EE8}
+html body #app main.cm2 .cm2-seg.m2-pon .m2-pill{opacity:1}
+html body #app main.cm2 .cm2-seg.m2-pon>button{position:relative;z-index:1}
+html body #app main.cm2 .cm2-seg.m2-pon>button.on{background:transparent!important}
+html body #app main.cm2 .cm2-seg.m2-pon>button.on,html body #app main.cm2 .cm2-seg.m2-pon>button.on *{color:#fff!important;-webkit-text-fill-color:#fff}
+html body #app main.cm2 .cm2-seg.m2-pon>button.on u{color:#0B1220!important;-webkit-text-fill-color:#0B1220}
+@keyframes m2r{from{transform:translateX(36px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes m2l{from{transform:translateX(-36px);opacity:.2}to{transform:none;opacity:1}}
+html body #app main.cm2 .cm2-sc.m2-inr{animation:m2r .28s cubic-bezier(.2,.8,.2,1)}
+html body #app main.cm2 .cm2-sc.m2-inl{animation:m2l .28s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){html.m2-rising body #app main.h3 .l71-deck,html body #app main.cm2 .cm2-sc{animation:none!important}html body #app main.cm2 .cm2-seg .m2-pill{transition:none}}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8999,7 +9120,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby133";
+const VERSION = "v294-lobby135";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -22959,6 +23080,147 @@ document.addEventListener("input", e => { const x = e.target; if (!x) return;
     const nx = all.find(i => !i.value); if (x.value && nx) nx.focus(); else if (x.value && code.length === 6){ const am = document.getElementById("mp-amt"); if (am) am.focus(); } } }, true);
 document.addEventListener("keydown", e => { const x = e.target; if (!x || !x.dataset || x.dataset.d2c == null || e.key !== "Backspace" || x.value) return;
   const p = document.querySelector(`[data-d2c="${+x.dataset.d2c - 1}"]`); if (p){ p.value = ""; p.focus(); const h = document.getElementById("mp-code"); if (h) h.value = [...document.querySelectorAll("[data-d2c]")].map(i => i.value).join(""); } }, true);
+
+/* ===== prof2 (14 Dec, Talal 14:48 "Build all A–E", mock profile_flow / profile_motion):
+   A card first: compact header (badge · name + level · Edit), counts as small tiles, tier card on the first screen, side as one small row under it,
+     the gold Share card button is hidden (the top Share icon still uses it), the 4 stat tiles move to the back of the card.
+   B scroll: the header folds into a slim bar (badge, name, level) and the tabs stick under it.
+   C swipe left / right to change tab; the dark pill slides; content slides in from the side.
+   D drag the card: tilts (existing data-tilt) + shine.  E tap the card: it flips to "This season".
+   Numbers count up and the level bar fills when Profile opens. Own profile only; other players' profiles unchanged. ===== */
+const P2 = {anim: false, dir: 0, pill: null, flip: false};
+const P2TABS = () => [...document.querySelectorAll("#app main.l77-me .l77-tb > button")].filter(b => b.offsetParent !== null);
+{ const _vm2 = V.me; V.me = function(){ const h = _vm2.apply(this, arguments);
+  try { if (!h.includes("l77-me")) return h; const T = document.createElement("template"); T.innerHTML = h; const mn = T.content.querySelector("main.l77-me"); if (!mn) return h;
+    mn.classList.add("p2"); if (P2.dir) mn.classList.add(P2.dir > 0 ? "p2-inr" : "p2-inl");
+    const ph = mn.querySelector(".l77-ph"), id = mn.querySelector(".l77-id"), tb = mn.querySelector(".l77-tb"), bt = mn.querySelector(".l77-bt");
+    if (id && !id.querySelector(".p2-nm")){ const nm = id.querySelector(".l77-nm"), lv = id.querySelector(".l77-lv"), col = document.createElement("span"); col.className = "p2-nm";
+      if (nm) col.appendChild(nm); if (lv) col.appendChild(lv); id.appendChild(col);
+      const ed = bt && bt.querySelector("button.p"); if (ed){ ed.classList.add("p2-ed"); id.appendChild(ed); } }
+    if (bt) bt.remove();
+    if (tb && ph){ tb.classList.add("p2-tb"); tb.insertAdjacentHTML("afterbegin", '<span class="p2-pill" aria-hidden="true"></span>'); ph.after(tb); }
+    /* slim bar */
+    const av = id && id.querySelector(".l35-a"), nmT = id && id.querySelector(".l77-nm"), lvT = id && id.querySelector(".l77-lv");
+    mn.insertAdjacentHTML("afterbegin", `<div class="p2-slim" aria-hidden="true">${av ? av.outerHTML : ""}<b>${nmT ? esc(nmT.textContent) : ""}</b>${lvT ? `<span class="p2-sl">${lvT.innerHTML}</span>` : ""}</div>`);
+    /* Card tab: side row under the bar, Share button hidden, stat tiles onto the back of the card */
+    const hero = mn.querySelector(".l10-hero");
+    if (hero){ const pk = hero.querySelector(".l84-pk"), pr = hero.querySelector(".pc-prog"), sh = hero.querySelector("[data-sharecard]"), sp = hero.querySelector(".l10-sp");
+      if (sp) sp.remove();
+      if (pk){ pk.classList.add("p2-side"); pk.insertAdjacentHTML("afterbegin", `<b class="p2-sdl">${esc(kL("Your side", "جهتك"))}</b>`); (pr || hero.lastChild).after(pk); }
+      if (sh){ const row = sh.closest(".row") || sh; row.classList.add("p2-hid"); }
+      const st = mn.querySelector(".pf-st"), gc = hero.querySelector(".gcard-wrap");
+      if (gc && !gc.querySelector(".p2-fl")){ const fl = document.createElement("div"); fl.className = "p2-fl" + (P2.flip ? " on" : ""); while (gc.firstChild) fl.appendChild(gc.firstChild); gc.appendChild(fl);
+        const tiles = st ? [...st.children].map(d => `<span><b>${esc((d.querySelector("b") || {}).textContent || "")}</b>${esc((d.querySelector("small") || {}).textContent || "")}</span>`).join("") : "";
+        const pv = pr && pr.querySelector(".lbl em");
+        fl.insertAdjacentHTML("beforeend", `<div class="p2-back" aria-label="${esc(kL("This season", "هالموسم"))}"><h3>${esc(kL("This season", "هالموسم"))}</h3><div class="p2-bk">${tiles}</div>${pv ? `<p class="p2-pv">${esc(pv.textContent)}</p>` : ""}<small>${esc(kL("Tap to turn back", "دق لترجع"))}</small></div>`);
+        gc.setAttribute("data-p2flip", ""); gc.setAttribute("role", "button"); gc.setAttribute("aria-label", kL("Turn the card", "اقلب الكرت")); }
+      if (st) st.classList.add("p2-hid"); }
+    return T.innerHTML; } catch (e) { console.warn("prof2", e); return h; } }; }
+
+/* after each draw: pill position (slides from the last tab), count-up when Profile opens, slide-in class cleared */
+function p2After(){ const mn = document.querySelector("#app main.l77-me.p2"); if (!mn) return;
+  const tb = mn.querySelector(".l77-tb"), on = tb && tb.querySelector("button.on"), pill = tb && tb.querySelector(".p2-pill");
+  if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; if (P2.pill && (P2.pill.x !== to.x)){ pill.style.transition = "none"; pill.style.transform = `translateX(${P2.pill.x}px)`; pill.style.width = P2.pill.w + "px"; pill.offsetWidth; pill.style.transition = ""; }
+    pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; P2.pill = to; tb.classList.add("p2-pon"); }
+  if (P2.dir){ setTimeout(() => { mn.classList.remove("p2-inr", "p2-inl"); }, 320); P2.dir = 0; }
+  if (P2.anim){ P2.anim = false; if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    mn.querySelectorAll(".l77-st b").forEach(b => { const v = parseInt(b.textContent, 10); if (!(v > 0)) return; const t0 = performance.now(), d = 700;
+      const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); b.textContent = String(Math.round(v * e)); if (k < 1) requestAnimationFrame(step); else b.textContent = String(v); }; b.textContent = "0"; requestAnimationFrame(step); });
+    const bar = mn.querySelector(".pc-prog .bar i"); if (bar){ const w = bar.style.width || getComputedStyle(bar).width; bar.style.transition = "none"; bar.style.width = "0"; bar.offsetWidth; bar.style.transition = "width .9s cubic-bezier(.2,.8,.2,1)"; bar.style.width = w; } } }
+{ const _r2 = render; render = function(){ const r = _r2.apply(this, arguments); if (S.view === "me") setTimeout(p2After, 0); return r; }; }
+{ const _g2 = go; go = function(v){ if (v === "me" && S.view !== "me"){ P2.anim = true; P2.pill = null; P2.flip = false; } return _g2.apply(this, arguments); }; }
+/* remember which way we move when a tab is tapped */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app main.l77-me .l77-tb > button"); if (!b) return; const L = P2TABS(), i = L.indexOf(b), j = L.findIndex(x => x.classList.contains("on")); if (i >= 0 && j >= 0 && i !== j) P2.dir = i > j ? 1 : -1; }, true);
+
+/* B: slim bar + shadow on the stuck tabs */
+let p2Raf = 0;
+window.addEventListener("scroll", () => { if (p2Raf) return; p2Raf = requestAnimationFrame(() => { p2Raf = 0; const mn = document.querySelector("#app main.l77-me.p2"); if (!mn) return;
+  const id = mn.querySelector(".l77-id"), y = id ? id.getBoundingClientRect().bottom : 999; mn.classList.toggle("p2-sc", y < 60); }); }, {passive: true});
+
+/* C: swipe to change tab */
+const P2S = {x: 0, y: 0, on: false, t: 0};
+document.addEventListener("touchstart", e => { const mn = document.querySelector("#app main.l77-me.p2"); if (!mn || !mn.contains(e.target) || e.touches.length !== 1) return P2S.on = false;
+  let el = e.target; while (el && el !== mn){ if (el.matches && el.matches(".l77-tb, .gcard-wrap, .l84-sl, input, textarea, select, [data-l84tr]") || (el.scrollWidth > el.clientWidth + 4 && /(auto|scroll)/.test(getComputedStyle(el).overflowX))) return P2S.on = false; el = el.parentElement; }
+  P2S.on = true; P2S.x = e.touches[0].clientX; P2S.y = e.touches[0].clientY; P2S.t = Date.now(); }, {passive: true});
+document.addEventListener("touchend", e => { if (!P2S.on) return; P2S.on = false; const t = e.changedTouches[0], dx = t.clientX - P2S.x, dy = t.clientY - P2S.y;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - P2S.t > 700) return;
+  const L = P2TABS(), j = L.findIndex(x => x.classList.contains("on")); if (j < 0) return; const fwd = lang === "ar" ? dx > 0 : dx < 0, k = j + (fwd ? 1 : -1);
+  if (k < 0 || k >= L.length) return; P2.dir = fwd ? 1 : -1; L[k].click(); }, {passive: true});
+
+/* E: tap the card to flip it (a drag only tilts it) */
+const P2T = {x: 0, y: 0, t: 0};
+document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("[data-p2flip]")){ P2T.x = e.clientX; P2T.y = e.clientY; P2T.t = Date.now(); } }, true);
+document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("#app [data-p2flip]"); if (!c) return;
+  if (Math.hypot(e.clientX - P2T.x, e.clientY - P2T.y) > 10 || Date.now() - P2T.t > 600) return; e.preventDefault(); e.stopPropagation();
+  P2.flip = !P2.flip; const fl = c.querySelector(".p2-fl"); if (fl) fl.classList.toggle("on", P2.flip); try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }, true);
+
+/* ===== move2 (14 Dec, Talal 15:34 "Build all A–E", mock hc_flow / home_motion / community_motion):
+   Home  A cards rise in when Home opens · B a slim bar keeps the next match on top when the cards scroll away · C pull down to refresh (padel ball).
+   Community  D header + friends row fold into a slim bar, tabs stick under it · E swipe between Feed · Groups · Chats, the pill slides. ===== */
+const M2 = {rise: false, pill: null, dir: 0, ct: ""};
+const M2BALL = '<svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#D8F06A" stroke="#9DB52A" stroke-width="2"/><path d="M5 12c8 3 18 3 26 10M5 24c8-3 18-3 26-10" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
+{ const _gm2 = go; go = function(v){ if (v === "home" && S.view !== "home" && !matchMedia("(prefers-reduced-motion: reduce)").matches){ const H = document.documentElement; H.classList.remove("m2-rising"); clearTimeout(M2.rt); setTimeout(() => H.classList.add("m2-rising"), 0); M2.rt = setTimeout(() => H.classList.remove("m2-rising"), 1000); } if (v === "community" && S.view !== "community") M2.pill = null; return _gm2.apply(this, arguments); }; }
+{ const _rm2 = render; render = function(){ const r = _rm2.apply(this, arguments); if (S.view === "home" || S.view === "community") setTimeout(m2After, 0); return r; }; }
+
+/* the next-match chip for the Home slim bar, read from the match card in the deck */
+function m2Chip(){ const h = document.querySelector("#app .l71-deck .l36-nx"); if (!h || h.classList.contains("l53-pals")) return "";
+  const cd = h.querySelector("[data-mcd]"), club = ((h.querySelector(".hcl bdi") || {}).textContent || "").split(" · ")[0];
+  let when = "";
+  if (cd){ const ms = new Date(cd.dataset.mcd) - Date.now(); if (ms > 0){ const H = Math.floor(ms / 36e5), M = Math.floor(ms % 36e5 / 6e4); when = lang === "ar" ? `الماتش بعد ${H ? H + " س " : ""}${M} د` : `Match in ${H ? H + " h " : ""}${M} m`; } }
+  if (!when){ const big = h.querySelector(".l36-big"); when = big ? big.textContent.replace(/\s+/g, " ").trim() : ""; }
+  if (!when) return ""; const col = (h.className.match(/l53-(gold|warm|blue|violet|slate|teal|coral|red|green|sky)/) || [])[1] || "blue";
+  const withClub = club && (when + club).length <= 24;
+  return `<button type="button" class="m2-chip c-${col}" data-m2chip><i></i><bdi>${esc(when)}${withClub ? " · " + esc(club) : ""}</bdi></button>`; }
+function m2After(){
+  const hm = document.querySelector("#app main.h3");
+  if (hm && S.view === "home"){
+    if (!hm.querySelector(".m2-hs")){ const top = hm.querySelector(".l80-top"), logo = top && top.querySelector(".logo"), bell = top && top.querySelector(".hm-dock > :first-child");
+      const bar = document.createElement("div"); bar.className = "m2-hs"; bar.innerHTML = `${logo ? logo.outerHTML : ""}<span class="m2-cw"></span>${bell ? bell.outerHTML : ""}`; hm.appendChild(bar); }
+    const cw = hm.querySelector(".m2-hs .m2-cw"); if (cw) cw.innerHTML = m2Chip();
+    if (!hm.querySelector(".m2-ptr")) hm.insertAdjacentHTML("afterbegin", `<div class="m2-ptr" aria-hidden="true">${M2BALL}</div>`);
+    m2Scroll(); }
+  const cm = document.querySelector("#app main.cm2:not(.cm2-new)");
+  if (cm && S.view === "community"){
+    const seg = cm.querySelector(".cm2-seg"), on = seg && seg.querySelector("button.on");
+    if (seg && !seg.querySelector(".m2-pill")) seg.insertAdjacentHTML("afterbegin", '<span class="m2-pill" aria-hidden="true"></span>');
+    const pill = seg && seg.querySelector(".m2-pill");
+    if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; if (M2.pill && M2.pill.x !== to.x){ pill.style.transition = "none"; pill.style.transform = `translateX(${M2.pill.x}px)`; pill.style.width = M2.pill.w + "px"; pill.offsetWidth; pill.style.transition = ""; }
+      pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; M2.pill = to; seg.classList.add("m2-pon"); }
+    if (!cm.querySelector(".m2-cs")){ const rings = [...cm.querySelectorAll(".cm2-sts .cm2-ring")].slice(0, 4).map(r => r.innerHTML).join(""), me = cm.querySelector('.cm2-sts [data-l35^="lfp|"]');
+      const bar = document.createElement("div"); bar.className = "m2-cs";
+      bar.innerHTML = `<b>${esc(kL("Community", "المجتمع"))}</b>${rings ? `<span class="m2-stk">${rings}</span>` : ""}${me ? `<button type="button" class="m2-in${me.dataset.l35 === "lfp|0" ? " on" : ""}" data-l35="${me.dataset.l35}">${esc(me.dataset.l35 === "lfp|0" ? kL("You're in", "إنت جاهز") : kL("I'm in tonight", "أنا جاهز الليلة"))}</button>` : ""}<button type="button" class="cm2-ib pri" data-cm2="new" aria-label="${esc(kL("New chat", "شات جديد"))}">${CM2I.edit}</button>`;
+      cm.appendChild(bar); }
+    { const L = ["feed", "groups", "chats"], ct = (S.com || {}).ct || "feed"; if (M2.ct && ct !== M2.ct && !M2.dir) M2.dir = L.indexOf(ct) > L.indexOf(M2.ct) ? 1 : -1; M2.ct = ct; }
+    if (M2.dir){ const sc = cm.querySelector(".cm2-sc"); if (sc){ sc.classList.add(M2.dir > 0 ? "m2-inr" : "m2-inl"); setTimeout(() => sc.classList.remove("m2-inr", "m2-inl"), 320); } M2.dir = 0; }
+    m2Scroll(); } }
+/* chip tap = open the match card's own action */
+document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-m2chip]"); if (!c) return; e.preventDefault(); e.stopPropagation(); const h = document.querySelector("#app .l71-deck .l36-nx"); if (h) h.click(); }, true);
+/* B + D: slim bars */
+let m2Raf = 0;
+function m2Scroll(){ const hm = document.querySelector("#app main.h3"); if (hm){ const d = hm.querySelector(".l71-deck"), y = d ? d.getBoundingClientRect().bottom : 999; hm.classList.toggle("m2-sc", y < 70); }
+  const cm = document.querySelector("#app main.cm2:not(.cm2-new)"); if (cm){ const st = cm.querySelector(".cm2-strip") || cm.querySelector(".cm2-hd"), y = st ? st.getBoundingClientRect().bottom : 999; cm.classList.toggle("m2-sc", y < 60); } }
+window.addEventListener("scroll", () => { if (m2Raf) return; m2Raf = requestAnimationFrame(() => { m2Raf = 0; m2Scroll(); }); }, {passive: true});
+setInterval(() => { if (S.view === "home" && !document.hidden){ const cw = document.querySelector("#app main.h3 .m2-hs .m2-cw"); if (cw) cw.innerHTML = m2Chip(); } }, 30000);
+/* C: pull down to refresh on Home */
+const M2P = {on: false, y0: 0, dy: 0, busy: false};
+document.addEventListener("touchstart", e => { const hm = document.querySelector("#app main.h3"); M2P.on = !!(hm && S.view === "home" && window.scrollY <= 0 && e.touches.length === 1 && hm.contains(e.target) && !(e.target.closest && e.target.closest(".l71-deck, .l80-dd, input")) && !M2P.busy); if (M2P.on){ M2P.y0 = e.touches[0].clientY; M2P.dy = 0; } }, {passive: true});
+document.addEventListener("touchmove", e => { if (!M2P.on) return; const dy = e.touches[0].clientY - M2P.y0; if (window.scrollY > 0 || dy < 0){ M2P.dy = 0; m2Pull(0); return; } M2P.dy = Math.min(110, dy * .55); m2Pull(M2P.dy); }, {passive: true});
+document.addEventListener("touchend", () => { if (!M2P.on) return; M2P.on = false; if (M2P.dy > 64) m2Refresh(); else m2Pull(0, true); }, {passive: true});
+function m2Pull(dy, anim){ const hm = document.querySelector("#app main.h3"); if (!hm) return; const b = hm.querySelector(".m2-ptr");
+  hm.style.transition = anim ? "transform .3s ease" : "none"; hm.style.transform = dy ? `translateY(${dy}px)` : "";
+  if (b){ b.style.opacity = Math.min(1, dy / 50); b.style.transform = `translate(-50%, ${dy - 46}px) rotate(${dy * 5}deg)`; b.classList.toggle("ready", dy > 64); } }
+async function m2Refresh(){ M2P.busy = true; const hm = document.querySelector("#app main.h3"), b = hm && hm.querySelector(".m2-ptr"); m2Pull(70, true); if (b) b.classList.add("spin");
+  try { await Promise.race([Promise.resolve(typeof poll === "function" ? poll(true) : null), new Promise(r => setTimeout(r, 4000))]); if (typeof l59Check === "function") l59Check(); } catch (e) {}
+  setTimeout(() => { if (b) b.classList.remove("spin"); m2Pull(0, true); M2P.busy = false; try { softRender(); } catch (e) {} }, 500); }
+/* E: swipe between Community tabs */
+const M2S = {on: false, x: 0, y: 0, t: 0};
+document.addEventListener("touchstart", e => { const cm = document.querySelector("#app main.cm2:not(.cm2-new)"); M2S.on = false; if (!cm || S.view !== "community" || PM.big || e.touches.length !== 1 || !cm.contains(e.target)) return;
+  let el = e.target; while (el && el !== cm){ if (el.matches && el.matches(".cm2-seg, .cm2-sts, input, textarea, select, .cm2-board") || (el.scrollWidth > el.clientWidth + 4 && /(auto|scroll)/.test(getComputedStyle(el).overflowX))) return; el = el.parentElement; }
+  M2S.on = true; M2S.x = e.touches[0].clientX; M2S.y = e.touches[0].clientY; M2S.t = Date.now(); }, {passive: true});
+document.addEventListener("touchend", e => { if (!M2S.on) return; M2S.on = false; const t = e.changedTouches[0], dx = t.clientX - M2S.x, dy = t.clientY - M2S.y;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - M2S.t > 700) return;
+  const L = ["feed", "groups", "chats"], j = L.indexOf((S.com || {}).ct || "feed"), fwd = lang === "ar" ? dx > 0 : dx < 0, k = j + (fwd ? 1 : -1); if (k < 0 || k > 2) return;
+  const b = document.querySelector(`#app [data-cm2t="${L[k]}"]`); if (b){ M2.dir = fwd ? 1 : -1; b.click(); } }, {passive: true});
 
 /* ===== fixes.js (12 Dec): small app-wide fixes found by the tap-every-button check ===== */
 /* Copying a link never fails silently: when the phone refuses the copy (no permission, desktop browser without a share sheet),
