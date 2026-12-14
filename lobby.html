@@ -8792,11 +8792,11 @@ html body #app main.p2 .p2-side .l84-sll button{min-height:40px!important;paddin
 html body #app main.p2 .p2-side .l84-sll button.on{background:#2B6EE8!important;color:#fff!important}
 /* E flip */
 html body #app main.p2 .gcard-wrap[data-p2flip]{perspective:1100px;cursor:pointer}
-html body #app main.p2 .p2-fl{position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-html body #app main.p2 .p2-fl.on{transform:rotateY(180deg)}
-html body #app main.p2 .p2-fl>.g3d-f{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+html body #app main.p2 .p2-fl{position:relative}
+html body #app main.p2 .p2-fl.on>.g3d-f{visibility:hidden}
+
 html body #app main.p2 .p2-fl.on>.g3d-sh{opacity:.5}
-html body #app main.p2 .p2-back{position:absolute;inset:2% 3% 6%;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(9% 1%,91% 0,96% 8%,95% 80%,50% 100%,5% 80%,4% 8%);background:linear-gradient(160deg,#4C5A75,#232C3D);color:#fff;padding:13% 10% 0;display:flex;flex-direction:column;gap:10px;text-align:start}
+html body #app main.p2 .p2-back{position:absolute;left:0;top:0;width:100%;height:100%;display:none;clip-path:polygon(9% 1%,91% 0,96% 8%,95% 80%,50% 100%,5% 80%,4% 8%);background:linear-gradient(160deg,#4C5A75,#232C3D);color:#fff;padding:13% 10% 0;display:flex;flex-direction:column;gap:10px;text-align:start}
 html body #app main.p2 .p2-back h3{font:italic 800 24px var(--disp);text-transform:uppercase;color:#C9D3E3;margin:0}
 html[dir="rtl"] body #app main.p2 .p2-back h3{font-style:normal;text-transform:none}
 html body #app main.p2 .p2-bk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -8809,6 +8809,7 @@ html body #app main.p2 .gcard-wrap.held .g3d-f::after{content:"";position:absolu
 html body #app main.p2 .p2-tb.p2-pon>button.on,html body #app main.p2 .p2-tb.p2-pon>button.on *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body #app main.p2 .l77-id>.l35-a{flex:0 0 60px!important;min-width:60px!important;max-width:60px!important;min-height:60px!important;max-height:60px!important;aspect-ratio:1;padding:0!important}
 html body #app main.p2 .p2-slim>.l35-a{flex:0 0 34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;aspect-ratio:1;padding:0!important;border-width:2px!important}
+html body #app main.p2 .p2-fl.on>.p2-back{display:flex}
 /* ===== move2 (14 Dec): Home + Community movement ===== */
 /* A cards rise in */
 @keyframes m2rise{from{transform:translateY(46px) scale(.96);opacity:0}to{transform:none;opacity:1}}
@@ -8864,6 +8865,49 @@ html body #app main.cm2 .cm2-seg.m2-pon>button.on u{color:#0B1220!important;-web
 html body #app main.cm2 .cm2-sc.m2-inr{animation:m2r .28s cubic-bezier(.2,.8,.2,1)}
 html body #app main.cm2 .cm2-sc.m2-inl{animation:m2l .28s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){html.m2-rising body #app main.h3 .l71-deck,html body #app main.cm2 .cm2-sc{animation:none!important}html body #app main.cm2 .cm2-seg .m2-pill{transition:none}}
+/* Match page: game type colour — Competitive red, Friendly grey (Talal 14 Dec) */
+html body main .gtrow{align-items:center;gap:6px}
+html body main .gtrow .tag{display:inline-flex;align-items:center;min-height:34px;padding:0 13px!important;border:0!important;transition:background .25s,color .25s}
+html body main .gtrow .tag.l{background:#E5484D!important;color:#fff!important;box-shadow:0 2px 10px rgba(229,72,77,.3)}
+html body main .gtrow .tag:not(.l){background:#6B7480!important;color:#fff!important;box-shadow:none}
+html body main .gtrow button[data-gtoggle]{min-height:34px;height:34px;display:inline-flex;align-items:center;padding:0 12px!important}
+/* Home tournament card B — Face-off (tour2.js) */
+html body #app .wt2.tb2,html body #app .l71-deck .l71-it>.wt2.tb2{padding:0!important;gap:0;min-height:236px!important;background:var(--d);display:flex;flex-direction:column;border:1px solid color-mix(in srgb,var(--b) 30%,transparent)}
+.tb2-st{position:relative;height:80px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;overflow:hidden}
+.tb2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tb2-sh{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--d) 70%,transparent),transparent 70%),linear-gradient(0deg,var(--d),transparent 65%)}
+[dir=rtl] .tb2-sh{background:linear-gradient(-90deg,color-mix(in srgb,var(--d) 70%,transparent),transparent 70%),linear-gradient(0deg,var(--d),transparent 65%)}
+.tb2-st>*:not(.tb2-bg):not(.tb2-sh){position:relative}
+.tb2-lg{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.tb2-kick{display:inline-flex;align-items:center;gap:7px;font:700 13px var(--body);padding:6px 11px;border-radius:999px;background:var(--b);color:var(--d);white-space:nowrap}
+.tb2-kick i{width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.3);animation:tnPulse 1.6s infinite}
+.tb2-sb{margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;font:700 13px var(--body);padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.5);color:#fff;white-space:nowrap}
+.tb2-sb:empty{display:none}
+.tb2-ic{display:inline-flex;width:16px;height:16px;flex:none}
+.tb2-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb2-bd{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:6px 16px 14px;min-width:0}
+.tb2-nm{font:600 14px var(--body);color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb2-nm b{font-weight:700;color:#fff}
+.tb2-nm em{font-style:normal;color:var(--b)}
+.tb2-vs{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid color-mix(in srgb,var(--b) 30%,transparent)}
+.tb2-tm{flex:1;min-width:0;display:flex;flex-direction:column}
+.tb2-tm.r{text-align:end}
+.tb2-tm b{font:800 21px/1.1 var(--disp);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb2-tm small{font:700 13px var(--body);color:var(--b);margin-top:2px}
+.tb2-vs>em{flex:none;font:900 italic 24px var(--disp);color:var(--b)}
+.tb2-ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tb2-wh{display:flex;align-items:center;gap:7px;min-width:0;color:rgba(255,255,255,.88)}
+.tb2-wh>span{display:flex;flex-direction:column;min-width:0}
+.tb2-wh b{font:700 14px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb2-wh small{font:600 13px var(--body);color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb2 .wt2-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;flex:none}
+.tb2-big{font:900 italic 30px/1.05 var(--disp);color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tb2-ln{font:600 14px var(--body);color:var(--b)}
+@media (prefers-reduced-motion: reduce){.tb2-kick i{animation:none}}
+html body #app .tb2 .tb2-tm b,html body #app .tb2 .tb2-big,html body #app .tb2 .tb2-vs>em{font-family:"Barlow Condensed",var(--disp)!important;letter-spacing:0!important}
+.tb2-tm b[dir=auto]{text-align:start}
+.tb2-tm.r b{text-align:end}
+[dir=rtl] .tb2-tm b{font-size:20px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -9120,7 +9164,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby135";
+const VERSION = "v294-lobby138";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -23118,7 +23162,7 @@ const P2TABS = () => [...document.querySelectorAll("#app main.l77-me .l77-tb > b
     return T.innerHTML; } catch (e) { console.warn("prof2", e); return h; } }; }
 
 /* after each draw: pill position (slides from the last tab), count-up when Profile opens, slide-in class cleared */
-function p2After(){ const mn = document.querySelector("#app main.l77-me.p2"); if (!mn) return;
+function p2After(){ const mn = document.querySelector("#app main.l77-me.p2"); if (!mn) return; { const fl = mn.querySelector(".p2-fl.on"); if (fl) p2Fit(fl); }
   const tb = mn.querySelector(".l77-tb"), on = tb && tb.querySelector("button.on"), pill = tb && tb.querySelector(".p2-pill");
   if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; if (P2.pill && (P2.pill.x !== to.x)){ pill.style.transition = "none"; pill.style.transform = `translateX(${P2.pill.x}px)`; pill.style.width = P2.pill.w + "px"; pill.offsetWidth; pill.style.transition = ""; }
     pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; P2.pill = to; tb.classList.add("p2-pon"); }
@@ -23152,7 +23196,14 @@ const P2T = {x: 0, y: 0, t: 0};
 document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("[data-p2flip]")){ P2T.x = e.clientX; P2T.y = e.clientY; P2T.t = Date.now(); } }, true);
 document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("#app [data-p2flip]"); if (!c) return;
   if (Math.hypot(e.clientX - P2T.x, e.clientY - P2T.y) > 10 || Date.now() - P2T.t > 600) return; e.preventDefault(); e.stopPropagation();
-  P2.flip = !P2.flip; const fl = c.querySelector(".p2-fl"); if (fl) fl.classList.toggle("on", P2.flip); try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }, true);
+  const fl = c.querySelector(".p2-fl"); if (!fl || fl.dataset.busy) return; P2.flip = !P2.flip; p2Flip(fl, P2.flip); try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }, true);
+/* the flip in two halves: turn to the edge, swap faces, turn back in (no reliance on backface-visibility, which some phones ignore) */
+function p2Fit(fl){ const f = fl.querySelector(".g3d-f"), b = fl.querySelector(".p2-back"); if (!f || !b) return; const fr = f.getBoundingClientRect(), pr = fl.getBoundingClientRect();
+  Object.assign(b.style, {left: (fr.left - pr.left) + "px", top: (fr.top - pr.top) + "px", width: fr.width + "px", height: fr.height + "px"}); }
+function p2Flip(fl, on){ if (matchMedia("(prefers-reduced-motion: reduce)").matches){ p2Fit(fl); fl.classList.toggle("on", on); return; }
+  fl.dataset.busy = "1"; if (on) p2Fit(fl); fl.style.transition = "transform .22s cubic-bezier(.5,0,.9,.5)"; fl.style.transform = "rotateY(90deg)";
+  setTimeout(() => { fl.classList.toggle("on", on); fl.style.transition = "none"; fl.style.transform = "rotateY(-90deg)"; fl.offsetWidth;
+    fl.style.transition = "transform .26s cubic-bezier(.1,.5,.5,1)"; fl.style.transform = "rotateY(0deg)"; setTimeout(() => { fl.style.transition = ""; fl.style.transform = ""; delete fl.dataset.busy; }, 280); }, 225); }
 
 /* ===== move2 (14 Dec, Talal 15:34 "Build all A–E", mock hc_flow / home_motion / community_motion):
    Home  A cards rise in when Home opens · B a slim bar keeps the next match on top when the cards scroll away · C pull down to refresh (padel ball).
@@ -23221,6 +23272,46 @@ document.addEventListener("touchend", e => { if (!M2S.on) return; M2S.on = false
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - M2S.t > 700) return;
   const L = ["feed", "groups", "chats"], j = L.indexOf((S.com || {}).ct || "feed"), fwd = lang === "ar" ? dx > 0 : dx < 0, k = j + (fwd ? 1 : -1); if (k < 0 || k > 2) return;
   const b = document.querySelector(`#app [data-cm2t="${L[k]}"]`); if (b){ M2.dir = fwd ? 1 : -1; b.click(); } }, {passive: true});
+
+/* ===== tour2.js — Home tournament card B "Face-off" (Talal 14 Dec 17:24 "Build B", mock tour_cards_b1).
+   Club photo strip on top (logo · label · status block), then your team VS theirs with team levels, then day · time · court and Open.
+   A tournament running today (you are not playing) = same strip, the name big, "Live now", Watch live.
+   Teams + levels come from SQL Step 181 (my_t_next2); without it the card says "Your team" and shows no levels. ===== */
+const TB2 = {d: null, busy: false};
+const tb2I = {
+  cup: '<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>',
+  live: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
+const tb2Ic = n => `<i class="tb2-ic">${tb2I[n]}</i>`;
+function tb2Load(){ if (!S.user || TB2.busy) return; TB2.busy = true;
+  sb.rpc("my_t_next2").then(r => { TB2.busy = false; const d = r.error ? null : (r.data || null); const was = JSON.stringify(TB2.d); TB2.d = d; TB2.off = !!r.error;
+    if (JSON.stringify(d) !== was && S.view === "home") { try { softRender(); } catch (e) {} } }).catch(() => { TB2.busy = false; }); }
+{ const _gtb2 = go; go = function(v){ const r = _gtb2.apply(this, arguments); if (v === "home") setTimeout(tb2Load, 0); return r; }; }
+setInterval(() => { if (S.view === "home" && document.visibilityState === "visible") tb2Load(); }, 60000);
+
+homeTour = function(x, at, live){ try {
+  const k = clubSkin({name: x.club || x.name || ""}), cov = typeof WEL_COVER === "function" ? WEL_COVER(x.club || x.name || "") : "", ar = lang === "ar", arr = ar ? "←" : "→";
+  const strip = (kick, sb) => `<span class="tb2-st">${cov ? `<img class="tb2-bg" src="${cov}" alt="" loading="eager">` : ""}<span class="tb2-sh"></span>
+    ${k.logo ? `<img class="tb2-lg" src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}<span class="tb2-kick">${live ? "<i></i>" : ""}${kick}</span><span class="tb2-sb">${sb}</span></span>`;
+  const href = `t.html?${encodeURIComponent(x.slug || "")}#schedule`, st = `--a:${k.a};--b:${k.b};--d:${k.d}`;
+  if (live){ const today = dayKey(new Date()), days = Math.round((new Date((x.ends_on || x.starts_on) + "T12:00:00+03:00") - new Date(x.starts_on + "T12:00:00+03:00")) / 864e5) + 1, dn = Math.round((new Date(today + "T12:00:00+03:00") - new Date(x.starts_on + "T12:00:00+03:00")) / 864e5) + 1;
+    const meta = [days > 1 ? kL(`Day ${dn} of ${days}`, `اليوم ${dn} من ${days}`) : "", x.club || ""].filter(Boolean).join(" · ");
+    return `<a class="wt2 l53-tw l73-live tb2 tb2-live" href="${href}" style="${st}">${strip(kL("Live now", "مباشر الآن"), tb2Ic("live") + kL("Live", "مباشر"))}
+      <span class="tb2-bd"><b class="tb2-big" dir="auto">${esc(x.name || "")}</b><span class="tb2-ln">${meta.split(" · ").map(v => `<bdi>${esc(v)}</bdi>`).join(" · ")}</span>
+      <span class="tb2-ft"><span class="tb2-wh">${tb2Ic("cal")}<span>${kL("Today · follow every court", "اليوم · تابع كل الملاعب")}</span></span><span class="wt2-go">${kL("Watch live", "تابع مباشر")} ${arr}</span></span></span></a>`; }
+  const d = TB2.d && TB2.d.slug === x.slug ? TB2.d : x, today = dayKey(at) === dayKey(new Date());
+  const when = (today ? kL("Today", "اليوم") : fmtDay(at)) + " · " + fmtTime(at);
+  const sbTxt = d.grp ? kL(`Group ${d.grp}`, `المجموعة ${d.grp}`) : (d.catn || "");
+  const cat = c => lang === "ar" && /^Category\s+/i.test(c || "") ? "فئة " + c.replace(/^Category\s+/i, "") : c;
+  const sub = [d.rnd ? kL(`Round ${d.rnd}`, `الجولة ${d.rnd}`) : "", d.catn && d.grp ? cat(d.catn) : ""].filter(Boolean).map(x => `<bdi>${esc(x)}</bdi>`).join(" · ");
+  const lv = v => v != null && v !== "" && !isNaN(+v) ? `<small>${(+v).toFixed(2)}</small>` : "";
+  const me = d.me || kL("Your team", "فريقك"), vs = d.vs || kL("To be decided", "لسا ما تحدد");
+  return `<a class="wt2 l53-tw tb2" href="${href}" style="${st}">${strip(kL("Your next match", "ماتشك الجاي"), sbTxt ? tb2Ic("cup") + esc(sbTxt) : "")}
+    <span class="tb2-bd"><span class="tb2-nm"><b><bdi>${esc(x.name || "")}</bdi></b>${sub ? ` · <em>${sub}</em>` : ""}</span>
+    <span class="tb2-vs"><span class="tb2-tm"><b dir="auto">${esc(me)}</b>${lv(d.me_avg)}</span><em>VS</em><span class="tb2-tm r"><b dir="auto">${esc(vs)}</b>${lv(d.vs_avg)}</span></span>
+    <span class="tb2-ft"><span class="tb2-wh">${tb2Ic("cal")}<span><b>${esc(when)}</b>${d.court || x.club ? `<small>${[x.club, d.court].filter(Boolean).map(v => `<bdi>${esc(v)}</bdi>`).join(" · ")}</small>` : ""}</span></span><span class="wt2-go">${kL("Open", "افتح")} ${arr}</span></span></span></a>`;
+  } catch (e) { console.warn("tour2", e); return ""; } };
 
 /* ===== fixes.js (12 Dec): small app-wide fixes found by the tap-every-button check ===== */
 /* Copying a link never fails silently: when the phone refuses the copy (no permission, desktop browser without a share sheet),

@@ -8384,6 +8384,530 @@ html[data-theme="dark"] .fl-more{border-color:#2A3446;color:#7FA8FF}
 #flg .grow .plink{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:rgba(127,140,160,.5);text-underline-offset:2px}
 html body #app #flg .fl-c{display:inline-flex!important;align-items:center!important;justify-content:center;line-height:1.2!important;padding-top:0!important;padding-bottom:0!important;min-height:44px!important;height:44px}
 html body #app #flg .fl-sel{padding:0!important}
+/* ptw.js · Private booking | Open match */
+html body #app .ptw-seg{display:flex;gap:6px;padding:4px;background:#EEF1F6;border-radius:16px}
+html body #app .ptw-seg button{flex:1 1 0;min-height:56px;border:0;border-radius:12px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#5B6678;padding:6px 4px}
+html body #app .ptw-seg button b{font:800 15px var(--body)}
+html body #app .ptw-seg button small{font:600 12.5px var(--body);opacity:.9}
+html body #app .ptw-seg button.on{background:#0B1220;color:#fff}
+html[data-theme="dark"] body #app .ptw-seg{background:#141B28}
+html[data-theme="dark"] body #app .ptw-seg button{color:#9AA7BC}
+html[data-theme="dark"] body #app .ptw-seg button.on{background:#2B6EE8;color:#fff}
+html body #app .ptw-pv{font:600 13.5px/1.4 var(--body);color:#5B6678}
+html[data-theme="dark"] body #app .ptw-pv{color:#9AA7BC}
+html body #app .ptw-home{display:block;margin:8px auto 0;min-height:44px;padding:0 18px;border:0;background:none;font:700 14px var(--body);color:#5B6678}
+/* My Pals hidden (PALS_ON = false): invite-to-pals buttons on profiles and in the games-together sheet */
+html body .l89-inv,html body #app .l77-bt [data-pl^="invite|"]{display:none!important}
+/* Invites on Community */
+html body #app .civ{margin:4px 0 14px}
+html body #app .civ h3{font:800 13.5px var(--body);color:#5B6678;margin:0 2px 8px}
+html body #app .civ-r{background:#F1ECFF;border:1.5px solid #CDBEFF;border-radius:18px;padding:12px;margin-bottom:8px}
+html body #app .civ-h{display:flex;align-items:center;gap:10px}
+html body #app .civ-av{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid #CDBEFF;display:flex;align-items:center;justify-content:center;font:800 14px var(--body);color:#4B3AA6}
+html body #app .civ-t{flex:1;min-width:0;display:flex;flex-direction:column}
+html body #app .civ-t b{font:800 15px var(--body);color:#0B1220}
+html body #app .civ-t small{font:600 13px var(--body);color:#5B6678}
+html body #app .civ-b{display:flex;gap:6px;margin-top:10px}
+html body #app .civ-b button{flex:1;min-height:44px;border-radius:14px;border:1px solid #D5DCE7;background:#fff;font:800 13.5px var(--body);color:#0B1220;padding:0 6px}
+html body #app .civ-b button.p{background:#6646DF;border-color:#6646DF;color:#fff}
+html[data-theme="dark"] body #app .civ-r{background:#1D1838;border-color:#3D3370}
+html[data-theme="dark"] body #app .civ-t b{color:#EAF0FA}
+html[data-theme="dark"] body #app .civ-t small,html[data-theme="dark"] body #app .civ h3{color:#9AA7BC}
+html[data-theme="dark"] body #app .civ-av{background:#2A2350;border-color:#4B3F8A;color:#D8CFFF}
+html[data-theme="dark"] body #app .civ-b button{background:#1A2230;border-color:#2A3446;color:#EAF0FA}
+html[data-theme="dark"] body #app .civ-b button.p{background:#6646DF;border-color:#6646DF;color:#fff}
+/* fixes.js 14 Dec: group add bar + chat error */
+html body .gpk-bar{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg,#fff) 30%);margin-top:6px;z-index:2}
+html body .gpk-bar button{flex:1;min-height:48px;border-radius:14px;font:800 15px var(--body);border:1px solid #D5DCE7;background:#fff;color:#0B1220}
+html body .gpk-bar .gpk-go{flex:2;background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+html body .gpk-bar .gpk-go[disabled]{background:#C9D3E3;border-color:#C9D3E3;color:#fff}
+html body .np-p.gpk-in{opacity:.6}
+html body .gpk-tag{font:700 13px var(--body);color:#5B6678;font-style:normal;white-space:nowrap}
+html[data-theme="dark"] body .gpk-bar{background:linear-gradient(transparent,#0E1420 30%)}
+html[data-theme="dark"] body .gpk-bar .gpk-x{background:#1A2230;border-color:#2A3446;color:#EAF0FA}
+html[data-theme="dark"] body .gpk-tag{color:#9AA7BC}
+html body .pmx-err{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 12px;text-align:center}
+html body .pmx-err b{font:800 15px var(--body)}
+html body .pmx-err small{font:600 13px var(--body);color:#5B6678}
+html body .pmx-err button{min-height:44px;padding:0 18px;border-radius:14px;border:0;background:#2B6EE8;color:#fff;font:800 14px var(--body);margin-top:6px}
+/* ===== cm2 (14 Dec): Community = Feed · Groups · Chats, WhatsApp-style lists and chats ===== */
+html body #app main.cm2{--c2bg:#EEF2F7;--c2card:#fff;--c2ink:#0B1220;--c2mut:#5B6678;--c2line:#E3E8F0;--c2soft:#F2F5FA;padding:0 0 110px;color:var(--c2ink);background:var(--c2bg);min-height:100vh}
+html[data-theme="dark"] body #app main.cm2,html[data-theme="dark"] body .cm2-chat,html[data-theme="dark"] body #app main.cm2-grp{--c2bg:#0B111C;--c2card:#141B28;--c2ink:#EEF2F8;--c2mut:#9AA7BC;--c2line:#222C3D;--c2soft:#1A2232}
+html body #app main.cm2 *{box-sizing:border-box}
+html body #app .cm2-hd{display:flex;align-items:center;gap:6px;padding:14px 16px 8px}
+html body #app .cm2-hd h1{flex:1;margin:0;font:italic 800 30px var(--disp,"Barlow Condensed");text-transform:uppercase;letter-spacing:.2px;color:var(--c2ink)}
+html[lang="ar"] body #app .cm2-hd h1,html[dir="rtl"] body #app .cm2-hd h1{text-transform:none;font-style:normal}
+html body .cm2-ib{width:44px;height:44px;min-height:44px;border-radius:50%;border:0;background:transparent;color:var(--c2ink,#0B1220);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;box-shadow:none;font-size:18px}
+html body .cm2-ib.pri{background:#2B6EE8;color:#fff}
+/* invites keep their violet card */
+html body #app main.cm2 .civ{margin:2px 16px 8px}
+/* friends online strip */
+html body #app .cm2-strip{margin:2px 0 4px}
+html body #app .cm2-sth{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 16px 4px}
+html body #app .cm2-sth b{font:800 14px var(--body);color:var(--c2mut)}
+html body #app .cm2-sth small{display:flex;gap:8px;font:600 13px var(--body);color:var(--c2mut);flex-wrap:wrap;justify-content:flex-end}
+html body #app .cm2-sth small span{display:inline-flex;align-items:center;gap:4px}
+html body #app .cm2-lg{width:9px;height:9px;border-radius:50%;display:inline-block}
+html body #app .cm2-lg.g,html body .cm2-dot.g{background:#3CCB7F}html body #app .cm2-lg.y,html body .cm2-dot.y{background:#F2C14E}html body #app .cm2-lg.b,html body .cm2-dot.b{background:#2B6EE8}
+html body #app .cm2-sts{display:flex;gap:10px;padding:6px 16px 10px;overflow-x:auto;scrollbar-width:none}
+html body #app .cm2-sts::-webkit-scrollbar{display:none}
+html body #app .cm2-st{display:flex;flex-direction:column;align-items:center;width:64px;flex:none;border:0;background:transparent;padding:0;min-height:44px;color:var(--c2ink)}
+html body #app .cm2-st b{font:700 13px var(--body);margin-top:6px;max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .cm2-st small{font:600 12px var(--body);color:var(--c2mut);white-space:nowrap;max-width:68px;overflow:hidden;text-overflow:ellipsis}
+html body #app .cm2-ring{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid transparent}
+html body #app .cm2-ring.g{border-color:#3CCB7F}html body #app .cm2-ring.y{border-color:#F2C14E}html body #app .cm2-ring.b{border-color:#2B6EE8}html body #app .cm2-ring.n{border-color:var(--c2line)}
+html body #app .cm2-me{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px dashed #1E9E5A;background:#E3F6EA;color:#1E9E5A}
+html body #app .cm2-me.on{border-style:solid;background:#1E9E5A;color:#fff;box-shadow:0 0 0 3px rgba(60,203,127,.25)}
+html[data-theme="dark"] body #app .cm2-me{background:#12301F}
+/* tabs = Profile segmented bar */
+html body #app .cm2-seg{display:flex;margin:2px 16px 12px;background:var(--c2card);border-radius:16px;padding:4px;box-shadow:0 1px 0 rgba(11,18,32,.06)}
+html body #app .cm2-seg button{flex:1;min-height:44px;border:0;background:transparent;border-radius:12px;font:800 15px var(--body);color:var(--c2mut);display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:none}
+html body #app .cm2-seg button.on{background:#0B1220;color:#fff}
+html[data-theme="dark"] body #app .cm2-seg button.on{background:#2B6EE8}
+html body .cm2-seg u,html body .cm2-r2 u{text-decoration:none;background:#1E9E5A;color:#fff;font:800 12px var(--body);min-width:21px;height:21px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;flex:none}
+html body #app .cm2-seg button.on u{background:#3CCB7F;color:#0B1220}
+html body #app .cm2-sc{padding:0 16px}
+html body #app .cm2-note{background:var(--c2card);border-radius:18px;padding:22px 14px;text-align:center;font:600 14px var(--body);color:var(--c2mut);margin-bottom:10px}
+html body #app .cm2-tip{font:600 13px var(--body);color:var(--c2mut);text-align:center;margin:6px 10px 14px}
+html body .cm2-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--c2line,#E3E8F0);background:var(--c2card,#fff);color:var(--c2ink,#0B1220);font:800 14px var(--body);display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;box-shadow:none}
+html body .cm2-btn.p{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+html body .cm2-btn.sm{min-height:40px;padding:0 12px;font-size:13.5px}
+html body .cm2-btn.wide{width:100%;min-height:46px;font-size:15px}
+html body #app .cm2-more{width:100%;min-height:44px;border:0;border-radius:14px;background:var(--c2card);color:#2B6EE8;font:800 14px var(--body);margin-bottom:12px}
+/* feed composer */
+html body #app .cm2-comp{background:var(--c2card);border-radius:18px;padding:10px;margin-bottom:10px}
+html body #app .cm2-cin{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;background:transparent;padding:0 2px;text-align:start;color:var(--c2mut);font:600 15px var(--body)}
+html body #app .cm2-cbs{display:flex;gap:6px;margin-top:8px}
+html body #app .cm2-cbs button{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--c2soft);color:var(--c2ink);font:700 13.5px var(--body);display:flex;align-items:center;justify-content:center;gap:6px}
+html body #app .cm2-cbs button svg{color:#2B6EE8;flex:none}
+html body #app .cm2-lb{margin-bottom:10px}
+html body #app .cm2-lb .lbme{width:100%;margin:0}
+/* posts */
+html body #app .cm2-post{background:var(--c2card);border-radius:20px;padding:12px;margin-bottom:10px}
+html body #app .cm2-ph1{display:flex;align-items:center;gap:6px}
+html body #app .cm2-who{flex:1;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;min-height:44px;text-align:start;color:var(--c2ink)}
+html body #app .cm2-who>span:not(.cm2-avw){display:flex;flex-direction:column;min-width:0}
+html body #app .cm2-who b{font:800 15px var(--body)}
+html body #app .cm2-who small{font:600 13px var(--body);color:var(--c2mut)}
+html body #app .cm2-ptx{margin:6px 2px 10px;font:500 15px/1.4 var(--body);color:var(--c2ink)}
+html body #app .cm2-pimg{width:100%;border-radius:14px;display:block;margin-bottom:8px;max-height:420px;object-fit:cover}
+html body #app .cm2-board{background:#0D1626;background-image:radial-gradient(120% 80% at 50% -20%,rgba(43,110,232,.45),transparent 60%);border-radius:16px;padding:10px 12px;color:#fff;margin-top:4px}
+html body #app .cm2-bh{display:flex;justify-content:space-between;font:700 13px var(--body);color:#C9D3E3;margin-bottom:4px}
+html body #app .cm2-bh span{display:inline-flex;align-items:center;gap:5px}.cm2-bh svg{color:#F2C14E}
+html body #app .cm2-sbr{display:flex;align-items:center;gap:6px;padding:5px 0;font:700 15px var(--body);color:#9AA7BC}
+html body #app .cm2-sbr span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .cm2-sbr.w{color:#fff}
+html body #app .cm2-sbr.w span::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#F2C14E;margin-left:6px;vertical-align:middle}
+html body #app .cm2-sbr em{font:800 24px var(--disp,"Barlow Condensed");font-style:normal;width:32px;text-align:center;color:#5E6B82}
+html body #app .cm2-sbr em.hi{color:#F2C14E}
+html body .cm2-om{margin-top:8px;border:1.5px solid #BFE8CF;background:#F1FBF4;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
+html[data-theme="dark"] body .cm2-om{background:#122A1E;border-color:#1E5A3A}
+html body .cm2-omh{display:flex;justify-content:space-between;align-items:center}
+html body .cm2-omk{display:inline-flex;align-items:center;gap:5px;font:800 13px var(--body);color:#1E9E5A}
+html body .cm2-om>b,html body .cm2-mc>b{font:italic 800 22px var(--disp,"Barlow Condensed");color:var(--c2ink,#0B1220)}
+html body .cm2-om>small,html body .cm2-mc>small{font:600 13px var(--body);color:var(--c2mut,#5B6678);margin-bottom:8px}
+html body .cm2-tag{font:800 13px var(--body);padding:3px 9px;border-radius:9px;background:var(--c2soft,#F2F5FA);color:var(--c2mut,#5B6678)}
+html body .cm2-tag.r{background:#E5484D;color:#fff}
+html body #app .cm2-tags{font:600 13px var(--body);color:var(--c2mut);margin-top:8px}
+html body #app .cm2-tags button{border:0;background:transparent;color:#2B6EE8;font:700 13px var(--body);padding:0;min-height:32px}
+html body #app .cm2-pa{display:flex;gap:4px;margin-top:6px;border-top:1px solid var(--c2line);padding-top:4px}
+html body #app .cm2-pa button{flex:1;min-height:44px;border:0;background:transparent;color:var(--c2mut);font:700 14px var(--body);display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px}
+html body #app .cm2-pa button.on{color:#E5484D}
+/* WhatsApp lists */
+html body .cm2-srch{display:flex;align-items:center;gap:8px;width:100%;background:var(--c2card,#fff);border:0;border-radius:14px;min-height:46px;padding:0 12px;margin-bottom:10px;color:var(--c2mut,#5B6678);font:600 15px var(--body);text-align:start}
+html body .cm2-srch input{flex:1;border:0;background:transparent;font:600 15px var(--body);color:var(--c2ink);min-height:44px;outline:0;padding:0}
+html body .cm2-list{background:var(--c2card,#fff);border-radius:18px;overflow:hidden;margin-bottom:12px}
+html body .cm2-row{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:72px;position:relative;width:100%;border:0;background:transparent;text-align:start;color:var(--c2ink,#0B1220);font:inherit;box-shadow:none;border-radius:0}
+html body .cm2-row+.cm2-row::before{content:"";position:absolute;top:0;inset-inline-start:76px;inset-inline-end:0;border-top:1px solid var(--c2line,#E3E8F0)}
+html body .cm2-row.act{min-height:64px}
+html body .cm2-rb{flex:1;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:0;min-width:0;text-align:start;color:var(--c2ink);min-height:52px}
+html body .cm2-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body .cm2-rt>b{font:800 16px var(--body)}
+html body .cm2-r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+html body .cm2-r1 b{font:800 16px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cm2-r1 small{font:600 13px var(--body);color:var(--c2mut,#5B6678);flex:none}
+html body .cm2-r1 small.gt{color:#1E9E5A;font-weight:800}
+html body .cm2-r2{display:flex;align-items:center;gap:6px;color:var(--c2mut,#5B6678);font:500 14.5px var(--body);min-height:21px}
+html body .cm2-r2>svg{flex:none;color:#8A95A8}
+html body .cm2-ls{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cm2-ls b{font-weight:700;color:var(--c2ink)}
+html body .cm2-ls.warn{color:#A8740F;font-weight:700}
+html body .cm2-gm{display:flex;align-items:center;gap:4px;font:800 13px var(--body);color:#1E9E5A}
+html body .cm2-sub{font:600 13px var(--body);color:var(--c2mut,#5B6678)}
+html body .cm2-lv{font:italic 800 18px var(--disp,"Barlow Condensed");color:var(--c2mut)}
+html body .cm2-h{display:flex;justify-content:space-between;align-items:baseline;padding:4px 4px 8px}
+html body .cm2-h b{font:800 14px var(--body);color:var(--c2mut,#5B6678)}
+html body .cm2-h small{font:600 13px var(--body);color:var(--c2mut,#5B6678)}
+html body .cm2-empty{background:var(--c2card);border-radius:18px;padding:20px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-bottom:12px}
+html body .cm2-empty b{font:700 15px var(--body);color:var(--c2mut)}
+html body .cm2-avw{position:relative;display:inline-flex;flex:none;width:var(--s);height:var(--s)}
+html body .cm2-dot{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--c2card,#fff)}
+html body .cm2-gav{width:var(--s);height:var(--s);border-radius:50%;color:#fff;font:800 17px var(--body);display:inline-flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+html body .cm2-gav img{width:100%;height:100%;object-fit:cover}
+html body .cm2-req{display:flex;align-items:center;gap:10px;background:#FFF4E2;border:1.5px solid #F3D29C;border-radius:18px;padding:8px 6px 8px 10px;margin-bottom:10px}
+html[data-theme="dark"] body .cm2-req{background:#2A2112;border-color:#5A4521}
+html body .cm2-req>span:not(.cm2-avw){flex:1;display:flex;flex-direction:column;min-width:0}
+html body .cm2-req b{font:800 14.5px var(--body)}
+html body .cm2-req small{font:600 13px var(--body);color:var(--c2mut)}
+html body .cm2-fab{position:fixed;inset-inline-end:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:18px;border:0;background:#1E9E5A;color:#fff;box-shadow:0 8px 20px rgba(30,158,90,.35);display:flex;align-items:center;justify-content:center;z-index:30}
+/* New chat page */
+html body #app main.cm2-new{padding-top:0}
+html body .cm2-ch{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 8px;background:var(--c2card,#fff);border-bottom:1px solid var(--c2line,#E3E8F0);position:sticky;top:0;z-index:5}
+html body .cm2-cht{flex:1;display:flex;flex-direction:column;min-width:0}
+html body .cm2-cht b{font:800 17px var(--body);color:var(--c2ink,#0B1220);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cm2-cht small{font:600 13px var(--body);color:var(--c2mut,#5B6678);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app main.cm2-new .cm2-sc{padding-top:12px}
+/* friends' chat full screen = WhatsApp */
+html body .cm2-chat .pf-cb.big{background:#EEF1EA;padding:0;padding-bottom:env(safe-area-inset-bottom)}
+html[data-theme="dark"] body .cm2-chat .pf-cb.big{background:#0F1621}
+html body .cm2-chat .pf-cb.big .pf-cbh{background:var(--c2card,#fff);padding:max(8px,env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid var(--c2line,#E3E8F0);margin:0}
+html body .cm2-chat .pf-cb.big .pf-ct,html body .cm2-chat .pf-qr{display:none!important}
+html body .cm2-chat .pf-msgs{flex:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23000' stroke-opacity='.05' stroke-width='2'%3E%3Ccircle cx='22' cy='24' r='9'/%3E%3Cpath d='M14 21c5 1 11 1 16 5'/%3E%3Crect x='70' y='60' width='34' height='44' rx='4'/%3E%3Cpath d='M87 60v44M70 82h34'/%3E%3Cellipse cx='30' cy='86' rx='11' ry='14'/%3E%3Cpath d='M30 100v14'/%3E%3C/svg%3E");padding:10px 12px!important;background-color:transparent!important;border:0!important;border-radius:0!important}
+html[data-theme="dark"] body .cm2-chat .pf-msgs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='2'%3E%3Ccircle cx='22' cy='24' r='9'/%3E%3Cpath d='M14 21c5 1 11 1 16 5'/%3E%3Crect x='70' y='60' width='34' height='44' rx='4'/%3E%3Cpath d='M87 60v44M70 82h34'/%3E%3Cellipse cx='30' cy='86' rx='11' ry='14'/%3E%3Cpath d='M30 100v14'/%3E%3C/svg%3E")}
+html body .cm2-chat .pf-m{border-radius:14px 14px 14px 4px!important;background:#fff!important;color:#0B1220!important;box-shadow:0 1px 0 rgba(0,0,0,.08)!important;border:0!important;font:500 15px/1.35 var(--body)!important;max-width:80%}
+html body .cm2-chat .pf-m.out{border-radius:14px 14px 4px 14px!important;background:#D7F5DF!important}
+html[data-theme="dark"] body .cm2-chat .pf-m{background:#1A2232!important;color:#EEF2F8!important}
+html[data-theme="dark"] body .cm2-chat .pf-m.out{background:#173D2A!important}
+html body .cm2-chat .pf-day{background:var(--c2card,#fff)!important;color:var(--c2mut,#5B6678)!important;border-radius:10px!important;font:700 13px var(--body)!important;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+html body .cm2-chat .pf-in{background:transparent;padding:8px 8px 10px;margin:0;gap:6px}
+html body .cm2-chat .pf-in input{border-radius:24px!important;min-height:48px;background:var(--c2card,#fff)!important;border:0!important}
+html body .cm2-chat .pf-snd{width:48px!important;height:48px!important;min-height:48px;border-radius:50%!important;background:#1E9E5A!important;border:0!important;color:#fff!important}
+/* group page = WhatsApp */
+html body #app main.cm2-grp{background:#EEF1EA;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23000' stroke-opacity='.05' stroke-width='2'%3E%3Ccircle cx='22' cy='24' r='9'/%3E%3Cpath d='M14 21c5 1 11 1 16 5'/%3E%3Crect x='70' y='60' width='34' height='44' rx='4'/%3E%3Cpath d='M87 60v44M70 82h34'/%3E%3Cellipse cx='30' cy='86' rx='11' ry='14'/%3E%3Cpath d='M30 100v14'/%3E%3C/svg%3E");padding-top:0;min-height:100vh}
+html[data-theme="dark"] body #app main.cm2-grp{background-color:#0F1621;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='2'%3E%3Ccircle cx='22' cy='24' r='9'/%3E%3Cpath d='M14 21c5 1 11 1 16 5'/%3E%3Crect x='70' y='60' width='34' height='44' rx='4'/%3E%3Cpath d='M87 60v44M70 82h34'/%3E%3Cellipse cx='30' cy='86' rx='11' ry='14'/%3E%3Cpath d='M30 100v14'/%3E%3C/svg%3E")}
+html body #app main.cm2-grp .cm2-gh{position:sticky;top:0}
+html body #app main.cm2-grp .cm2-pin{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;background:#F1FBF4;border-bottom:1px solid #CFEBD9;font:600 13.5px var(--body);color:#0B1220;position:sticky;top:61px;z-index:4}
+html[data-theme="dark"] body #app main.cm2-grp .cm2-pin{background:#122A1E;border-color:#1E5A3A;color:#EEF2F8}
+html body #app main.cm2-grp .cm2-pin>svg{color:#1E9E5A;flex:none}
+html body #app main.cm2-grp .cm2-pin span{flex:1}
+html body #app main.cm2-grp .g-msgs{display:flex;flex-direction:column;gap:6px;padding:10px 12px 90px;background:transparent!important;border:0!important}
+html body #app main.cm2-grp .g-sys,html body #app main.cm2-grp .cm2-dp{align-self:center;background:#FFF4D6;color:#6B5310;font:700 13px var(--body);padding:4px 12px;border-radius:10px;box-shadow:0 1px 0 rgba(0,0,0,.06);border:0}
+html body #app main.cm2-grp .cm2-dp{background:var(--c2card,#fff);color:var(--c2mut,#5B6678)}
+html[data-theme="dark"] body #app main.cm2-grp .g-sys{background:#2A2112;color:#E8C96A}
+html body .cm2-bw{display:flex}
+html body .cm2-bw.me{justify-content:flex-end}
+html body .cm2-bb{max-width:80%;background:#fff;border-radius:14px 14px 14px 4px;padding:6px 10px 4px;box-shadow:0 1px 0 rgba(0,0,0,.08);display:flex;flex-direction:column;font:500 15px/1.35 var(--body);color:#0B1220}
+html body .cm2-bw.me .cm2-bb{background:#D7F5DF;border-radius:14px 14px 4px 14px}
+html[data-theme="dark"] body .cm2-bb{background:#1A2232;color:#EEF2F8}
+html[data-theme="dark"] body .cm2-bw.me .cm2-bb{background:#173D2A}
+html body .cm2-who2{font:800 13.5px var(--body)}
+html body .cm2-tm{align-self:flex-end;font:600 12px var(--body);color:#5B6678;display:inline-flex;align-items:center;gap:3px;margin-top:2px}
+html[data-theme="dark"] body .cm2-tm{color:#9AA7BC}
+html body .cm2-bb.card{width:80%}
+html body .cm2-mc{background:#fff;border-radius:12px;padding:10px;margin-top:4px;display:flex;flex-direction:column;border:1px solid #E3E8F0}
+html[data-theme="dark"] body .cm2-mc{background:#141B28;border-color:#222C3D}
+html body .cm2-nd{font:800 13px var(--body);color:#1E9E5A;margin:-4px 0 8px}
+html body #app main.cm2-grp #gm-f{position:fixed;left:50%;right:auto;width:min(100%,560px);transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;padding:6px 8px;background:transparent;border:0;box-shadow:none;z-index:20;margin:0}
+html body #app main.cm2-grp #gm-f input{flex:1;min-height:48px;border-radius:24px!important;border:0!important;background:var(--c2card,#fff)!important;padding:0 16px;font:500 15px var(--body);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+html body #app main.cm2-grp #gm-f .l4-sd{width:48px;height:48px;min-height:48px;border-radius:50%;background:#1E9E5A!important;border:0;color:#fff;flex:none}
+html body #app main.cm2-grp .cm2-plus{background:var(--c2card,#fff);box-shadow:0 1px 3px rgba(0,0,0,.08);width:48px;height:48px}
+html body .cm2-gm2{position:fixed;z-index:200;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:6px;min-width:210px;display:flex;flex-direction:column}
+html body .cm2-gm2.up{transform:translateY(-100%)}
+html[data-theme="dark"] body .cm2-gm2{background:#1A2232;color:#EEF2F8}
+html body .cm2-gm2 button{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:0;background:transparent;border-radius:10px;font:700 15px var(--body);color:inherit;text-align:start}
+html body .cm2-gm2 button svg{width:22px;height:22px;color:#2B6EE8;flex:none}
+html body .cm2-gm2 button.red,html body .cm2-gm2 button.red svg{color:#E5484D}
+html[dir="rtl"] body .cm2-ib svg[viewBox] path[d^="M15 5l-7"]{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+html body .cm2-chat .l52-who{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+html body .cm2-chat .l52-who .tx{display:flex;flex-direction:column;min-width:0}
+html body .cm2-chat .pf-cbh .l52-who .tx b,html body .cm2-chat .pf-cbh .l52-who .tx bdi{color:var(--c2ink,#0B1220)!important;font:800 17px var(--body)!important;text-transform:none!important;font-style:normal!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cm2-chat .pf-cbh .l52-who .tx small{display:block!important;color:var(--c2mut,#5B6678)!important;font:600 13px var(--body)!important}
+html body .cm2-chat .pf-cbh>b{color:var(--c2ink,#0B1220)!important;font:800 17px var(--body)!important;text-transform:none!important;font-style:normal!important;flex:1}
+html body .cm2-chat .pf-m small{color:#5B6678!important;opacity:1!important}
+html[data-theme="dark"] body .cm2-chat .pf-m small{color:#9AA7BC!important}
+html body .cm2-chat .pf-cb.big .l52-bk{background:transparent!important}
+html body .cm2-om>b.ar,html body .cm2-mc>b.ar{font:800 18px/1.35 var(--body);font-style:normal}
+/* ===== desk2 (14 Dec): club desk in the PlayPal look ===== */
+#ds-sh .ds-pane:has(> .d2){padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;width:min(640px,100%)}
+#ds-sh .d2{--k:#fff;--i:#0B1220;--m:#5B6678;--l:#E3E8F0;--so:#F2F5FA;background:var(--k);color:var(--i);border-radius:28px 28px 0 0;padding:20px 22px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+@media(min-width:760px){#ds-sh .d2{border-radius:28px}}
+html[data-theme="dark"] #ds-sh .d2{--k:#141B28;--i:#EEF2F8;--m:#9AA7BC;--l:#222C3D;--so:#1A2232}
+#ds-sh .d2 *{box-sizing:border-box}
+#ds-sh .d2-hd{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+#ds-sh .d2-hd>span{flex:1;display:flex;flex-direction:column;min-width:0}
+#ds-sh .d2-hd small{font:700 14px var(--body);color:var(--m)}
+#ds-sh .d2-hd b{font:800 22px/1.2 var(--body);color:var(--i);font-style:normal;text-transform:none;letter-spacing:-.2px}
+#ds-sh .d2-x{width:46px;height:46px;border-radius:50%;border:0;background:var(--so);color:var(--i);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:none}
+#ds-sh .d2-seg{display:flex;background:var(--so);border-radius:16px;padding:4px;margin-bottom:6px}
+#ds-sh .d2-seg button{flex:1;min-height:46px;border:0;background:transparent;border-radius:12px;font:800 15px var(--body);color:var(--m);box-shadow:none}
+#ds-sh .d2-seg button.on{background:#0B1220;color:#fff}
+html[data-theme="dark"] #ds-sh .d2-seg button.on{background:#2B6EE8}
+#ds-sh .d2-lab{display:flex;align-items:baseline;gap:8px;font:800 14px var(--body);color:var(--m);margin:14px 2px 8px}
+#ds-sh .d2-lab small{font:600 13px var(--body)}
+#ds-sh .d2-in{display:flex;align-items:center;gap:10px;min-height:52px;border:1.5px solid var(--l);border-radius:14px;padding:0 14px;color:var(--m);background:var(--k)}
+#ds-sh .d2-in input{flex:1;border:0!important;background:transparent!important;font:600 16px var(--body);color:var(--i);min-height:48px;outline:0;padding:0;box-shadow:none!important}
+#ds-sh .d2-in1{width:100%;min-height:52px;border:1.5px solid var(--l);border-radius:14px;padding:0 14px;font:600 16px var(--body);color:var(--i);background:var(--k);margin-bottom:8px}
+#ds-sh .d2-res{display:flex;flex-direction:column;border:1px solid var(--l);border-radius:16px;overflow:hidden;margin-top:8px}
+#ds-sh .d2-res button{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 12px;border:0;background:var(--k);color:var(--i);text-align:start;box-shadow:none;border-radius:0}
+#ds-sh .d2-res button+button{border-top:1px solid var(--l)}
+#ds-sh .d2-res span:not(.l35-a){display:flex;flex-direction:column;min-width:0}
+#ds-sh .d2-res b,#ds-sh .d2-pl b{font:800 16px var(--body)}
+#ds-sh .d2-res small,#ds-sh .d2-pl small{font:600 13.5px var(--body);color:var(--m)}
+#ds-sh .d2-rec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+#ds-sh .d2-rec button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:22px;border:1px solid var(--l);background:var(--k);font:700 15px var(--body);color:var(--i);box-shadow:none}
+#ds-sh .d2-rec small{font:600 13px var(--body);color:var(--m)}
+#ds-sh .d2-pl{display:flex;align-items:center;gap:12px;border:1.5px solid #BFD3FA;background:#F2F6FF;border-radius:16px;padding:10px 8px 10px 12px;margin-top:12px}
+html[data-theme="dark"] #ds-sh .d2-pl{background:#14213A;border-color:#2B4A85}
+#ds-sh .d2-pl>span:not(.l35-a){flex:1;display:flex;flex-direction:column;min-width:0}
+#ds-sh .d2-lnk{border:0;background:transparent;color:#2B6EE8;font:800 15px var(--body);min-height:44px;padding:0 10px;box-shadow:none}
+#ds-sh .d2-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#ds-sh .d2-chips button{min-height:50px;border-radius:14px;border:1.5px solid var(--l);background:var(--k);font:800 15px var(--body);color:var(--i);box-shadow:none;padding:0 4px}
+#ds-sh .d2-chips button.on{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+#ds-sh .d2-note{font:600 13.5px var(--body);color:var(--m);margin:8px 2px 0}
+#ds-sh .d2-sum{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:16px;border-top:1px solid var(--l)}
+#ds-sh .d2-sum>div{flex:1;display:flex;flex-direction:column;min-width:0}
+#ds-sh .d2-sum small{display:flex;align-items:center;gap:5px;font:700 14px var(--body);color:var(--m)}
+#ds-sh .d2-sum b{font:800 32px/1.1 var(--body);color:var(--i)}
+#ds-sh .d2-sum span{font:600 13px var(--body);color:var(--m)}
+#ds-sh .d2-go{min-height:56px;padding:0 22px;border-radius:16px;border:0;background:#2B6EE8;color:#fff;font:800 17px var(--body);min-width:180px;box-shadow:none}
+#ds-sh .d2-go.dis{background:#C9D3E3;color:#fff}
+html[data-theme="dark"] #ds-sh .d2-go.dis{background:#2A3446;color:#9AA7BC}
+#ds-sh .d2-go.blk{background:#0B1220}
+html[data-theme="dark"] #ds-sh .d2-go.blk{background:#E5484D}
+/* Quick actions: grouped rows */
+html body .d2-qh{align-self:stretch;width:100%;text-align:start;margin:2px 2px 6px}
+html body .d2-qh b{font:800 22px var(--body);color:var(--ink)}
+html body .d2-gl{align-self:stretch;width:100%;text-align:start;font:800 14px var(--body);color:var(--ink-2,#5B6678);margin:8px 4px 6px}
+html body .d2-rows{align-self:stretch;width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+html body .fab-it.d2-qr{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:10px 14px;border:0!important;border-radius:0!important;background:var(--card)!important;box-shadow:none!important;text-align:start;margin:0!important}
+html body .fab-it.d2-qr+.fab-it.d2-qr{border-top:1px solid var(--line)!important}
+html body .d2-qr>span:not(.qa-ic){flex:1;display:flex;flex-direction:column;min-width:0}
+html body .d2-qr b{font:800 16px var(--body)!important;color:var(--ink)}
+html body .d2-qr small{font:600 13.5px var(--body)!important;color:var(--ink-2,#5B6678)}
+html body .d2-qr .qa-ic{width:46px;height:46px;border-radius:14px;border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--f) 16%,transparent)!important;color:var(--c)}
+html body .d2-qr .qa-ic svg{filter:none!important}
+html[data-theme="dark"] body .d2-qr .qa-ic{color:var(--f)}
+html body .d2-ch{display:flex;color:#8A95A8;flex:none}
+html[dir="rtl"] body .d2-ch svg{transform:scaleX(-1)}
+/* Desk wallet steps */
+html body #app main.d2-wal .l18-seg{display:flex;background:var(--card);border-radius:16px;padding:4px;margin:6px 0 10px;box-shadow:0 1px 0 rgba(11,18,32,.06);border:0}
+html body #app main.d2-wal .l18-seg button{flex:1;min-height:46px;border:0!important;background:transparent!important;border-radius:12px;font:800 15px var(--body);color:var(--ink-2,#5B6678)!important;box-shadow:none!important;opacity:1}
+html body #app main.d2-wal .l18-seg button.on{background:#0B1220!important;color:#fff!important}
+html[data-theme="dark"] body #app main.d2-wal .l18-seg button.on{background:#2B6EE8!important}
+html body #app main.d2-wal .d2-st{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 2px 8px}
+html body #app main.d2-wal #mpF .d2-st:first-child{margin-top:0}
+html body #app main.d2-wal .d2-st b{font:800 16px var(--body);color:var(--ink)}
+html body #app main.d2-wal .d2-st small{flex-basis:100%;margin-inline-start:38px;margin-top:-6px;font:600 13.5px var(--body);color:var(--ink-2,#5B6678)}
+html body #app main.d2-wal .d2-n{width:28px;height:28px;border-radius:50%;background:#0B1220;color:#fff;font:800 14px var(--body);display:inline-flex;align-items:center;justify-content:center;flex:none}
+html[data-theme="dark"] body #app main.d2-wal .d2-n{background:#2B6EE8}
+html body #app main.d2-wal #mpF{gap:4px!important}
+html body #app main.d2-wal #mpF label.fld>span{font:700 13.5px var(--body);color:var(--ink-2,#5B6678)}
+html body #app main.d2-wal #mpF input:not([type=hidden]),html body #app main.d2-wal #mwF input{min-height:52px;border-radius:14px;font:600 17px var(--body)}
+html body #app main.d2-wal .d2-code{display:flex;gap:8px}
+html body #app main.d2-wal .d2-code input{width:52px!important;height:62px;min-height:62px!important;padding:0!important;text-align:center;font:800 28px var(--body)!important;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+html body #app main.d2-wal .d2-code input:focus{border-color:#2B6EE8;outline:0;box-shadow:0 0 0 3px rgba(43,110,232,.18)}
+html body #app main.d2-wal label.d2-amt{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:16px;padding:4px 14px;background:var(--card)}
+html body #app main.d2-wal label.d2-amt em{font:800 26px var(--body);color:var(--ink-2,#5B6678);font-style:normal}
+html body #app main.d2-wal label.d2-amt input{flex:1;min-width:0;border:0!important;background:transparent!important;font:800 38px var(--body)!important;min-height:58px!important;padding:0!important;box-shadow:none!important;color:var(--ink)}
+html body #app main.d2-wal .d2-pts{font:800 15px var(--body);color:#A8740F;white-space:nowrap}
+html body #app main.d2-wal .d2-charge{min-height:56px;border-radius:16px!important;background:#1E9E5A!important;border:0!important;box-shadow:none!important;color:#fff!important;font:800 17px var(--body)!important;margin-top:10px}
+html body #app main.d2-wal label.d2-amt{flex-direction:row!important}
+html body #app main.d2-wal label.d2-amt input:focus{outline:0!important;box-shadow:none!important;border:0!important}
+html body #app main.d2-wal label.d2-amt:focus-within{border-color:#2B6EE8;box-shadow:0 0 0 3px rgba(43,110,232,.18)}
+html body #app main.d2-wal .l18-for{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+html body #app main.d2-wal .l18-for button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:800 15px var(--body);color:var(--ink);box-shadow:none}
+html body #app main.d2-wal .l18-for button.on{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+/* ===== home2 (14 Dec, Talal 13:32 "Build the calm colours, one thing first with the cage mesh"): Home cards = P5 Calm colours · L1 one thing first · T3 cage mesh.
+   Same card size, same writing, lamps and countdown kept. Tournament cards keep the club's own look. ===== */
+html body #app .hA.l53-gold,html body #app .l36-nx.l53.l53-gold{background:linear-gradient(135deg,#E9C98A,#D4A85A)!important;color:#2A1D06!important}
+html body #app .hA.l53-warm,html body #app .l36-nx.l53.l53-warm,html body #app .l36-nx.l53.l53-warm.l41-s2{background:linear-gradient(135deg,#E3A887,#C9805F)!important;color:#2A1206!important}
+html body #app .hA.l53-blue{background:linear-gradient(135deg,#5FAE9D,#3E8A7A)!important}
+html body #app .hA.l53-violet{background:linear-gradient(135deg,#4A6890,#2E4A70)!important}
+html body #app .hA.l53-violet.l53-pals,html body #app .hA.hlsn:not(.today){background:linear-gradient(135deg,#9A7DA8,#6E5480)!important}
+html body #app .hA.l53-slate{background:linear-gradient(135deg,#909AAD,#6B7488)!important}
+html body #app .hA.l53-teal{background:linear-gradient(135deg,#99A867,#71813F)!important}
+html body #app .hA.l53-coral{background:linear-gradient(135deg,#CF8790,#A85A63)!important}
+html body #app .l53-red,html body #app .hA.l53-red{background:linear-gradient(135deg,#C2626A,#933B43)!important}
+html body #app .hA.l53-green{background:linear-gradient(135deg,#8DB496,#5E8A6A)!important}
+html body #app .hA.l53-sky{background:linear-gradient(135deg,#86A8C4,#5D85A6)!important}
+html body #app .hA.l53-gold .l53-p:not(.g),html body #app .hA.l53-warm .l53-p:not(.g),html body #app .hA.l53-gold .l53-b:not(.g),html body #app .hA.l53-warm .l53-b:not(.g){background:#2A1D06!important;color:#F4E2B8!important}
+html body #app .hA.l53-gold .l41-pass,html body #app .hA.l53-warm .l41-pass{background:#2A1D06!important;color:#F4E2B8!important}
+/* T3 cage mesh (replaces the faint court square) */
+html body #app .hA .l36-sq,html body #app .hA .l53-sq{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important;border:0!important;border-radius:0!important;opacity:1!important;pointer-events:none;z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M0 11 L11 0 L22 11 L11 22Z' fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='1.2'/%3E%3C/svg%3E")!important;
+  -webkit-mask:linear-gradient(105deg,transparent 35%,#000 88%);mask:linear-gradient(105deg,transparent 35%,#000 88%)}
+html[dir="rtl"] body #app .hA .l36-sq,html[dir="rtl"] body #app .hA .l53-sq{-webkit-mask:linear-gradient(-105deg,transparent 35%,#000 88%);mask:linear-gradient(-105deg,transparent 35%,#000 88%)}
+html body #app .hA.l53-gold .l36-sq,html body #app .hA.l53-warm .l36-sq,html body #app .hA.l53-gold .l53-sq,html body #app .hA.l53-warm .l53-sq{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M0 11 L11 0 L22 11 L11 22Z' fill='none' stroke='%232A1D06' stroke-opacity='.16' stroke-width='1.2'/%3E%3C/svg%3E")!important}
+/* L1 one thing first: bigger headline, bold meaning line, details in one row, one wide main button */
+html body #app .hA .l36-big,html body #app .hA .l53-big{font-size:40px!important;line-height:.98!important;margin-top:4px}
+html body #app .hA .l36-cd b{font-size:44px!important}
+html body #app .hA .l36-cd small{font-size:18px!important}
+html body #app .hA .hcsub{font:800 15px/1.25 var(--body)!important;opacity:1;margin-top:3px}
+html body #app .hA .hcl{flex-wrap:nowrap!important;overflow:hidden;gap:0 14px;margin-top:5px;opacity:.92}
+html body #app .hA .hcl+.hcl{display:none!important}
+html body #app .hA .hcl>span{min-width:0;flex:0 1 auto}
+html body #app .hA .hcl>span>bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+html body #app .hA .l53-pl{flex-wrap:nowrap!important;gap:8px}
+html body #app .hA .l53-pl>.l53-p:first-child,html body #app .hA .l53-pl>.l53-b:first-child{flex:1 1 auto;justify-content:center}
+html body #app .hA .l53-pl>.l53-p:not(:first-child),html body #app .hA .l53-pl>.l53-b:not(:first-child){flex:none;padding:0 14px}
+html body #app .hA .l53-pl>*{white-space:nowrap}
+html body #app .hA .l53-pl>.l53-p.g:first-child,html body #app .hA .l53-pl>.l53-b.g:first-child{background:#fff!important;color:#0B1220!important}
+html body #app .hA.l53-gold .l53-pl>.g:first-child,html body #app .hA.l53-warm .l53-pl>.g:first-child{background:#2A1D06!important;color:#F4E2B8!important}
+/* ===== prof2 (14 Dec): Profile A–E ===== */
+/* A compact header */
+html body #app main.p2 .l77-ph{padding-bottom:4px}
+html body #app main.p2 .l77-id{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px;text-align:start!important;padding:2px 0 10px!important;margin:0!important;min-height:0!important}
+html body #app main.p2 .l77-id>.l35-a{width:60px!important;height:60px!important;flex:none;margin:0!important}
+html body #app main.p2 .l77-id>.l35-a b{font-size:19px!important}
+html body #app main.p2 .p2-nm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+html body #app main.p2 .p2-nm .l77-nm{font:800 21px/1.15 var(--body)!important;margin:0!important;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body #app main.p2 .p2-nm .l77-lv{margin:0!important;justify-content:flex-start!important}
+html body #app main.p2 .p2-ed{flex:none;min-height:44px!important;height:44px;padding:0 14px!important;border-radius:12px!important;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;font:800 14px var(--body)!important;display:inline-flex;align-items:center;gap:6px;width:auto!important}
+html body #app main.p2 .p2-ed svg{width:16px;height:16px}
+html body #app main.p2 .l77-st{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px!important}
+html body #app main.p2 .l77-st>.fl-n{background:var(--card);border-radius:14px;padding:8px 10px!important;display:flex!important;flex-direction:column;align-items:flex-start!important;text-align:start;min-height:52px;border:0!important}
+html body #app main.p2 .l77-st>.fl-n b{font:800 19px/1.1 var(--body)!important}
+html body #app main.p2 .p2-hid{display:none!important}
+/* tabs: sticky + sliding pill */
+html body #app main.p2 .p2-tb{position:sticky!important;top:calc(56px + env(safe-area-inset-top,0px));z-index:20;margin:4px 0 12px!important;transition:box-shadow .2s}
+html body #app main.p2.p2-sc .p2-tb{box-shadow:0 8px 18px rgba(11,18,32,.12)!important}
+html body #app main.p2 .p2-tb{position:sticky}
+html body #app main.p2 .p2-tb>.p2-pill{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:12px;background:#0B1220;z-index:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1);opacity:0}
+html[data-theme="dark"] body #app main.p2 .p2-tb>.p2-pill{background:#2B6EE8}
+html body #app main.p2 .p2-tb.p2-pon>.p2-pill{opacity:1}
+html body #app main.p2 .p2-tb.p2-pon>button{position:relative;z-index:1}
+html body #app main.p2 .p2-tb.p2-pon>button.on{background:transparent!important}
+/* B slim bar */
+html body #app main.p2 .p2-slim{position:fixed;left:50%;transform:translate(-50%,-110%);top:0;width:min(100%,560px);height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;gap:10px;z-index:21;background:rgba(238,242,247,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .22s ease,opacity .22s;opacity:0;pointer-events:none}
+html[data-theme="dark"] body #app main.p2 .p2-slim{background:rgba(11,17,28,.94)}
+html body #app main.p2.p2-sc .p2-slim{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+html body #app main.p2 .p2-slim>.l35-a{width:34px!important;height:34px!important;flex:none}
+html body #app main.p2 .p2-slim>.l35-a b{font-size:12px!important}
+html body #app main.p2 .p2-slim>b{font:800 17px var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body #app main.p2 .p2-sl{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--body);color:var(--ink-2,#5B6678);flex:none;margin-inline-start:auto}
+/* C slide in */
+@keyframes p2r{from{transform:translateX(36px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes p2l{from{transform:translateX(-36px);opacity:.2}to{transform:none;opacity:1}}
+html body #app main.p2.p2-inr>:not(.l77-ph):not(.p2-tb):not(.p2-slim){animation:p2r .28s cubic-bezier(.2,.8,.2,1)}
+html body #app main.p2.p2-inl>:not(.l77-ph):not(.p2-tb):not(.p2-slim){animation:p2l .28s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){html body #app main.p2 *{animation:none!important;transition:none!important}}
+/* A side row */
+html body #app main.p2 .p2-side{display:flex!important;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:6px 6px 6px 14px;margin:12px 0 0!important;text-align:start}
+html body #app main.p2 .p2-side>small,html body #app main.p2 .p2-side .l84-tr{display:none!important}
+html body #app main.p2 .p2-sdl{font:800 15px var(--body);color:var(--ink);flex:1}
+html body #app main.p2 .p2-side .l84-sl{flex:none}
+html body #app main.p2 .p2-side .l84-sll{margin:0!important;background:var(--bg-2,#F2F5FA);border-radius:12px;padding:3px;gap:2px}
+html[data-theme="dark"] body #app main.p2 .p2-side .l84-sll{background:#1A2232}
+html body #app main.p2 .p2-side .l84-sll button{min-height:40px!important;padding:0 14px!important;border-radius:10px;text-transform:none!important;letter-spacing:0!important;font:800 14px var(--body)!important;color:var(--ink-2,#5B6678)!important}
+html body #app main.p2 .p2-side .l84-sll button.on{background:#2B6EE8!important;color:#fff!important}
+/* E flip */
+html body #app main.p2 .gcard-wrap[data-p2flip]{perspective:1100px;cursor:pointer}
+html body #app main.p2 .p2-fl{position:relative}
+html body #app main.p2 .p2-fl.on>.g3d-f{visibility:hidden}
+
+html body #app main.p2 .p2-fl.on>.g3d-sh{opacity:.5}
+html body #app main.p2 .p2-back{position:absolute;left:0;top:0;width:100%;height:100%;display:none;clip-path:polygon(9% 1%,91% 0,96% 8%,95% 80%,50% 100%,5% 80%,4% 8%);background:linear-gradient(160deg,#4C5A75,#232C3D);color:#fff;padding:13% 10% 0;display:flex;flex-direction:column;gap:10px;text-align:start}
+html body #app main.p2 .p2-back h3{font:italic 800 24px var(--disp);text-transform:uppercase;color:#C9D3E3;margin:0}
+html[dir="rtl"] body #app main.p2 .p2-back h3{font-style:normal;text-transform:none}
+html body #app main.p2 .p2-bk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body #app main.p2 .p2-bk span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 10px;font:700 13px var(--body);color:#C9D3E3;display:flex;flex-direction:column}
+html body #app main.p2 .p2-bk b{font:italic 800 28px/1.05 var(--disp);color:#fff}
+html body #app main.p2 .p2-pv{font:800 14px var(--body);color:#7BE0A6;margin:2px 0 0}
+html body #app main.p2 .p2-back small{font:600 13px var(--body);color:#9AA7BC}
+/* D shine while dragging */
+html body #app main.p2 .gcard-wrap.held .g3d-f::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) calc(var(--mx,50%) - 4%),transparent calc(var(--mx,50%) + 12%));mix-blend-mode:screen;border-radius:12px}
+html body #app main.p2 .p2-tb.p2-pon>button.on,html body #app main.p2 .p2-tb.p2-pon>button.on *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #app main.p2 .l77-id>.l35-a{flex:0 0 60px!important;min-width:60px!important;max-width:60px!important;min-height:60px!important;max-height:60px!important;aspect-ratio:1;padding:0!important}
+html body #app main.p2 .p2-slim>.l35-a{flex:0 0 34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;aspect-ratio:1;padding:0!important;border-width:2px!important}
+html body #app main.p2 .p2-fl.on>.p2-back{display:flex}
+/* ===== move2 (14 Dec): Home + Community movement ===== */
+/* A cards rise in */
+@keyframes m2rise{from{transform:translateY(46px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+html.m2-rising body #app main.h3 .l71-deck{animation:m2rise .6s cubic-bezier(.2,.8,.2,1) both}
+/* B Home slim bar */
+html body #app main.h3 .m2-hs{position:fixed;left:50%;top:0;width:min(100%,560px);height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0 14px;transform:translate(-50%,-110%);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;z-index:40;background:rgba(238,242,247,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 6px 16px rgba(11,18,32,.08);transition:transform .22s ease,opacity .22s}
+html[data-theme="dark"] body #app main.h3 .m2-hs{background:rgba(11,17,28,.94)}
+html body #app main.h3.m2-sc .m2-hs{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+html body #app main.h3 .m2-hs .logo{flex:none;margin:0!important}
+html body #app main.h3 .m2-hs .logo img{height:20px!important;width:auto!important}
+html body #app main.h3 .m2-hs .m2-cw{flex:1;min-width:0;display:flex;justify-content:center}
+html body #app main.h3 .m2-hs>:last-child{flex:none}
+html body .m2-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:36px;padding:0 12px;border-radius:14px;border:0;font:800 13.5px var(--body);color:#fff;background:linear-gradient(135deg,#4A6890,#2E4A70);box-shadow:none}
+html body .m2-chip bdi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body .m2-chip i{flex:none;width:8px;height:8px;border-radius:50%;background:#3CCB7F;box-shadow:0 0 0 3px rgba(60,203,127,.25)}
+html body .m2-chip.c-gold{background:linear-gradient(135deg,#E9C98A,#D4A85A);color:#2A1D06}
+html body .m2-chip.c-warm{background:linear-gradient(135deg,#E3A887,#C9805F);color:#2A1206}
+html body .m2-chip.c-blue{background:linear-gradient(135deg,#5FAE9D,#3E8A7A)}
+html body .m2-chip.c-slate{background:linear-gradient(135deg,#909AAD,#6B7488)}
+html body .m2-chip.c-teal{background:linear-gradient(135deg,#99A867,#71813F)}
+/* C pull to refresh */
+
+html body #app main.h3 .m2-ptr{position:absolute;left:50%;top:0;transform:translate(-50%,-46px);opacity:0;z-index:30;pointer-events:none;width:36px;height:36px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.15))}
+html body #app main.h3 .m2-ptr.ready{filter:drop-shadow(0 0 8px rgba(216,240,106,.8))}
+@keyframes m2spin{to{transform:translate(-50%,24px) rotate(360deg)}}
+html body #app main.h3 .m2-ptr.spin{animation:m2spin .7s linear infinite;opacity:1!important}
+/* D Community slim bar + sticky tabs */
+html body #app main.cm2 .m2-cs{position:fixed;left:50%;top:0;width:min(100%,560px);height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0 16px;transform:translate(-50%,-110%);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;z-index:40;background:rgba(238,242,247,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--c2line);transition:transform .22s ease,opacity .22s}
+html[data-theme="dark"] body #app main.cm2 .m2-cs{background:rgba(11,17,28,.95)}
+html body #app main.cm2.m2-sc .m2-cs{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+html body #app main.cm2 .m2-cs>b{font:italic 800 21px var(--disp,"Barlow Condensed");text-transform:uppercase;color:var(--c2ink);flex:none}
+html[dir="rtl"] body #app main.cm2 .m2-cs>b{font-style:normal;text-transform:none}
+html body #app main.cm2 .m2-stk{display:flex;flex:none}
+html body #app main.cm2 .m2-stk>*{width:30px!important;height:30px!important;min-width:30px;border-radius:50%;margin-inline-start:-9px;box-shadow:0 0 0 2px var(--c2bg)}
+html body #app main.cm2 .m2-stk>*:first-child{margin-inline-start:0}
+html body #app main.cm2 .m2-stk>* b{font-size:11px!important}
+html body #app main.cm2 .m2-in{min-height:36px;padding:0 12px;border-radius:12px;border:1.5px dashed #1E9E5A;background:transparent;color:#1E9E5A;font:800 13px var(--body);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body #app main.cm2 .m2-in.on{background:#1E9E5A;color:#fff;border-style:solid}
+html body #app main.cm2 .m2-cs .cm2-ib{margin-inline-start:auto;width:40px;height:40px;min-height:40px}
+html body #app main.cm2 .cm2-seg{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:30;box-shadow:0 0 0 6px var(--c2bg),0 1px 0 6px var(--c2bg)!important}
+html body #app main.cm2.m2-sc .cm2-seg{box-shadow:0 0 0 6px var(--c2bg),0 10px 18px 2px rgba(11,18,32,.12)!important}
+/* E pill + slide in */
+html body #app main.cm2 .cm2-seg{position:sticky}
+html body #app main.cm2 .cm2-seg .m2-pill{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:12px;background:#0B1220;opacity:0;z-index:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1)}
+html[data-theme="dark"] body #app main.cm2 .cm2-seg .m2-pill{background:#2B6EE8}
+html body #app main.cm2 .cm2-seg.m2-pon .m2-pill{opacity:1}
+html body #app main.cm2 .cm2-seg.m2-pon>button{position:relative;z-index:1}
+html body #app main.cm2 .cm2-seg.m2-pon>button.on{background:transparent!important}
+html body #app main.cm2 .cm2-seg.m2-pon>button.on,html body #app main.cm2 .cm2-seg.m2-pon>button.on *{color:#fff!important;-webkit-text-fill-color:#fff}
+html body #app main.cm2 .cm2-seg.m2-pon>button.on u{color:#0B1220!important;-webkit-text-fill-color:#0B1220}
+@keyframes m2r{from{transform:translateX(36px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes m2l{from{transform:translateX(-36px);opacity:.2}to{transform:none;opacity:1}}
+html body #app main.cm2 .cm2-sc.m2-inr{animation:m2r .28s cubic-bezier(.2,.8,.2,1)}
+html body #app main.cm2 .cm2-sc.m2-inl{animation:m2l .28s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){html.m2-rising body #app main.h3 .l71-deck,html body #app main.cm2 .cm2-sc{animation:none!important}html body #app main.cm2 .cm2-seg .m2-pill{transition:none}}
+/* Match page: game type colour — Competitive red, Friendly grey (Talal 14 Dec) */
+html body main .gtrow{align-items:center;gap:6px}
+html body main .gtrow .tag{display:inline-flex;align-items:center;min-height:34px;padding:0 13px!important;border:0!important;transition:background .25s,color .25s}
+html body main .gtrow .tag.l{background:#E5484D!important;color:#fff!important;box-shadow:0 2px 10px rgba(229,72,77,.3)}
+html body main .gtrow .tag:not(.l){background:#6B7480!important;color:#fff!important;box-shadow:none}
+html body main .gtrow button[data-gtoggle]{min-height:34px;height:34px;display:inline-flex;align-items:center;padding:0 12px!important}
+/* Home tournament card B — Face-off (tour2.js) */
+html body #app .wt2.tb2,html body #app .l71-deck .l71-it>.wt2.tb2{padding:0!important;gap:0;min-height:236px!important;background:var(--d);display:flex;flex-direction:column;border:1px solid color-mix(in srgb,var(--b) 30%,transparent)}
+.tb2-st{position:relative;height:80px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;overflow:hidden}
+.tb2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tb2-sh{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--d) 70%,transparent),transparent 70%),linear-gradient(0deg,var(--d),transparent 65%)}
+[dir=rtl] .tb2-sh{background:linear-gradient(-90deg,color-mix(in srgb,var(--d) 70%,transparent),transparent 70%),linear-gradient(0deg,var(--d),transparent 65%)}
+.tb2-st>*:not(.tb2-bg):not(.tb2-sh){position:relative}
+.tb2-lg{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.tb2-kick{display:inline-flex;align-items:center;gap:7px;font:700 13px var(--body);padding:6px 11px;border-radius:999px;background:var(--b);color:var(--d);white-space:nowrap}
+.tb2-kick i{width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.3);animation:tnPulse 1.6s infinite}
+.tb2-sb{margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;font:700 13px var(--body);padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.5);color:#fff;white-space:nowrap}
+.tb2-sb:empty{display:none}
+.tb2-ic{display:inline-flex;width:16px;height:16px;flex:none}
+.tb2-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb2-bd{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:6px 16px 14px;min-width:0}
+.tb2-nm{font:600 14px var(--body);color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb2-nm b{font-weight:700;color:#fff}
+.tb2-nm em{font-style:normal;color:var(--b)}
+.tb2-vs{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid color-mix(in srgb,var(--b) 30%,transparent)}
+.tb2-tm{flex:1;min-width:0;display:flex;flex-direction:column}
+.tb2-tm.r{text-align:end}
+.tb2-tm b{font:800 21px/1.1 var(--disp);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb2-tm small{font:700 13px var(--body);color:var(--b);margin-top:2px}
+.tb2-vs>em{flex:none;font:900 italic 24px var(--disp);color:var(--b)}
+.tb2-ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tb2-wh{display:flex;align-items:center;gap:7px;min-width:0;color:rgba(255,255,255,.88)}
+.tb2-wh>span{display:flex;flex-direction:column;min-width:0}
+.tb2-wh b{font:700 14px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb2-wh small{font:600 13px var(--body);color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb2 .wt2-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;flex:none}
+.tb2-big{font:900 italic 30px/1.05 var(--disp);color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tb2-ln{font:600 14px var(--body);color:var(--b)}
+@media (prefers-reduced-motion: reduce){.tb2-kick i{animation:none}}
+html body #app .tb2 .tb2-tm b,html body #app .tb2 .tb2-big,html body #app .tb2 .tb2-vs>em{font-family:"Barlow Condensed",var(--disp)!important;letter-spacing:0!important}
+.tb2-tm b[dir=auto]{text-align:start}
+.tb2-tm.r b{text-align:end}
+[dir=rtl] .tb2-tm b{font-size:20px}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -8640,7 +9164,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v302";
+const VERSION = "v303";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -20365,7 +20889,7 @@ function l59Banner(n){ if (document.querySelector(".l59-bn")) return; const d = 
         if (m.in){ toast(kL("You're already in ✓", "إنت جوّا من قبل ✓")); return; }
         l59Join(m.id, ["AL", "AR", "BL", "BR"].find(x => m.seats && m.seats[x] == null) || null); } else if (i > 40) clearInterval(t); }, 250); } }; }
 async function l59Check(){ try { if (!S.user || document.hidden || !sb || S.view === "inbox") return; const r = await sb.rpc("my_notifications"); const L = (r && r.data) || [];
-  const n = L.find(x => x.unread && (x.kind === "pl_invite" || x.kind === "lobby_invite") && Date.now() - new Date(x.created_at) < 864e5 && !(() => { try { return localStorage.getItem("l59b-" + x.id); } catch (e) { return false; } })());
+  const n = L.find(x => x.unread && ((PALS_ON && x.kind === "pl_invite") || x.kind === "lobby_invite") && Date.now() - new Date(x.created_at) < 864e5 && !(() => { try { return localStorage.getItem("l59b-" + x.id); } catch (e) { return false; } })());
   if (n) l59Banner(n); } catch (e) {} }
 setInterval(l59Check, 25000); setTimeout(l59Check, 4000); document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(l59Check, 800); });
 { const _r59 = render; render = function(){ const r = _r59.apply(this, arguments); l59Spots(); l59Name(); return r; }; }
@@ -20425,7 +20949,7 @@ function l62Sides(){ try { document.querySelectorAll("#app .l37k .l37row").forEa
 function l62Create(root){ try { const p = (root || document).querySelector((root ? "" : "#app ") + "p.om4-own"); if (!p) return; const d = document.createElement("div"); d.className = "l62-own";
   const lam = '<div class="fl-lamp"><i></i><i></i><i></i><i></i></div><div class="fl-pole"></div><div class="fl-beam"></div>';
   const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
-  d.innerHTML = `<div class="pl-fl fl-c l62-cr" style="--a:1"><div class="fl-st"><div class="fl-row" style="--n:1"><div class="fl-col on">${lam}<button type="button" class="fl-pad" data-go="community">${ic}<span>${esc(kL("Create a match", "اعمل ماتش"))}</span><small>${esc(kL("Pick a time · we fill it with players", "اختار وقت · ونحنا منعبّيه لاعبين"))}</small></button></div></div></div></div>`; p.replaceWith(d); } catch (e) {} }
+  d.innerHTML = `<div class="pl-fl fl-c l62-cr" style="--a:1"><div class="fl-st"><div class="fl-row" style="--n:1"><div class="fl-col on">${lam}<button type="button" class="fl-pad" ${PALS_ON ? 'data-go="community"' : 'data-ptw="start"'}>${ic}<span>${esc(PALS_ON ? kL("Create a match", "اعمل ماتش") : kL("Start a match", "ابدأ ماتش"))}</span><small>${esc(PALS_ON ? kL("Pick a time · we fill it with players", "اختار وقت · ونحنا منعبّيه لاعبين") : kL("Book a court · players at your level join you", "احجز ملعب · ولاعبين بمستواك بينضمّوا"))}</small></button></div></div></div></div>`; p.replaceWith(d); } catch (e) {} }
 { const _r62 = render; render = function(){ const r = _r62.apply(this, arguments); l62Sides(); return r; }; }
 
 /* ===== lit63 (9 Dec 12:45): Talal 12:38 — PlayPal ball floats again on its blue base (above Profile); welcome floodlight; club photos on Choose your club; Ace Padel hidden; gender + age in the quiz. ===== */
@@ -20597,7 +21121,7 @@ const l70Sh = k => k && L70T[k] ? `<i class="n70-ms" style="background:linear-gr
 const l70MyCat = () => { try { const lv = S.profile && S.profile.level; return lv == null ? "" : (typeof lvCat === "function" ? lvCat(+lv) || "" : ""); } catch (e) { return ""; } };
 function l70TierOk(avg){ if (!L70.tier || avg == null) return true; const t = L70T[L70.tier]; return +avg >= t[1] && +avg < t[2]; }
 function l70Open(mn0){ try { if (S.view !== "matches") return; const mn = mn0 || document.querySelector("#app main.om4"); if (!mn) return;
-  const body = mn.querySelector(".lb-body") || mn; const d = PL.d || {}, n = typeof plPartyN === "function" ? plPartyN() : 1, me = d.mine, open = Math.max(0, 4 - n);
+  const body = mn.querySelector(".lb-body") || mn; const d = PL.d || {}, n = PALS_ON && typeof plPartyN === "function" ? plPartyN() : 1, me = d.mine, open = Math.max(0, 4 - n);
   /* banner with the days inside */
   const dys = mn.querySelector(".om4-dys"); if (dys) dys.classList.add("n70-hid");
   let b = mn.querySelector(":scope > .n70"); const mps = me && me.seats ? ["AL", "AR", "BL", "BR"].map(k => me.seats[k]).filter(Boolean) : [{name: (S.profile || {}).full_name}];
@@ -20624,7 +21148,7 @@ function l70Open(mn0){ try { if (S.view !== "matches") return; const mn = mn0 ||
   /* squad matches as night cards */
   const lead = mn.querySelector(".sq4-lead"); if (lead) lead.classList.add("n70-hid"); const hero = mn.querySelector(".l7-hero"); if (hero) hero.classList.add("n70-hid");
   mn.querySelectorAll(".om4-r").forEach(r => r.classList.add("n70-hid"));
-  if (typeof l7Base === "function"){ const {base} = l7Base(); const L = base.filter(x => omDayOf(x.match.starts_at) === OM.day && l70TierOk(x.avg)).sort((a, c) => { const fo = x => typeof l84Fit === "function" && l84Fit(["AL", "AR", "BL", "BR"].filter(z => !(x.seats || {})[z])).ok ? 1 : 0; return (fo(c) - fo(a)) || (new Date(a.match.starts_at) - new Date(c.match.starts_at)); });
+  if (typeof l7Base === "function"){ const {base} = l7Base(); const L = (PALS_ON ? base : []).filter(x => omDayOf(x.match.starts_at) === OM.day && l70TierOk(x.avg)).sort((a, c) => { const fo = x => typeof l84Fit === "function" && l84Fit(["AL", "AR", "BL", "BR"].filter(z => !(x.seats || {})[z])).ok ? 1 : 0; return (fo(c) - fo(a)) || (new Date(a.match.starts_at) - new Date(c.match.starts_at)); });
     let cards = L.map((x, i) => { const m2 = x.match, s0 = new Date(m2.starts_at), free = ["AL", "AR", "BL", "BR"].filter(z => !(x.seats || {})[z]), ps2 = ["AL", "AR", "BL", "BR"].map(z => (x.seats || {})[z]).filter(Boolean), sk2 = typeof clubSkin === "function" ? clubSkin({name: m2.club}) : {};
       const fit = typeof l84Fit === "function" ? l84Fit(free) : {ok: true, s: ""};
       const sides = free.map(z => z[1]), sideTx = sides.length === 2 && sides[0] !== sides[1] ? sqL("1 left · 1 right free", "يسار ويمين فاضيين") : sides.length === 1 ? (sides[0] === "L" ? sqL("left side free", "اليسار فاضي") : sqL("right side free", "اليمين فاضي")) : sqL("any side", "أي جهة");
@@ -21697,7 +22221,7 @@ function homeHero(nc){ try {
 const l5MatchHero = homeHero;
 
 /* ---------- My Pals card: same writing as the match card, in violet ---------- */
-function homeSquad(){ try { const L = PL.d && PL.d.mine; if (!L || !L.match) return ""; const m = L.match, at = new Date(m.starts_at), n = Math.max(1, Math.min(4, sqN(L))), left = 4 - n;
+function homeSquad(){ try { if (!PALS_ON) return ""; const L = PL.d && PL.d.mine; if (!L || !L.match) return ""; const m = L.match, at = new Date(m.starts_at), n = Math.max(1, Math.min(4, sqN(L))), left = 4 - n;
   const today = dayKey(at) === dayKey(new Date()), rel = m.open_until ? new Date(m.open_until) : null, mins = rel ? Math.round((rel - Date.now()) / 60000) : null;
   const len = +(L.minutes || L.len || m.minutes || 0), comp = L.kind === "comp";
   const left2 = mins != null && mins > 0 && mins < 24 * 60 ? (lang === "ar" ? (mins >= 60 ? `${Math.floor(mins / 60)}س ${mins % 60}د` : `${mins}د`) : (mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`)) : "";
@@ -21736,7 +22260,7 @@ function l53Best(){ try { const now = Date.now(), L = S.matches; if (!L){ if (ty
 function homeCard(col, k, tag, big, sub, lines, btns){ return `<div class="l53-pr l53-c hA l53-${col}" style="--a: 1;"><span class="l53-sq"></span><span class="l53-hd"><span class="l53-k">${k}</span>${tag || ""}</span>${big}${lines || (sub ? `<span class="hcsub">${sub}</span>` : "")}<span class="l53-pl r">${btns || ""}</span></div>`; }
 /* a booked private lesson: same card, says lesson + coach */
 function homeLesson(h, b){ if (!h || !b || !b.coach) return h; const co = String(b.coach).replace(/^coach\s+/i, "");
-  return h.replace(esc(kL("Your next match", "ماتشك الجاي")), esc(kL("Your next lesson", "درسك الجاي") + " · " + co)).replace(esc(kL("Also booked", "كمان محجوز")), esc(kL("Lesson", "درس") + " · " + co))
+  return h.replace('class="l36-nx l53 hA', 'class="l36-nx l53 hA hlsn').replace(esc(kL("Your next match", "ماتشك الجاي")), esc(kL("Your next lesson", "درسك الجاي") + " · " + co)).replace(esc(kL("Also booked", "كمان محجوز")), esc(kL("Lesson", "درس") + " · " + co))
     .replace(`>${esc(t("confirmedS"))}<`, `>${esc(kL("Lesson", "درس"))}<`).replace(esc(kL("Match day", "يوم الماتش")), esc(kL("Lesson day", "يوم الدرس"))).replace(esc(kL("until your match", "لحتى يبلش ماتشك")), esc(kL("until your lesson", "لحتى يبلش درسك"))); }
 /* a class you signed up for (my_classes) */
 function homeClass(k){ const at = new Date(k.starts_at), today = dayKey(at) === dayKey(new Date());
@@ -21763,7 +22287,7 @@ function homeDeck(nc, heroM, pre){
     `<button class="l53-b l5-sb g" data-match="${ps.id}">${t("scOpen")}</button>`)); }
   if (cf.length){ used.cf = 1; const x = cf[0]; items.push(homeCard("green", t("cfT"), x.n ? hSt("wait", "users", tf("cfIn", {n: x.n}), "l53-tg") : "", `<b class="l53-big">${esc(cfWhen(x.starts))}</b>`, "", hLines([[["pin", esc(x.club || "")]]]),
     `<button class="l53-b l5-sb b" data-go="cf">${t("cfOpen")}</button>`)); }
-  if (sq){ const h = homeSquad(); if (h) items.push(h); else { sq.classList.add("l53-violet", "l53-c"); sq.style.setProperty("--a", "1"); items.push(sq.outerHTML); } sq.remove(); }
+  if (sq && !PALS_ON) sq.remove(); else if (sq){ const h = homeSquad(); if (h) items.push(h); else { sq.classList.add("l53-violet", "l53-c"); sq.style.setProperty("--a", "1"); items.push(sq.outerHTML); } sq.remove(); }
   if (rp){ used.rp = 1; items.push(homeCard("sky", t("scRate"), hSt("wait", "star", fmtDay(new Date(rp.starts_at)), "l53-tg"), `<b class="l53-big l53-stars">★★★★★</b>`, esc(kL("How was the game?", "كيف كان الماتش؟")), hLines([[["pin", esc(rp.club || "")]]]),
     `<button class="l53-b l5-sb" data-match="${rp.id}">${kL("Rate", "قيّم")}</button><button class="l53-b g l5-x" data-rtx="${rp.id}" aria-label="Close">×</button>`)); }
   if (!items.length){ const g = l53Best(); if (g){ const d = new Date(g.starts_at), pl = Math.max(1, 4 - (+g.open_spots || 0)); used.best = 1;
@@ -21994,8 +22518,8 @@ function cmTags(html){ try { const t = document.createElement("template"); t.inn
   const chips = `<div class="l74-ch" role="tablist">${[["chats", kL("Chats & friends", "الشات والرفقات")], ["groups", kL("Groups", "المجموعات")], ["feed", kL("Feed", "المنشورات")]].map(([v, t2]) => `<button type="button" role="tab" aria-selected="${ct === v}" class="${ct === v ? "on" : ""}" data-l74ct="${v}">${esc(t2)}${v === "chats" && l38Un() ? `<em>${l38Un()}</em>` : ""}</button>`).join("")}</div>`;
   let body = "";
   try { body = ct === "feed" ? `<div class="l74-fd">${cmFeedTab()}</div>` : ct === "groups" ? `<div class="l74-gp">${cmGroupsTab()}</div>` : `<div class="l74-cc l38">${l38Chats()}</div>`; } catch (e) { body = ""; }
-  const pals = PL.d ? cmTags(`${iv.length ? `<div class="l74-ivw">${iv.map(l74Inv).join("")}</div>` : ""}${mine ? cmBan(mine) : (iv.length ? "" : `<div class="l74-stw">${l74Start()}</div>`)}`) : "";
-  const sheets = PL.d ? (plSheet() + sqTimes()).replace(/👥 |🔒 |🎾 /g, "") : "";
+  const pals = PL.d && PALS_ON ? cmTags(`${iv.length ? `<div class="l74-ivw">${iv.map(l74Inv).join("")}</div>` : ""}${mine ? cmBan(mine) : (iv.length ? "" : `<div class="l74-stw">${l74Start()}</div>`)}`) : "";
+  const sheets = PL.d && PALS_ON ? (plSheet() + sqTimes()).replace(/👥 |🔒 |🎾 /g, "") : "";
   return `<main class="fm lbx plx pfx l6 l74 n70-sq"><div class="l74-top"><h1>${kL("Community", "المجتمع")}</h1><button type="button" class="l74-ng" data-go="ngroup">+ ${kL("Group", "مجموعة")}</button></div>
     ${pals}${ct === "chats" ? l38Lfp() : ""}${chips}${body}${sheets}</main>${nav("community")}`; }; }
 
@@ -22249,12 +22773,579 @@ window.addEventListener("click", e => { const b = e.target.closest && e.target.c
 window.addEventListener("change", e => { const s = e.target.closest && e.target.closest("#flg select[data-flg]"); if (!s) return;
   const uid = s.closest("#flg").dataset.u, f = FL.f[uid] || (FL.f[uid] = {r: "all", o: "", c: "", n: 12}); f[s.dataset.flg] = s.value; f.n = 12; flRedraw(uid); }, true);
 
+/* ===== ptw.js (14 Dec, Talal 00:45 "I'll go with the Playtomic one" + picks: hide My Pals keep the data · cash + release if not full · no club auto matches yet · test page first):
+   two kinds of game, like Playtomic.
+   · Book a court = a PRIVATE booking (you bring your players, share the link). Missing players? on the match page "Make it an open match".
+   · Find a match = open matches (join one seat) + "Start a match" = Book a court with Open match already picked.
+   · Checkout: Private booking | Open match at the top; Open match = how many players you need, your side, level range, who pays, and the 90-min release (cash at the club).
+   · Court booked → "Open your game" (the match page).
+   · My Pals is hidden everywhere (Community banner + start card, Home card, squad cards on Open matches, pals invites, Invite to My Pals); data and code stay.
+     To bring it back: PALS_ON = true. ===== */
+const PALS_ON = false;
+const PTW = {};
+/* Start a match → Book a court with Open match picked */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ptw]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const k = b.dataset.ptw;
+  if (k === "start"){ PTW.open = true; S.openSpots = 3; S.vis = "public"; S.lvRange = "0.5"; go("clubs"); return; }
+  if (k === "priv"){ S.openSpots = 0; render(); return; }
+  if (k === "open"){ if (!S.openSpots){ S.openSpots = 3; S.lvRange = "0.5"; } S.vis = "public"; render(); return; } }, true);
+/* checkout: Private booking | Open match */
+{ const _gp = go; go = function(v){ if (PTW.open && !["clubs", "club", "checkout", "auth"].includes(v)) PTW.open = false; return _gp.apply(this, arguments); }; }
+{ const _ck = V.checkout; V.checkout = function(){ if (PTW.open){ S.openSpots = 3; S.vis = "public"; S.lvRange = "0.5"; PTW.open = false; } const h = _ck.apply(this, arguments); try {
+  const tp = document.createElement("template"); tp.innerHTML = h; const card = tp.content.querySelector(".np-c"); if (!card || card.classList.contains("np-off")) return h;
+  const open = (+S.openSpots || 0) > 0;
+  const seg = `<div class="ptw-seg" role="tablist"><button type="button" role="tab" class="${open ? "" : "on"}" data-ptw="priv"><b>${esc(kL("Private booking", "حجز خاص"))}</b><small>${esc(kL("You bring your players", "إنت بتجيب لاعبينك"))}</small></button><button type="button" role="tab" class="${open ? "on" : ""}" data-ptw="open"><b>${esc(kL("Open match", "ماتش مفتوح"))}</b><small>${esc(kL("Players at your level join", "لاعبين بمستواك بينضمّوا"))}</small></button></div>`;
+  const first = card.querySelector(":scope > b"), note = card.querySelector(":scope > .note");
+  if (open){ if (first) first.textContent = kL("How many players do you need?", "قديش لاعب ناقصك؟"); if (note) note.remove();
+    const z = card.querySelector('[data-spots="0"]'); if (z) z.remove();
+    /* open matches are public: the Public / Private / Friends first choice is not shown */
+    const wj = card.querySelector(".wj"); if (wj){ const pb = wj.previousElementSibling; if (pb && pb.tagName === "B") pb.remove(); let nx = wj.nextElementSibling; while (nx && !nx.matches("b") && !nx.matches(".chips") && !nx.matches(".np-rel")) { const n2 = nx.nextElementSibling; if (nx.matches(".note, .pv-fr, .wjf")) nx.remove(); nx = n2; } wj.remove(); } }
+  else { if (first) first.remove(); if (note) note.remove(); const ch = card.querySelector(":scope > .chips"); if (ch) ch.remove();
+    card.insertAdjacentHTML("beforeend", `<span class="ptw-pv">${esc(kL("After booking, share the link: your friends take a seat. Missing players later? Make it an open match from your game.", "بعد الحجز، شارك الرابط: رفقاتك بياخدوا مكان. إذا نقصك لاعبين بعدين، حوّله لماتش مفتوح من صفحة ماتشك."))}</span>`); }
+  card.insertAdjacentHTML("afterbegin", seg); card.classList.add("ptw-c");
+  return tp.innerHTML; } catch (e) { console.warn("ptw checkout", e); return h; } }; }
+/* Court booked → Open your game */
+{ const _dn = V.done; V.done = function(){ const h = _dn.apply(this, arguments); try { const b = S.last; if (!b || !b.id) return h;
+  return h.replace(/<button([^>]*)data-go="home"([^>]*)>[^<]*<\/button>/, `<button$1data-match="${esc(b.id)}"$2>${esc(kL("Open your game", "افتح ماتشك"))}</button><button type="button" class="ptw-home" data-go="home">${esc(kL("Back to Home", "رجوع للرئيسية"))}</button>`); } catch (e) { return h; } }; }
+/* match page: "Need players?" reads the Playtomic way */
+{ const _vm = V.match; V.match = function(){ const h = _vm.apply(this, arguments); try { const m = S.match; if (!m || !h.includes("opcard")) return h;
+  const tp = document.createElement("template"); tp.innerHTML = h; const c = tp.content.querySelector(".opcard"); if (!c) return h;
+  const pub = (+m.open_spots || 0) > 0, b = c.querySelector(":scope > b"), n = c.querySelector(":scope > .note");
+  if (b) b.textContent = pub ? kL("Open match", "ماتش مفتوح") : kL("Missing players?", "ناقصك لاعبين؟");
+  if (n) n.textContent = pub ? kL("Players at your level can find it and join. Not full 90 min before? The court is released, nobody pays.", "اللاعبين بمستواك بيلاقوه وبينضمّوا. إذا ما اكتمل قبل ٩٠ دقيقة، الملعب بيتحرر وما حدا بيدفع.")
+    : kL("Make it an open match: pick how many players you need and players at your level can join.", "حوّله لماتش مفتوح: اختار قديش لاعب ناقصك واللاعبين بمستواك بينضمّوا.");
+  const z = c.querySelector('[data-opn="0"]'); if (z) z.textContent = kL("Keep private", "خليه خاص");
+  c.classList.add("ptw-op"); return tp.innerHTML; } catch (e) { return h; } }; }
+
+/* ---------- Invites on Community (Talal 14 Dec 02:01 "Yes"): match invites waiting for an answer, Join / Not now; count on the Community tab.
+   Your games are not repeated here (Home shows them). Invites = unread lobby_invite notifications for games that have not started, not dismissed on this phone. ---------- */
+const CIV = {list: [], at: 0, busy: false};
+/* the invite text carries the game time as "Thu 10 Dec · 5:00 pm": games that already started are not shown */
+function civAt(w){ try { const m = String(w || "").match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\D+(\d{1,2}):(\d{2})\s*(am|pm)?/i); if (!m) return null;
+  const mo = "janfebmaraprmayjunjulaugsepoctnovdec".indexOf(m[2].toLowerCase().slice(0, 3)) / 3; let h = +m[3] % 12; if ((m[5] || "").toLowerCase() === "pm") h += 12; else if (!m[5] && +m[3] === 12) h = 12;
+  const now = new Date(); let d = new Date(now.getFullYear(), mo, +m[1], h, +m[4]); if (d - now > 200 * 864e5) d.setFullYear(d.getFullYear() - 1); else if (now - d > 200 * 864e5) d.setFullYear(d.getFullYear() + 1); return d; } catch (e) { return null; } }
+const civGone = id => { try { return !!localStorage.getItem("civ-" + id); } catch (e) { return false; } };
+function civLoad(force){ if (!S.user || CIV.busy || (!force && Date.now() - CIV.at < 30000)) return; CIV.busy = true;
+  Promise.resolve(sb.rpc("my_notifications")).then(r => { CIV.busy = false; CIV.at = Date.now(); const L = (r && r.data) || [];
+    const nx = L.filter(x => x.kind === "lobby_invite" && x.booking_id && !civGone(x.id) && Date.now() - new Date(x.created_at) < 7 * 864e5 && !((a => a && a < new Date())(civAt(x.data && x.data.when))))
+      .filter((x, i, a) => a.findIndex(y => y.booking_id === x.booking_id) === i);
+    const sig = nx.map(x => x.id).join(); if (sig !== CIV.list.map(x => x.id).join()){ CIV.list = nx; if (S.view === "community" || S.view === "home") softRender(); } }, () => { CIV.busy = false; }); }
+setInterval(() => { if (!document.hidden && S.user) civLoad(); }, 30000); setTimeout(() => civLoad(true), 5000);
+function civWhen(w){ const a = lang === "ar" && civAt(w); if (!a) return w; try { return a.toLocaleString("ar-SY-u-nu-latn", {weekday: "long", day: "numeric", month: "long"}) + " · " + a.toLocaleTimeString("ar-SY-u-nu-latn", {hour: "numeric", minute: "2-digit"}); } catch (e) { return w; } }
+function civRow(n){ const d = n.data || {}, nm = d.name || kL("A friend", "رفيق"), ini = esc(initials(nm));
+  return `<div class="civ-r"><div class="civ-h"><span class="civ-av">${ini}</span><span class="civ-t"><b>${esc(tfL("{n} invited you", "{n} عزمك", nm))}</b><small>${esc([kL("to a match", "على ماتش"), d.club, civWhen(d.when)].filter(Boolean).join(" · "))}</small></span></div>
+    <div class="civ-b"><button type="button" class="p" data-civ="join|${esc(n.id)}">${esc(kL("Join", "انضم"))}</button><button type="button" data-civ="open|${esc(n.id)}">${esc(kL("See the match", "شوف الماتش"))}</button><button type="button" data-civ="no|${esc(n.id)}">${esc(kL("Not now", "مش هلّق"))}</button></div></div>`; }
+{ const _vc = V.community; V.community = function(){ const h = _vc.apply(this, arguments); try { civLoad(); if (!CIV.list.length) return h;
+  const box = `<div class="civ"><h3>${esc(CIV.list.length === 1 ? kL("Invite", "دعوة") : kL("Invites", "دعوات"))}</h3>${CIV.list.map(civRow).join("")}</div>`;
+  return h.replace(/(<div class="l74-top">[\s\S]*?<\/div>)/, "$1" + box); } catch (e) { return h; } }; }
+{ const _nb = kpNavBadge; kpNavBadge = function(){ const n = (S.frIn || []).length + CIV.list.length; if (n) return `<span class="nav-num" aria-label="${n}">${n > 9 ? "9+" : n}</span>`; return _nb.apply(this, arguments); }; }
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-civ]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const [k, id] = b.dataset.civ.split("|"), n = CIV.list.find(x => String(x.id) === id); if (!n) return;
+  const forget = () => { try { localStorage.setItem("civ-" + n.id, "1"); localStorage.setItem("l59b-" + n.id, "1"); } catch (x) {} CIV.list = CIV.list.filter(x => x !== n); };
+  if (k === "no"){ forget(); render(); toast(kL("Invite hidden", "انخفت الدعوة")); return; }
+  forget(); S.matchId = n.booking_id; go("match");
+  if (k === "join"){ let i = 0; const t0 = setInterval(() => { i++; const m = S.match; if (m && m.id === n.booking_id){ clearInterval(t0);
+    if (m.in){ toast(kL("You're already in ✓", "إنت جوّا من قبل ✓")); return; }
+    if (new Date(m.starts_at) < new Date() || !(+m.open_spots > 0)){ toast(kL("This match is full or has started", "هالماتش امتلى أو بلّش")); return; }
+    if (typeof l59Join === "function") l59Join(m.id, ["AL", "AR", "BL", "BR"].find(x => m.seats && m.seats[x] == null) || null); } else if (i > 40) clearInterval(t0); }, 250); } }, true);
+
+/* ===== cm2 (14 Dec): Community = Feed · Groups · Chats (Talal 14 Dec 03:20 "A + F1 build it", mocks community_mock1 / community_mock2).
+   Top: invites waiting for an answer, then friends online as round bubbles (green online · gold wants to play tonight · blue in a game),
+   "I'm in tonight" is the first bubble (replaces the Looking to play card). Tap a friend = chat, hold = profile.
+   Tabs = the Profile segmented bar. Feed (F1): composer, leaderboard card, posts with a dark scoreboard and open-match cards.
+   Groups and Chats = WhatsApp-style lists (last message, time, green unread count; groups show their next game) — needs SQL Step 180
+   (cm_inbox), without it the rows show players · club like before. Pencil = New chat (new group, find players, invite, every friend).
+   Chats and group pages: WhatsApp look (wallpaper, bubbles with time, pinned next game, + menu). ===== */
+const CM2 = {inbox: null, at: 0, busy: false, off: false, newc: false, menu: "", gday: ""};
+const CM2I = {
+  search: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  back: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12a7 7 0 0114 0M8 12a4 4 0 018 0"/><circle cx="12" cy="13" r="1.4"/></svg>',
+  ppl: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="3.5"/><path d="M3 19c.5-3.5 3-5 6-5s5.5 1.5 6 5"/><circle cx="17" cy="8" r="2.5"/><path d="M16 13.5c2.5 0 4.5 1.4 5 4.5"/></svg>',
+  userp: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M3 19c.6-3.5 3.3-5 7-5"/><path d="M18 12v6M15 15h6"/></svg>',
+  share: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 9l5-5 5 5"/><path d="M5 14v5h14v-5"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>',
+  heartF: '<svg viewBox="0 0 24 24" width="21" height="21" fill="#E5484D" stroke="#E5484D" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>',
+  cmt: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 18l-1 3 4-1.5A8 8 0 1012 4a8 8 0 00-7 14z"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  ball: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M5 9c4 1 10 1 14 6M5 15c4-1 10-1 14-6"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6"/></svg>',
+  tick2: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2B6EE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l4 4 8-9M10 16.5l1 1 8-10"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg>',
+  score: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M12 6v12M7 10v4M15.5 10h2v4h-2"/></svg>',
+  cam: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M9 7l1.5-2.5h3L15 7"/></svg>',
+  hand: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M3 19c.6-3.5 3.3-5 7-5"/><path d="M18 12v6M15 15h6"/></svg>'};
+function cm2Load(force){ if (!S.user || CM2.off || CM2.busy || (!force && Date.now() - CM2.at < 20000)) return; CM2.busy = true;
+  sb.rpc("cm_inbox").then(r => { CM2.busy = false; CM2.at = Date.now(); if (r.error){ CM2.off = true; return; }
+    const was = JSON.stringify(CM2.inbox); CM2.inbox = r.data || {}; if (was !== JSON.stringify(CM2.inbox) && S.view === "community" && !PM.big) softRender(); }, () => { CM2.busy = false; }); }
+setInterval(() => { if (!document.hidden && S.view === "community") cm2Load(); }, 20000);
+const cm2Loc = () => lang === "ar" ? "ar-SY-u-nu-latn" : "en-GB";
+function cm2When(at){ if (!at) return ""; const d = new Date(at), t0 = new Date(new Date().toDateString()), dd = Math.floor((t0 - new Date(d.toDateString())) / 864e5);
+  try { if (dd <= 0) return fmtTime(d); if (dd === 1) return kL("Yesterday", "مبارح"); if (dd < 7) return d.toLocaleDateString(cm2Loc(), {weekday: "short"});
+    return d.toLocaleDateString(cm2Loc(), {day: "numeric", month: "short"}); } catch (e) { return ""; } }
+function cm2Game(at){ try { const d = new Date(at), t0 = new Date(new Date().toDateString()), dd = Math.round((new Date(d.toDateString()) - t0) / 864e5);
+  const day = dd === 0 ? kL("Today", "اليوم") : dd === 1 ? kL("Tomorrow", "بكرا") : d.toLocaleDateString(cm2Loc(), {weekday: "short", day: "numeric", month: "short"}); return day + " · " + fmtTime(d); } catch (e) { return ""; } }
+const CM2COL = ["#1F55C4", "#1E9E5A", "#B3261E", "#7A52D6", "#0E7C86", "#C2621B", "#3A4A6B"];
+function cm2Col(s){ let h = 0; String(s || "").split("").forEach(c => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return CM2COL[h % CM2COL.length]; }
+function cm2Av(name, level, size, dot){ return `<span class="cm2-avw" style="--s:${size}px">${l35Av(esc(initials(name || "?")), level, size)}${dot ? `<i class="cm2-dot ${dot}"></i>` : ""}</span>`; }
+function cm2GAv(g, size){ const cov = grpCover(g); return cov ? `<span class="cm2-gav" style="--s:${size}px"><img src="${esc(cov)}" alt="" loading="lazy"></span>` : `<span class="cm2-gav" style="--s:${size}px;background:${cm2Col(g.name)}">${esc(initials(g.name || "G"))}</span>`; }
+function cm2Lfp(){ return new Set(((typeof L35 !== "undefined" && L35.lfp) || {}).ids || []); }
+function cm2St(f, lfp){ return lfp.has(f.id) ? "y" : f.lobby && PALS_ON ? "b" : f.online ? "g" : ""; }
+const cm2StT = {y: () => kL("wants to play", "بدو يلعب"), b: () => kL("in a game", "بماتش"), g: () => kL("online", "أونلاين")};
+
+/* friends online strip (A) */
+function cm2Strip(){ const F = ((PM.d || {}).friends || []).slice(), lfp = cm2Lfp(), me = ((typeof L35 !== "undefined" && L35.lfp) || {}).me, lfpOff = typeof L35 === "undefined" || L35.off.lfp;
+  const rank = f => ({y: 0, b: 1, g: 2})[cm2St(f, lfp)] ?? 3;
+  F.sort((a, b) => rank(a) - rank(b) || (new Date(b.seen || 0) - new Date(a.seen || 0)) || String(a.name).localeCompare(String(b.name)));
+  const live = F.filter(f => cm2St(f, lfp)), show = live.length >= 6 ? live : live.concat(F.filter(f => !cm2St(f, lfp)).slice(0, 6 - live.length));
+  const has = k => live.some(f => cm2St(f, lfp) === k);
+  const meB = lfpOff ? "" : `<button type="button" class="cm2-st" data-l35="lfp|${me ? 0 : 1}"><span class="cm2-me${me ? " on" : ""}">${CM2I.wave}</span><b>${me ? kL("You're in", "إنت جاهز") : kL("I'm in", "أنا جاهز")}</b><small>${me ? kL("tap to stop", "دق لتوقّف") : kL("tonight", "الليلة")}</small></button>`;
+  const fb = f => { const st = cm2St(f, lfp); return `<button type="button" class="cm2-st" data-l38="dm|dm:${esc(f.id)}" data-l38h="${esc(f.id)}"><span class="cm2-ring ${st || "n"}">${l35Av(esc(initials(f.name || "?")), f.level, 54)}</span><b><bdi>${esc(first(f.name || ""))}</bdi></b><small>${st ? cm2StT[st]() : esc(typeof pmAgo === "function" ? pmAgo(f.seen) : "")}</small></button>`; };
+  const none = !F.length ? `<button type="button" class="cm2-st" data-frfind><span class="cm2-me">${CM2I.userp}</span><b>${kL("Find", "لاقي")}</b><small>${kL("players", "لاعبين")}</small></button><button type="button" class="cm2-st" data-l38="share"><span class="cm2-me">${CM2I.share}</span><b>${kL("Invite", "اعزم")}</b><small>${kL("friends", "رفقات")}</small></button>` : "";
+  const lg = [["g", kL("online", "أونلاين")], ["y", kL("wants to play", "بدو يلعب")], ["b", kL("playing", "عم يلعب")]].filter(([k]) => has(k)).map(([k, l]) => `<span><i class="cm2-lg ${k}"></i>${l}</span>`).join("");
+  return `<div class="cm2-strip"><div class="cm2-sth"><b>${F.length ? `${kL("Friends online", "أونلاين")} · <bdi>${live.length}</bdi>` : kL("Your friends", "رفقاتك")}</b>${lg ? `<small>${lg}</small>` : ""}</div><div class="cm2-sts">${meB}${show.map(fb).join("")}${none}</div></div>`; }
+
+/* tabs */
+function cm2Tabs(ct){ const G = ((S.com || {}).groups || {}).mine || [], gU = G.filter(g => +g.unread > 0).length, d = PM.d || {}, cU = (d.threads || []).filter(x => +x.unread > 0).length + (+d.all_unread > 0 ? 1 : 0);
+  const b = (k, l, n) => `<button type="button" role="tab" class="${ct === k ? "on" : ""}" aria-selected="${ct === k}" data-cm2t="${k}">${l}${n ? `<u>${n}</u>` : ""}</button>`;
+  return `<div class="cm2-seg" role="tablist">${b("feed", kL("Feed", "المنشورات"), 0)}${b("groups", kL("Groups", "المجموعات"), gU)}${b("chats", kL("Chats", "الشات"), cU)}</div>`; }
+
+/* feed (F1) */
+function cm2Board(sc, a){ if (!sc) return ""; const w = +sc.winner, nm = L => (L || []).filter(Boolean).map(p => esc(first(p.name))).join(" & ") || "—";
+  const ids = L => (L || []).filter(Boolean).map(p => p.id), mineA = ids(sc.a).includes(a.id), mineB = ids(sc.b).includes(a.id), won = (mineA && w === 0) || (mineB && w === 1);
+  const sets = sc.sets || [], row = (k, L) => `<div class="cm2-sbr${w === k ? " w" : ""}"><span><bdi>${nm(L)}</bdi></span>${sets.map(s => `<em class="${+s[k] > +s[1 - k] ? "hi" : ""}">${esc(s[k])}</em>`).join("")}</div>`;
+  const head = mineA || mineB ? (won ? kL("Won", "ربح") : kL("Lost", "خسر")) : kL("Match result", "نتيجة ماتش");
+  return `<div class="cm2-board" dir="ltr"><div class="cm2-bh"><span>${CM2I.trophy}${head}</span></div>${row(0, sc.a)}${row(1, sc.b)}</div>`; }
+function cm2Need(n){ if (!n) return ""; const open = !n.over && +n.open > 0;
+  const tag = n.over ? kL("Match over", "خلص الماتش") : +n.open ? (+n.open === 1 ? kL("Needs 1", "ناقصه 1") : tfL("Needs {n}", "ناقصه {n}", n.open)) : kL("Full", "كامل");
+  return `<div class="cm2-om"><div class="cm2-omh"><span class="cm2-omk">${CM2I.ball}${kL("Open match", "ماتش مفتوح")}</span><span class="cm2-tag${open ? " r" : ""}">${esc(tag)}</span></div><b class="${lang === "ar" ? "ar" : ""}">${esc(cm2Game(n.at))}</b>
+    <small>${esc([n.club, n.lmin != null ? `${lvl2(n.lmin)} – ${lvl2(n.lmax)}` : ""].filter(Boolean).join(" · "))}</small><button type="button" class="cm2-btn ${open ? "p" : ""} wide" data-match="${esc(n.id)}">${open ? kL("Join", "انضم") : kL("See the match", "شوف الماتش")}</button></div>`; }
+function cm2Post(p){ const a = p.author || {}, tags = p.tags || [];
+  return `<article class="cm2-post" data-pid="${esc(p.id)}"><div class="cm2-ph1"><button type="button" class="cm2-who" data-profile="${esc(a.id)}">${cm2Av(a.name, a.level, 40)}<span><b>${esc(a.name || "")}</b><small>${[p.club, p.group ? tf("pIn", {g: p.group}) : "", ago(p.at)].filter(Boolean).map(esc).join(" · ")}</small></span></button>${p.mine || (S.profile && S.profile.is_admin) ? `<button type="button" class="cm2-ib" data-pdel="${esc(p.id)}" aria-label="${t("pDel")}">${CM2I.dots}</button>` : ""}</div>
+    ${p.body ? `<p class="cm2-ptx" dir="auto">${esc(p.body)}</p>` : ""}${p.photo ? `<img class="cm2-pimg" src="${p.photo}" alt="" loading="lazy">` : ""}${cm2Board(p.score, a)}${cm2Need(p.need)}
+    ${tags.length ? `<div class="cm2-tags">${t("pWith")} ${tags.map(x => `<button type="button" data-profile="${esc(x.id)}">@${esc(first(x.name))}</button>`).join(" ")}</div>` : ""}
+    <div class="cm2-pa"><button type="button" data-plike="${esc(p.id)}" class="${p.liked ? "on" : ""}">${p.liked ? CM2I.heartF : CM2I.heart}<span>${+p.likes || ""}</span></button><button type="button" data-pcm="${esc(p.id)}">${CM2I.cmt}<span>${+p.comments || kL("Comment", "تعليق")}</span></button><button type="button" data-pshare="${esc(p.id)}">${CM2I.share}<span>${kL("Share", "شارك")}</span></button></div></article>`; }
+function cm2Comp(){ const me = S.profile || {};
+  return `<div class="cm2-comp"><button type="button" class="cm2-cin" data-npnew>${cm2Av(me.full_name, myLevel(), 40)}<span>${kL("Share a score or a photo…", "شارك نتيجة أو صورة…")}</span></button>
+    <div class="cm2-cbs"><button type="button" data-cm2="np|photo">${CM2I.cam}<span>${kL("Photo", "صورة")}</span></button><button type="button" data-cm2="np|score">${CM2I.score}<span>${kL("Score", "نتيجة")}</span></button><button type="button" data-cm2="np|need">${CM2I.hand}<span>${kL("Need a player", "بدي لاعب")}</span></button></div></div>`; }
+function cm2Feed(){ const C = S.com || {}, L = C.feed, bd = typeof meBoardCard === "function" ? meBoardCard() : "";
+  return `${cm2Comp()}${bd ? `<div class="cm2-lb">${bd}</div>` : ""}${L == null ? `<div class="cm2-note">${kL("Loading…", "عم نحمّل…")}</div>` : L.length ? L.map(cm2Post).join("") : `<div class="cm2-note">${C.err ? esc(C.err) : t("pEmpty")}</div>`}${C.more ? `<button type="button" class="cm2-more" data-fmore>${t("pMore")}</button>` : ""}`; }
+
+/* groups (WhatsApp list) */
+function cm2GLine(g, x){ const L = x && x.last;
+  if (g.pending) return `<span class="cm2-ls warn">${esc(t("gWait"))}</span>`;
+  if (!L) return `<span class="cm2-ls">${esc([tf("gPlayers", {n: g.n}), g.club].filter(Boolean).join(" · "))}</span>`;
+  const who = L.me ? kL("You", "إنت") : (L.name || ""), txt = L.sys ? (L.sys === "created" ? tf("gCreated", {n: who}) : L.sys === "joined" ? tf("gJoined", {n: who}) : tf("gLeftS", {n: who}))
+    : L.match ? kL("shared a game", "شارك ماتش") : L.post ? kL("shared a post", "شارك منشور") : L.body || "";
+  return `${L.me && !L.sys ? CM2I.tick2 : ""}<span class="cm2-ls" dir="auto">${L.sys ? esc(txt) : `${L.me ? "" : `<b>${esc(who)}:</b> `}${esc(txt)}`}</span>`; }
+function cm2GRow(g){ const x = ((CM2.inbox || {}).groups || []).find(y => y.id === g.id), at = (x && x.last && x.last.at) || g.last, u = +g.unread, nx = x && x.next;
+  return `<button type="button" class="cm2-row" data-grp="${esc(g.id)}" data-cm2n="${esc((g.name || "").toLowerCase())}">${cm2GAv(g, 52)}<span class="cm2-rt"><span class="cm2-r1"><b dir="auto">${esc(g.name || "")}</b><small class="${u ? "gt" : ""}">${esc(cm2When(at))}</small></span>
+    <span class="cm2-r2">${cm2GLine(g, x)}${u ? `<u>${u}</u>` : ""}</span>${nx ? `<span class="cm2-gm">${CM2I.cal}${esc(kL("Game", "ماتش"))} ${esc(cm2Game(nx.at))} · ${+nx.open ? (+nx.open === 1 ? kL("1 spot", "مكان واحد") : tfL("{n} spots", "{n} أماكن", nx.open)) : kL("full", "كامل")}</span>` : ""}</span></button>`; }
+function cm2Groups(){ const G = (S.com || {}).groups;
+  if (G == null) return `<div class="cm2-note">${kL("Loading…", "عم نحمّل…")}</div>`;
+  const mine = (G.mine || []).slice().sort((a, b) => { const xa = ((CM2.inbox || {}).groups || []).find(y => y.id === a.id), xb = ((CM2.inbox || {}).groups || []).find(y => y.id === b.id);
+    return new Date((xb && xb.last && xb.last.at) || b.last || 0) - new Date((xa && xa.last && xa.last.at) || a.last || 0); });
+  const open = (G.open || []).map(g => `<div class="cm2-row"><button type="button" class="cm2-rb" data-grp="${esc(g.id)}">${cm2GAv(g, 52)}<span class="cm2-rt"><span class="cm2-r1"><b dir="auto">${esc(g.name || "")}</b></span><span class="cm2-r2"><span class="cm2-ls">${esc([tf("gPlayers", {n: g.n}), g.club].filter(Boolean).join(" · "))}</span></span></span></button><button type="button" class="cm2-btn sm" data-gjoin="${esc(g.id)}">${t(g.mode === "open" ? "gJoinBtn" : "gAskBtn")}</button></div>`).join("");
+  return `${mine.length > 4 ? `<label class="cm2-srch">${CM2I.search}<input id="cm2-gq" placeholder="${esc(kL("Search groups", "دوّر على مجموعة"))}" autocomplete="off"></label>` : ""}
+    ${mine.length ? `<div class="cm2-list">${mine.map(cm2GRow).join("")}</div>` : `<div class="cm2-empty"><b>${t("gNone")}</b><button type="button" class="cm2-btn p" data-go="ngroup">${kL("New group", "مجموعة جديدة")}</button></div>`}
+    ${open ? `<div class="cm2-h"><b>${t("gJoinT")}</b></div><div class="cm2-list">${open}</div>` : ""}<button type="button" class="cm2-fab" data-go="ngroup" aria-label="${esc(kL("New group", "مجموعة جديدة"))}">${CM2I.plus}</button>`; }
+
+/* chats (WhatsApp list) */
+function cm2Prev(x){ if (!x) return ""; return x.body || (x.card ? kL("Game invite", "دعوة لماتش") : ""); }
+function cm2Chats(){ const d = PM.d || {}, I = CM2.inbox || {}, req = S.frIn || [], lfp = cm2Lfp();
+  const reqH = req.slice(0, 3).map(p => `<div class="cm2-req">${cm2Av(p.name, p.level, 40)}<span><b>${esc(tfL("{n} follows you", "{n} عم يتابعك", first(p.name || "")))}</b><small>${req.length === 1 ? kL("1 request", "طلب واحد") : tfL("{n} requests", "{n} طلبات", req.length)}</small></span><button type="button" class="cm2-btn p sm" data-fracc="${esc(p.id)}">${kL("Follow back", "تابعه")}</button><button type="button" class="cm2-ib" data-frdec="${esc(p.id)}" aria-label="${esc(kL("Decline", "رفض"))}">✕</button></div>`).join("");
+  const all = I.all, allU = +d.all_unread || 0;
+  const allRow = `<button type="button" class="cm2-row" data-l38="dm|all"><span class="cm2-gav" style="--s:52px;background:linear-gradient(135deg,#2B6EE8,#7A52D6)">${CM2I.ppl}</span><span class="cm2-rt"><span class="cm2-r1"><b>${kL("All friends", "كل الرفقات")}</b><small class="${allU ? "gt" : ""}">${esc(cm2When(all && all.at))}</small></span><span class="cm2-r2">${all && all.me ? CM2I.tick2 : ""}<span class="cm2-ls" dir="auto">${all ? `${all.me ? "" : `<b>${esc(first(all.name || ""))}:</b> `}${esc(cm2Prev(all))}` : esc(kL("One chat with everyone you're friends with", "شات واحد مع كل رفقاتك"))}</span>${CM2I.pin}${allU ? `<u>${allU}</u>` : ""}</span></span></button>`;
+  const dmI = new Map((I.dm || []).map(x => [x.k, x])), th = (d.threads || []).slice().sort((a, b) => new Date(b.last || 0) - new Date(a.last || 0));
+  const rows = th.map(x => { const f = pmFr(x.k.slice(3)), m = dmI.get(x.k), u = +x.unread, st = cm2St(f, lfp);
+    return `<button type="button" class="cm2-row" data-l38="dm|${esc(x.k)}">${cm2Av(f.name, f.level, 52, st)}<span class="cm2-rt"><span class="cm2-r1"><b dir="auto">${esc(f.name || "")}</b><small class="${u ? "gt" : ""}">${esc(cm2When(x.last))}</small></span><span class="cm2-r2">${m && m.me ? CM2I.tick2 : ""}<span class="cm2-ls" dir="auto">${m ? esc(cm2Prev(m)) : esc(st ? cm2StT[st]() : "")}</span>${u ? `<u>${u}</u>` : ""}</span></span></button>`; }).join("");
+  return `<button type="button" class="cm2-srch" data-frfind>${CM2I.search}<span>${kL("Search friends or find players", "دوّر على رفقات أو لاعبين")}</span></button>${reqH}${req.length > 3 ? `<button type="button" class="cm2-more" data-cm2="new">${tfL("See all {n} requests", "شوف كل الطلبات ({n})", req.length)}</button>` : ""}
+    <div class="cm2-list">${allRow}${rows}</div>${th.length ? "" : `<p class="cm2-tip">${kL("Tap a friend above or the pencil to start a chat.", "دق على رفيق فوق أو على القلم لتبلّش شات.")}</p>`}
+    <button type="button" class="cm2-fab" data-cm2="new" aria-label="${esc(kL("New chat", "شات جديد"))}">${CM2I.edit}</button>`; }
+
+/* New chat (pencil) */
+function cm2New(){ const F = ((PM.d || {}).friends || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name))), lfp = cm2Lfp(), req = S.frIn || [];
+  const on = F.filter(f => cm2St(f, lfp)).length;
+  const act = (ic, col, l, s, attr) => `<button type="button" class="cm2-row act" ${attr}><span class="cm2-gav" style="--s:48px;background:${col}">${ic}</span><span class="cm2-rt"><b>${l}</b>${s ? `<small class="cm2-sub">${s}</small>` : ""}</span></button>`;
+  return `<main class="cm2 cm2-new" style="--a:1"><header class="cm2-ch"><button type="button" class="cm2-ib" data-cm2="newx" aria-label="${esc(kL("Back", "رجوع"))}">${CM2I.back}</button><span class="cm2-cht"><b>${kL("New chat", "شات جديد")}</b><small>${F.length === 1 ? kL("1 friend", "رفيق واحد") : tfL("{n} friends", "{n} رفيق", F.length)}</small></span><button type="button" class="cm2-ib" data-frfind aria-label="${esc(kL("Search", "دوّر"))}">${CM2I.search}</button></header>
+    <div class="cm2-sc"><div class="cm2-list">${act(CM2I.ppl, "#1E9E5A", kL("New group", "مجموعة جديدة"), "", 'data-go="ngroup"')}${act(CM2I.userp, "#2B6EE8", kL("Find players", "لاقي لاعبين"), kL("Search by name or level", "دوّر بالاسم أو المستوى"), "data-frfind")}${act(CM2I.share, "#D0813F", kL("Invite a friend to PlayPal", "اعزم رفيق على PlayPal"), kL("Send a link on WhatsApp", "ابعت رابط عالواتساب"), 'data-l38="share"')}</div>
+    ${req.length ? `<div class="cm2-h"><b>${kL("Follow requests", "طلبات المتابعة")} · <bdi>${req.length}</bdi></b></div><div class="cm2-list">${req.map(p => `<div class="cm2-row">${cm2Av(p.name, p.level, 46)}<span class="cm2-rt"><b>${esc(p.name || "")}</b><small class="cm2-sub">${p.level != null ? lvl2(p.level) : ""}</small></span><button type="button" class="cm2-btn p sm" data-fracc="${esc(p.id)}">${kL("Follow back", "تابعه")}</button><button type="button" class="cm2-ib" data-frdec="${esc(p.id)}">✕</button></div>`).join("")}</div>` : ""}
+    ${typeof ctBar === "function" ? ctBar() : ""}
+    <div class="cm2-h"><b>${kL("Friends", "الرفقات")}</b><small>${tfL("{n} online", "{n} أونلاين", on)}</small></div>
+    ${F.length ? `<div class="cm2-list">${F.map(f => { const st = cm2St(f, lfp); return `<button type="button" class="cm2-row" data-l38="dm|dm:${esc(f.id)}" data-l38h="${esc(f.id)}">${cm2Av(f.name, f.level, 46, st)}<span class="cm2-rt"><b dir="auto">${esc(f.name || "")}</b><small class="cm2-sub">${esc(st ? cm2StT[st]() : (typeof pmAgo === "function" ? pmAgo(f.seen) : ""))}</small></span><span class="cm2-lv" dir="ltr">${f.level != null ? (+f.level).toFixed(2) : ""}</span></button>`; }).join("")}</div>` : `<div class="cm2-note">${kL("No friends yet. Find players or invite your friends.", "ما عندك رفقات لسا. لاقي لاعبين أو اعزم رفقاتك.")}</div>`}
+    </div></main>${PM.big ? `<div class="l38-pm on cm2-chat l6 pfx plx lbx" style="--a:1">${pmBox()}</div>` : ""}`; }
+
+{ const _vc2 = V.community; V.community = function(){
+  if (!S.user) return _vc2.apply(this, arguments);
+  S.com = S.com || {}; let ct = S.com.ct; if (!["feed", "groups", "chats"].includes(ct)) ct = S.com.ct = "feed";
+  try { pmPoll(); if (!PM.d) pmLoad(); if (PM.big && PM.msgs && PM.msgs[PM.k] == null) pmGet(PM.k, true);
+    if (S.frIn === undefined && typeof kpFrLoad === "function"){ S.frIn = null; kpFrLoad().then(() => { if (S.view === "community") softRender(); }); }
+    l35LfpLoad(); cm2Load(); if (typeof civLoad === "function") civLoad();
+    if (ct === "feed" && S.com.feed == null && !CM2.fd){ CM2.fd = 1; comFeed().then(() => { CM2.fd = 0; if (S.view === "community") softRender(); }); }
+    if (S.com.groups == null && !CM2.gr){ CM2.gr = 1; comGroups().then(() => { CM2.gr = 0; if (S.view === "community") softRender(); }); }
+    if (S.board == null && !CM2.bd && typeof loadBoard === "function"){ CM2.bd = 1; Promise.resolve(loadBoard()).then(() => { if (S.view === "community") softRender(); }, () => {}); } } catch (e) {}
+  if (CM2.newc) return cm2New();
+  const civ = typeof CIV !== "undefined" && CIV.list.length ? `<div class="civ">${CIV.list.map(civRow).join("")}</div>` : "";
+  let body = ""; try { body = ct === "groups" ? cm2Groups() : ct === "chats" ? cm2Chats() : cm2Feed(); } catch (e) { console.error("cm2", e); body = ""; }
+  return `<main class="cm2" style="--a:1"><header class="cm2-hd"><h1>${kL("Community", "المجتمع")}</h1><button type="button" class="cm2-ib" data-frfind aria-label="${esc(kL("Search", "دوّر"))}">${CM2I.search}</button><button type="button" class="cm2-ib pri" data-cm2="new" aria-label="${esc(kL("New chat", "شات جديد"))}">${CM2I.edit}</button></header>
+    ${civ}${cm2Strip()}${cm2Tabs(ct)}<div class="cm2-sc cm2-${ct}">${body}</div></main>${PM.big ? `<div class="l38-pm on cm2-chat l6 pfx plx lbx" style="--a:1">${pmBox()}</div>` : ""}${nav("community")}`; }; }
+
+/* taps */
+window.addEventListener("click", e => { if (!e.target.closest) return; const b = e.target.closest("#app [data-cm2t], #app [data-cm2]"); if (!b) return;
+  if (b.dataset.cm2t){ e.preventDefault(); e.stopImmediatePropagation(); S.com = S.com || {}; S.com.ct = b.dataset.cm2t; window.scrollTo(0, 0); render(); return; }
+  const [k, v] = b.dataset.cm2.split("|"); e.preventDefault(); e.stopImmediatePropagation();
+  if (k === "new"){ CM2.newc = true; window.scrollTo(0, 0); render(); return; }
+  if (k === "newx"){ CM2.newc = false; render(); return; }
+  if (k === "np"){ if (typeof npNew === "function") S.np = npNew(); go("npost"); const sel = {photo: "[data-npphoto]", score: '[data-npatt="score"]', need: '[data-npatt="need"]'}[v];
+    setTimeout(() => { const x = document.querySelector("#app " + sel); if (x) x.click(); }, 150); return; }
+  if (k === "gmenu" || k === "gplus"){ CM2.menu = CM2.menu === k ? "" : k; const m = document.querySelector(".cm2-gm2"); if (m) m.remove(); if (CM2.menu) cm2GMenu(b, k); return; }
+}, true);
+document.addEventListener("click", e => { if (!CM2.menu || !e.target.closest || e.target.closest("[data-cm2]")) return; if (!e.target.closest(".cm2-gm2")) { CM2.menu = ""; const m = document.querySelector(".cm2-gm2"); if (m) m.remove(); } else setTimeout(() => { CM2.menu = ""; const m = document.querySelector(".cm2-gm2"); if (m) m.remove(); }, 0); }, true);
+document.addEventListener("input", e => { if (!e.target || e.target.id !== "cm2-gq") return; const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#app .cm2-groups [data-cm2n]").forEach(r => { r.style.display = !q || r.dataset.cm2n.includes(q) ? "" : "none"; }); }, true);
+/* the pencil list and the friends' chat close with the phone back too */
+{ const _bk2 = bkHandle; bkHandle = function(){ if (S.view === "community" && CM2.newc && !PM.big && !S.sheet){ CM2.newc = false; render(); return true; } return _bk2.apply(this, arguments); }; }
+{ const _go2 = go; go = function(v){ if (v !== "community") CM2.newc = false; return _go2.apply(this, arguments); }; }
+
+/* ----- group page: WhatsApp look ----- */
+function cm2GMenu(btn, k){ const g = S.grp || {}, r = btn.getBoundingClientRect(), m = document.createElement("div"); m.className = "cm2-gm2" + (k === "gplus" ? " up" : "");
+  const it = (ic, l, attr, cls) => `<button type="button" class="${cls || ""}" ${attr}>${ic}<span>${l}</span></button>`;
+  m.innerHTML = k === "gplus" ? it(CM2I.ball, kL("Open match", "ماتش مفتوح"), "data-gpost") + it(CM2I.userp, kL("Add players", "ضيف لاعبين"), "data-ginv")
+    : it(CM2I.userp, kL("Add players", "ضيف لاعبين"), "data-ginv") + it(CM2I.back, t("gLeave"), "data-gleave", "red") + (g.owner ? it(CM2I.dots, kL("Delete group", "احذف المجموعة"), "data-gdel", "red") : "");
+  m.style.top = (k === "gplus" ? r.top - 8 : r.bottom + 6) + "px"; document.getElementById("app").appendChild(m);
+  const w = m.offsetWidth || 220, want = k === "gplus" ? (lang === "ar" ? r.right - w : r.left) : (lang === "ar" ? r.left : r.right - w);
+  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, want)) + "px"; }
+{ const _gm2 = grpMsg; grpMsg = function(m){ const at = m.at ? new Date(m.at) : null, day = at ? fmtDay(at) : "", pill = day && day !== CM2.gday ? `<span class="cm2-dp">${esc(day)}</span>` : ""; if (day) CM2.gday = day;
+  const tm = at ? `<small class="cm2-tm">${esc(fmtTime(at))}${m.mine ? CM2I.tick2 : ""}</small>` : "";
+  if (m.sys || m.post) return pill + _gm2.apply(this, arguments);
+  const u = m.user || {}, who = m.mine ? "" : `<b class="cm2-who2" style="color:${cm2Col(u.name)}">${esc(first(u.name || ""))}</b>`;
+  if (m.match){ const x = m.match, open = !x.over && +x.open > 0 && !x.in;
+    return pill + `<div class="cm2-bw${m.mine ? " me" : ""}"><div class="cm2-bb card">${who}<div class="cm2-mc"><span class="cm2-omk">${CM2I.ball}${kL("Open match", "ماتش مفتوح")}</span><b class="${lang === "ar" ? "ar" : ""}">${esc(cm2Game(x.at))}</b><small>${esc([x.club, x.court].filter(Boolean).join(" · "))}</small><span class="cm2-nd">${x.over ? esc(kL("Match over", "خلص الماتش")) : +x.open ? esc(+x.open === 1 ? kL("1 spot left", "باقي مكان واحد") : tfL("{n} spots left", "باقي {n} أماكن", x.open)) : esc(kL("Full", "كامل"))}</span><button type="button" class="cm2-btn ${open ? "p" : ""} wide" data-match="${esc(x.id)}">${open ? kL("Join", "انضم") : x.in ? kL("Open your game", "افتح ماتشك") : kL("See the match", "شوف الماتش")}</button></div>${tm}</div></div>`; }
+  return pill + `<div class="cm2-bw${m.mine ? " me" : ""}"><div class="cm2-bb">${who}<span dir="auto">${esc(m.body || "")}</span>${tm}</div></div>`; }; }
+{ const _vg2 = V.group; V.group = function(){ CM2.gday = ""; const h = _vg2.apply(this, arguments), g = S.grp;
+  if (!g || g.id !== S.grpId || !h.includes('class="g-head')) return h;
+  try { const T = document.createElement("template"); T.innerHTML = h; const main = T.content.querySelector("main.grp"), head = main && main.querySelector(".g-head"); if (!head) return h;
+    const n = (g.members || []).filter(m => m.role !== "pending"), names = n.slice(0, 5).map(m => (m.id === (S.user || {}).id ? kL("You", "إنت") : first(m.name || ""))).join(", ");
+    const hd = document.createElement("header"); hd.className = "cm2-ch cm2-gh";
+    hd.innerHTML = `<button type="button" class="cm2-ib" data-back="community" aria-label="${esc(kL("Back", "رجوع"))}">${CM2I.back}</button>${cm2GAv(g, 42)}<span class="cm2-cht"><b dir="auto">${esc(g.name || "")}</b><small>${esc(g.member ? names + (n.length > 5 ? " …" : "") : [tf("gPlayers", {n: n.length}), g.club].filter(Boolean).join(" · "))}</small></span>${g.member ? `<button type="button" class="cm2-ib" data-ginv aria-label="${esc(kL("Add players", "ضيف لاعبين"))}">${CM2I.userp}</button><button type="button" class="cm2-ib" data-cm2="gmenu" aria-label="${esc(kL("More", "المزيد"))}">${CM2I.dots}</button>` : ""}`;
+    head.replaceWith(hd);
+    const act = main.querySelector(".g-act"); if (act) act.remove();
+    const nx = (g.msgs || []).filter(m => m.match && !m.match.over).map(m => m.match).sort((a, b) => new Date(a.at) - new Date(b.at))[0];
+    if (nx){ const pb = document.createElement("div"); pb.className = "cm2-pin"; pb.innerHTML = `${CM2I.cal}<span><b>${esc(kL("Next game", "الماتش الجاي"))} · ${esc(cm2Game(nx.at))}</b> · ${esc(nx.club || "")}${+nx.open ? " · " + esc(+nx.open === 1 ? kL("1 spot", "مكان واحد") : tfL("{n} spots", "{n} أماكن", nx.open)) : ""}</span><button type="button" class="cm2-btn ${+nx.open && !nx.in ? "p" : ""} sm" data-match="${esc(nx.id)}">${+nx.open && !nx.in ? kL("Join", "انضم") : kL("Open", "افتح")}</button>`; hd.after(pb); }
+    const bar = main.querySelector("#gm-f"); if (bar && g.member){ const p = document.createElement("button"); p.type = "button"; p.className = "cm2-ib cm2-plus"; p.setAttribute("data-cm2", "gplus"); p.setAttribute("aria-label", kL("Share in the group", "شارك بالمجموعة")); p.innerHTML = CM2I.plus; bar.prepend(p); }
+    main.classList.add("cm2-grp"); main.style.setProperty("--a", "1"); return T.innerHTML; } catch (e) { return h; } }; }
+
+/* ===== desk2 (14 Dec): club desk in the PlayPal look (Talal 04:36 "Build the earlier mocks": desk_mock1 New booking, desk_mock2 Quick actions B grouped rows,
+   desk_mock3 Desk wallet; keeps "Recent at the desk" + "played here N times"). Same fields, same actions; only the look and order change.
+   New booking keeps "Needs players? No / +1 / +2 / +3" (the way a club opens a match for a PlayPal player). ===== */
+const D2I = {
+  x: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  search: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'};
+const D2REC = "pl-d2rec-";
+function d2Recents(){ try { return JSON.parse(localStorage.getItem(D2REC + S.mClub) || "[]"); } catch (e) { return []; } }
+function d2Remember(p){ if (!p || !p.id || !S.mClub) return; try { const L = d2Recents().filter(x => x.id !== p.id); L.unshift({id: p.id, name: p.name || p.full_name || "", level: p.level, visits: p.visits, tail: p.tail});
+  localStorage.setItem(D2REC + S.mClub, JSON.stringify(L.slice(0, 6))); } catch (e) {} }
+const d2Ini = n => esc(String(n || "?").trim().split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase());
+function d2Av(p, s){ return typeof l35Av === "function" ? l35Av(d2Ini(p.name), p.level, s) : `<span class="d2-av">${d2Ini(p.name)}</span>`; }
+function d2Sub(p){ return [p.level != null ? (+p.level).toFixed(2) : "", p.tail ? "•••" + p.tail : "", +p.visits ? (+p.visits === 1 ? dsT("played here once", "لعب هون مرة") : +p.visits === 2 ? dsT("played here twice", "لعب هون مرتين") : tfL("played here {n} times", +p.visits <= 10 ? "لعب هون {n} مرات" : "لعب هون {n} مرة", p.visits)) : dsT("first time here", "أول مرة هون")].filter(Boolean).join(" · "); }
+
+/* ---------- New booking ---------- */
+dsNewHtml = function(){ const s = DS.sel, club = S.clubs.find(c => c.id === S.mClub) || {}, pr = dsPrice(club, s.at, s.min, s.day), p = s.player, end = new Date(+s.at + s.min * 60000);
+  const tab = (v, l) => `<button type="button" class="${s.type === v ? "on" : ""}" data-dsset="type|${v}">${l}</button>`;
+  const chip = (k, v, l, extra) => `<button type="button" class="${s[k] === v ? "on" : ""}" data-dsset="${k}|${v}">${l}${extra || ""}</button>`;
+  let who = "";
+  if (s.type === "player"){
+    if (p){ who = `<div class="d2-pl">${d2Av(p, 46)}<span><b>${esc(p.name || p.full_name || "")}</b><small>${esc(d2Sub(p))}</small></span><button type="button" class="d2-lnk" data-dsunpick>${dsT("Change", "غيّر")}</button></div>
+      <label class="d2-lab">${dsT("Needs players?", "ناقصه لاعبين؟")} <small>${dsT("opens the game in the app", "بيفتح الماتش بالتطبيق")}</small></label><div class="d2-chips">${[0, 1, 2, 3].map(n => chip("spots", n, n ? "+" + n : dsT("No", "لا"))).join("")}</div>
+      ${s.spots && p.level != null ? `<div class="d2-note">${dsT("Players", "اللاعبين")} ${Math.max(1, p.level - .5).toFixed(1)} – ${Math.min(7, p.level + .5).toFixed(1)} ${dsT("can join in the app", "فيهن ينضموا بالتطبيق")}</div>` : ""}`; }
+    else { const rec = DS.q.trim().length >= 2 ? [] : d2Recents();
+      who = `<label class="d2-lab">${dsT("Player", "اللاعب")}</label><label class="d2-in">${D2I.search}<input id="ds-q" placeholder="${esc(dsT("Phone or name", "موبايل أو اسم"))}" value="${esc(DS.q)}" autocomplete="off"></label>
+      ${DS.res.length ? `<div class="d2-res">${DS.res.map((r, i) => `<button type="button" data-dspick="${i}">${d2Av(r, 40)}<span><b>${esc(r.name)}</b><small>${esc(d2Sub(r))}</small></span></button>`).join("")}</div>`
+        : DS.q.length >= 2 && !DS.busy ? `<div class="d2-note">${dsT("Not on PlayPal yet? Book them as a walk-in.", "مو على PlayPal؟ احجزلو كزبون.")}</div>` : ""}
+      ${rec.length ? `<div class="d2-rec">${rec.slice(0, 4).map((r, i) => `<button type="button" data-d2rec="${i}">${d2Av(r, 30)}<span>${esc(first(r.name || ""))}</span></button>`).join("")}<small>${dsT("Recent at the desk", "آخر لاعبين عالكاونتر")}</small></div>` : ""}`; } }
+  if (s.type === "walkin") who = `<label class="d2-lab">${dsT("Name", "الاسم")}</label><input class="d2-in1" id="ds-nm" placeholder="${esc(dsT("Name", "الاسم"))}" value="${esc(s.name || "")}" autocomplete="off">
+    <input class="d2-in1" id="ds-ph" placeholder="${esc(dsT("Phone (optional)", "الموبايل (اختياري)"))}" value="${esc(s.phone || "")}" inputmode="tel" dir="ltr" autocomplete="off">`;
+  if (s.type === "block") who = `<label class="d2-lab">${dsT("Why?", "ليش؟")}</label><div class="d2-chips">${Object.keys(DS_BLK).map(k => chip("why", k, ({Maintenance: dsT("Maintenance", "صيانة"), Coaching: dsT("Coaching", "تدريب"), Event: dsT("Event", "فعالية"), Private: dsT("Private", "خاص")})[k])).join("")}</div>`;
+  const ready = !(s.type === "player" && !p), goL = s.type === "block" ? dsT("Block the court", "سكّر الملعب") : !ready ? dsT("Pick a player", "اختار لاعب") : dsT("Book", "احجز") + (pr != null ? ` · ${money(pr)}` : "");
+  return `<div class="d2"><div class="d2-hd"><span><small>${dsT("New booking", "حجز جديد")}</small><b>${esc(dsCourt(s.court))} · ${esc(dsWhen(s.at))}</b></span><button type="button" class="d2-x" data-dsx aria-label="${esc(dsT("Close", "سكّر"))}">${D2I.x}</button></div>
+    <div class="d2-seg">${tab("player", dsT("PlayPal player", "لاعب PlayPal"))}${tab("walkin", dsT("Walk-in", "زبون"))}${tab("block", dsT("Block", "تسكير"))}</div>
+    ${who}
+    <label class="d2-lab">${dsT("Length", "المدة")}</label><div class="d2-chips">${[60, 90, 120, 180].map(m => chip("min", m, `<bdi>${m}</bdi> ${dsT("min", "د")}`)).join("")}</div>
+    <label class="d2-lab">${dsT("Repeat", "تكرار")}</label><div class="d2-chips">${[[1, dsT("Once", "مرة")], [4, dsT("4 weeks", "4 أسابيع")], [8, dsT("8 weeks", "8 أسابيع")], [12, dsT("12 weeks", "12 أسبوع")]].map(([n, l]) => chip("weeks", n, l)).join("")}</div>
+    <div class="d2-sum"><div><small>${D2I.clock}<bdi>${esc(fmtTime(s.at))} – ${esc(fmtTime(end))}</bdi> · <bdi>${s.min}</bdi> ${dsT("min", "د")}</small>${s.type !== "block" ? `<b>${pr != null ? money(pr) : "–"}</b><span>${s.type === "player" ? dsT("Pay at the desk · the player gets it in the app", "الدفع عالكاونتر · بيوصل للاعب بالتطبيق") : dsT("Pay at the desk", "الدفع عالكاونتر")}</span>` : ""}</div>
+      <button type="button" class="d2-go${ready ? "" : " dis"}${s.type === "block" ? " blk" : ""}" data-dssave${ready ? "" : " disabled"}>${goL}</button></div></div>`; };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#ds-sh [data-d2rec]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const r = d2Recents()[+b.dataset.d2rec]; if (r && DS.sel){ DS.sel.player = r; dsRe(); } }, true);
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#ds-sh [data-dspick], #ds-sh [data-dssave], #ds-sh [data-dsunpick]"); if (!b || !DS.sel) return;
+  if ("dsunpick" in b.dataset){ DS.q = ""; DS.res = []; return; }
+  if (b.dataset.dspick != null) d2Remember(DS.res[+b.dataset.dspick]); else if (DS.sel.type === "player") d2Remember(DS.sel.player); }, true);
+
+/* ---------- Quick actions: grouped rows (B) ---------- */
+qaSheet = function(){ const row = (k, attr, a, b) => `<button class="fab-it d2-qr" ${attr}>${qaIcon(k)}<span><b>${t(a)}</b><small>${t(b)}</small></span><i class="d2-ch">${D2I.chev}</i></button>`;
+  const grp = (l, rows) => rows ? `<div class="d2-gl">${l}</div><div class="d2-rows">${rows}</div>` : "";
+  return `<div class="d2-qh"><b>${t("fabT")}</b></div>`
+    + grp(kL("At the desk", "عالكاونتر"), row("ci", "data-ciopen", "fabCi", "fabCiS") + row("book", 'data-fabgo="book"', "fabBook", "fabBookS"))
+    + grp(kL("Money", "المصاري"), row("wal", "data-mwopen", "fabW", "fabWS") + row("pts", "data-mpopen", "fabP", "fabPS"))
+    + grp(kL("Bring players in", "جيب لاعبين"), (S.profile && S.profile.is_admin ? row("post", 'data-fabgo="post"', "fabPost", "fabPostS") : "") + row("deal", 'data-fabgo="deal"', "fabDeal", "fabDealS")); };
+
+/* ---------- Desk wallet: numbered steps ---------- */
+function d2T(name, fn){ const _v = V[name]; if (!_v) return; V[name] = function(){ const h = _v.apply(this, arguments); if (!/<main/.test(h)) return h;
+  try { const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn || mn.classList.contains("d2-wal")) return h; fn(mn); return tp.innerHTML; } catch (e) { return h; } }; }
+const d2Step = (n, l, s) => `<div class="d2-st"><span class="d2-n">${n}</span><b>${l}</b>${s ? `<small>${s}</small>` : ""}</div>`;
+d2T("mwallet", mn => { const f = mn.querySelector("#mwF"); if (!f) return; mn.classList.add("d2-wal");
+  f.insertAdjacentHTML("beforebegin", d2Step(1, kL("Player's phone", "موبايل اللاعب"))); const sp = f.querySelector("label.fld>span"); if (sp) sp.remove();
+  const sec = mn.querySelector(".twsec"); if (sec){ sec.insertAdjacentHTML("beforebegin", d2Step(2, kL("Amount", "المبلغ"), kL("Cash the player gives you", "الكاش يلي عطاك ياه اللاعب")));
+    const pl = sec.querySelector(".l18-pl"); if (pl) sec.before(pl); } });
+d2T("mpoints", mn => { const f = mn.querySelector("#mpF"); if (!f) return; mn.classList.add("d2-wal");
+  const lab = id => { const i = f.querySelector("#" + id); return i && i.closest("label"); };
+  const ph = lab("mp-phone"), cd = lab("mp-code"), am = lab("mp-amt"), nt = lab("mp-note");
+  if (ph){ ph.insertAdjacentHTML("beforebegin", d2Step(1, kL("Player's phone", "موبايل اللاعب"))); const sp = ph.querySelector("span"); if (sp) sp.remove(); const i = ph.querySelector("input"); if (i) i.setAttribute("placeholder", "09…"); }
+  if (cd){ cd.insertAdjacentHTML("beforebegin", d2Step(2, kL("Code from their phone", "الكود من موبايله"), kL("Rewards → Spend → Pay at a club desk", "المكافآت ← اصرف ← ادفع عالكاونتر")));
+    const inp = cd.querySelector("#mp-code"); inp.type = "hidden"; const sp = cd.querySelector("span"); if (sp) sp.remove();
+    cd.insertAdjacentHTML("beforeend", `<span class="d2-code" dir="ltr">${[0, 1, 2, 3, 4, 5].map(i => `<input inputmode="numeric" maxlength="1" data-d2c="${i}" autocomplete="one-time-code" aria-label="${i + 1}">`).join("")}</span>`); }
+  if (am){ am.insertAdjacentHTML("beforebegin", d2Step(3, kL("Amount", "المبلغ"))); const sp = am.querySelector("span"); if (sp) sp.remove(); am.classList.add("d2-amt");
+    am.insertAdjacentHTML("afterbegin", `<em>$</em>`); am.insertAdjacentHTML("beforeend", `<small class="d2-pts" dir="auto"></small>`); }
+  if (nt){ const sp = nt.querySelector("span"); if (sp) sp.textContent = kL("What for (optional)", "لشو (اختياري)"); }
+  const go = f.querySelector("button[type=submit]"); if (go) go.classList.add("d2-charge");
+  setTimeout(d2Amt, 0); });
+function d2Amt(){ const a = document.getElementById("mp-amt"); if (!a) return; const usd = +String(a.value).replace(/[^\d.]/g, "") || 0, pts = Math.ceil(usd * (typeof PT_USD !== "undefined" ? PT_USD : 200)), s = document.querySelector(".d2-pts"), go = document.querySelector(".d2-charge");
+  if (s) s.textContent = usd ? kL(`= ${ptFmt(pts)} points`, `= ${ptFmt(pts)} نقطة`) : "";
+  if (go) go.innerHTML = usd ? esc(kL("Charge ", "اقبض ")) + `<bdi dir="ltr">${esc(money(usd))}</bdi>` + esc(kL(" in points", " نقاط")) : esc(t("mpT")); }
+document.addEventListener("input", e => { const x = e.target; if (!x) return;
+  if (x.id === "mp-amt") d2Amt();
+  if (x.dataset && x.dataset.d2c != null){ const v = x.value.replace(/\D/g, ""); x.value = v.slice(-1);
+    const all = [...document.querySelectorAll("[data-d2c]")]; if (v.length > 1){ v.split("").slice(0, 6 - +x.dataset.d2c).forEach((c, k) => { const t2 = all[+x.dataset.d2c + k]; if (t2) t2.value = c; }); }
+    const code = all.map(i => i.value).join(""), h = document.getElementById("mp-code"); if (h) h.value = code;
+    const nx = all.find(i => !i.value); if (x.value && nx) nx.focus(); else if (x.value && code.length === 6){ const am = document.getElementById("mp-amt"); if (am) am.focus(); } } }, true);
+document.addEventListener("keydown", e => { const x = e.target; if (!x || !x.dataset || x.dataset.d2c == null || e.key !== "Backspace" || x.value) return;
+  const p = document.querySelector(`[data-d2c="${+x.dataset.d2c - 1}"]`); if (p){ p.value = ""; p.focus(); const h = document.getElementById("mp-code"); if (h) h.value = [...document.querySelectorAll("[data-d2c]")].map(i => i.value).join(""); } }, true);
+
+/* ===== prof2 (14 Dec, Talal 14:48 "Build all A–E", mock profile_flow / profile_motion):
+   A card first: compact header (badge · name + level · Edit), counts as small tiles, tier card on the first screen, side as one small row under it,
+     the gold Share card button is hidden (the top Share icon still uses it), the 4 stat tiles move to the back of the card.
+   B scroll: the header folds into a slim bar (badge, name, level) and the tabs stick under it.
+   C swipe left / right to change tab; the dark pill slides; content slides in from the side.
+   D drag the card: tilts (existing data-tilt) + shine.  E tap the card: it flips to "This season".
+   Numbers count up and the level bar fills when Profile opens. Own profile only; other players' profiles unchanged. ===== */
+const P2 = {anim: false, dir: 0, pill: null, flip: false};
+const P2TABS = () => [...document.querySelectorAll("#app main.l77-me .l77-tb > button")].filter(b => b.offsetParent !== null);
+{ const _vm2 = V.me; V.me = function(){ const h = _vm2.apply(this, arguments);
+  try { if (!h.includes("l77-me")) return h; const T = document.createElement("template"); T.innerHTML = h; const mn = T.content.querySelector("main.l77-me"); if (!mn) return h;
+    mn.classList.add("p2"); if (P2.dir) mn.classList.add(P2.dir > 0 ? "p2-inr" : "p2-inl");
+    const ph = mn.querySelector(".l77-ph"), id = mn.querySelector(".l77-id"), tb = mn.querySelector(".l77-tb"), bt = mn.querySelector(".l77-bt");
+    if (id && !id.querySelector(".p2-nm")){ const nm = id.querySelector(".l77-nm"), lv = id.querySelector(".l77-lv"), col = document.createElement("span"); col.className = "p2-nm";
+      if (nm) col.appendChild(nm); if (lv) col.appendChild(lv); id.appendChild(col);
+      const ed = bt && bt.querySelector("button.p"); if (ed){ ed.classList.add("p2-ed"); id.appendChild(ed); } }
+    if (bt) bt.remove();
+    if (tb && ph){ tb.classList.add("p2-tb"); tb.insertAdjacentHTML("afterbegin", '<span class="p2-pill" aria-hidden="true"></span>'); ph.after(tb); }
+    /* slim bar */
+    const av = id && id.querySelector(".l35-a"), nmT = id && id.querySelector(".l77-nm"), lvT = id && id.querySelector(".l77-lv");
+    mn.insertAdjacentHTML("afterbegin", `<div class="p2-slim" aria-hidden="true">${av ? av.outerHTML : ""}<b>${nmT ? esc(nmT.textContent) : ""}</b>${lvT ? `<span class="p2-sl">${lvT.innerHTML}</span>` : ""}</div>`);
+    /* Card tab: side row under the bar, Share button hidden, stat tiles onto the back of the card */
+    const hero = mn.querySelector(".l10-hero");
+    if (hero){ const pk = hero.querySelector(".l84-pk"), pr = hero.querySelector(".pc-prog"), sh = hero.querySelector("[data-sharecard]"), sp = hero.querySelector(".l10-sp");
+      if (sp) sp.remove();
+      if (pk){ pk.classList.add("p2-side"); pk.insertAdjacentHTML("afterbegin", `<b class="p2-sdl">${esc(kL("Your side", "جهتك"))}</b>`); (pr || hero.lastChild).after(pk); }
+      if (sh){ const row = sh.closest(".row") || sh; row.classList.add("p2-hid"); }
+      const st = mn.querySelector(".pf-st"), gc = hero.querySelector(".gcard-wrap");
+      if (gc && !gc.querySelector(".p2-fl")){ const fl = document.createElement("div"); fl.className = "p2-fl" + (P2.flip ? " on" : ""); while (gc.firstChild) fl.appendChild(gc.firstChild); gc.appendChild(fl);
+        const tiles = st ? [...st.children].map(d => `<span><b>${esc((d.querySelector("b") || {}).textContent || "")}</b>${esc((d.querySelector("small") || {}).textContent || "")}</span>`).join("") : "";
+        const pv = pr && pr.querySelector(".lbl em");
+        fl.insertAdjacentHTML("beforeend", `<div class="p2-back" aria-label="${esc(kL("This season", "هالموسم"))}"><h3>${esc(kL("This season", "هالموسم"))}</h3><div class="p2-bk">${tiles}</div>${pv ? `<p class="p2-pv">${esc(pv.textContent)}</p>` : ""}<small>${esc(kL("Tap to turn back", "دق لترجع"))}</small></div>`);
+        gc.setAttribute("data-p2flip", ""); gc.setAttribute("role", "button"); gc.setAttribute("aria-label", kL("Turn the card", "اقلب الكرت")); }
+      if (st) st.classList.add("p2-hid"); }
+    return T.innerHTML; } catch (e) { console.warn("prof2", e); return h; } }; }
+
+/* after each draw: pill position (slides from the last tab), count-up when Profile opens, slide-in class cleared */
+function p2After(){ const mn = document.querySelector("#app main.l77-me.p2"); if (!mn) return; { const fl = mn.querySelector(".p2-fl.on"); if (fl) p2Fit(fl); }
+  const tb = mn.querySelector(".l77-tb"), on = tb && tb.querySelector("button.on"), pill = tb && tb.querySelector(".p2-pill");
+  if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; if (P2.pill && (P2.pill.x !== to.x)){ pill.style.transition = "none"; pill.style.transform = `translateX(${P2.pill.x}px)`; pill.style.width = P2.pill.w + "px"; pill.offsetWidth; pill.style.transition = ""; }
+    pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; P2.pill = to; tb.classList.add("p2-pon"); }
+  if (P2.dir){ setTimeout(() => { mn.classList.remove("p2-inr", "p2-inl"); }, 320); P2.dir = 0; }
+  if (P2.anim){ P2.anim = false; if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    mn.querySelectorAll(".l77-st b").forEach(b => { const v = parseInt(b.textContent, 10); if (!(v > 0)) return; const t0 = performance.now(), d = 700;
+      const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); b.textContent = String(Math.round(v * e)); if (k < 1) requestAnimationFrame(step); else b.textContent = String(v); }; b.textContent = "0"; requestAnimationFrame(step); });
+    const bar = mn.querySelector(".pc-prog .bar i"); if (bar){ const w = bar.style.width || getComputedStyle(bar).width; bar.style.transition = "none"; bar.style.width = "0"; bar.offsetWidth; bar.style.transition = "width .9s cubic-bezier(.2,.8,.2,1)"; bar.style.width = w; } } }
+{ const _r2 = render; render = function(){ const r = _r2.apply(this, arguments); if (S.view === "me") setTimeout(p2After, 0); return r; }; }
+{ const _g2 = go; go = function(v){ if (v === "me" && S.view !== "me"){ P2.anim = true; P2.pill = null; P2.flip = false; } return _g2.apply(this, arguments); }; }
+/* remember which way we move when a tab is tapped */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app main.l77-me .l77-tb > button"); if (!b) return; const L = P2TABS(), i = L.indexOf(b), j = L.findIndex(x => x.classList.contains("on")); if (i >= 0 && j >= 0 && i !== j) P2.dir = i > j ? 1 : -1; }, true);
+
+/* B: slim bar + shadow on the stuck tabs */
+let p2Raf = 0;
+window.addEventListener("scroll", () => { if (p2Raf) return; p2Raf = requestAnimationFrame(() => { p2Raf = 0; const mn = document.querySelector("#app main.l77-me.p2"); if (!mn) return;
+  const id = mn.querySelector(".l77-id"), y = id ? id.getBoundingClientRect().bottom : 999; mn.classList.toggle("p2-sc", y < 60); }); }, {passive: true});
+
+/* C: swipe to change tab */
+const P2S = {x: 0, y: 0, on: false, t: 0};
+document.addEventListener("touchstart", e => { const mn = document.querySelector("#app main.l77-me.p2"); if (!mn || !mn.contains(e.target) || e.touches.length !== 1) return P2S.on = false;
+  let el = e.target; while (el && el !== mn){ if (el.matches && el.matches(".l77-tb, .gcard-wrap, .l84-sl, input, textarea, select, [data-l84tr]") || (el.scrollWidth > el.clientWidth + 4 && /(auto|scroll)/.test(getComputedStyle(el).overflowX))) return P2S.on = false; el = el.parentElement; }
+  P2S.on = true; P2S.x = e.touches[0].clientX; P2S.y = e.touches[0].clientY; P2S.t = Date.now(); }, {passive: true});
+document.addEventListener("touchend", e => { if (!P2S.on) return; P2S.on = false; const t = e.changedTouches[0], dx = t.clientX - P2S.x, dy = t.clientY - P2S.y;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - P2S.t > 700) return;
+  const L = P2TABS(), j = L.findIndex(x => x.classList.contains("on")); if (j < 0) return; const fwd = lang === "ar" ? dx > 0 : dx < 0, k = j + (fwd ? 1 : -1);
+  if (k < 0 || k >= L.length) return; P2.dir = fwd ? 1 : -1; L[k].click(); }, {passive: true});
+
+/* E: tap the card to flip it (a drag only tilts it) */
+const P2T = {x: 0, y: 0, t: 0};
+document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("[data-p2flip]")){ P2T.x = e.clientX; P2T.y = e.clientY; P2T.t = Date.now(); } }, true);
+document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("#app [data-p2flip]"); if (!c) return;
+  if (Math.hypot(e.clientX - P2T.x, e.clientY - P2T.y) > 10 || Date.now() - P2T.t > 600) return; e.preventDefault(); e.stopPropagation();
+  const fl = c.querySelector(".p2-fl"); if (!fl || fl.dataset.busy) return; P2.flip = !P2.flip; p2Flip(fl, P2.flip); try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }, true);
+/* the flip in two halves: turn to the edge, swap faces, turn back in (no reliance on backface-visibility, which some phones ignore) */
+function p2Fit(fl){ const f = fl.querySelector(".g3d-f"), b = fl.querySelector(".p2-back"); if (!f || !b) return; const fr = f.getBoundingClientRect(), pr = fl.getBoundingClientRect();
+  Object.assign(b.style, {left: (fr.left - pr.left) + "px", top: (fr.top - pr.top) + "px", width: fr.width + "px", height: fr.height + "px"}); }
+function p2Flip(fl, on){ if (matchMedia("(prefers-reduced-motion: reduce)").matches){ p2Fit(fl); fl.classList.toggle("on", on); return; }
+  fl.dataset.busy = "1"; if (on) p2Fit(fl); fl.style.transition = "transform .22s cubic-bezier(.5,0,.9,.5)"; fl.style.transform = "rotateY(90deg)";
+  setTimeout(() => { fl.classList.toggle("on", on); fl.style.transition = "none"; fl.style.transform = "rotateY(-90deg)"; fl.offsetWidth;
+    fl.style.transition = "transform .26s cubic-bezier(.1,.5,.5,1)"; fl.style.transform = "rotateY(0deg)"; setTimeout(() => { fl.style.transition = ""; fl.style.transform = ""; delete fl.dataset.busy; }, 280); }, 225); }
+
+/* ===== move2 (14 Dec, Talal 15:34 "Build all A–E", mock hc_flow / home_motion / community_motion):
+   Home  A cards rise in when Home opens · B a slim bar keeps the next match on top when the cards scroll away · C pull down to refresh (padel ball).
+   Community  D header + friends row fold into a slim bar, tabs stick under it · E swipe between Feed · Groups · Chats, the pill slides. ===== */
+const M2 = {rise: false, pill: null, dir: 0, ct: ""};
+const M2BALL = '<svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#D8F06A" stroke="#9DB52A" stroke-width="2"/><path d="M5 12c8 3 18 3 26 10M5 24c8-3 18-3 26-10" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
+{ const _gm2 = go; go = function(v){ if (v === "home" && S.view !== "home" && !matchMedia("(prefers-reduced-motion: reduce)").matches){ const H = document.documentElement; H.classList.remove("m2-rising"); clearTimeout(M2.rt); setTimeout(() => H.classList.add("m2-rising"), 0); M2.rt = setTimeout(() => H.classList.remove("m2-rising"), 1000); } if (v === "community" && S.view !== "community") M2.pill = null; return _gm2.apply(this, arguments); }; }
+{ const _rm2 = render; render = function(){ const r = _rm2.apply(this, arguments); if (S.view === "home" || S.view === "community") setTimeout(m2After, 0); return r; }; }
+
+/* the next-match chip for the Home slim bar, read from the match card in the deck */
+function m2Chip(){ const h = document.querySelector("#app .l71-deck .l36-nx"); if (!h || h.classList.contains("l53-pals")) return "";
+  const cd = h.querySelector("[data-mcd]"), club = ((h.querySelector(".hcl bdi") || {}).textContent || "").split(" · ")[0];
+  let when = "";
+  if (cd){ const ms = new Date(cd.dataset.mcd) - Date.now(); if (ms > 0){ const H = Math.floor(ms / 36e5), M = Math.floor(ms % 36e5 / 6e4); when = lang === "ar" ? `الماتش بعد ${H ? H + " س " : ""}${M} د` : `Match in ${H ? H + " h " : ""}${M} m`; } }
+  if (!when){ const big = h.querySelector(".l36-big"); when = big ? big.textContent.replace(/\s+/g, " ").trim() : ""; }
+  if (!when) return ""; const col = (h.className.match(/l53-(gold|warm|blue|violet|slate|teal|coral|red|green|sky)/) || [])[1] || "blue";
+  const withClub = club && (when + club).length <= 24;
+  return `<button type="button" class="m2-chip c-${col}" data-m2chip><i></i><bdi>${esc(when)}${withClub ? " · " + esc(club) : ""}</bdi></button>`; }
+function m2After(){
+  const hm = document.querySelector("#app main.h3");
+  if (hm && S.view === "home"){
+    if (!hm.querySelector(".m2-hs")){ const top = hm.querySelector(".l80-top"), logo = top && top.querySelector(".logo"), bell = top && top.querySelector(".hm-dock > :first-child");
+      const bar = document.createElement("div"); bar.className = "m2-hs"; bar.innerHTML = `${logo ? logo.outerHTML : ""}<span class="m2-cw"></span>${bell ? bell.outerHTML : ""}`; hm.appendChild(bar); }
+    const cw = hm.querySelector(".m2-hs .m2-cw"); if (cw) cw.innerHTML = m2Chip();
+    if (!hm.querySelector(".m2-ptr")) hm.insertAdjacentHTML("afterbegin", `<div class="m2-ptr" aria-hidden="true">${M2BALL}</div>`);
+    m2Scroll(); }
+  const cm = document.querySelector("#app main.cm2:not(.cm2-new)");
+  if (cm && S.view === "community"){
+    const seg = cm.querySelector(".cm2-seg"), on = seg && seg.querySelector("button.on");
+    if (seg && !seg.querySelector(".m2-pill")) seg.insertAdjacentHTML("afterbegin", '<span class="m2-pill" aria-hidden="true"></span>');
+    const pill = seg && seg.querySelector(".m2-pill");
+    if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; if (M2.pill && M2.pill.x !== to.x){ pill.style.transition = "none"; pill.style.transform = `translateX(${M2.pill.x}px)`; pill.style.width = M2.pill.w + "px"; pill.offsetWidth; pill.style.transition = ""; }
+      pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; M2.pill = to; seg.classList.add("m2-pon"); }
+    if (!cm.querySelector(".m2-cs")){ const rings = [...cm.querySelectorAll(".cm2-sts .cm2-ring")].slice(0, 4).map(r => r.innerHTML).join(""), me = cm.querySelector('.cm2-sts [data-l35^="lfp|"]');
+      const bar = document.createElement("div"); bar.className = "m2-cs";
+      bar.innerHTML = `<b>${esc(kL("Community", "المجتمع"))}</b>${rings ? `<span class="m2-stk">${rings}</span>` : ""}${me ? `<button type="button" class="m2-in${me.dataset.l35 === "lfp|0" ? " on" : ""}" data-l35="${me.dataset.l35}">${esc(me.dataset.l35 === "lfp|0" ? kL("You're in", "إنت جاهز") : kL("I'm in tonight", "أنا جاهز الليلة"))}</button>` : ""}<button type="button" class="cm2-ib pri" data-cm2="new" aria-label="${esc(kL("New chat", "شات جديد"))}">${CM2I.edit}</button>`;
+      cm.appendChild(bar); }
+    { const L = ["feed", "groups", "chats"], ct = (S.com || {}).ct || "feed"; if (M2.ct && ct !== M2.ct && !M2.dir) M2.dir = L.indexOf(ct) > L.indexOf(M2.ct) ? 1 : -1; M2.ct = ct; }
+    if (M2.dir){ const sc = cm.querySelector(".cm2-sc"); if (sc){ sc.classList.add(M2.dir > 0 ? "m2-inr" : "m2-inl"); setTimeout(() => sc.classList.remove("m2-inr", "m2-inl"), 320); } M2.dir = 0; }
+    m2Scroll(); } }
+/* chip tap = open the match card's own action */
+document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-m2chip]"); if (!c) return; e.preventDefault(); e.stopPropagation(); const h = document.querySelector("#app .l71-deck .l36-nx"); if (h) h.click(); }, true);
+/* B + D: slim bars */
+let m2Raf = 0;
+function m2Scroll(){ const hm = document.querySelector("#app main.h3"); if (hm){ const d = hm.querySelector(".l71-deck"), y = d ? d.getBoundingClientRect().bottom : 999; hm.classList.toggle("m2-sc", y < 70); }
+  const cm = document.querySelector("#app main.cm2:not(.cm2-new)"); if (cm){ const st = cm.querySelector(".cm2-strip") || cm.querySelector(".cm2-hd"), y = st ? st.getBoundingClientRect().bottom : 999; cm.classList.toggle("m2-sc", y < 60); } }
+window.addEventListener("scroll", () => { if (m2Raf) return; m2Raf = requestAnimationFrame(() => { m2Raf = 0; m2Scroll(); }); }, {passive: true});
+setInterval(() => { if (S.view === "home" && !document.hidden){ const cw = document.querySelector("#app main.h3 .m2-hs .m2-cw"); if (cw) cw.innerHTML = m2Chip(); } }, 30000);
+/* C: pull down to refresh on Home */
+const M2P = {on: false, y0: 0, dy: 0, busy: false};
+document.addEventListener("touchstart", e => { const hm = document.querySelector("#app main.h3"); M2P.on = !!(hm && S.view === "home" && window.scrollY <= 0 && e.touches.length === 1 && hm.contains(e.target) && !(e.target.closest && e.target.closest(".l71-deck, .l80-dd, input")) && !M2P.busy); if (M2P.on){ M2P.y0 = e.touches[0].clientY; M2P.dy = 0; } }, {passive: true});
+document.addEventListener("touchmove", e => { if (!M2P.on) return; const dy = e.touches[0].clientY - M2P.y0; if (window.scrollY > 0 || dy < 0){ M2P.dy = 0; m2Pull(0); return; } M2P.dy = Math.min(110, dy * .55); m2Pull(M2P.dy); }, {passive: true});
+document.addEventListener("touchend", () => { if (!M2P.on) return; M2P.on = false; if (M2P.dy > 64) m2Refresh(); else m2Pull(0, true); }, {passive: true});
+function m2Pull(dy, anim){ const hm = document.querySelector("#app main.h3"); if (!hm) return; const b = hm.querySelector(".m2-ptr");
+  hm.style.transition = anim ? "transform .3s ease" : "none"; hm.style.transform = dy ? `translateY(${dy}px)` : "";
+  if (b){ b.style.opacity = Math.min(1, dy / 50); b.style.transform = `translate(-50%, ${dy - 46}px) rotate(${dy * 5}deg)`; b.classList.toggle("ready", dy > 64); } }
+async function m2Refresh(){ M2P.busy = true; const hm = document.querySelector("#app main.h3"), b = hm && hm.querySelector(".m2-ptr"); m2Pull(70, true); if (b) b.classList.add("spin");
+  try { await Promise.race([Promise.resolve(typeof poll === "function" ? poll(true) : null), new Promise(r => setTimeout(r, 4000))]); if (typeof l59Check === "function") l59Check(); } catch (e) {}
+  setTimeout(() => { if (b) b.classList.remove("spin"); m2Pull(0, true); M2P.busy = false; try { softRender(); } catch (e) {} }, 500); }
+/* E: swipe between Community tabs */
+const M2S = {on: false, x: 0, y: 0, t: 0};
+document.addEventListener("touchstart", e => { const cm = document.querySelector("#app main.cm2:not(.cm2-new)"); M2S.on = false; if (!cm || S.view !== "community" || PM.big || e.touches.length !== 1 || !cm.contains(e.target)) return;
+  let el = e.target; while (el && el !== cm){ if (el.matches && el.matches(".cm2-seg, .cm2-sts, input, textarea, select, .cm2-board") || (el.scrollWidth > el.clientWidth + 4 && /(auto|scroll)/.test(getComputedStyle(el).overflowX))) return; el = el.parentElement; }
+  M2S.on = true; M2S.x = e.touches[0].clientX; M2S.y = e.touches[0].clientY; M2S.t = Date.now(); }, {passive: true});
+document.addEventListener("touchend", e => { if (!M2S.on) return; M2S.on = false; const t = e.changedTouches[0], dx = t.clientX - M2S.x, dy = t.clientY - M2S.y;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - M2S.t > 700) return;
+  const L = ["feed", "groups", "chats"], j = L.indexOf((S.com || {}).ct || "feed"), fwd = lang === "ar" ? dx > 0 : dx < 0, k = j + (fwd ? 1 : -1); if (k < 0 || k > 2) return;
+  const b = document.querySelector(`#app [data-cm2t="${L[k]}"]`); if (b){ M2.dir = fwd ? 1 : -1; b.click(); } }, {passive: true});
+
+/* ===== tour2.js — Home tournament card B "Face-off" (Talal 14 Dec 17:24 "Build B", mock tour_cards_b1).
+   Club photo strip on top (logo · label · status block), then your team VS theirs with team levels, then day · time · court and Open.
+   A tournament running today (you are not playing) = same strip, the name big, "Live now", Watch live.
+   Teams + levels come from SQL Step 181 (my_t_next2); without it the card says "Your team" and shows no levels. ===== */
+const TB2 = {d: null, busy: false};
+const tb2I = {
+  cup: '<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>',
+  live: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
+const tb2Ic = n => `<i class="tb2-ic">${tb2I[n]}</i>`;
+function tb2Load(){ if (!S.user || TB2.busy) return; TB2.busy = true;
+  sb.rpc("my_t_next2").then(r => { TB2.busy = false; const d = r.error ? null : (r.data || null); const was = JSON.stringify(TB2.d); TB2.d = d; TB2.off = !!r.error;
+    if (JSON.stringify(d) !== was && S.view === "home") { try { softRender(); } catch (e) {} } }).catch(() => { TB2.busy = false; }); }
+{ const _gtb2 = go; go = function(v){ const r = _gtb2.apply(this, arguments); if (v === "home") setTimeout(tb2Load, 0); return r; }; }
+setInterval(() => { if (S.view === "home" && document.visibilityState === "visible") tb2Load(); }, 60000);
+
+homeTour = function(x, at, live){ try {
+  const k = clubSkin({name: x.club || x.name || ""}), cov = typeof WEL_COVER === "function" ? WEL_COVER(x.club || x.name || "") : "", ar = lang === "ar", arr = ar ? "←" : "→";
+  const strip = (kick, sb) => `<span class="tb2-st">${cov ? `<img class="tb2-bg" src="${cov}" alt="" loading="eager">` : ""}<span class="tb2-sh"></span>
+    ${k.logo ? `<img class="tb2-lg" src="${esc(k.logo)}" alt="" onerror="this.remove()">` : ""}<span class="tb2-kick">${live ? "<i></i>" : ""}${kick}</span><span class="tb2-sb">${sb}</span></span>`;
+  const href = `t.html?${encodeURIComponent(x.slug || "")}#schedule`, st = `--a:${k.a};--b:${k.b};--d:${k.d}`;
+  if (live){ const today = dayKey(new Date()), days = Math.round((new Date((x.ends_on || x.starts_on) + "T12:00:00+03:00") - new Date(x.starts_on + "T12:00:00+03:00")) / 864e5) + 1, dn = Math.round((new Date(today + "T12:00:00+03:00") - new Date(x.starts_on + "T12:00:00+03:00")) / 864e5) + 1;
+    const meta = [days > 1 ? kL(`Day ${dn} of ${days}`, `اليوم ${dn} من ${days}`) : "", x.club || ""].filter(Boolean).join(" · ");
+    return `<a class="wt2 l53-tw l73-live tb2 tb2-live" href="${href}" style="${st}">${strip(kL("Live now", "مباشر الآن"), tb2Ic("live") + kL("Live", "مباشر"))}
+      <span class="tb2-bd"><b class="tb2-big" dir="auto">${esc(x.name || "")}</b><span class="tb2-ln">${meta.split(" · ").map(v => `<bdi>${esc(v)}</bdi>`).join(" · ")}</span>
+      <span class="tb2-ft"><span class="tb2-wh">${tb2Ic("cal")}<span>${kL("Today · follow every court", "اليوم · تابع كل الملاعب")}</span></span><span class="wt2-go">${kL("Watch live", "تابع مباشر")} ${arr}</span></span></span></a>`; }
+  const d = TB2.d && TB2.d.slug === x.slug ? TB2.d : x, today = dayKey(at) === dayKey(new Date());
+  const when = (today ? kL("Today", "اليوم") : fmtDay(at)) + " · " + fmtTime(at);
+  const sbTxt = d.grp ? kL(`Group ${d.grp}`, `المجموعة ${d.grp}`) : (d.catn || "");
+  const cat = c => lang === "ar" && /^Category\s+/i.test(c || "") ? "فئة " + c.replace(/^Category\s+/i, "") : c;
+  const sub = [d.rnd ? kL(`Round ${d.rnd}`, `الجولة ${d.rnd}`) : "", d.catn && d.grp ? cat(d.catn) : ""].filter(Boolean).map(x => `<bdi>${esc(x)}</bdi>`).join(" · ");
+  const lv = v => v != null && v !== "" && !isNaN(+v) ? `<small>${(+v).toFixed(2)}</small>` : "";
+  const me = d.me || kL("Your team", "فريقك"), vs = d.vs || kL("To be decided", "لسا ما تحدد");
+  return `<a class="wt2 l53-tw tb2" href="${href}" style="${st}">${strip(kL("Your next match", "ماتشك الجاي"), sbTxt ? tb2Ic("cup") + esc(sbTxt) : "")}
+    <span class="tb2-bd"><span class="tb2-nm"><b><bdi>${esc(x.name || "")}</bdi></b>${sub ? ` · <em>${sub}</em>` : ""}</span>
+    <span class="tb2-vs"><span class="tb2-tm"><b dir="auto">${esc(me)}</b>${lv(d.me_avg)}</span><em>VS</em><span class="tb2-tm r"><b dir="auto">${esc(vs)}</b>${lv(d.vs_avg)}</span></span>
+    <span class="tb2-ft"><span class="tb2-wh">${tb2Ic("cal")}<span><b>${esc(when)}</b>${d.court || x.club ? `<small>${[x.club, d.court].filter(Boolean).map(v => `<bdi>${esc(v)}</bdi>`).join(" · ")}</small>` : ""}</span></span><span class="wt2-go">${kL("Open", "افتح")} ${arr}</span></span></span></a>`;
+  } catch (e) { console.warn("tour2", e); return ""; } };
+
 /* ===== fixes.js (12 Dec): small app-wide fixes found by the tap-every-button check ===== */
 /* Copying a link never fails silently: when the phone refuses the copy (no permission, desktop browser without a share sheet),
    try the older copy way, and if that fails too, show the in-app box with the text to copy by hand. Before: an error, and some buttons still said "Link copied". */
 function fxCopyOld(tx){ try { const a = document.createElement("textarea"); a.value = tx; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } catch (e) { return false; } }
 try { const cb = navigator.clipboard, _w = cb && cb.writeText && cb.writeText.bind(cb);
   if (_w) cb.writeText = function(tx){ return _w(tx).catch(() => { if (fxCopyOld(String(tx))) return; if (typeof l25CopyBox === "function") l25CopyBox(String(tx)); }); }; } catch (e) {}
+
+/* ---------- 14 Dec (Talal 02:21–02:22 screenshots) ---------- */
+/* 1) Group → Add players: tick = pick (tap again = untick), then "Add N players". Before, a tap added the player at once and the sheet had no way to finish or undo. */
+const GPK = {sel: [], busy: false};
+COM_SHEETS.gadd = () => { const inG = ((S.grp && S.grp.members) || []).map(m => m.id).concat(S.gAdded || []), n = GPK.sel.length;
+  let h = pplSheet(t("gAddT"), inG.concat(GPK.sel), "data-gpk");
+  h = h.replace(/<button class="np-p" data-gpk="([^"]+)"([^>]*)>([\s\S]*?)<i class="ck[^"]*">[^<]*<\/i><\/button>/g, (m, id, a, inner) => inG.includes(id) ? `<button class="np-p gpk-in" data-gpk="${id}"${a} disabled aria-disabled="true">${inner}<i class="gpk-tag">${esc(kL("In the group", "بالمجموعة"))}</i></button>` : m);
+  return h + `<div class="gpk-bar"><button type="button" class="gpk-x" data-gpkx>${esc(kL("Cancel", "إلغاء"))}</button><button type="button" class="gpk-go" data-gpkgo${n && !GPK.busy ? "" : " disabled"}>${esc(n ? (n === 1 ? kL("Add 1 player", "ضيف لاعب واحد") : tfL("Add {n} players", "ضيف {n} لاعبين", n)) : kL("Pick players", "اختار لاعبين"))}</button></div>`; };
+window.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-ginv]")){ GPK.sel = []; GPK.busy = false; } }, true);
+window.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-gpk],[data-gpkx],[data-gpkgo]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  if ("gpkx" in b.dataset){ GPK.sel = []; S.sheet = null; render(); return; }
+  if ("gpk" in b.dataset){ if (b.disabled) return; const id = b.dataset.gpk; GPK.sel = GPK.sel.includes(id) ? GPK.sel.filter(x => x !== id) : GPK.sel.concat(id); sheetKeep(); return; }
+  if (!GPK.sel.length || GPK.busy) return; GPK.busy = true; sheetKeep();
+  const ids = GPK.sel.slice(), nm = (document.querySelector(`[data-gpk="${ids[0]}"]`) || {dataset: {}}).dataset.pname || "";
+  try { const r = await sb.rpc("group_add", {p_group: S.grpId, p_users: ids}); if (r.error) throw r.error;
+    S.gAdded = (S.gAdded || []).concat(ids); GPK.sel = []; GPK.busy = false; S.sheet = null; render();
+    toast(ids.length === 1 ? tfL("{n} added ✓", "انضاف {n} ✓", first(nm) || kL("Player", "اللاعب")) : tfL("{n} players added ✓", "انضاف {n} لاعبين ✓", ids.length));
+    grpLoad(true).then(() => render()); }
+  catch (x) { GPK.busy = false; sheetKeep(); toast(errMsg(x)); } }, true);
+
+/* 2) Chats: a chat that can't load says so with Try again (no raw database text, no endless Loading…). Server side: SQL Step 179. */
+const PMERR = {};
+pmGet = function(k, quiet){ if (!sb) return;
+  sb.rpc("pm_get", {p_k: k}).then(r => { if (r.error){ PMERR[k] = true; if (PM.msgs[k] == null && !pmPatch()) softRender(); return; }
+    delete PMERR[k]; const was = JSON.stringify(PM.msgs[k]); PM.msgs[k] = r.data || []; if (was === JSON.stringify(PM.msgs[k])) return; if (!pmPatch()) softRender(); }).catch(() => { PMERR[k] = true; if (PM.msgs[k] == null) pmPatch(); }); };
+{ const _pmM = pmMsgs; pmMsgs = function(){ if (PM.msgs[PM.k] == null && PMERR[PM.k]) return `<div class="pmx-err"><b>${esc(kL("Couldn't load this chat", "ما قدرنا نحمّل هالشات"))}</b><small>${esc(kL("Check your internet and try again.", "شيك عالنت وجرّب مرة تانية."))}</small><button type="button" data-pmretry>${esc(kL("Try again", "جرّب مرة تانية"))}</button></div>`; return _pmM.apply(this, arguments); }; }
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-pmretry]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); delete PMERR[PM.k]; pmPatch(); pmGet(PM.k); }, true);
 
 render();
 boot();
