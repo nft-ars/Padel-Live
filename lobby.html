@@ -9126,6 +9126,102 @@ html body #app .lb-mc.fm3-lbr::before,html body #app .lb-mc.fm3-lbr::after{displ
 html[data-theme="dark"] body #app .fm3-x{background:rgba(255,255,255,.1)!important;color:#fff!important}
 html body #app main.fm3 .fm3-stk.fm3-on{background:#232A38!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-theme="dark"] body #app main.fm3 .fm3-stk.fm3-on{background:#161D2B!important}
+/* fm4 (15 Dec): "Your match" page, invite sheet, ask to join */
+html body #app main.fm4{padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(110px + env(safe-area-inset-bottom,0px))!important;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+html body #app .fm4-top{display:flex;align-items:center;gap:10px;min-height:48px}
+html body #app .fm4-top h1{flex:1;margin:0;font:800 italic 28px var(--disp,"Barlow Condensed");color:var(--ink);text-transform:none}
+html[dir="rtl"] body #app .fm4-top h1{font-style:normal}
+html body #app .fm4-ib{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;border:0!important;background:var(--card)!important;color:var(--ink)!important;display:grid!important;place-items:center;box-shadow:none!important;flex:none}
+html body #app .fm4-ib svg{width:22px;height:22px}
+html[dir="rtl"] body #app .fm4-ib svg{transform:scaleX(-1)}
+html body #app .fm4-hero{border-radius:22px;background:linear-gradient(180deg,#232B3A,#1A2130)!important;color:#fff!important;padding:16px;display:flex;flex-direction:column;gap:6px}
+html body #app .fm4-hero small{font:600 13.5px var(--body);color:#A9B4C6!important}
+html body #app .fm4-hero h2{margin:0;font:800 italic 30px/1.05 var(--disp,"Barlow Condensed");color:#fff!important;text-transform:uppercase}
+html[dir="rtl"] body #app .fm4-hero h2{font-style:normal}
+html body #app .fm4-hero h2 .c{color:#FF7A7F!important}html body #app .fm4-hero h2 .f{color:#C9D2E0!important}
+html body #app .fm4-fs{display:flex;gap:10px;margin:6px 0 4px}
+html body #app .fm4-f{display:inline-flex}
+html body #app .fm4-f.o{width:44px;height:44px;border-radius:50%;border:2px dashed #6B7A93;color:#8193AD;display:grid;place-items:center;font:800 18px var(--body)}
+html body #app .fm4-st{display:flex;gap:10px;align-items:flex-start;background:rgba(242,193,78,.14);border-radius:14px;padding:10px 12px;color:#F2C14E!important}
+html body #app .fm4-st svg{width:20px;height:20px;flex:none;margin-top:1px}
+html body #app .fm4-st span{display:flex;flex-direction:column;gap:2px}
+html body #app .fm4-st b{font:800 14.5px var(--body);color:#F2C14E!important}
+html body #app .fm4-st small{font:600 13px var(--body);color:#E8D6A8!important}
+html body #app .fm4-sec{font:800 13px var(--body);color:var(--ink-2,#5A6577);margin:4px 2px -4px;text-transform:none;letter-spacing:0}
+html body #app .fm4-card{background:var(--card);border-radius:18px;padding:12px 14px}
+html body #app .fm4-msg{font:600 14.5px/1.4 var(--body);color:var(--ink)}
+html body #app .fm4-ps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body #app .fm4-p{display:flex;align-items:center;gap:9px;min-width:0}
+html body #app .fm4-p>span:last-child{display:flex;flex-direction:column;min-width:0}
+html body #app .fm4-p b{font:800 14.5px var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+html body #app .fm4-p b em{font:800 11px var(--body);font-style:normal;background:#E6EEFF;color:#1F4FB8;border-radius:6px;padding:1px 5px;flex:none}
+html[data-theme="dark"] body #app .fm4-p b em{background:rgba(43,110,232,.25);color:#AFC8FF}
+html body #app .fm4-p small{font:600 12.5px var(--body);color:var(--ink-2,#5A6577)}
+html body #app .fm4-p .fm4-f.o{width:36px;height:36px;font-size:16px;border-color:#B5C1D3}
+html body #app .fm4-kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font:600 14px var(--body);color:var(--ink-2,#5A6577)}
+html body #app .fm4-kv:last-child{border-bottom:0}
+html body #app .fm4-kv b{font:800 14.5px var(--body);color:var(--ink);text-align:end}
+html body #app .fm4-kv b.c{color:#D92D33}html[data-theme="dark"] body #app .fm4-kv b.c{color:#FF7A7F}
+html body #app .fm4-kv b.f{color:#6B7480}html[data-theme="dark"] body #app .fm4-kv b.f{color:#C9D2E0}
+html body #app .fm4-act{display:flex;flex-direction:column;gap:10px}
+html body #app .fm4-row{display:flex;gap:10px}
+html body #app .fm4-b{flex:1;min-height:50px!important;border-radius:14px!important;border:0!important;display:flex!important;align-items:center;justify-content:center;gap:8px;font:800 16px var(--body)!important;padding:0 14px!important;width:100%!important;text-transform:none!important;letter-spacing:0!important}
+html body #app .fm4-b svg{width:20px;height:20px;flex:none}
+html body #app .fm4-b span{color:inherit!important}
+html body #app .fm4-b.b{background:#2B6EE8!important;color:#fff!important;box-shadow:0 3px 0 #173F8F!important}
+html body #app .fm4-b.wa{background:#1FA855!important;color:#fff!important;box-shadow:0 3px 0 #127A3B!important}
+html body #app .fm4-b.w{background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;box-shadow:none!important}
+html body #app .fm4-b.sq{flex:0 0 54px;width:54px!important;padding:0!important}
+html body #app .fm4-b.o{background:transparent!important;color:#1F4FB8!important;border:2px solid #2B6EE8!important;box-shadow:none!important}
+html[data-theme="dark"] body #app .fm4-b.o{color:#8DB4FF!important;border-color:#4D8BFF!important}
+html body #app .fm4-b.red{background:#D92D33!important;color:#fff!important;box-shadow:0 3px 0 #8F1D21!important;margin-bottom:10px}
+html body #app .fm4-red,html body #app .fm4-lk{min-height:46px!important;background:transparent!important;border:0!important;box-shadow:none!important;font:800 15px var(--body)!important;color:#D92D33!important;width:100%!important}
+html body #app .fm4-lk{color:#2B6EE8!important}html[data-theme="dark"] body #app .fm4-lk{color:#8DB4FF!important}
+html[data-theme="dark"] body #app .fm4-red{color:#FF7A7F!important}
+html body #app .fm4-nt{font:500 13px/1.4 var(--body);color:var(--ink-2,#5A6577);margin:2px 2px 0}
+/* asks */
+html body #app .fm4-ask{display:flex;align-items:center;gap:10px;border:2px solid #F2C14E}
+html body #app .fm4-ask .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body #app .fm4-ask .t b{font:800 15px var(--body);color:var(--ink)}
+html body #app .fm4-ask .t small{font:600 12.5px var(--body);color:var(--ink-2,#5A6577)}
+html body #app .fm4-ask .t small.ok{color:#1E9E5A;font-weight:800}
+html body #app .fm4-yn{display:flex;gap:6px;flex:none}
+html body #app .fm4-yn button{min-height:44px!important;min-width:52px;border-radius:12px!important;font:800 15px var(--body)!important;padding:0 12px!important;width:auto!important}
+html body #app .fm4-yes{background:#1E9E5A!important;color:#fff!important;border:0!important;box-shadow:0 3px 0 #0F6A3B!important}
+html body #app .fm4-no{background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;box-shadow:none!important}
+/* invite sheet */
+html body #app .fm4-sh{display:flex;flex-direction:column;gap:8px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+html body #app .fm4-sh .fm4-sec{margin:8px 2px 0}
+html body #app .fm4-ir{display:flex;align-items:center;gap:10px;background:var(--bg-2,#F2F5FA);border-radius:14px;padding:8px 10px}
+html[data-theme="dark"] body #app .fm4-ir{background:#1A2232}
+html body #app .fm4-ir .t{flex:1;min-width:0;display:flex;flex-direction:column}
+html body #app .fm4-ir .t b{font:800 14.5px var(--body);color:var(--ink)}html body #app .fm4-ir .t small{font:600 12.5px var(--body);color:var(--ink-2,#5A6577)}
+html body #app .fm4-iv{min-height:44px!important;padding:0 14px!important;border-radius:12px!important;border:2px solid #2B6EE8!important;background:transparent!important;color:#1F4FB8!important;font:800 14px var(--body)!important;display:grid;place-items:center;width:auto!important;flex:none}
+html body #app .fm4-iv.on{border-color:transparent!important;background:#E6EEFF!important}
+html[data-theme="dark"] body #app .fm4-iv{color:#8DB4FF!important;border-color:#4D8BFF!important}html[data-theme="dark"] body #app .fm4-iv.on{background:rgba(43,110,232,.22)!important;color:#AFC8FF!important}
+html body #app .fm4-iv[disabled]{opacity:.4}
+/* your open matches card on Find a match */
+html body #app .fm4-mine{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
+html body #app .fm4-ym{display:flex!important;flex-direction:column;align-items:stretch;gap:6px;width:100%!important;text-align:start;background:var(--card)!important;border:2px solid #2B6EE8!important;border-radius:18px!important;padding:10px 12px!important;min-height:0!important;color:var(--ink)!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
+html body #app .fm4-ym .lb{display:flex;justify-content:space-between;align-items:center;font:800 12.5px var(--body);color:#2B6EE8!important}
+html[data-theme="dark"] body #app .fm4-ym .lb{color:#8DB4FF!important}
+html body #app .fm4-ym .lb b{color:inherit!important;font:inherit}html body #app .fm4-ym .lb small{font:700 12.5px var(--body);color:var(--ink-2,#5A6577)!important}
+html body #app .fm4-ym .lb em{font-style:normal;font:800 12px var(--body);background:#D92D33;color:#fff!important;border-radius:999px;padding:2px 8px}
+html body #app .fm4-ym .r{display:flex;align-items:center;gap:10px}
+html body #app .fm4-ym .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+html body #app .fm4-ym .mid>b{font:800 15px var(--body);display:flex;align-items:center;gap:6px;color:var(--ink)!important}
+html body #app .fm4-ym .mid>small{font:600 12.5px var(--body);color:var(--ink-2,#5A6577)!important}
+html body #app .fm4-ym .mid i{font-style:normal;font-weight:800}html body #app .fm4-ym .mid i.c{color:#D92D33!important}html body #app .fm4-ym .mid i.f{color:#6B7480!important}
+html[data-theme="dark"] body #app .fm4-ym .mid i.c{color:#FF7A7F!important}
+html body #app .fm4-ym .chev{font:800 24px var(--body);color:#2B6EE8!important}
+html[dir="rtl"] body #app .fm4-ym .chev{transform:scaleX(-1)}
+html body #app .fm4-ym .st{font:700 12.5px var(--body);color:#7A5208!important;background:#FFF3D6;border-radius:10px;padding:6px 9px}
+html[data-theme="dark"] body #app .fm4-ym .st{background:rgba(242,193,78,.16);color:#F2C14E!important}
+/* rows: Ask to join */
+html body #app .om2-j.ask{border-style:dashed!important}
+html body #app .l31 .fm4-mine{margin:8px 0 4px}
+html body #app .l31 .fm4-ym{border-width:1.5px!important}
+html body #app .fm4-p b{min-width:0}html body #app .fm4-p b>bdi,html body #app .fm4-p b{overflow:hidden;text-overflow:ellipsis}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -9382,7 +9478,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby145";
+const VERSION = "v294-lobby146";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -23577,7 +23673,7 @@ function omFace(p){ const l = p.l != null ? +p.l : (p.lv != null ? +p.lv : null)
 function omRow(o){
   const [tm, ap] = omTimeParts(o.at), ar = lang === "ar";
   const faces = (o.players || []).slice(0, 4).map(omFace).join("") + '<span class="om2-av o" style="--a:1">+</span>'.repeat(Math.max(0, Math.min(4, o.open)));
-  const lv = o.lvLo != null && o.lvHi != null ? `<span class="om2-lv"><bdi dir="ltr">${(+o.lvLo).toFixed(1)}–${(+o.lvHi).toFixed(1)}</bdi></span>` : "";
+  const lv = o.lvLo != null && o.lvHi != null ? `<span class="om2-lv"><bdi dir="ltr">${(+o.lvLo).toFixed(1)}–${(+o.lvHi).toFixed(1)}</bdi></span>` : o.anyLv ? `<span class="om2-lv">${kL("All levels", "كل المستويات")}</span>` : "";
   const gt = o.friendly === true ? `<b class="om2-gt f">${kL("Friendly", "ودّي")}</b>` : o.friendly === false ? `<b class="om2-gt c">${kL("Competitive", "تنافسي")}</b>` : "";
   const court = o.courtOk ? kL("Court booked", "الملعب محجوز") : kL("No court yet", "لسا بلا ملعب");
   const each = o.each != null && isFinite(o.each) ? money(Math.round(o.each * 100) / 100) : "";
@@ -23585,8 +23681,11 @@ function omRow(o){
   if (o.act === "match") btn = `<button type="button" class="om2-j" style="--a:1" data-match="${esc(o.actId)}"><b>${kL("Join", "انضم")}</b>${each ? `<small>${esc(each)}</small>` : ""}</button>`;
   else if (o.act === "fcjoin") btn = `<button type="button" class="om2-j" style="--a:1" data-fc="join|${esc(o.actId)}"><b>${kL("Join", "انضم")}</b>${each ? `<small>${esc(each)}</small>` : ""}</button>`;
   else if (o.act === "fcleave") btn = `<button type="button" class="om2-j gh" style="--a:1" data-fc="leave|${esc(o.actId)}"><b>${kL("Leave", "اطلع")}</b><small>${kL("you're in", "إنت جوّا")}</small></button>`;
+  else if (o.act === "fcopen") btn = `<button type="button" class="om2-j gh" style="--a:1" data-fm4="open|${esc(o.actId)}"><b>${kL("Open", "افتح")}</b><small>${kL("you're in", "إنت جوّا")}</small></button>`;
+  else if (o.act === "ask") btn = `<button type="button" class="om2-j ask" style="--a:1" data-fm4="ask|${esc(o.actId)}"><b>${kL("Ask", "اطلب")}</b><small>${kL("to join", "تنضم")}</small></button>`;
+  else if (o.act === "asked") btn = `<button type="button" class="om2-j no" style="--a:1" data-fm4="open|${esc(o.actId)}"><b>${kL("Asked", "طلبت")}</b><small>${kL("waiting", "عم ننطر")}</small></button>`;
   else btn = `<button type="button" class="om2-j no" style="--a:1" disabled><b>${kL("Not your", "مو")}</b><small>${kL("level", "مستواك")}</small></button>`;
-  return `<div class="om2-r${o.best ? " best" : ""}" style="--a:1"${o.act === "match" ? ` data-match="${esc(o.actId)}"` : ""}>
+  return `<div class="om2-r${o.best ? " best" : ""}" style="--a:1"${o.act === "match" ? ` data-match="${esc(o.actId)}"` : o.fc ? ` data-fm4="open|${esc(o.actId)}"` : ""}>
     <div class="om2-t"><b>${esc(tm)}</b><small>${esc(ap)}</small>${o.best ? `<em>${kL("Best for you", "الأنسب إلك")}</em>` : ""}</div>
     <div class="om2-m"><span class="om2-n"><bdi>${esc(o.club || "")}</bdi>${lv}</span>
       <span class="om2-f"><span class="om2-stk">${faces}</span><span class="om2-o">${esc(tfL("{n} open", "{n} فاضي", o.open))}</span></span>
@@ -23658,9 +23757,11 @@ function fcSkin(c){ try { const k = clubSkin(c); return `--a:1;--ca:${k.a || "#2
 
 /* a match started on a free court (no court yet) — the same O2b row as every open match (om2.js) */
 function fcCard(m){
-  const ps = m.players || [], me = ps.find(p => p.me), lv = +((S.profile || {}).level), fits = m.lv_lo == null || (lv >= +m.lv_lo && lv <= +m.lv_hi);
-  return omRow({at: new Date(m.at), club: m.club_name, lvLo: m.lv_lo, lvHi: m.lv_hi, players: ps.map(p => ({n: p.name, l: p.lv})), open: 4 - ps.length,
-    friendly: !!m.friendly, courtOk: false, each: m.price != null ? +m.price / 4 : null, best: false, act: me ? "fcleave" : fits ? "fcjoin" : "no", actId: m.id}); }
+  const ps = m.players || [], me = ps.find(p => p.me), lv = +((S.profile || {}).level), fits = m.lv_lo == null || (lv >= +m.lv_lo && lv <= +m.lv_hi) || m.invited;
+  /* Step 183: your own → open it · outside your level → Ask to join (Asked / Said no) */
+  const act = me ? "fcopen" : fits ? "fcjoin" : m.my_ask === "wait" ? "asked" : m.my_ask === "no" ? "no" : m.my_ask === "ok" ? "fcopen" : "ask";
+  return omRow({at: new Date(m.at), club: m.club_name, lvLo: m.lv_lo, lvHi: m.lv_hi, anyLv: m.lv_lo == null, players: ps.map(p => ({n: p.name, l: p.lv})), open: 4 - ps.length,
+    friendly: !!m.friendly, courtOk: false, each: m.price != null ? +m.price / 4 : null, best: false, act, actId: m.id, fc: true}); }
 
 /* one club's free times as chips */
 function fcChips(c, list, key, max){
@@ -23699,7 +23800,7 @@ function fcSheet(){ const s = FC.sh; if (!s) return ""; const c = fcClub(s.club)
   if (FC.off || !FC.clubs || !FC.clubs.length){ tidy(); return tp.innerHTML; }
   const day = fcYmd(OM.day || 0), clubs = FC.clubs.map(x => fcClub(x.club)).filter(c => c && (!OM.club || OM.club === c.id));
   const lv = +((S.profile || {}).level);
-  const started = FC.list.filter(m => omDayOf(m.at) === (OM.day || 0) && (!OM.club || OM.club === m.club) && ((m.players || []).some(p => p.me) || m.lv_lo == null || (lv >= +m.lv_lo && lv <= +m.lv_hi)));
+  const started = FC.list.filter(m => omDayOf(m.at) === (OM.day || 0) && (!OM.club || OM.club === m.club) && ((m.players || []).some(p => p.me) || m.lv_lo == null || m.invited || m.my_ask || OM.all || (lv >= +m.lv_lo && lv <= +m.lv_hi)));
   const free = fcFreeBlock(clubs, day, kL("Free courts", "ملاعب فاضية"));
   if (!started.length && !free){ tidy(); return tp.innerHTML; }
   const anchor = mn.querySelector(".l62-own") || mn.querySelector(".om4-own");
@@ -23923,6 +24024,172 @@ if (typeof bkHandle === "function"){ const _bk3 = bkHandle; bkHandle = function(
     let r = omRow({at: new Date(h.starts), club: h.club, lvLo: null, lvHi: null, players: (h.players || []).map(p => ({n: p.name, l: p.level})), open: left, friendly: null, courtOk: true, each: null, best: false, act: "match", actId: h.id});
     r = r.replace(/<button type="button" class="om2-j" style="--a:1" data-match="[^"]*">/, `<button type="button" class="om2-j" style="--a:1" data-cfjoin="${esc(h.id)}">`).replace(` data-match="${esc(h.id)}">`, ">");
     return `<div class="lb-mc op u fm3-lbr">${r}</div>`; } catch (e) { return _lcf.apply(this, arguments); } }; }
+
+/* ===== fm4.js (15 Dec, Talal 19:10 "build it with friendly change, B like Playtomic, no change at all, and include ask to join"; mock your_match B).
+   A match started on a free court (no court yet) gets its own page, like Playtomic's match details:
+   · "Your open matches" at the top of Find a match shows it straight away; tap → the page.
+   · Page: club · day · time · type, the players (tier circles), when the court gets held / when it is cancelled, who can join, price,
+     Share on WhatsApp · Copy link · Invite players (sheet: players you follow at this level, then players at this level from this club; max 6),
+     Cancel the match (the player who started it) or Leave the match. No editing (like Playtomic).
+   · Ask to join: a player outside the level range asks; everyone in the match answers on the page; all yes → they are in.
+   · Shared link: …/#fcm=<id> opens the page (after sign-in).
+   · Friendly = all levels (Step 183). Needs Step 183. ===== */
+const FM4 = {id: null, d: null, err: "", inv: null, invOpen: false, cxl: false, busy: false, want: null};
+try { const m = /#fcm=([0-9a-f-]{36})/.exec(location.hash); if (m){ FM4.want = m[1]; try { localStorage.setItem("pl-fcm", m[1]); } catch (e) {} history.replaceState(null, "", location.pathname + location.search + "#matches"); }
+  else { const k = localStorage.getItem("pl-fcm"); if (k) FM4.want = k; } } catch (e) {}
+
+const FM4I = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c0 2.5 2.5 5 5 5l1-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  inv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+
+function fm4Av(p, s){ const l = p.lv != null ? +p.lv : (p.l != null ? +p.l : null); return typeof l35Av === "function" ? l35Av(esc(initials(p.name || p.n || "?")), l != null && !isNaN(l) ? l : null, s || 40) : `<span>${esc(initials(p.name || "?"))}</span>`; }
+function fm4Side(s){ return s === "L" ? kL("Left", "يسار") : s === "R" ? kL("Right", "يمين") : kL("Both", "الجهتين"); }
+function fm4DayTime(at){ const d = new Date(at), i = omDayOf ? omDayOf(at) : -1; return (i === 0 ? kL("Today", "اليوم") : i === 1 ? kL("Tomorrow", "بكرا") : fmtDay(d)) + " · " + fmtTime(d); }
+/* when the court gets held (Step 182 rule: 2 players 12 h+ before · 3 players 4 h+ before · 4 any time) and when it is cancelled (90 min before) */
+function fm4Stage(n, at){ const t = new Date(at).getTime(), h = (t - Date.now()) / 3600000, need = h > 12 ? 2 - n : h > 4 ? 3 - n : 4 - n;
+  const cut = fmtTime(new Date(t - 90 * 60000));
+  const a = need > 0 ? (need === 1 ? kL("1 more player and the court is held for you", "لاعب واحد كمان ومنحجز الملعب إلكن") : tfL("{n} more players and the court is held for you", "{n} لاعبين كمان ومنحجز الملعب إلكن", need)) : kL("The court is being held for you", "عم نحجز الملعب إلكن");
+  return {a, b: tfL("Not held by {n}? It's cancelled and nobody pays.", "إذا ما انحجز لـ{n}، بينلغى وما حدا بيدفع.", cut), need}; }
+function fm4Link(id){ return location.origin + location.pathname + "#fcm=" + id; }
+
+function fm4Open(id){ FM4.id = id; FM4.d = null; FM4.err = ""; FM4.inv = null; FM4.invOpen = false; FM4.cxl = false; FM3.open = false; FC.sh = null;
+  if (S.view !== "matches") go("matches"); else render(); fm4Load(); try { window.scrollTo(0, 0); } catch (e) {} }
+function fm4Load(){ const id = FM4.id; if (!id || !S.user) return;
+  sb.rpc("fc_get", {p_match: id}).then(r => { if (FM4.id !== id) return;
+    if (r.error){ FM4.err = typeof errMsg === "function" ? errMsg(r.error) : r.error.message; render(); return; }
+    const d = r.data || {}; if (d.status === "held" && d.booking_id){ FM4.id = null; S.matchId = d.booking_id; go("match"); return; }
+    FM4.d = d; render(); }, () => {}); }
+function fm4Close(){ FM4.id = null; FM4.d = null; FM4.inv = null; FM4.invOpen = false; FM4.cxl = false; render(); }
+
+function fm4Page(){ const d = FM4.d;
+  const head = (t) => `<div class="fm4-top"><button type="button" class="fm4-ib" style="--a:1" data-fm4="back" aria-label="${kL("Back", "رجوع")}">${FM4I.back}</button><h1>${esc(t)}</h1></div>`;
+  if (!d) return `<main class="fm4">${head(kL("Open match", "ماتش مفتوح"))}${FM4.err ? `<div class="fm4-card fm4-msg">${esc(FM4.err)}</div>` : `<div class="fm4-card fm4-msg">…</div>`}</main>`;
+  const ps = d.players || [], n = ps.length, gone = d.status === "gone", st = fm4Stage(n, d.at), each = d.price != null ? money(Math.round(+d.price / 4 * 100) / 100) : "";
+  const kind = d.friendly ? kL("Friendly", "ودّي") : kL("Competitive", "تنافسي");
+  const faces = ps.map(p => `<span class="fm4-f">${fm4Av(p, 44)}</span>`).join("") + Array.from({length: Math.max(0, 4 - n)}, () => '<span class="fm4-f o">+</span>').join("");
+  const hero = `<div class="fm4-hero" style="--a:1"><small><bdi>${esc(d.club_name || "")}</bdi> · ${esc(fmtDay(new Date(d.at)))} · ${d.minutes} ${kL("min", "د")}</small>
+    <h2>${esc(fmtTime(new Date(d.at)))} · <span class="${d.friendly ? "f" : "c"}">${esc(kind)}</span></h2><div class="fm4-fs">${faces}</div>
+    ${gone ? "" : `<div class="fm4-st">${FM4I.clock}<span><b>${esc(st.a)}</b><small>${esc(st.b)}</small></span></div>`}</div>`;
+  if (gone) return `<main class="fm4">${head(kL("Open match", "ماتش مفتوح"))}${hero}<div class="fm4-card fm4-msg">${d.gone_why === "host" ? kL("The player who started this match cancelled it.", "اللي بلّش الماتش لغاه.") : kL("This match was cancelled.", "هالماتش انلغى.")}</div></main>`;
+  const rng = d.lv_lo != null ? `<bdi dir="ltr">${(+d.lv_lo).toFixed(2)} – ${(+d.lv_hi).toFixed(2)}</bdi>` : kL("All levels", "كل المستويات");
+  const players = ps.map(p => `<div class="fm4-p">${fm4Av(p, 36)}<span><b>${esc(p.me ? kL("You", "إنت") : p.name)}${p.host ? `<em>${kL("Host", "المنظّم")}</em>` : ""}</b><small><bdi dir="ltr">${p.lv != null ? (+p.lv).toFixed(2) : "–"}</bdi> · ${esc(fm4Side(p.side))}</small></span></div>`).join("")
+    + Array.from({length: Math.max(0, 4 - n)}, () => `<div class="fm4-p o"><span class="fm4-f o">+</span><span><b>${kL("Open spot", "مكان فاضي")}</b><small>${esc(d.lv_lo != null ? kL("Levels ", "المستوى ") : "")}${d.lv_lo != null ? `<bdi dir="ltr">${(+d.lv_lo).toFixed(2)}–${(+d.lv_hi).toFixed(2)}</bdi>` : kL("Any level", "أي مستوى")}</small></span></div>`).join("");
+  const info = `<div class="fm4-card"><div class="fm4-kv"><span>${kL("Who can join", "مين بيقدر ينضم")}</span><b>${rng}</b></div><div class="fm4-kv"><span>${kL("Game", "نوع اللعب")}</span><b class="${d.friendly ? "f" : "c"}">${esc(kind)}</b></div>${each ? `<div class="fm4-kv"><span>${kL("Price", "السعر")}</span><b>${esc(each)} ${kL("each · pay at the desk", "عالشخص · الدفع عالمكتب")}</b></div>` : ""}</div>`;
+  const asks = d.in && (d.asks || []).length ? `<div class="fm4-sec">${kL("Asking to join", "طالبين ينضموا")}</div>` + d.asks.map(a => `<div class="fm4-card fm4-ask">${fm4Av(a, 36)}<span class="t"><b><bdi>${esc(a.name)}</bdi></b><small><bdi dir="ltr">${a.lv != null ? (+a.lv).toFixed(2) : "–"}</bdi> · ${esc(fm4Side(a.side))} · ${kL("outside the level range", "برّا مستوى الماتش")}</small>
+      ${a.yes ? `<small class="ok">${esc(tfL("You said yes · waiting for the others ({n}/" + n + ")", "قلت إي · عم ننطر الباقيين ({n}/" + n + ")", a.n_yes))}</small>` : ""}</span>
+      ${a.yes ? "" : `<span class="fm4-yn"><button type="button" class="fm4-no" style="--a:1" data-fm4="ans|${esc(a.id)}|0">${kL("No", "لا")}</button><button type="button" class="fm4-yes" style="--a:1" data-fm4="ans|${esc(a.id)}|1">${kL("Yes", "إي")}</button></span>`}</div>`).join("")
+    + `<p class="fm4-nt">${kL("They join when everyone in the match says yes.", "بينضم لما كل اللي بالماتش يقولوا إي.")}</p>` : "";
+  let act = "";
+  const share = `<div class="fm4-row"><button type="button" class="fm4-b wa" style="--a:1" data-fm4="wa">${FM4I.wa}<span>${kL("Share on WhatsApp", "شارك عالواتساب")}</span></button><button type="button" class="fm4-b w sq" style="--a:1" data-fm4="copy" aria-label="${kL("Copy link", "انسخ الرابط")}">${FM4I.link}</button></div>`;
+  if (d.in){
+    act = share + `<button type="button" class="fm4-b b" style="--a:1" data-fm4="inv">${FM4I.inv}<span>${kL("Invite players", "ادعِ لاعبين")}</span></button>`
+      + (d.host ? `<button type="button" class="fm4-red" style="--a:1" data-fm4="cxl">${kL("Cancel the match", "الغِ الماتش")}</button>` : `<button type="button" class="fm4-red" style="--a:1" data-fm4="leave">${kL("Leave the match", "اطلع من الماتش")}</button>`);
+  } else {
+    const lv = +d.my_level, fits = d.lv_lo == null || (lv >= +d.lv_lo && lv <= +d.lv_hi) || d.invited;
+    if (n >= 4) act = `<div class="fm4-card fm4-msg">${kL("This match is full.", "هالماتش اكتمل.")}</div>`;
+    else if (fits) act = `<button type="button" class="fm4-b b" style="--a:1" data-fc="join|${esc(d.id)}"><span>${kL("Join", "انضم")}${each ? " · " + esc(each) : ""}</span></button>${d.invited ? `<p class="fm4-nt">${kL("You were invited to this match.", "انعزمت عهالماتش.")}</p>` : ""}`;
+    else if (d.my_ask === "wait") act = `<div class="fm4-card fm4-msg">${kL("You asked to join. The players will answer soon — we'll tell you.", "طلبت تنضم. اللاعبين رح يردّوا قريباً، ومنخبّرك.")}</div>`;
+    else if (d.my_ask === "no") act = `<div class="fm4-card fm4-msg">${kL("The players said no to this match. Try another one.", "اللاعبين ما قبلوا بهالماتش. جرّب غيره.")}</div>`;
+    else act = `<button type="button" class="fm4-b o" style="--a:1" data-fm4="ask|${esc(d.id)}"><span>${kL("Ask to join", "اطلب تنضم")}</span></button><p class="fm4-nt">${esc(tfL("Your level {n} is outside this match's range. The players decide.", "مستواك {n} برّا مستوى هالماتش. اللاعبين بيقرروا.", isNaN(lv) ? "–" : lv.toFixed(2)))}</p>`;
+    act += `<button type="button" class="fm4-lk" style="--a:1" data-fm4="wa">${kL("Share this match", "شارك هالماتش")}</button>`;
+  }
+  return `<main class="fm4">${head(d.in ? kL("Your match", "ماتشك") : kL("Open match", "ماتش مفتوح"))}${hero}${asks}<div class="fm4-sec">${kL("Players", "اللاعبين")}</div><div class="fm4-card fm4-ps">${players}</div>${info}<div class="fm4-act">${act}</div></main>${fm4InvSheet()}${fm4CxlSheet()}`; }
+
+function fm4InvSheet(){ if (!FM4.invOpen || !FM4.d) return ""; const L = FM4.inv, d = FM4.d, left = Math.max(0, 6 - (+d.invites_n || 0));
+  const row = p => `<div class="fm4-ir">${fm4Av(p, 36)}<span class="t"><b><bdi>${esc(p.name)}</bdi></b><small><bdi dir="ltr">${p.lv != null ? (+p.lv).toFixed(2) : "–"}</bdi> · ${esc(fm4Side(p.side))}</small></span>${p.invited ? `<span class="fm4-iv on">${kL("Invited ✓", "انعزم ✓")}</span>` : `<button type="button" class="fm4-iv" style="--a:1" data-fm4="invp|${esc(p.id)}"${left ? "" : " disabled"}>${kL("Invite", "اعزم")}</button>`}</div>`;
+  const f = (L || []).filter(p => p.sec === "f"), c = (L || []).filter(p => p.sec === "c");
+  const body = L == null ? `<p class="fm4-nt">…</p>` : !L.length ? `<p class="fm4-nt">${kL("No players at this level to suggest yet. Share the link instead.", "لسا ما في لاعبين بهالمستوى نقترحهن. شارك الرابط أحسن.")}</p>`
+    : (f.length ? `<div class="fm4-sec">${kL("Players you follow · at this level", "لاعبين بتتابعهن · بهالمستوى")}</div>${f.map(row).join("")}` : "")
+      + (c.length ? `<div class="fm4-sec">${esc(tfL("Also at your level · played at {n}", "كمان بمستواك · لعبوا بـ{n}", d.club_name || ""))}</div>${c.map(row).join("")}` : "");
+  return `<div class="fc-dim" data-fm4="invx"></div><div class="fc-sh fm4-sh" style="--a:1" role="dialog" aria-modal="true"><div class="fc-hdl"></div>
+    <div class="fm3-hd"><h4>${kL("Invite players", "ادعِ لاعبين")}</h4><button type="button" class="fm3-x" style="--a:1" data-fm4="invx" aria-label="${kL("Close", "سكّر")}">${FM4I.x}</button></div>
+    <div class="fm4-row"><button type="button" class="fm4-b wa" style="--a:1" data-fm4="wa">${FM4I.wa}<span>${kL("Share on WhatsApp", "شارك عالواتساب")}</span></button><button type="button" class="fm4-b w" style="--a:1" data-fm4="copy">${FM4I.link}<span>${kL("Copy link", "انسخ الرابط")}</span></button></div>
+    ${body}<p class="fm4-nt">${esc(tfL("They get a notification and join with one tap, even outside the level range. {n} invites left.", "بيوصلهن إشعار وبينضموا بكبسة، حتى لو برّا المستوى. باقي {n} دعوات.", left))}</p></div>`; }
+
+function fm4CxlSheet(){ if (!FM4.cxl || !FM4.d) return ""; const n = (FM4.d.players || []).length;
+  return `<div class="fc-dim" data-fm4="cxlx"></div><div class="fc-sh fm4-sh" style="--a:1" role="dialog" aria-modal="true"><div class="fc-hdl"></div>
+    <div class="fm3-hd"><h4>${kL("Cancel this match?", "تلغي هالماتش؟")}</h4></div>
+    <p class="fm4-nt" style="margin:0 0 14px">${n > 1 ? kL("The players who joined get a message. Nobody pays.", "اللاعبين اللي انضموا بيوصلهن خبر. وما حدا بيدفع.") : kL("Nobody joined yet. Nobody pays.", "لسا ما حدا انضم. وما حدا بيدفع.")}</p>
+    <button type="button" class="fm4-b red" style="--a:1" data-fm4="cxlgo"><span>${kL("Cancel the match", "الغِ الماتش")}</span></button>
+    <button type="button" class="fm4-b w" style="--a:1" data-fm4="cxlx"><span>${kL("Keep it", "خلّيه")}</span></button></div>`; }
+
+/* Find a match: the page replaces the list; "Your open matches" shows your matches with no court yet at the top */
+function fm4Mine(){ const L = (FC.list || []).filter(m => (m.players || []).some(p => p.me)); if (!L.length) return "";
+  return `<div class="fm4-mine"><div class="fm4-sec">${kL("Your open matches", "ماتشاتك المفتوحة")}</div>${L.map(m => { const ps = m.players || [], n = ps.length, st = fm4Stage(n, m.at), [tm, ap] = omTimeParts(new Date(m.at));
+    const faces = ps.map(p => `<span class="om3-fc">${fm4Av({name: p.name, lv: p.lv}, 30)}</span>`).join("") + '<span class="om2-av o" style="--a:1">+</span>'.repeat(Math.max(0, 4 - n));
+    return `<button type="button" class="fm4-ym" style="--a:1" data-fm4="open|${esc(m.id)}"><span class="lb"><b>${m.host ? kL("You started it", "إنت بلّشته") : kL("You're in", "إنت جوّا")}</b>${+m.asks_n ? `<em>${esc(tfL("{n} asking to join", "{n} طالبين ينضموا", m.asks_n))}</em>` : `<small>${esc(fm4DayTime(m.at).split(" · ")[0])}</small>`}</span>
+      <span class="r"><span class="om2-t"><b>${esc(tm)}</b><small>${esc(ap)}</small></span><span class="mid"><b><bdi>${esc(m.club_name || "")}</bdi>${m.lv_lo != null ? `<span class="om2-lv"><bdi dir="ltr">${(+m.lv_lo).toFixed(1)}–${(+m.lv_hi).toFixed(1)}</bdi></span>` : `<span class="om2-lv">${kL("All levels", "كل المستويات")}</span>`}</b>
+      <span class="om2-stk">${faces}</span><small>${kL("No court yet", "لسا بلا ملعب")} · <i class="${m.friendly ? "f" : "c"}">${m.friendly ? kL("Friendly", "ودّي") : kL("Competitive", "تنافسي")}</i></small></span><span class="chev">›</span></span>
+      <span class="st">${esc(st.a)}</span></button>`; }).join("")}</div>`; }
+
+{ const _omp4 = omPage; omPage = function(){ const h = _omp4.apply(this, arguments);
+  try { const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main.om4"); if (!mn) return h;
+    if (FM4.id){ const rest = [...tp.content.childNodes].filter(x => x !== mn && !(x.nodeType === 1 && x.matches && x.matches(".fc-dim, .fc-sh, .fm3-pill"))).map(x => x.outerHTML || "").join("");
+      return fm4Page() + rest; }
+    /* your own matches move from the list to the top */
+    mn.querySelectorAll(".om2-r[data-fm4]").forEach(r => { const b = r.querySelector('[data-fm4^="open|"].om2-j'); if (b && /you're in|إنت جوّا/.test(b.textContent)) r.remove(); });
+    const mine = fm4Mine(); if (mine){ const l31 = mn.querySelector(".l31");
+      if (l31){ /* one "Your open matches" card: yours with no court yet go inside the existing card */
+        const tmp = document.createElement("template"); tmp.innerHTML = mine; const sec = tmp.content.querySelector(".fm4-sec"); if (sec) sec.remove();
+        const n = l31.querySelector(".l31-n"); if (n) n.remove(); const hd = l31.querySelector(".l31-h"); (hd || l31).insertAdjacentHTML(hd ? "afterend" : "afterbegin", tmp.innerHTML); }
+      else { const body = mn.querySelector(".lb-body") || mn; body.insertAdjacentHTML("afterbegin", mine); } }
+    if (mn.querySelector(".n70-list") && !mn.querySelector(".n70-list > *")){ /* nothing left in the list after moving yours */ }
+    return tp.innerHTML; } catch (e) { console.warn("fm4", e); return h; } }; }
+
+/* notifications */
+{ const fm4Tx = n => { const d = n.data || {}, c = esc(d.club || ""), w = esc(d.when || ""), nm = esc(d.name || ""), mk = d.match ? `<i hidden data-fm4n="${esc(d.match)}"></i>` : "";
+    const t = {fc_inv: kL(`${nm} invited you to a match at ${c} ${w}. Tap to see it.`, `${nm} عزمك على ماتش بـ${c} ${w}. دق لتشوفه.`),
+      fc_ask: kL(`${nm} (${d.lv != null ? (+d.lv).toFixed(2) : ""}) asks to join your match at ${c} ${w}. Tap to answer.`, `${nm} (${d.lv != null ? (+d.lv).toFixed(2) : ""}) طالب ينضم لماتشك بـ${c} ${w}. دق لترد.`),
+      fc_ask_ok: kL(`You're in ✓ The players said yes to your match at ${c} ${w}.`, `إنت جوّا ✓ اللاعبين قبلوك بماتش ${c} ${w}.`),
+      fc_ask_no: kL(`The players said no to your request for ${c} ${w}.`, `اللاعبين ما قبلوا طلبك لماتش ${c} ${w}.`),
+      fc_cxl: kL(`${nm} cancelled the match at ${c} ${w}. Nobody pays.`, `${nm} لغى الماتش بـ${c} ${w}. وما حدا بيدفع.`)}[n.kind];
+    return t ? t + mk : null; };
+  if (typeof nText === "function"){ const _a = nText; nText = function(n){ const t = n && fm4Tx(n); return t || _a.apply(this, arguments); }; }
+  if (typeof nText2 === "function"){ const _b = nText2; nText2 = function(n){ const t = n && fm4Tx(n); return t || _b.apply(this, arguments); }; } }
+window.addEventListener("click", e => { const r = e.target.closest && e.target.closest(".nrow, .nx-r, [data-ib]"); if (!r) return; const k = r.querySelector("[data-fm4n]"); if (!k) return;
+  e.preventDefault(); e.stopImmediatePropagation(); fm4Open(k.dataset.fm4n); }, true);
+
+/* taps */
+const fm4Rpc = (fn, args, ok) => { if (FM4.busy) return; FM4.busy = true;
+  return sb.rpc(fn, args).then(r => { FM4.busy = false; if (r.error){ toast(typeof errMsg === "function" ? errMsg(r.error) : r.error.message); return; } ok && ok(r.data); }, () => { FM4.busy = false; }); };
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-fm4]"); if (!b) return;
+  const [k, a, c] = b.dataset.fm4.split("|"); e.preventDefault(); e.stopImmediatePropagation();
+  if (k === "open"){ fm4Open(a); return; }
+  if (k === "back"){ fm4Close(); return; }
+  if (k === "ask"){ if (!S.user){ go("auth"); return; } fm4Rpc("fc_ask", {p_match: a}, () => { toast(kL("Asked ✓ The players will answer — we'll tell you.", "طلبت ✓ اللاعبين رح يردّوا، ومنخبّرك.")); FC.lat = 0; fcLoad(true); if (FM4.id) fm4Load(); }); return; }
+  const d = FM4.d; if (!d) return;
+  if (k === "wa" || k === "copy"){ const left = Math.max(0, 4 - (d.players || []).length), link = fm4Link(d.id);
+    const txt = kL(`Padel at ${d.club_name} · ${fm4DayTime(d.at)} · ${d.friendly ? "Friendly" : "Competitive"} · ${left} ${left === 1 ? "spot" : "spots"} left. Join on PlayPal: ${link}`,
+                   `بادل بـ${d.club_name} · ${fm4DayTime(d.at)} · ${d.friendly ? "ودّي" : "تنافسي"} · باقي ${left} ${left === 1 ? "مكان" : "أماكن"}. انضم على PlayPal: ${link}`);
+    if (k === "wa"){ try { window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); } catch (x) {} return; }
+    try { navigator.clipboard.writeText(link).then(() => toast(kL("Link copied", "انسخ الرابط")), () => toast(link)); } catch (x) { toast(link); } return; }
+  if (k === "inv"){ FM4.invOpen = true; FM4.inv = null; render(); sb.rpc("fc_invite_list", {p_match: d.id}).then(r => { FM4.inv = r.error ? [] : (r.data || []); if (r.error) toast(errMsg ? errMsg(r.error) : r.error.message); render(); }); return; }
+  if (k === "invx"){ FM4.invOpen = false; render(); return; }
+  if (k === "invp"){ fm4Rpc("fc_invite", {p_match: d.id, p_player: a}, () => { (FM4.inv || []).forEach(p => { if (p.id === a) p.invited = true; }); d.invites_n = (+d.invites_n || 0) + 1; render(); toast(kL("Invited ✓", "انعزم ✓")); }); return; }
+  if (k === "cxl"){ FM4.cxl = true; render(); return; }
+  if (k === "cxlx"){ FM4.cxl = false; render(); return; }
+  if (k === "cxlgo"){ fm4Rpc("fc_cancel", {p_match: d.id}, () => { toast(kL("Match cancelled", "انلغى الماتش")); FC.lat = 0; fcLoad(true); fm4Close(); }); return; }
+  if (k === "leave"){ fm4Rpc("fc_leave", {p_match: d.id}, () => { toast(kL("You left the match", "طلعت من الماتش")); FC.lat = 0; fcLoad(true); fm4Close(); }); return; }
+  if (k === "ans"){ fm4Rpc("fc_ask_answer", {p_match: d.id, p_player: a, p_ok: c === "1"}, r => { const s = (r || {}).status;
+      toast(s === "ok" ? kL("They're in ✓", "صار جوّا ✓") : s === "wait" ? kL("Thanks · waiting for the other players", "شكراً · عم ننطر باقي اللاعبين") : kL("Answered", "تم الرد"));
+      FC.lat = 0; fcLoad(true); fm4Load(); }); return; } }, true);
+/* after joining from the page (data-fc join runs in fc.js) reload the page */
+window.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest('#app main.fm4 [data-fc^="join|"]'); if (b) setTimeout(() => { if (FM4.id) fm4Load(); }, 1500); }, true);
+
+/* phone back: sheets → page → list */
+if (typeof bkHandle === "function"){ const _bk4 = bkHandle; bkHandle = function(){ if (FM4.invOpen || FM4.cxl){ FM4.invOpen = false; FM4.cxl = false; render(); return true; } if (FM4.id){ fm4Close(); return true; } return _bk4.apply(this, arguments); }; }
+{ const _g4 = go; go = function(v){ if (v !== "matches"){ FM4.id = null; FM4.invOpen = false; FM4.cxl = false; } return _g4.apply(this, arguments); }; }
+/* shared link: open once signed in */
+{ const _r4 = render; render = function(){ const r = _r4.apply(this, arguments);
+  if (FM4.want && S.user && S.loaded !== false){ const id = FM4.want; FM4.want = null; try { localStorage.removeItem("pl-fcm"); } catch (e) {} setTimeout(() => fm4Open(id), 0); }
+  if (S.view === "matches" && FM4.id && !document.querySelector("#app main.fm4")) setTimeout(() => { if (FM4.id && S.view === "matches" && !document.querySelector("#app main.fm4")) render(); }, 50);
+  return r; }; }
+/* refresh the page every 30 s while it is open */
+setInterval(() => { if (!document.hidden && FM4.id && S.view === "matches" && !FM4.invOpen && !FM4.cxl) fm4Load(); }, 30000);
 
 /* ===== smooth.js — less flinching when pages redraw (Talal 14 Dec 18:42 "everything is flinching, make it smoother").
    Cause found: every redraw keeps the same elements but wipes what the app-wide style layers added to them
