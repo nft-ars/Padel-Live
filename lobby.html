@@ -8776,10 +8776,10 @@ html body #app main.p2 .p2-slim>.l35-a b{font-size:12px!important}
 html body #app main.p2 .p2-slim>b{font:800 17px var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 html body #app main.p2 .p2-sl{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--body);color:var(--ink-2,#5B6678);flex:none;margin-inline-start:auto}
 /* C slide in */
-@keyframes p2r{from{transform:translateX(36px);opacity:.2}to{transform:none;opacity:1}}
-@keyframes p2l{from{transform:translateX(-36px);opacity:.2}to{transform:none;opacity:1}}
-html body #app main.p2.p2-inr>:not(.l77-ph):not(.p2-tb):not(.p2-slim){animation:p2r .28s cubic-bezier(.2,.8,.2,1)}
-html body #app main.p2.p2-inl>:not(.l77-ph):not(.p2-tb):not(.p2-slim){animation:p2l .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes p2r{from{transform:translateX(22px);opacity:.55}to{transform:none;opacity:1}}
+@keyframes p2l{from{transform:translateX(-22px);opacity:.55}to{transform:none;opacity:1}}
+html body #app main.p2.p2-inr>:not(.l77-ph):not(.p2-tb):not(.p2-slim){animation:p2r .24s cubic-bezier(.2,.8,.2,1)}
+html body #app main.p2.p2-inl>:not(.l77-ph):not(.p2-tb):not(.p2-slim){animation:p2l .24s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){html body #app main.p2 *{animation:none!important;transition:none!important}}
 /* A side row */
 html body #app main.p2 .p2-side{display:flex!important;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:6px 6px 6px 14px;margin:12px 0 0!important;text-align:start}
@@ -8796,7 +8796,7 @@ html body #app main.p2 .p2-fl{position:relative}
 html body #app main.p2 .p2-fl.on>.g3d-f{visibility:hidden}
 
 html body #app main.p2 .p2-fl.on>.g3d-sh{opacity:.5}
-html body #app main.p2 .p2-back{position:absolute;left:0;top:0;width:100%;height:100%;display:none;clip-path:polygon(9% 1%,91% 0,96% 8%,95% 80%,50% 100%,5% 80%,4% 8%);background:linear-gradient(160deg,#4C5A75,#232C3D);color:#fff;padding:13% 10% 0;display:flex;flex-direction:column;gap:10px;text-align:start}
+html body #app main.p2 .p2-back{position:absolute;left:0;top:0;width:100%;height:100%;display:none;clip-path:polygon(9% 1%,91% 0,96% 8%,95% 80%,50% 100%,5% 80%,4% 8%);background:linear-gradient(160deg,#4C5A75,#232C3D);color:#fff;padding:13% 10% 0;flex-direction:column;gap:10px;text-align:start}
 html body #app main.p2 .p2-back h3{font:italic 800 24px var(--disp);text-transform:uppercase;color:#C9D3E3;margin:0}
 html[dir="rtl"] body #app main.p2 .p2-back h3{font-style:normal;text-transform:none}
 html body #app main.p2 .p2-bk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -8860,10 +8860,10 @@ html body #app main.cm2 .cm2-seg.m2-pon>button{position:relative;z-index:1}
 html body #app main.cm2 .cm2-seg.m2-pon>button.on{background:transparent!important}
 html body #app main.cm2 .cm2-seg.m2-pon>button.on,html body #app main.cm2 .cm2-seg.m2-pon>button.on *{color:#fff!important;-webkit-text-fill-color:#fff}
 html body #app main.cm2 .cm2-seg.m2-pon>button.on u{color:#0B1220!important;-webkit-text-fill-color:#0B1220}
-@keyframes m2r{from{transform:translateX(36px);opacity:.2}to{transform:none;opacity:1}}
-@keyframes m2l{from{transform:translateX(-36px);opacity:.2}to{transform:none;opacity:1}}
-html body #app main.cm2 .cm2-sc.m2-inr{animation:m2r .28s cubic-bezier(.2,.8,.2,1)}
-html body #app main.cm2 .cm2-sc.m2-inl{animation:m2l .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes m2r{from{transform:translateX(22px);opacity:.55}to{transform:none;opacity:1}}
+@keyframes m2l{from{transform:translateX(-22px);opacity:.55}to{transform:none;opacity:1}}
+html body #app main.cm2 .cm2-sc.m2-inr>:not(.cm2-fab){animation:m2r .24s cubic-bezier(.2,.8,.2,1)}
+html body #app main.cm2 .cm2-sc.m2-inl>:not(.cm2-fab){animation:m2l .24s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){html.m2-rising body #app main.h3 .l71-deck,html body #app main.cm2 .cm2-sc{animation:none!important}html body #app main.cm2 .cm2-seg .m2-pill{transition:none}}
 /* Match page: game type colour — Competitive red, Friendly grey (Talal 14 Dec) */
 html body main .gtrow{align-items:center;gap:6px}
@@ -8871,6 +8871,12 @@ html body main .gtrow .tag{display:inline-flex;align-items:center;min-height:34p
 html body main .gtrow .tag.l{background:#E5484D!important;color:#fff!important;box-shadow:0 2px 10px rgba(229,72,77,.3)}
 html body main .gtrow .tag:not(.l){background:#6B7480!important;color:#fff!important;box-shadow:none}
 html body main .gtrow button[data-gtoggle]{min-height:34px;height:34px;display:inline-flex;align-items:center;padding:0 12px!important}
+/* smoother redraws: the bottom bar never animates its own size or place */
+html body nav.tabs{transition:background-color .2s,border-color .2s!important}
+/* smoother swipes: sliding content (tabs, Home cards) may never stick out past the screen edge —
+   on phones that made the whole page zoom out for a moment and the bottom bar jump */
+html body #app main{overflow-x:clip}
+html,body{overflow-x:clip}
 /* Home tournament card B — Face-off (tour2.js) */
 html body #app .wt2.tb2,html body #app .l71-deck .l71-it>.wt2.tb2{padding:0!important;gap:0;min-height:236px!important;background:var(--d);display:flex;flex-direction:column;border:1px solid color-mix(in srgb,var(--b) 30%,transparent)}
 .tb2-st{position:relative;height:80px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;overflow:hidden}
@@ -8908,6 +8914,146 @@ html body #app .tb2 .tb2-tm b,html body #app .tb2 .tb2-big,html body #app .tb2 .
 .tb2-tm b[dir=auto]{text-align:start}
 .tb2-tm.r b{text-align:end}
 [dir=rtl] .tb2-tm b{font-size:20px}
+/* ===== fc.css — free courts become matches (fc.js) ===== */
+.fc-ic{display:inline-flex;width:16px;height:16px;flex:none}
+.fc-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc-sec{margin:14px 0 6px;display:flex;flex-direction:column;gap:10px}
+.fc-sec.fc-flash{animation:fcFlash 1.2s ease}
+@keyframes fcFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px rgba(43,110,232,.35);border-radius:18px}}
+.fc-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fc-hd b{font:900 italic 21px/1.1 var(--disp);color:var(--ink)}
+.fc-hd small{font:600 13px var(--body);color:var(--ink-2);text-align:end}
+.fc-lg{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#fff;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.fc-lgt{display:grid;place-items:center;font:800 13px var(--body);color:#1C2B45}
+/* started match card */
+.fc-nc{border-radius:20px;background:linear-gradient(160deg,#1A2236,#2B3550);color:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.fc-t{display:flex;align-items:center;gap:10px}
+.fc-t>span{display:flex;flex-direction:column;min-width:0}
+.fc-t b{font:800 19px/1.1 var(--disp)}
+.fc-t small{font:600 13px var(--body);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-tag{margin-inline-start:auto;font:700 13px var(--body);padding:4px 10px;border-radius:9px;background:#2B6EE8;color:#fff;white-space:nowrap}
+.fc-seats{display:flex;align-items:center;gap:8px}
+.fc-seats small{margin-inline-start:4px;font:600 13px var(--body);opacity:.85}
+.fc-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--body);background:#FFF3D6;color:#7A5208;box-shadow:0 0 0 2.5px #E2B33E;flex:none}
+.fc-av.o{background:transparent;box-shadow:none;border:2px dashed rgba(255,255,255,.45);color:rgba(255,255,255,.75)}
+.fc-ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fc-ft small{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--body);opacity:.85;min-width:0}
+.fc-no{font:700 13px var(--body);opacity:.7}
+.fc-btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;font:700 15px var(--body);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;cursor:pointer}
+.fc-btn.b{background:#2B6EE8;color:#fff;box-shadow:0 3px 0 #173F8F}
+.fc-btn.gh{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.fc-btn.wide{width:100%}
+.fc-btn:disabled{opacity:.6}
+/* morning / afternoon / evening */
+.fc-tod{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.fc-tod button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;font:700 14px var(--body);color:var(--ink-2);cursor:pointer}
+.fc-tod button.on{background:#141A24;color:#fff}
+.fc-tod button.dim:not(.on){opacity:.45}
+html[data-theme=dark] .fc-tod button.on{background:#2B6EE8}
+/* club card with time chips */
+.fc-club{border-radius:20px;background:var(--card);padding:12px 14px;box-shadow:0 2px 10px rgba(20,30,50,.05);border:1px solid var(--line)}
+.fc-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fc-h>span{display:flex;flex-direction:column;min-width:0}
+.fc-h b{font:800 17px var(--disp);color:var(--ink)}
+.fc-h small{font:600 13px var(--body);color:var(--ink-2)}
+.fc-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fc-cp{min-height:56px;border:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+  background:color-mix(in srgb,var(--ca) 13%,#fff);color:color-mix(in srgb,var(--ca) 75%,#000)}
+.fc-cp b{font:800 17px/1.1 var(--disp)}
+.fc-cp small{font:700 12.5px var(--body);opacity:.85}
+.fc-cp.more{background:var(--bg);color:#2B6EE8;font:700 14px var(--body)}
+html[data-theme=dark] .fc-cp{background:color-mix(in srgb,var(--ca) 30%,#0E1626);color:#fff}
+.fc-note{display:flex;gap:6px;align-items:flex-start;font:600 13px/1.4 var(--body);color:var(--ink-2);margin:0}
+.fc-empty{font:600 14px var(--body);color:var(--ink-2);margin:0;padding:12px 14px;border-radius:16px;background:var(--card)}
+/* start sheet */
+.fc-dim{position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:9000}
+.fc-sh{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));z-index:9001;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:fcUp .25s ease}
+@keyframes fcUp{from{transform:translate(-50%,40px);opacity:.6}}
+@media (prefers-reduced-motion: reduce){.fc-sh{animation:none}.fc-sec.fc-flash{animation:none}}
+.fc-hdl{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.fc-sh h4{font:900 italic 26px/1.1 var(--disp);margin:0 0 3px}
+.fc-sub{font:600 14px var(--body);color:var(--ink-2);margin-bottom:10px}
+.fc-ln{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font:600 15px var(--body)}
+.fc-ln>span:not(.v):not(.fc-seg){display:flex;flex-direction:column}
+.fc-ln small{font:500 13px var(--body);color:var(--ink-2)}
+.fc-ln .v{margin-inline-start:auto;font:700 14px var(--body);text-align:end}
+.fc-seg{margin-inline-start:auto;display:flex;background:var(--bg);border-radius:12px;padding:3px;gap:3px}
+.fc-seg button{min-height:40px;padding:0 12px;border:0;border-radius:9px;background:transparent;font:700 13px var(--body);color:var(--ink-2);cursor:pointer}
+.fc-seg button.on{background:#141A24;color:#fff}
+html[data-theme=dark] .fc-seg button.on{background:#2B6EE8}
+.fc-inf{margin:10px 0 14px;padding:10px 12px;border-radius:14px;background:#FFF7E3;font:600 13.5px/1.4 var(--body);color:#5C4300}
+html[data-theme=dark] .fc-inf{background:rgba(242,193,78,.14);color:#F6DFA4}
+.fc-priv{display:flex;width:100%;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:0;background:transparent;font:700 14px var(--body);color:#2B6EE8;cursor:pointer}
+/* club page tabs */
+.fc-ctabs{display:flex;background:var(--card);border-radius:16px;padding:4px;gap:4px;margin:4px 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.fc-ctabs button{flex:1;min-height:44px;border:0;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center;gap:6px;font:800 15px var(--body);color:var(--ink-2);cursor:pointer}
+.fc-ctabs button.on{background:#141A24;color:#fff}
+html[data-theme=dark] .fc-ctabs button.on{background:#2B6EE8}
+.fc-ctabs em{font-style:normal;font:800 12px var(--body);background:#1E9E5A;color:#fff;border-radius:8px;padding:1px 7px}
+/* club settings + desk */
+.fc-set{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 14px;margin:0 0 12px}
+.fc-sr{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);font:600 15px var(--body);color:var(--ink)}
+.fc-sr:first-child{border-top:0}
+.fc-sr>span:first-child{display:flex;flex-direction:column;flex:1;min-width:0}
+.fc-sr small{font:500 13px/1.35 var(--body);color:var(--ink-2)}
+.fc-sr .v{font:700 13.5px/1.35 var(--body);text-align:end}
+.fc-sr .tg{margin-inline-start:auto}
+.fc-chs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fc-chs button{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:var(--bg);font:700 13px var(--body);color:var(--ink);cursor:pointer}
+.fc-chs button.on{background:#2B6EE8;color:#fff}
+.fc-desk{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;padding:12px 14px;border-radius:16px;border:2px dashed #9DB0CC;background:var(--card)}
+.fc-desk b{font:800 15px var(--body);color:var(--ink)}
+.fc-desk small{font:500 13px var(--body);color:var(--ink-2)}
+.fc-dr{font:600 13.5px var(--body);color:var(--ink)}
+.fc-dr em{font-style:normal;font-weight:800;margin-inline-end:8px}
+/* the light-mode layer (lit24) forces white text on buttons it thinks are dark: the chip's own text keeps the club colour */
+html body #app .fc-cp>b,html body #app .fc-cp>small{color:color-mix(in srgb,var(--ca) 75%,#000)!important}
+html[data-theme=dark] body #app .fc-cp>b,html[data-theme=dark] body #app .fc-cp>small{color:#fff!important}
+html body #app .fc-cp.more{color:#2B6EE8!important}
+/* started matches use the real night card (n70); only the disabled button needs a look */
+.fc-n70 .n70-act button[disabled]{opacity:.55;cursor:default}
+/* My Pals hidden: no "Your squad's match" line on Find a match */
+html body #app main.om4 .om4-my{display:none!important}
+/* ===== om2.css — Open match row O2b + J5 outline Join ===== */
+html body #app .om2-r{display:flex;align-items:center;gap:8px;padding:10px 10px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px rgba(20,30,50,.05);cursor:pointer;color:var(--ink);text-align:start}
+html body #app .om2-r.best{box-shadow:inset 4px 0 0 #F2C14E,0 2px 10px rgba(20,30,50,.05)}
+html[dir=rtl] body #app .om2-r.best{box-shadow:inset -4px 0 0 #F2C14E,0 2px 10px rgba(20,30,50,.05)}
+html[data-theme=dark] body #app .om2-r{box-shadow:none}
+.om2-t{width:52px;flex:none;text-align:center;display:flex;flex-direction:column;align-items:center}
+.om2-t b{font:900 italic 23px/1 var(--disp);color:var(--ink)}
+.om2-t small{font:700 12px var(--body);color:var(--ink-2);margin-top:2px}
+.om2-t em{font-style:normal;font:800 11.5px/1.15 var(--body);color:#A8740F;margin-top:4px}
+html[data-theme=dark] .om2-t em{color:#F2C14E}
+.om2-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.om2-n{display:flex;align-items:center;gap:6px;font:700 14px var(--body);color:var(--ink);min-width:0}
+.om2-n bdi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.om2-lv{flex:none;font:800 12px var(--body);padding:1px 7px;border-radius:7px;background:#FFF3D6;color:#7A5208}
+html[data-theme=dark] .om2-lv{background:rgba(242,193,78,.16);color:#F6D27A}
+.om2-f{display:flex;align-items:center;gap:9px;min-width:0}
+.om2-stk{display:flex;flex:none}
+.om2-av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 10px var(--body);margin-inline-end:-5px;flex:none;
+  background:color-mix(in srgb,var(--tc) 18%,#fff);color:color-mix(in srgb,var(--tc) 70%,#000);box-shadow:0 0 0 2px var(--tc),0 0 0 3.5px var(--card)}
+html[data-theme=dark] .om2-av{background:color-mix(in srgb,var(--tc) 28%,#141C2C);color:#fff}
+.om2-av.o{background:transparent;box-shadow:0 0 0 3.5px var(--card);border:2px dashed #9DB0CC;color:#8193AD}
+.om2-o,.om2-s{font:600 13px var(--body);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.om2-gt{font-weight:800}.om2-gt.c{color:#D92D33}.om2-gt.f{color:#6B7480}
+html[data-theme=dark] .om2-gt.c{color:#FF7A7F}html[data-theme=dark] .om2-gt.f{color:#A4AEBD}
+/* J5 outline Join: blue outline, fills blue when tapped */
+html body #app .om2-j{flex:none;min-height:52px;min-width:64px;padding:6px 10px;border-radius:14px;border:2px solid #2B6EE8!important;background:transparent!important;color:#1F4FB8!important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;cursor:pointer;transition:background .15s,color .15s}
+.om2-j b{font:800 15px var(--body);color:inherit!important}.om2-j small{font:700 12.5px var(--body);opacity:.85;color:inherit!important;margin-top:2px}
+html body #app .om2-j:active,html body #app .om2-j.tap{background:#2B6EE8!important;color:#fff!important}
+html[data-theme=dark] body #app .om2-j{border-color:#4D8BFF!important;color:#8DB4FF!important}
+html[data-theme=dark] body #app .om2-j:active{background:#2B6EE8!important;color:#fff!important}
+html body #app .om2-j.gh{border-color:#9DB0CC!important;color:var(--ink-2)!important}
+html body #app .om2-j.no{border-color:var(--line)!important;color:var(--ink-3,#8A96A8)!important;cursor:default;opacity:.8}
+/* the list of rows */
+html body #app .n70-list:has(.om2-r){display:flex;flex-direction:column;gap:10px}
+.om2-t em{font-size:11px}
+.om2-o,.om2-s{font-size:13px;letter-spacing:-.1px}
+html body #app .om2-av{margin-inline-end:-3px;background:color-mix(in srgb,var(--tc) 22%,#fff)!important;color:color-mix(in srgb,var(--tc) 55%,#000)!important;opacity:1!important}
+html[data-theme=dark] body #app .om2-av{background:color-mix(in srgb,var(--tc) 32%,#141C2C)!important;color:#fff!important}
+html body #app .om2-av.o{background:transparent!important;color:#8193AD!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -9164,7 +9310,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby138";
+const VERSION = "v294-lobby143";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -20949,7 +21095,7 @@ function l62Sides(){ try { document.querySelectorAll("#app .l37k .l37row").forEa
 function l62Create(root){ try { const p = (root || document).querySelector((root ? "" : "#app ") + "p.om4-own"); if (!p) return; const d = document.createElement("div"); d.className = "l62-own";
   const lam = '<div class="fl-lamp"><i></i><i></i><i></i><i></i></div><div class="fl-pole"></div><div class="fl-beam"></div>';
   const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
-  d.innerHTML = `<div class="pl-fl fl-c l62-cr" style="--a:1"><div class="fl-st"><div class="fl-row" style="--n:1"><div class="fl-col on">${lam}<button type="button" class="fl-pad" ${PALS_ON ? 'data-go="community"' : 'data-ptw="start"'}>${ic}<span>${esc(PALS_ON ? kL("Create a match", "اعمل ماتش") : kL("Start a match", "ابدأ ماتش"))}</span><small>${esc(PALS_ON ? kL("Pick a time · we fill it with players", "اختار وقت · ونحنا منعبّيه لاعبين") : kL("Book a court · players at your level join you", "احجز ملعب · ولاعبين بمستواك بينضمّوا"))}</small></button></div></div></div></div>`; p.replaceWith(d); } catch (e) {} }
+  d.innerHTML = `<div class="pl-fl fl-c l62-cr" style="--a:1"><div class="fl-st"><div class="fl-row" style="--n:1"><div class="fl-col on">${lam}<button type="button" class="fl-pad" ${PALS_ON ? 'data-go="community"' : 'data-ptw="start"'}>${ic}<span>${esc(PALS_ON ? kL("Create a match", "اعمل ماتش") : kL("Start a match", "ابدأ ماتش"))}</span><small>${esc(PALS_ON ? kL("Pick a time · we fill it with players", "اختار وقت · ونحنا منعبّيه لاعبين") : kL("Pick a free time · players at your level join", "اختار وقت فاضي · ولاعبين بمستواك بينضمّوا"))}</small></button></div></div></div></div>`; p.replaceWith(d); } catch (e) {} }
 { const _r62 = render; render = function(){ const r = _r62.apply(this, arguments); l62Sides(); return r; }; }
 
 /* ===== lit63 (9 Dec 12:45): Talal 12:38 — PlayPal ball floats again on its blue base (above Profile); welcome floodlight; club photos on Choose your club; Ace Padel hidden; gender + age in the quiz. ===== */
@@ -21164,7 +21310,7 @@ function l70Open(mn0){ try { if (S.view !== "matches") return; const mn = mn0 ||
       .sort((a, c) => new Date(a.starts_at) - new Date(c.starts_at));
     const ids = new Set(bk.map(m => String(m.id)));
     mn.querySelectorAll(".lb-mc").forEach(c => { const j = c.querySelector("[data-join], [data-match]"); const id = j && (j.dataset.join || j.dataset.match); if (id && ids.has(String(id))) c.classList.add("n70-hid"); });
-    cards += bk.map((m, i) => { const s0 = new Date(m.starts_at), sk2 = typeof clubSkin === "function" ? clubSkin({name: m.club_name || m.club}) : {}, open = +m.open_spots || 0, pl = (m.players || []).slice(0, 4 - open);
+    cards += bk.map((m, i) => { if (typeof omRowM === "function") return omRowM(m, !L.length && i === 0); /* O2b row (om2.js) */ const s0 = new Date(m.starts_at), sk2 = typeof clubSkin === "function" ? clubSkin({name: m.club_name || m.club}) : {}, open = +m.open_spots || 0, pl = (m.players || []).slice(0, 4 - open);
       const day = omDayOf(m.starts_at) === 0 ? sqL("Today", "اليوم") : omDayOf(m.starts_at) === 1 ? sqL("Tomorrow", "بكرا") : fmtDay(s0), ct = String(m.court_name || m.court || "");
       return `<div class="n70 n70-card n70-warm" style="--a:1">${!L.length && i === 0 ? `<span class="n70-best">${sqL("Best for you", "الأنسب إلك")}</span>` : ""}<span class="n70-lp"><i></i><i></i><i></i><i></i></span><span class="n70-cn"></span>
         <div class="n70-rw"><span style="min-width:0"><small class="n70-k">${esc(m.club_name || m.club || "")}${ct ? " · " + esc(ct) : ""}</small><b class="n70-big">${esc(day)} · ${esc(fmtTime(s0))}</b></span>${sk2.logo ? `<img class="n70-lg" src="${esc(sk2.logo)}" alt="">` : ""}</div>
@@ -22786,12 +22932,12 @@ const PTW = {};
 /* Start a match → Book a court with Open match picked */
 window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ptw]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
   const k = b.dataset.ptw;
-  if (k === "start"){ PTW.open = true; S.openSpots = 3; S.vis = "public"; S.lvRange = "0.5"; go("clubs"); return; }
+  if (k === "start"){ if (typeof fcStartBtn === "function" && fcStartBtn()) return; S.openSpots = 0; go("clubs"); return; }
   if (k === "priv"){ S.openSpots = 0; render(); return; }
   if (k === "open"){ if (!S.openSpots){ S.openSpots = 3; S.lvRange = "0.5"; } S.vis = "public"; render(); return; } }, true);
 /* checkout: Private booking | Open match */
 { const _gp = go; go = function(v){ if (PTW.open && !["clubs", "club", "checkout", "auth"].includes(v)) PTW.open = false; return _gp.apply(this, arguments); }; }
-{ const _ck = V.checkout; V.checkout = function(){ if (PTW.open){ S.openSpots = 3; S.vis = "public"; S.lvRange = "0.5"; PTW.open = false; } const h = _ck.apply(this, arguments); try {
+{ const _ck = V.checkout; V.checkout = function(){ /* Book a court = private only (Talal 15 Dec 02:46): open matches start on free courts in Find a match, or later from the match page (Missing players?) */ S.openSpots = 0; PTW.open = false; const h = _ck.apply(this, arguments); try {
   const tp = document.createElement("template"); tp.innerHTML = h; const card = tp.content.querySelector(".np-c"); if (!card || card.classList.contains("np-off")) return h;
   const open = (+S.openSpots || 0) > 0;
   const seg = `<div class="ptw-seg" role="tablist"><button type="button" role="tab" class="${open ? "" : "on"}" data-ptw="priv"><b>${esc(kL("Private booking", "حجز خاص"))}</b><small>${esc(kL("You bring your players", "إنت بتجيب لاعبينك"))}</small></button><button type="button" role="tab" class="${open ? "on" : ""}" data-ptw="open"><b>${esc(kL("Open match", "ماتش مفتوح"))}</b><small>${esc(kL("Players at your level join", "لاعبين بمستواك بينضمّوا"))}</small></button></div>`;
@@ -22802,7 +22948,7 @@ window.addEventListener("click", e => { const b = e.target.closest && e.target.c
     const wj = card.querySelector(".wj"); if (wj){ const pb = wj.previousElementSibling; if (pb && pb.tagName === "B") pb.remove(); let nx = wj.nextElementSibling; while (nx && !nx.matches("b") && !nx.matches(".chips") && !nx.matches(".np-rel")) { const n2 = nx.nextElementSibling; if (nx.matches(".note, .pv-fr, .wjf")) nx.remove(); nx = n2; } wj.remove(); } }
   else { if (first) first.remove(); if (note) note.remove(); const ch = card.querySelector(":scope > .chips"); if (ch) ch.remove();
     card.insertAdjacentHTML("beforeend", `<span class="ptw-pv">${esc(kL("After booking, share the link: your friends take a seat. Missing players later? Make it an open match from your game.", "بعد الحجز، شارك الرابط: رفقاتك بياخدوا مكان. إذا نقصك لاعبين بعدين، حوّله لماتش مفتوح من صفحة ماتشك."))}</span>`); }
-  card.insertAdjacentHTML("afterbegin", seg); card.classList.add("ptw-c");
+  card.classList.add("ptw-c");
   return tp.innerHTML; } catch (e) { console.warn("ptw checkout", e); return h; } }; }
 /* Court booked → Open your game */
 { const _dn = V.done; V.done = function(){ const h = _dn.apply(this, arguments); try { const b = S.last; if (!b || !b.id) return h;
@@ -23169,7 +23315,8 @@ function p2After(){ const mn = document.querySelector("#app main.l77-me.p2"); if
   if (P2.dir){ setTimeout(() => { mn.classList.remove("p2-inr", "p2-inl"); }, 320); P2.dir = 0; }
   if (P2.anim){ P2.anim = false; if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     mn.querySelectorAll(".l77-st b").forEach(b => { const v = parseInt(b.textContent, 10); if (!(v > 0)) return; const t0 = performance.now(), d = 700;
-      const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); b.textContent = String(Math.round(v * e)); if (k < 1) requestAnimationFrame(step); else b.textContent = String(v); }; b.textContent = "0"; requestAnimationFrame(step); });
+      /* change only the text node: the page watchers (style layers) ignore that, so they do not rescan 40 times */
+      b.textContent = "0"; const tn = b.firstChild; const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); tn.nodeValue = String(k < 1 ? Math.round(v * e) : v); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
     const bar = mn.querySelector(".pc-prog .bar i"); if (bar){ const w = bar.style.width || getComputedStyle(bar).width; bar.style.transition = "none"; bar.style.width = "0"; bar.offsetWidth; bar.style.transition = "width .9s cubic-bezier(.2,.8,.2,1)"; bar.style.width = w; } } }
 { const _r2 = render; render = function(){ const r = _r2.apply(this, arguments); if (S.view === "me") setTimeout(p2After, 0); return r; }; }
 { const _g2 = go; go = function(v){ if (v === "me" && S.view !== "me"){ P2.anim = true; P2.pill = null; P2.flip = false; } return _g2.apply(this, arguments); }; }
@@ -23312,6 +23459,302 @@ homeTour = function(x, at, live){ try {
     <span class="tb2-vs"><span class="tb2-tm"><b dir="auto">${esc(me)}</b>${lv(d.me_avg)}</span><em>VS</em><span class="tb2-tm r"><b dir="auto">${esc(vs)}</b>${lv(d.vs_avg)}</span></span>
     <span class="tb2-ft"><span class="tb2-wh">${tb2Ic("cal")}<span><b>${esc(when)}</b>${d.court || x.club ? `<small>${[x.club, d.court].filter(Boolean).map(v => `<bdi>${esc(v)}</bdi>`).join(" · ")}</small>` : ""}</span></span><span class="wt2-go">${kL("Open", "افتح")} ${arr}</span></span></span></a>`;
   } catch (e) { console.warn("tour2", e); return ""; } };
+
+/* ===== om2.js — Open match row O2b + J5 outline Join (Talal 15 Dec 13:39 "build the J5 outline", mock o2b_price_join + join_btn).
+   One compact row for every open match (Find a match, the club page's Open matches tab, matches started on a free court):
+   time column (gold "Best for you" + gold edge on the best one) · club + level range chip · faces + "2 open" ·
+   "Court booked / No court yet · Competitive (red) / Friendly (grey)" · outline Join with the price each under the word.
+   Competitive / Friendly comes from om_kinds (Step 182); unknown → left out. ===== */
+const OMK = {k: {}, want: new Set(), busy: false};
+function omKind(id){ if (!id) return null; if (id in OMK.k) return OMK.k[id]; OMK.want.add(id); setTimeout(omKindLoad, 0); return null; }
+function omKindLoad(){ if (OMK.busy || !OMK.want.size || !S.user) return; const ids = [...OMK.want].slice(0, 100); OMK.busy = true;
+  sb.rpc("om_kinds", {p_ids: ids}).then(r => { OMK.busy = false; ids.forEach(i => OMK.want.delete(i));
+    const d = r.error ? {} : (r.data || {}); ids.forEach(i => { OMK.k[i] = i in d ? !!d[i] : (r.error ? undefined : null); if (OMK.k[i] === undefined) OMK.k[i] = null; });
+    if (Object.keys(d).length && (S.view === "matches" || S.view === "club")) softRender(); }, () => { OMK.busy = false; }); }
+function omTimeParts(d){ const t = fmtTime(d), i = t.lastIndexOf(" "); return i > 0 ? [t.slice(0, i), t.slice(i + 1)] : [t, ""]; }
+const OM_TC = {E: "#7C6BD6", D: "#C77A45", C: "#7F93AF", B: "#D9A52E", A: "#2FB3C6"};   /* deeper tier colours so faces stay readable (Silver is near white) */
+function omFace(p){ const l = p.l != null ? +p.l : (p.lv != null ? +p.lv : null), c = l != null && typeof lvCat === "function" ? (OM_TC[lvCat(l)] || "#9DB0CC") : "#9DB0CC";
+  return `<span class="om2-av" style="--a:1;--tc:${c}">${esc(initials(p.n || p.name || "?"))}</span>`; }
+/* o: {id, at, club, lvLo, lvHi, players:[{n,l}], open, friendly, courtOk, each, best, act:"match"|"fcjoin"|"fcleave"|"no", actId} */
+function omRow(o){
+  const [tm, ap] = omTimeParts(o.at), ar = lang === "ar";
+  const faces = (o.players || []).slice(0, 4).map(omFace).join("") + '<span class="om2-av o" style="--a:1">+</span>'.repeat(Math.max(0, Math.min(4, o.open)));
+  const lv = o.lvLo != null && o.lvHi != null ? `<span class="om2-lv"><bdi dir="ltr">${(+o.lvLo).toFixed(1)}–${(+o.lvHi).toFixed(1)}</bdi></span>` : "";
+  const gt = o.friendly === true ? `<b class="om2-gt f">${kL("Friendly", "ودّي")}</b>` : o.friendly === false ? `<b class="om2-gt c">${kL("Competitive", "تنافسي")}</b>` : "";
+  const court = o.courtOk ? kL("Court booked", "الملعب محجوز") : kL("No court yet", "لسا بلا ملعب");
+  const each = o.each != null && isFinite(o.each) ? money(Math.round(o.each * 100) / 100) : "";
+  let btn;
+  if (o.act === "match") btn = `<button type="button" class="om2-j" style="--a:1" data-match="${esc(o.actId)}"><b>${kL("Join", "انضم")}</b>${each ? `<small>${esc(each)}</small>` : ""}</button>`;
+  else if (o.act === "fcjoin") btn = `<button type="button" class="om2-j" style="--a:1" data-fc="join|${esc(o.actId)}"><b>${kL("Join", "انضم")}</b>${each ? `<small>${esc(each)}</small>` : ""}</button>`;
+  else if (o.act === "fcleave") btn = `<button type="button" class="om2-j gh" style="--a:1" data-fc="leave|${esc(o.actId)}"><b>${kL("Leave", "اطلع")}</b><small>${kL("you're in", "إنت جوّا")}</small></button>`;
+  else btn = `<button type="button" class="om2-j no" style="--a:1" disabled><b>${kL("Not your", "مو")}</b><small>${kL("level", "مستواك")}</small></button>`;
+  return `<div class="om2-r${o.best ? " best" : ""}" style="--a:1"${o.act === "match" ? ` data-match="${esc(o.actId)}"` : ""}>
+    <div class="om2-t"><b>${esc(tm)}</b><small>${esc(ap)}</small>${o.best ? `<em>${kL("Best for you", "الأنسب إلك")}</em>` : ""}</div>
+    <div class="om2-m"><span class="om2-n"><bdi>${esc(o.club || "")}</bdi>${lv}</span>
+      <span class="om2-f"><span class="om2-stk">${faces}</span><span class="om2-o">${esc(tfL("{n} open", "{n} فاضي", o.open))}</span></span>
+      <span class="om2-s">${esc(court)}${gt ? " · " + gt : ""}</span></div>${btn}</div>`; }
+/* a booked open match from S.matches (also used for the held free-court matches, which are normal bookings) */
+function omRowM(m, best){ const open = +m.open_spots || 0;
+  return omRow({at: new Date(m.starts_at), club: m.club_name || m.club, lvLo: m.level_min, lvHi: m.level_max, players: (m.players || []).slice(0, 4 - open), open,
+    friendly: omKind(m.id), courtOk: true, each: m.price != null ? +m.price / 4 : null, best, act: "match", actId: m.id}); }
+
+/* ===== fc.js — Free courts become matches (Talal 15 Dec 02:46: A1 · B1 · tiered 4 h / 3 h / 90 min · Book a court private only).
+   Needs SQL Step 182. Without it nothing here shows and Start a match opens Book a court as before.
+   · Find a match: under the open matches, matches someone started on a free court (no court yet) as cards with Join,
+     then "Free courts": each club that switched it on, its free times as chips (price each = court ÷ 4), Morning · Afternoon · Evening, 5 + more.
+   · Tap a free time → "Start a match here" sheet (who can join from your level −0.25/+0.75, Competitive / Friendly, your side,
+     when the court is held) + "Have your 4? Book it privately ›".
+   · Club page: Book a court | Open matches tabs.  · Club → Settings: "Free courts → matches" card.  · Desk: matches waiting for players.
+   The database holds the court at 2 players (12 h+ left) / 3 (4 h+) / 4, then it is a normal open match. ===== */
+const FC = {clubs: null, at: 0, list: [], lat: 0, busy: {}, bat: {}, tod: null, more: {}, sh: null, fr: false, off: false, cfg: {}, desk: {}, ctab: {}, loading: false};
+const FC_LEN = 90;
+const fcClub = id => (S.clubs || []).find(c => c.id === id);
+const fcCfg = id => (FC.clubs || []).find(x => x.club === id);
+function fcYmd(i){ return typeof plYmd === "function" ? plYmd(i) : nextDays(i + 1)[i]; }
+function fcLoad(force){
+  if (!S.user || FC.loading) return; const now = Date.now();
+  const needClubs = !FC.clubs || now - FC.at > 300000, needList = force || now - FC.lat > 30000;
+  if (!needClubs && !needList) return fcLoadBusy();
+  FC.loading = true;
+  Promise.all([needClubs ? sb.rpc("fc_clubs") : Promise.resolve(null), needList ? sb.rpc("fc_list", {p_from: new Date().toISOString(), p_to: new Date(now + 8 * 864e5).toISOString()}) : Promise.resolve(null)])
+    .then(([a, b]) => { FC.loading = false; let ch = false;
+      if (a){ if (a.error){ FC.off = true; FC.clubs = []; } else { FC.off = false; const v = a.data || []; ch = ch || JSON.stringify(v) !== JSON.stringify(FC.clubs); FC.clubs = v; } FC.at = Date.now(); }
+      if (b && !b.error){ const v = b.data || []; ch = ch || JSON.stringify(v) !== JSON.stringify(FC.list); FC.list = v; FC.lat = Date.now(); }
+      fcLoadBusy(ch); }, () => { FC.loading = false; }); }
+function fcDayFor(){ return S.view === "club" && S.club ? S.day : fcYmd(typeof OM === "object" ? (OM.day || 0) : 0); }
+function fcLoadBusy(changed){
+  const day = fcDayFor(), ids = (FC.clubs || []).map(x => x.club).filter(id => fcClub(id) && (S.view !== "club" || !S.club || S.club.id === id));
+  const need = ids.filter(id => !FC.busy[id + day] || Date.now() - (FC.bat[id + day] || 0) > 60000);
+  if (!need.length){ if (changed && (S.view === "matches" || S.view === "club")) softRender(); return; }
+  Promise.all(need.map(id => sb.rpc("busy_slots", {p_club: id, p_day: day}).then(r => [id, r.error ? null : (r.data || [])]).catch(() => [id, null])))
+    .then(rs => { rs.forEach(([id, v]) => { if (v){ FC.busy[id + day] = v; FC.bat[id + day] = Date.now(); } }); if (S.view === "matches" || S.view === "club") softRender(); }); }
+setInterval(() => { if (!document.hidden && (S.view === "matches" || S.view === "club")) fcLoad(); }, 30000);
+{ const _gfc = go; go = function(v){ const r = _gfc.apply(this, arguments); if (v === "matches" || v === "club") setTimeout(() => fcLoad(true), 0); if (v !== "matches" && v !== "club") FC.sh = null; return r; }; }
+
+/* the free times of one club on a club day: [{iso, d, price, free}] — only courts the club lets PlayPal use, minus matches already starting there */
+function fcTimes(c, day){
+  const cfg = fcCfg(c.id); if (!cfg) return [];
+  const busy = FC.busy[c.id + day]; if (!busy) return [];
+  const keep = S.fBusy; let r;
+  try { S.fBusy = Object.assign({}, S.fBusy, {[c.id]: busy}); r = clubFree(c, day, FC_LEN); } catch (e) { r = {list: []}; } finally { S.fBusy = keep; }
+  const soon = Date.now() + 2 * 3600000;
+  return (r.list || []).map(x => { let courts = x.courts || []; if (cfg.courts && cfg.courts.length) courts = courts.filter(id => cfg.courts.includes(id));
+      const taken = FC.list.filter(m => m.club === c.id && new Date(m.at).getTime() === x.d.getTime()).length;
+      return {iso: x.iso, d: x.d, price: x.price, deal: x.deal, free: courts.length - taken}; })
+    .filter(x => x.free > 0 && x.d.getTime() >= soon && (cfg.mode !== "quiet" || fcQuiet(x.d))); }
+function fcQuiet(d){ const p = new Intl.DateTimeFormat("en-GB", {timeZone: TZ, weekday: "short", hour: "2-digit", hourCycle: "h23"}).formatToParts(d);
+  const wd = (p.find(x => x.type === "weekday") || {}).value, h = +(p.find(x => x.type === "hour") || {}).value;
+  return h < 6 || (["Sun", "Mon", "Tue", "Wed", "Thu"].includes(wd) && h >= 10 && h < 17); }
+function fcTod(d){ const h = +new Intl.DateTimeFormat("en-GB", {timeZone: TZ, hour: "2-digit", hourCycle: "h23"}).format(d); return h < 6 || h >= 17 ? "eve" : h < 12 ? "morn" : "aft"; }
+const fcEach = p => p == null ? "" : money(Math.round(p / 4 * 100) / 100);
+const fcRange = () => { const l = +((S.profile || {}).level); if (!(l > 0)) return null; return [Math.max(0.5, Math.round((l - 0.25) * 100) / 100), Math.min(7, Math.round((l + 0.75) * 100) / 100)]; };
+const fcSide = () => { const s = (S.profile || {}).side; return s === "L" ? kL("Left", "يسار") : s === "R" ? kL("Right", "يمين") : kL("Both", "الجهتين"); };
+const fcIc = {lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  court: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 12h16M12 3v18"/></svg>',
+  game: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5 9c4 1 10 1 14 0M5 15c4-1 10-1 14 0"/></svg>',
+  side: '<svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg>'};
+const fcI = k => `<i class="fc-ic">${fcIc[k]}</i>`;
+function fcLogo(c){ try { const k = clubSkin(c); return k.logo ? `<img class="fc-lg" src="${esc(k.logo)}" alt="" onerror="this.remove()">` : `<span class="fc-lg fc-lgt">${esc(initials(c.name || ""))}</span>`; } catch (e) { return ""; } }
+function fcSkin(c){ try { const k = clubSkin(c); return `--a:1;--ca:${k.a || "#2B6EE8"}`; } catch (e) { return "--a:1;--ca:#2B6EE8"; } }
+
+/* a match started on a free court (no court yet) — the same O2b row as every open match (om2.js) */
+function fcCard(m){
+  const ps = m.players || [], me = ps.find(p => p.me), lv = +((S.profile || {}).level), fits = m.lv_lo == null || (lv >= +m.lv_lo && lv <= +m.lv_hi);
+  return omRow({at: new Date(m.at), club: m.club_name, lvLo: m.lv_lo, lvHi: m.lv_hi, players: ps.map(p => ({n: p.name, l: p.lv})), open: 4 - ps.length,
+    friendly: !!m.friendly, courtOk: false, each: m.price != null ? +m.price / 4 : null, best: false, act: me ? "fcleave" : fits ? "fcjoin" : "no", actId: m.id}); }
+
+/* one club's free times as chips */
+function fcChips(c, list, key, max){
+  const all = FC.more[key], show = all ? list : list.slice(0, max), rest = list.length - show.length;
+  return `<div class="fc-chips">${show.map(x => `<button type="button" style="--a:1" class="fc-cp" data-fc="pick|${esc(c.id)}|${esc(x.iso)}|${x.price == null ? "" : x.price}"><b>${esc(fmtTime(x.d))}</b><small>${x.deal ? kL("deal", "عرض") + " · " : ""}${fcEach(x.price)} ${kL("each", "عالشخص")}</small></button>`).join("")}${rest > 0 ? `<button type="button" style="--a:1" class="fc-cp more" data-fc="more|${esc(key)}">${esc(tfL("+{n} more", "+{n} كمان", rest))}</button>` : ""}</div>`; }
+
+function fcFreeBlock(clubs, day, title){
+  const rows = clubs.map(c => [c, fcTimes(c, day)]).filter(([, l]) => l.length); if (!rows.length) return "";
+  const has = k => rows.some(([, l]) => l.some(x => fcTod(x.d) === k));
+  let tod = FC.tod; if (!tod || !has(tod)){ const cur = fcTod(new Date()); tod = has(cur) ? cur : ["morn", "aft", "eve"].find(has) || "eve"; }
+  const seg = `<div class="fc-tod" style="--a:1" role="tablist">${[["morn", kL("Morning", "الصبح")], ["aft", kL("Afternoon", "الضهر")], ["eve", kL("Evening", "المسا")]].map(([k, t]) => `<button type="button" style="--a:1" class="${k === tod ? "on" : ""}${has(k) ? "" : " dim"}" data-fc="tod|${k}">${t}</button>`).join("")}</div>`;
+  const cards = rows.map(([c, l]) => { const L = l.filter(x => fcTod(x.d) === tod); if (!L.length) return "";
+    return `<div class="fc-club" style="${fcSkin(c)}"><div class="fc-h">${fcLogo(c)}<span><b>${esc(c.name)}</b><small>${FC_LEN} ${kL("min · pay at the desk", "د · الدفع عالمكتب")}</small></span></div>${fcChips(c, L, c.id + day + tod, 5)}</div>`; }).join("");
+  return `<section class="fc-sec" id="fc-free"><div class="fc-hd"><b>${title}</b><small>${kL("start a match · others join", "بلّش ماتش · الباقي بينضمّوا")}</small></div>${seg}${cards}
+    <p class="fc-note">${fcI("info")}<span>${kL("Anyone can still book these courts. The court is held for your match once 2–3 players are in.", "أي حدا بعده بيقدر يحجز هالملاعب. منحجز الملعب لماتشك لما يصيروا ٢ أو ٣ لاعبين.")}</span></p></section>`; }
+
+function fcStartedBlock(list, title){ if (!list.length) return "";
+  return `<section class="fc-sec fc-st"><div class="fc-hd"><b>${title}</b><small>${kL("no court yet", "لسا بلا ملعب")}</small></div>${list.map(fcCard).join("")}</section>`; }
+
+function fcSheet(){ const s = FC.sh; if (!s) return ""; const c = fcClub(s.club) || {}, d = new Date(s.iso), rg = fcRange();
+  return `<div class="fc-dim" data-fc="close"></div><div class="fc-sh" style="--a:1" role="dialog" aria-modal="true"><div class="fc-hdl"></div><h4>${kL("Start a match here", "بلّش ماتش هون")}</h4>
+    <div class="fc-sub"><bdi>${esc(c.name || "")}</bdi> · ${esc(fmtDay(d))} · ${esc(fmtTime(d))} · ${FC_LEN} ${kL("min", "د")}${s.price ? ` · ${fcEach(s.price)} ${kL("each", "عالشخص")}` : ""}</div>
+    <div class="fc-ln">${fcI("court")}<span>${kL("Who can join", "مين بيقدر ينضم")}<small>${esc(tfL("Set from your level {n}", "حسب مستواك {n}", (+((S.profile || {}).level) || 0).toFixed(2)))}</small></span><span class="v">${rg ? `${rg[0].toFixed(2)} – ${rg[1].toFixed(2)}` : "–"}</span></div>
+    <div class="fc-ln">${fcI("game")}<span>${kL("Game", "نوع اللعب")}</span><span class="fc-seg"><button type="button" style="--a:1" class="${FC.fr ? "" : "on"}" data-fc="fr|0">${kL("Competitive", "تنافسي")}</button><button type="button" style="--a:1" class="${FC.fr ? "on" : ""}" data-fc="fr|1">${kL("Friendly", "ودّي")}</button></span></div>
+    <div class="fc-ln">${fcI("side")}<span>${kL("Your side", "جهتك")}<small>${kL("From your profile", "من بروفايلك")}</small></span><span class="v">${esc(fcSide())}</span></div>
+    <div class="fc-inf">${kL("We hold the court when 2 players are in (12 h+ before) or 3 (4 h+ before). Not full in time? It's cancelled and nobody pays. Pay your share at the desk.", "منحجز الملعب لما يصيروا ٢ لاعبين (قبل ١٢ ساعة أو أكتر) أو ٣ (قبل ٤ ساعات أو أكتر). إذا ما اكتمل بالوقت، بينلغى وما حدا بيدفع. بتدفع حصتك عالمكتب.")}</div>
+    <button type="button" style="--a:1" class="fc-btn b wide" data-fc="go">${kL("Start the match · I'm in", "بلّش الماتش · أنا جوّا")}</button>
+    <button type="button" style="--a:1" class="fc-priv" data-fc="priv">${esc(tfL("Have your 4? Book it privately at {n} ›", "معك ٤؟ احجزه خاص بـ{n} ›", c.name || ""))}</button></div>`; }
+
+/* Find a match */
+{ const _omf = omPage; omPage = function(){ const h = _omf.apply(this, arguments); try {
+  fcLoad();
+  const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main.om4"); if (!mn) return h;
+  /* the "No open matches on <day>" box only when the list is really empty (it also showed under open matches before) */
+  const tidy = () => { if (mn.querySelector(".n70-list .n70-card, .n70-list .om2-r")){ const em = mn.querySelector(".l7-empty"); if (em) em.remove(); } };
+  if (FC.off || !FC.clubs || !FC.clubs.length){ tidy(); return tp.innerHTML; }
+  const day = fcYmd(OM.day || 0), clubs = FC.clubs.map(x => fcClub(x.club)).filter(c => c && (!OM.club || OM.club === c.id));
+  const lv = +((S.profile || {}).level);
+  const started = FC.list.filter(m => omDayOf(m.at) === (OM.day || 0) && (!OM.club || OM.club === m.club) && ((m.players || []).some(p => p.me) || m.lv_lo == null || (lv >= +m.lv_lo && lv <= +m.lv_hi)));
+  const free = fcFreeBlock(clubs, day, kL("Free courts", "ملاعب فاضية"));
+  if (!started.length && !free){ tidy(); return tp.innerHTML; }
+  const anchor = mn.querySelector(".l62-own") || mn.querySelector(".om4-own");
+  const put = x => { if (anchor) anchor.insertAdjacentHTML("beforebegin", x); else (mn.querySelector(".lb-body") || mn).insertAdjacentHTML("beforeend", x); };
+  if (started.length){ const cards = started.map(fcCard).join(""), list = mn.querySelector(".n70-list");
+    if (list) list.insertAdjacentHTML("beforeend", cards);
+    else { const em = mn.querySelector(".l7-empty"); if (em) em.outerHTML = `<div class="n70-list">${cards}</div>`; else put(`<div class="n70-list">${cards}</div>`); } }
+  if (free) put(free);
+  tidy();
+  mn.insertAdjacentHTML("beforeend", fcSheet());
+  return tp.innerHTML; } catch (e) { console.warn("fc omPage", e); return h; } }; }
+
+/* club page: Book a court | Open matches */
+{ const _vcl = V.club; V.club = function(){ const h = _vcl.apply(this, arguments); try {
+  const c = S.club; if (!c) return h; fcLoad(); const cfg = fcCfg(c.id); if (FC.off || !cfg) return h;
+  const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+  const days = mn.querySelector(".days"); if (!days) return h;
+  const tab = FC.ctab[c.id] || "book", here = FC.list.filter(m => m.club === c.id && omDayOf(m.at) === fcDayIdx(S.day));
+  const n = here.length + fcHeldHere(c).length;
+  days.insertAdjacentHTML("beforebegin", `<div class="fc-ctabs" style="--a:1" role="tablist"><button type="button" style="--a:1" class="${tab === "book" ? "on" : ""}" data-fc="ctab|book">${fcI("court")}${kL("Book a court", "احجز ملعب")}</button><button type="button" style="--a:1" class="${tab === "open" ? "on" : ""}" data-fc="ctab|open">${kL("Open matches", "ماتشات مفتوحة")}${n ? `<em>${n}</em>` : ""}</button></div>`);
+  if (tab !== "open") return tp.innerHTML;
+  /* Open matches tab: everything under the day strip is replaced by matches to join here, then this club's free times */
+  let x = days.nextElementSibling; while (x){ const nx = x.nextElementSibling; if (!x.matches(".fc-keep")) x.remove(); x = nx; }
+  tp.content.querySelectorAll(".bar.l8-bar, .stick, .bkbar").forEach(e => e.remove());
+  const held = fcHeldHere(c);
+  const join = here.length || held.length ? `<div class="n70-list">${held.join("")}${here.map(fcCard).join("")}</div>` : "";
+  const body = `<section class="fc-sec"><div class="fc-hd"><b>${kL("Join a match", "انضم لماتش")}</b><small><bdi>${esc(c.name)}</bdi></small></div>${join || `<p class="fc-empty">${kL("No open matches here on this day yet.", "لسا ما في ماتشات مفتوحة هون بهاليوم.")}</p>`}</section>`
+    + (fcFreeBlock([c], S.day, kL("Or start one", "أو بلّش واحد")) || "");
+  days.insertAdjacentHTML("afterend", body);
+  mn.insertAdjacentHTML("beforeend", fcSheet());
+  return tp.innerHTML; } catch (e) { console.warn("fc club", e); return h; } }; }
+function fcDayIdx(day){ for (let i = 0; i < 8; i++) if (fcYmd(i) === day) return i; return -1; }
+/* open matches with a court at this club on the club page day (bookings that need players), drawn with the same rows as Find a match */
+function fcHeldHere(c){ try { const di = fcDayIdx(S.day), now = Date.now();
+  return (S.matches || []).filter(m => (+m.open_spots || 0) > 0 && !m.joined && new Date(m.starts_at).getTime() > now && omDayOf(m.starts_at) === di && (m.club_id === c.id || (m.club_name || m.club) === c.name))
+    .sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at)).map(m => omRowM(m, false)); } catch (e) { return []; } }
+
+/* taps */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-fc]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const [k, a, i2, p] = b.dataset.fc.split("|");
+  if (k === "tod"){ FC.tod = a; render(); return; }
+  if (k === "more"){ FC.more[a] = true; render(); return; }
+  if (k === "ctab"){ if (S.club){ FC.ctab[S.club.id] = a; fcLoadBusy(); } render(); return; }
+  if (k === "pick"){ if (!S.user){ go("auth"); return; } if (!(+((S.profile || {}).level) > 0)){ toast(kL("Find your level first (60 seconds).", "اعرف مستواك أول (دقيقة).")); return; }
+    FC.sh = {club: a, iso: i2, price: p ? +p : null}; FC.fr = false; render(); return; }
+  if (k === "close"){ FC.sh = null; render(); return; }
+  if (k === "fr"){ FC.fr = a === "1"; render(); return; }
+  if (k === "priv"){ const c = fcClub(FC.sh && FC.sh.club); FC.sh = null; if (c){ S.club = c; FC.ctab[c.id] = "book"; go("club"); } return; }
+  if (k === "go"){ const s = FC.sh; if (!s || b.disabled) return; b.disabled = true;
+    sb.rpc("fc_start", {p_club: s.club, p_start: s.iso, p_minutes: FC_LEN, p_friendly: FC.fr}).then(r => { b.disabled = false;
+      if (r.error){ toast(errMsg ? errMsg(r.error) : r.error.message); return; }
+      FC.sh = null; toast(r.data && r.data.booking ? kL("Match started ✓ Court held", "بلّش الماتش ✓ الملعب محجوز") : kL("Match started ✓ Players at your level can join now", "بلّش الماتش ✓ اللاعبين بمستواك فيهن ينضمّوا هلّق"));
+      FC.lat = 0; FC.busy = {}; fcLoad(true); render(); }); return; }
+  if (k === "join" || k === "leave"){ if (b.disabled) return; b.disabled = true;
+    sb.rpc(k === "join" ? "fc_join" : "fc_leave", {p_match: a}).then(r => { b.disabled = false;
+      if (r.error){ toast(errMsg ? errMsg(r.error) : r.error.message); return; }
+      if (k === "join") toast(r.data && r.data.booking ? kL("You're in ✓ Court held for your match", "إنت جوّا ✓ الملعب محجوز لماتشك") : kL("You're in ✓ We'll hold the court when enough players join", "إنت جوّا ✓ منحجز الملعب لما ينضم لاعبين كفاية"));
+      else toast(kL("You left the match", "طلعت من الماتش"));
+      FC.lat = 0; fcLoad(true); if (typeof poll === "function") poll(true); render(); }); return; }
+}, true);
+/* phone back closes the sheet first */
+if (typeof bkHandle === "function"){ const _bk = bkHandle; bkHandle = function(){ if (FC.sh){ FC.sh = null; render(); return true; } return _bk.apply(this, arguments); }; }
+
+/* Start a match → the free times (falls back to Book a court when no club takes matches on free courts) */
+function fcStartBtn(){ if (FC.off || !FC.clubs || !FC.clubs.length) return false; const el = document.getElementById("fc-free");
+  if (el){ el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); el.classList.add("fc-flash"); setTimeout(() => el.classList.remove("fc-flash"), 1200); return true; }
+  toast(kL("No free courts on this day · try another day", "ما في ملاعب فاضية بهاليوم · جرّب يوم تاني")); return true; }
+
+/* inbox texts */
+{ const fcTx = n => { const d = n.data || {}, c = esc(d.club || ""), w = esc(d.when || "");
+    return ({fc_held: +d.n >= 4 ? kL(`Your match is full · court booked at ${c} ${w}. Pay your share at the desk.`, `اكتمل ماتشك · انحجز الملعب بـ${c} ${w}. بتدفع حصتك عالمكتب.`)
+                                : kL(`Court held for your match · ${c} ${w}. ${4 - (+d.n || 0)} more to go.`, `انحجز الملعب لماتشك · ${c} ${w}. ناقص ${4 - (+d.n || 0)}.`),
+      fc_off: kL(`No free court left · your match at ${c} ${w} was cancelled. Nothing counts against you.`, `ما بقي ملعب فاضي · انلغى ماتشك بـ${c} ${w}. ما في شي ضدك.`)})[n.kind] || ""; };
+  if (typeof nText === "function"){ const _a = nText; nText = function(n){ return n && /^fc_/.test(n.kind || "") ? fcTx(n) : _a.apply(this, arguments); }; }
+  if (typeof nText2 === "function"){ const _b = nText2; nText2 = function(n){ return n && /^fc_/.test(n.kind || "") ? fcTx(n) : _b.apply(this, arguments); }; } }
+
+/* Club → Settings: Free courts → matches */
+function fcSetCard(id){ const f = FC.cfg[id]; if (!f){ if (f === undefined){ FC.cfg[id] = null; sb.rpc("fc_cfg_get", {p_club: id}).then(r => { FC.cfg[id] = r.error ? false : r.data; softRender(); }); } return ""; }
+  if (f === false) return "";
+  const courts = (S.courts || []).filter(x => x.club_id === id), on = f.on, sel = f.courts || [];
+  const chip = (lbl, act, isOn) => `<button type="button" style="--a:1" class="${isOn ? "on" : ""}" data-fcs="${act}">${esc(lbl)}</button>`;
+  return `<div class="fc-set"><div class="fc-sr"><span><b>${kL("Free courts → matches", "الملاعب الفاضية ← ماتشات")}</b><small>${kL("Like Playtomic: players can start a match on any free court here; others at their level join. You can still sell the court until it is held.", "متل Playtomic: اللاعب بيبلّش ماتش على أي ملعب فاضي، والباقي بمستواه بينضمّوا. بتقدر تبيع الملعب لحد ما ينحجز.")}</small></span><button type="button" style="--a:1" class="tg${on ? " on" : ""}" aria-pressed="${on}" data-fcs="on"></button></div>
+    ${on ? `<div class="fc-sr"><span>${kL("Courts", "الملاعب")}</span><span class="fc-chs">${chip(kL("All", "الكل"), "court|", !sel.length)}${courts.map(ct => chip(ct.name, "court|" + ct.id, sel.includes(ct.id))).join("")}</span></div>
+    <div class="fc-sr"><span>${kL("When", "إيمتى")}</span><span class="fc-chs">${chip(kL("All open hours", "كل ساعات الدوام"), "mode|all", f.mode !== "quiet")}${chip(kL("Quiet hours", "الساعات الهادية"), "mode|quiet", f.mode === "quiet")}</span></div>
+    <div class="fc-sr"><span>${kL("Most courts held at once", "أكتر عدد ملاعب محجوزة سوا")}<small>${kL("The rest stay open for your customers.", "الباقي بيضل لزباينك.")}</small></span><span class="fc-chs">${[1, 2, 3].map(nn => chip(String(nn), "max|" + nn, f.max_held === nn)).join("")}${chip(kL("All", "الكل"), "max|20", f.max_held >= 20)}</span></div>
+    <div class="fc-sr"><span>${kL("Hold the court at", "منحجز الملعب لما")}<small>${kL("Until then you can still sell it. Not full in time: 1 player in → released 4 h before, 2 → 3 h, 3 → 90 min. Nobody pays.", "لحد هيك بتقدر تبيعه. إذا ما اكتمل: لاعب واحد ← بينفك قبل ٤ ساعات، ٢ ← ٣ ساعات، ٣ ← ٩٠ دقيقة. ما حدا بيدفع.")}</small></span><span class="v">${kL("2 players · 12 h+<br>3 players · 4 h+", "٢ لاعبين · ١٢ ساعة+<br>٣ لاعبين · ٤ ساعات+")}</span></div>
+    <div class="fc-sr"><span>${kL("Right now", "هلّق")}</span><span class="v">${esc(tfL("{n} waiting for players", "{n} ناطرين لاعبين", f.open || 0))} · ${esc(tfL("{n} held", "{n} محجوز", f.held || 0))}</span></div>` : ""}</div>`; }
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-fcs]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const id = S.mClub, f = FC.cfg[id]; if (!f) return; const [k, v] = b.dataset.fcs.split("|");
+  const nx = {on: f.on, courts: (f.courts || []).slice(), mode: f.mode, max: f.max_held};
+  if (k === "on") nx.on = !f.on;
+  if (k === "mode") nx.mode = v;
+  if (k === "max") nx.max = +v;
+  if (k === "court"){ if (!v) nx.courts = []; else nx.courts = nx.courts.includes(v) ? nx.courts.filter(x => x !== v) : nx.courts.concat(v); }
+  FC.cfg[id] = Object.assign({}, f, {on: nx.on, courts: nx.courts.length ? nx.courts : null, mode: nx.mode, max_held: nx.max}); render();
+  sb.rpc("fc_cfg_set", {p_club: id, p_on: nx.on, p_courts: nx.courts, p_mode: nx.mode, p_max: nx.max}).then(r => {
+    if (r.error){ FC.cfg[id] = f; toast(errMsg ? errMsg(r.error) : r.error.message); } else { FC.cfg[id] = r.data; FC.at = 0; toast(kL("Saved ✓", "انحفظ ✓")); } render(); }); }, true);
+/* desk day: matches started on this club's free courts that have no court yet */
+function fcDeskCard(id, day){ const k = id + day; if (FC.desk[k] === undefined){ FC.desk[k] = null; sb.rpc("fc_desk", {p_club: id, p_day: day}).then(r => { FC.desk[k] = r.error ? [] : (r.data || []); setTimeout(() => { delete FC.desk[k]; }, 60000); softRender(); }); }
+  const L = FC.desk[k] || []; if (!L.length) return "";
+  return `<div class="fc-desk"><b>${kL("PlayPal matches waiting for players", "ماتشات PlayPal ناطرة لاعبين")}</b><small>${kL("No court held yet: you can still sell these times.", "لسا ما في ملعب محجوز: بتقدر تبيع هالأوقات.")}</small>
+    ${L.map(m => `<span class="fc-dr"><em>${esc(fmtTime(new Date(m.at)))}</em>${esc(tfL("{n} of 4 in", "{n} من ٤", m.n))} · ${m.minutes} ${kL("min", "د")} · ${(+m.lv_lo).toFixed(2)}–${(+m.lv_hi).toFixed(2)}</span>`).join("")}</div>`; }
+{ const _vmg = V.manager; V.manager = function(){ const h = _vmg.apply(this, arguments); try {
+  if (!S.mClub) return h; const tab = S.mTab || "day";
+  if (tab === "set"){ const card = fcSetCard(S.mClub); if (!card) return h; const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+    const first = mn.querySelector(".cfl-card, .nsl-card, .card, .setg, section"); if (first) first.insertAdjacentHTML("beforebegin", card); else mn.insertAdjacentHTML("beforeend", card); return tp.innerHTML; }
+  if (tab === "day" && S.mDay){ const card = fcDeskCard(S.mClub, S.mDay); if (!card) return h; const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+    const g = mn.querySelector(":scope > .ds-view, :scope > .ds, .tl"); if (g) g.insertAdjacentHTML("beforebegin", card); else mn.insertAdjacentHTML("beforeend", card); return tp.innerHTML; }
+  return h; } catch (e) { console.warn("fc manager", e); return h; } }; }
+
+/* ===== smooth.js — less flinching when pages redraw (Talal 14 Dec 18:42 "everything is flinching, make it smoother").
+   Cause found: every redraw keeps the same elements but wipes what the app-wide style layers added to them
+   (lit20/23/24/29/30/48/54: tap size, light-mode panels, outlines, one-font fixes, Arabic text) — then the layers
+   put it back a moment later, step by step, so buttons, cards and the bottom bar jumped between two looks.
+   Now: if an element's own markup did not change, the redraw leaves the layers' work on it alone. If it did change,
+   it is cleaned and repainted exactly as before. ===== */
+const SM_MARK = /^data-(k23|k24[a-d]|k30|l29|l30|l54|l48|l24c|l25)$/;
+const SM_CLS = /^(l20|l20-[\w-]+|l24-(court|dim|sub|pan)|l25-em|l29-[\w-]+|l30-[\w-]+)$/;
+function smOwnCls(el){ return (el.getAttribute("class") || "").split(/\s+/).filter(c => c && !SM_CLS.test(c)).sort().join(" "); }
+function smSameOwn(a, b){
+  if (smOwnCls(a) !== smOwnCls(b)) return false;
+  const an = a.attributes, bn = b.attributes;
+  for (let i = 0; i < bn.length; i++){ const x = bn[i], n = x.name; if (n === "class" || n === "style" || SM_MARK.test(n)) continue; if (a.getAttribute(n) !== x.value) return false; }
+  for (let i = 0; i < an.length; i++){ const n = an[i].name; if (n === "class" || n === "style" || SM_MARK.test(n)) continue; if (!b.hasAttribute(n)) return false; }
+  return true; }
+{ const _mA = mAttrs;
+  mAttrs = function(a, b){ try {
+      if (a.nodeType === 1 && smSameOwn(a, b)){
+        const painted = [...a.attributes].some(x => SM_MARK.test(x.name));
+        /* style: the new markup's own style wins; with none, a painted element keeps the layers' inline style */
+        const bs = b.getAttribute("style");
+        if (bs != null){ if (a.getAttribute("style") !== bs && !painted) a.setAttribute("style", bs); else if (painted && a.getAttribute("style") !== bs && !(a.getAttribute("style") || "").includes(bs)) a.setAttribute("style", bs); }
+        else if (!painted && a.hasAttribute("style")) a.removeAttribute("style");
+        return; }
+    } catch (e) {}
+    return _mA(a, b); }; }
+
+/* pictures the layers put in front of a box (empty-page drawing .l25-ct, composer icons .l27-i) stay through a redraw
+   instead of being removed and drawn again (Find a match bounced ~100 px each refresh) */
+const SM_INJ = el => el.nodeType === 1 && el.classList && (el.classList.contains("l25-ct") || el.classList.contains("l27-i"));
+{ const _mK = mKids;
+  mKids = function(a, b){ try {
+      const f = a.firstChild;
+      if (f && SM_INJ(f) && !(b.firstChild && b.firstChild.nodeType === 1 && b.firstChild.classList && b.firstChild.classList.contains(f.classList[0]))
+          && (!f.classList.contains("l25-ct") || a.dataset.l25)){
+        a.removeChild(f); _mK(a, b); a.insertBefore(f, a.firstChild); return; }
+    } catch (e) {}
+    return _mK(a, b); }; }
+
+/* weak phones: the "calm looping effects" check walked every animation on the page after each redraw; once after the redraws settle is enough */
+{ const _lc = liteCalm; let q = 0; liteCalm = function(){ clearTimeout(q); q = setTimeout(() => { try { _lc(); } catch (e) {} }, 300); }; }
+/* the empty-page drawing goes in before the page is shown, not 70 ms later (the page jumped ~100 px) */
+{ const _r = render; render = function(){ const o = _r.apply(this, arguments); try { if (typeof l25Fix === "function") l25Fix(); } catch (e) {} return o; }; }
 
 /* ===== fixes.js (12 Dec): small app-wide fixes found by the tap-every-button check ===== */
 /* Copying a link never fails silently: when the phone refuses the copy (no permission, desktop browser without a share sheet),
