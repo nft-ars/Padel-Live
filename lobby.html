@@ -8810,6 +8810,21 @@ html body #app main.p2 .p2-tb.p2-pon>button.on,html body #app main.p2 .p2-tb.p2-
 html body #app main.p2 .l77-id>.l35-a{flex:0 0 60px!important;min-width:60px!important;max-width:60px!important;min-height:60px!important;max-height:60px!important;aspect-ratio:1;padding:0!important}
 html body #app main.p2 .p2-slim>.l35-a{flex:0 0 34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;aspect-ratio:1;padding:0!important;border-width:2px!important}
 html body #app main.p2 .p2-fl.on>.p2-back{display:flex}
+/* pf2: other players' profiles (15 Dec) */
+html body #app main.pf2 .pfhero,html body #app main.pf2 .l35-pfh{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+html body #app main.pf2 .pfhero::before,html body #app main.pf2 .pfhero::after{display:none!important}
+html body #app main.pf2 .pf2-slim{position:fixed;left:50%;transform:translate(-50%,-110%);top:0;width:min(100%,560px);height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0 6px;display:flex;align-items:center;gap:8px;z-index:21;background:rgba(238,242,247,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .22s ease,opacity .22s;opacity:0;pointer-events:none}
+html[data-theme="dark"] body #app main.pf2 .pf2-slim{background:rgba(11,17,28,.94)}
+html body #app main.pf2.pf2-sc .pf2-slim{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+html body #app main.pf2 .pf2-slim>.pf2-bk{flex:0 0 44px;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;display:inline-flex;align-items:center;justify-content:center;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;position:static!important}
+html body #app main.pf2 .pf2-slim>.l35-a{flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;aspect-ratio:1;padding:0!important;border-width:2px!important}
+html body #app main.pf2 .pf2-slim>.l35-a b{font-size:12px!important}
+html body #app main.pf2 .pf2-slim>.l35-a *:not(b){display:none!important}
+html body #app main.pf2 .pf2-slim>b{font:800 17px var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body #app main.pf2 .pf2-sl{display:inline-flex;align-items:center;flex:none;margin-inline-start:auto}
+html body #app main.pf2 .pf2-sl{gap:6px;font:700 13px var(--body);color:var(--ink-2,#5B6678)}
+/* card name: keep Latin names in reading order in Arabic, ellipsis at the end */
+html body .gc-plate>b{unicode-bidi:plaintext}
 /* ===== move2 (14 Dec): Home + Community movement ===== */
 /* A cards rise in */
 @keyframes m2rise{from{transform:translateY(46px) scale(.96);opacity:0}to{transform:none;opacity:1}}
@@ -9054,6 +9069,63 @@ html body #app .n70-list:has(.om2-r){display:flex;flex-direction:column;gap:10px
 html body #app .om2-av{margin-inline-end:-3px;background:color-mix(in srgb,var(--tc) 22%,#fff)!important;color:color-mix(in srgb,var(--tc) 55%,#000)!important;opacity:1!important}
 html[data-theme=dark] body #app .om2-av{background:color-mix(in srgb,var(--tc) 32%,#141C2C)!important;color:#fff!important}
 html body #app .om2-av.o{background:transparent!important;color:#8193AD!important}
+/* fm3 (15 Dec): Find a match — sticky days, tier circles, floating Start a match + sheet */
+html body #app main.fm3 .fm3-stk{position:sticky!important;z-index:35!important;isolation:isolate;transition:box-shadow .2s}
+html body #app main.fm3 .fm3-stk.fm3-on{box-shadow:0 10px 22px rgba(11,18,32,.28)!important}
+html body #app main.fm3{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}
+/* tier circles */
+.om3-fc{display:inline-flex;flex:none;margin-inline-end:-4px;position:relative}
+html body #app .om3-fc .l35-ac{display:inline-flex;flex-direction:column;align-items:center;gap:0}
+html body #app .om3-fc .l35-a{box-shadow:0 0 0 2px var(--card)}
+html body #app .om3-fc .l35-a b{font-size:10.5px!important}
+html body #app .om3-fc .l37c{display:none!important}
+html body #app .om2-stk{align-items:flex-start}
+html body #app .om2-stk .om2-av.o{width:30px;height:30px;margin-inline-end:-4px}
+/* floating pill — P2 Floodlight (Talal 17:37) */
+html body #app .fm3-pill{position:fixed;z-index:40;bottom:calc(86px + env(safe-area-inset-bottom,0px));inset-inline-end:max(16px,calc(50% - 264px));height:54px;min-height:54px!important;padding:0 20px 0 14px!important;border-radius:999px!important;border:0!important;background:linear-gradient(180deg,#2A3346,#141A24)!important;color:#fff!important;display:inline-flex!important;align-items:center;gap:11px;font:800 16px var(--body)!important;box-shadow:0 0 0 1.5px rgba(255,236,170,.45),0 8px 22px rgba(11,18,32,.35)!important;width:auto!important;text-transform:none!important;letter-spacing:0!important}
+html body #app .fm3-pill:active{transform:scale(.97)}
+html body #app .fm3-lmp{display:flex;gap:2px;background:#3A4252;border-radius:4px;padding:3px;flex:none}
+html body #app .fm3-lmp i{width:6px;height:8px;border-radius:2px;background:#FFF4D0;box-shadow:0 0 6px #FFE9A8}
+html body #app .fm3-pt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;color:#fff!important}
+html body #app .fm3-pt small{font:700 12.5px var(--body);color:#F2C14E!important;margin-top:1px}
+html[data-theme="dark"] body #app .fm3-pill{box-shadow:0 0 0 1.5px rgba(255,236,170,.6),0 8px 22px rgba(0,0,0,.5)!important}
+/* the Start a match sheet */
+html body #app .fm3-sh{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+html body #app .fm3-hd{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+html body #app .fm3-hd h4{flex:1;margin:0;font:800 italic 24px var(--disp,"Barlow Condensed");color:var(--ink)}
+html[dir="rtl"] body #app .fm3-hd h4{font-style:normal}
+html body #app .fm3-x{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;border:0!important;background:var(--bg-2,#EEF2F7)!important;color:var(--ink)!important;display:grid!important;place-items:center;flex:none}
+html body #app .fm3-x svg{width:20px;height:20px}
+html body #app .fm3-lb{font:800 13px var(--body);color:var(--ink-2,#5A6577);margin:0 0 8px}
+html body #app .fm3-pk{display:flex;align-items:center;gap:10px;background:var(--bg-2,#F2F5FA);border-radius:16px;padding:10px 10px 10px 12px;margin-bottom:8px}
+html[data-theme="dark"] body #app .fm3-pk{background:#1A2232}
+html body #app .fm3-w{width:58px;flex:none;text-align:center;line-height:1.05}
+html body #app .fm3-w b{display:block;font:800 18px var(--body);color:var(--ink)}
+html body #app .fm3-w small{font:700 12.5px var(--body);color:var(--ink-2,#5A6577)}
+html body #app .fm3-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body #app .fm3-m b{font:800 15px var(--body);color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+html body #app .fm3-m em{font:800 11.5px var(--body);font-style:normal;background:#F2C14E;color:#2A1D00;border-radius:6px;padding:1px 6px}
+html body #app .fm3-m small{font:600 13px var(--body);color:var(--ink-2,#5A6577)}
+html body #app .fm3-go{flex:none;min-height:44px!important;padding:0 16px!important;border-radius:12px!important;border:0!important;background:#2B6EE8!important;color:#fff!important;font:800 15px var(--body)!important;box-shadow:0 3px 0 #173F8F!important;width:auto!important}
+html body #app .fm3-all{width:100%!important;min-height:46px!important;display:flex!important;align-items:center;justify-content:center;gap:6px;background:transparent!important;border:0!important;box-shadow:none!important;color:#2B6EE8!important;font:800 15px var(--body)!important;text-transform:none!important}
+html[data-theme="dark"] body #app .fm3-all{color:#8DB4FF!important}
+html body #app .fm3-all svg{width:18px;height:18px;transition:transform .2s}
+html body #app .fm3-all.on svg{transform:rotate(180deg)}
+html body #app .fm3-sh .fc-sec{margin:4px 0 0!important}
+html body #app .fm3-sh .fc-sec .fc-hd{display:none}
+html body #app .fm3-sh .fc-sec .fc-note{display:none}
+html body #app .fm3-none{font:600 14px var(--body);color:var(--ink-2,#5A6577);margin:8px 0 12px}
+html body #app .fm3-nt{font:500 13px/1.4 var(--body);color:var(--ink-2,#5A6577);margin:10px 2px 0}
+/* warning inside the match sheet */
+html body #app .fm3-warn{display:flex;gap:10px;align-items:flex-start;background:#FDECEC;border:1px solid #F3B4B4;color:#9B1C1C;border-radius:14px;padding:10px 12px;margin:10px 0;font:700 14px/1.35 var(--body)}
+html[data-theme="dark"] body #app .fm3-warn{background:rgba(229,72,77,.16);border-color:rgba(229,72,77,.45);color:#FFB3B5}
+html body #app .fm3-warn svg{width:20px;height:20px;flex:none;margin-top:1px}
+html body #app .fc-sh .fc-btn[disabled]{opacity:.45}
+html body #app .lb-mc.fm3-lbr{all:unset;display:block}
+html body #app .lb-mc.fm3-lbr::before,html body #app .lb-mc.fm3-lbr::after{display:none!important}
+html[data-theme="dark"] body #app .fm3-x{background:rgba(255,255,255,.1)!important;color:#fff!important}
+html body #app main.fm3 .fm3-stk.fm3-on{background:#232A38!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-theme="dark"] body #app main.fm3 .fm3-stk.fm3-on{background:#161D2B!important}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -9310,7 +9382,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby143";
+const VERSION = "v294-lobby145";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -23352,6 +23424,32 @@ function p2Flip(fl, on){ if (matchMedia("(prefers-reduced-motion: reduce)").matc
   setTimeout(() => { fl.classList.toggle("on", on); fl.style.transition = "none"; fl.style.transform = "rotateY(-90deg)"; fl.offsetWidth;
     fl.style.transition = "transform .26s cubic-bezier(.1,.5,.5,1)"; fl.style.transform = "rotateY(0deg)"; setTimeout(() => { fl.style.transition = ""; fl.style.transform = ""; delete fl.dataset.busy; }, 280); }, 225); }
 
+/* ===== pf2 (15 Dec, Talal 15:08): other players' profiles match your own — no white box behind the tier card,
+   and on scroll the header folds into the same slim bar (back · badge · name · level). ===== */
+{ const _vpf2 = V.profile; V.profile = function(){ const h = _vpf2.apply(this, arguments);
+  try { if (!h.includes("l77-pf")) return h; const T = document.createElement("template"); T.innerHTML = h; const mn = T.content.querySelector("main.l77-pf"); if (!mn || mn.querySelector(".pf2-slim")) return h;
+    mn.classList.add("pf2");
+    const id = mn.querySelector(".l77-id"), bk = mn.querySelector(".l77-tp .l77-ib"), av = id && id.querySelector(".l35-a"), nm = id && id.querySelector(".l77-nm"), lv = id && id.querySelector(".l77-lv");
+    let back = "";
+    if (bk){ const b = bk.cloneNode(true); b.classList.add("pf2-bk"); b.classList.remove("l77-ib"); b.removeAttribute("data-l77"); b.removeAttribute("data-to"); b.setAttribute("data-pf2back", ""); b.setAttribute("style", "--a:1"); back = b.outerHTML; }
+    let lvb = ""; if (lv){ const k = [...lv.children], sub = k[k.length - 1], chip = k.length > 1 ? k[0] : null, tier = sub ? sub.textContent.split("·")[0].trim() : "";
+      lvb = (chip ? chip.outerHTML : "") + (tier ? `<span>${esc(tier)}</span>` : ""); }
+    mn.insertAdjacentHTML("afterbegin", `<div class="pf2-slim" aria-hidden="true">${back}${av ? av.outerHTML : ""}<b>${nm ? esc(nm.textContent) : ""}</b>${lvb ? `<span class="pf2-sl">${lvb}</span>` : ""}</div>`);
+    return T.innerHTML; } catch (e) { console.warn("pf2", e); return h; } }; }
+let pf2Raf = 0;
+const pf2Sc = () => { pf2Raf = 0; const mn = document.querySelector("#app main.l77-pf.pf2"); if (!mn) return;
+  const id = mn.querySelector(".l77-id"), y = id ? id.getBoundingClientRect().bottom : 999, on = y < 60; mn.classList.toggle("pf2-sc", on);
+  const sl = mn.querySelector(".pf2-slim"); if (sl){ if (on) sl.removeAttribute("aria-hidden"); else sl.setAttribute("aria-hidden", "true"); } };
+window.addEventListener("scroll", () => { if (!pf2Raf) pf2Raf = requestAnimationFrame(pf2Sc); }, {passive: true});
+{ const _rpf2 = render; render = function(){ const r = _rpf2.apply(this, arguments); if (S.view === "profile") setTimeout(pf2Sc, 0); return r; }; }
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app main.pf2 [data-pf2back]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const real = document.querySelector('#app main.pf2 .l77-ph [data-l77="back"]'); if (real) real.click(); else go("home"); }, true);
+/* card name: shrink a long name to fit the plate instead of cutting it (all profiles, both languages) */
+function pf2FitName(){ document.querySelectorAll("#app .gc-plate>b").forEach(b => { if (b.dataset.pf2fit === b.textContent) return; b.style.fontSize = ""; const cw = b.clientWidth; if (!cw) return; let fs = parseFloat(getComputedStyle(b).fontSize), n = 0;
+  while (b.scrollWidth > cw + 1 && fs > 16 && n++ < 12){ fs -= 1; b.style.fontSize = fs + "px"; } b.dataset.pf2fit = b.textContent; }); }
+{ const _rpf3 = render; render = function(){ const r = _rpf3.apply(this, arguments); if (S.view === "profile" || S.view === "me") setTimeout(pf2FitName, 30); return r; }; }
+try { document.fonts && document.fonts.ready.then(() => { document.querySelectorAll("#app .gc-plate>b").forEach(b => delete b.dataset.pf2fit); pf2FitName(); }); } catch (e) {}
+
 /* ===== move2 (14 Dec, Talal 15:34 "Build all A–E", mock hc_flow / home_motion / community_motion):
    Home  A cards rise in when Home opens · B a slim bar keeps the next match on top when the cards scroll away · C pull down to refresh (padel ball).
    Community  D header + friends row fold into a slim bar, tabs stick under it · E swipe between Feed · Groups · Chats, the pill slides. ===== */
@@ -23711,6 +23809,120 @@ function fcDeskCard(id, day){ const k = id + day; if (FC.desk[k] === undefined){
   if (tab === "day" && S.mDay){ const card = fcDeskCard(S.mClub, S.mDay); if (!card) return h; const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
     const g = mn.querySelector(":scope > .ds-view, :scope > .ds, .tl"); if (g) g.insertAdjacentHTML("beforebegin", card); else mn.insertAdjacentHTML("beforeend", card); return tp.innerHTML; }
   return h; } catch (e) { console.warn("fc manager", e); return h; } }; }
+
+/* ===== fm3.js (15 Dec, Talal 16:34): Find a match, round 3.
+   · The day pills stay on top while you scroll the open matches (the header card sticks with only its day row showing).
+   · Faces in the open match rows are the tier circles (l35Av tier ring only, no level chip — Talal 17:13).
+   · Open matches first. The Free courts list and the floodlight Start card leave the page; a floating "Start a match" pill (F1)
+     stays above the menu and opens a sheet (F3): your 2 best free times first (one tap → the match sheet), then "All free times".
+   · A time that clashes with one of your games says so INSIDE the sheet (it was a toast hidden under the sheet). ===== */
+const FM3 = {open: false, all: false, err: ""};
+
+/* tier circles in the rows */
+omFace = function(p){ const l = p.l != null ? +p.l : (p.lv != null ? +p.lv : null), ini = esc(initials(p.n || p.name || "?"));
+  return `<span class="om3-fc" style="--a:1">${typeof l35Av === "function" ? l35Av(ini, l != null && !isNaN(l) ? l : null, 30) : ini}</span>`; };
+
+/* my games that overlap a time */
+function fm3Clash(d){ const a = d.getTime(), b = a + FC_LEN * 60000;
+  const over = (s, e) => s < b && e > a;
+  for (const x of (S.mine || [])){ if (x.status === "cancelled") continue; const s = new Date(x.starts_at).getTime(); if (!s) continue;
+    const e = x.ends_at ? new Date(x.ends_at).getTime() : s + (+x.minutes || 90) * 60000; if (over(s, e)) return true; }
+  for (const m of (FC.list || [])){ if (!(m.players || []).some(p => p.me)) continue; const s = new Date(m.at).getTime(); if (over(s, s + (+m.minutes || FC_LEN) * 60000)) return true; }
+  return false; }
+
+/* all free times of the shown day, every club (respects the club filter) */
+function fm3Times(){ if (FC.off || !FC.clubs) return []; const day = fcYmd(OM.day || 0), out = [];
+  FC.clubs.map(x => fcClub(x.club)).filter(c => c && (!OM.club || OM.club === c.id)).forEach(c => fcTimes(c, day).forEach(t => out.push(Object.assign({c}, t))));
+  return out.sort((a, b) => a.d - b.d); }
+/* best 2: your usual part of the day first (from your games), no clash, spread out */
+function fm3Best(L){ L = L.filter(t => !fm3Clash(t.d)); if (!L.length) return [];
+  const cnt = {}; (S.mine || []).forEach(b => { const d = new Date(b.starts_at); if (!isNaN(d)) cnt[fcTod(d)] = (cnt[fcTod(d)] || 0) + 1; });
+  const fav = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || "eve";
+  const pool = L.filter(t => fcTod(t.d) === fav).concat(L.filter(t => fcTod(t.d) !== fav));
+  const a = pool[0], b = pool.find(t => t !== a && (t.c.id !== a.c.id || Math.abs(t.d - a.d) >= 3600000));
+  return [a, b].filter(Boolean); }
+
+function fm3Pill(){ const n = fm3Times().filter(t => !fm3Clash(t.d)).length;
+  return `<button type="button" class="fm3-pill" style="--a:1" data-fm3="open"><span class="fm3-lmp" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="fm3-pt">${kL("Start a match", "بلّش ماتش")}${n ? `<small>${esc(tfL("{n} free times", "{n} وقت فاضي", n))}</small>` : ""}</span></button>`; }
+
+function fm3Sheet(){ if (!FM3.open || FC.sh) return "";
+  const L = fm3Times(), best = fm3Best(L), dd = new Date(fcYmd(OM.day || 0) + "T12:00:00");
+  const dayT = (OM.day || 0) === 0 ? kL("Today", "اليوم") : (OM.day || 0) === 1 ? kL("Tomorrow", "بكرا") : fmtDay(dd);
+  const pick = (t, i) => { const [tm, ap] = omTimeParts(t.d);
+    return `<div class="fm3-pk" style="--a:1"><span class="fm3-w"><b>${esc(tm)}</b><small>${esc(ap)}</small></span><span class="fm3-m"><b><bdi>${esc(t.c.name)}</bdi>${i === 0 ? `<em>${kL("Best for you", "الأنسب إلك")}</em>` : ""}</b><small>${fcEach(t.price)} ${kL("each", "عالشخص")} · ${FC_LEN} ${kL("min", "د")}</small></span><button type="button" class="fm3-go" style="--a:1" data-fc="pick|${esc(t.c.id)}|${esc(t.iso)}|${t.price == null ? "" : t.price}">${kL("Start", "بلّش")}</button></div>`; };
+  let body;
+  if (!L.length) body = `<p class="fm3-none">${kL("No free courts on this day. Try another day.", "ما في ملاعب فاضية بهاليوم. جرّب يوم تاني.")}</p>`;
+  else { const clubs = FC.clubs.map(x => fcClub(x.club)).filter(c => c && (!OM.club || OM.club === c.id));
+    const all = FM3.all ? (fcFreeBlock(clubs, fcYmd(OM.day || 0), "") || "") : "";
+    body = (best.length ? `<div class="fm3-lb">${kL("Best for you", "الأنسب إلك")}</div>${best.map(pick).join("")}` : "")
+      + `<button type="button" class="fm3-all${FM3.all ? " on" : ""}" style="--a:1" data-fm3="all">${FM3.all ? kL("Fewer times", "أوقات أقل") : esc(tfL("All free times ({n})", "كل الأوقات الفاضية ({n})", L.length))}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>` + all; }
+  return `<div class="fc-dim" data-fm3="close"></div><div class="fc-sh fm3-sh" style="--a:1" role="dialog" aria-modal="true"><div class="fc-hdl"></div>
+    <div class="fm3-hd"><h4>${kL("Start a match", "بلّش ماتش")} · ${esc(dayT)}</h4><button type="button" class="fm3-x" style="--a:1" data-fm3="close" aria-label="${kL("Close", "سكّر")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    ${body}<p class="fm3-nt">${kL("The court is held for your match once 2–3 players are in. Anyone can still book it until then.", "منحجز الملعب لماتشك لما يصيروا ٢ أو ٣ لاعبين. لحدّها أي حدا بيقدر يحجزه.")}</p></div>`; }
+
+/* the match sheet (after a time is picked): clash / error shown inside it, above the Start button */
+{ const _fs = fcSheet; fcSheet = function(){ let h = _fs.apply(this, arguments); if (!h || !FC.sh) return h;
+  const clash = fm3Clash(new Date(FC.sh.iso)), msg = FM3.err || (clash ? kL("You already have a game at this time. Pick another time.", "عندك لعبة بهالوقت. اختار وقت تاني.") : "");
+  if (msg) h = h.replace('<button type="button" style="--a:1" class="fc-btn b wide" data-fc="go">', `<div class="fm3-warn" role="alert" style="--a:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6M12 16.5v.5"/></svg><span>${esc(msg)}</span></div><button type="button" style="--a:1" class="fc-btn b wide" data-fc="go"${clash ? " disabled" : ""}>`);
+  /* a back / close button in the match sheet: back to the Start a match sheet when it came from there */
+  const bk = FM3.open ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  h = h.replace(/<h4>([^<]*)<\/h4>/, (m, t) => `<div class="fm3-hd"><button type="button" class="fm3-x" style="--a:1" data-fc="close" aria-label="${FM3.open ? kL("Back", "رجوع") : kL("Close", "سكّر")}">${bk}</button><h4>${t}</h4></div>`);
+  return h; }; }
+
+/* Find a match page */
+{ const _omp3 = omPage; omPage = function(){ const h = _omp3.apply(this, arguments); try {
+  const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main.om4"); if (!mn) return h;
+  mn.classList.add("fm3");
+  mn.querySelectorAll("#fc-free, .l62-cr").forEach(e => { const w = e.closest(".pl-fl") || e; (w.parentElement && w.parentElement.children.length === 1 && w.parentElement !== mn ? w.parentElement : w).remove(); });
+  const hd = mn.querySelector(".n70-om"); if (hd) hd.classList.add("fm3-stk");
+  if (!FC.off && FC.clubs && FC.clubs.length) mn.insertAdjacentHTML("beforeend", fm3Pill() + fm3Sheet());
+  return tp.innerHTML; } catch (e) { console.warn("fm3", e); return h; } }; }
+
+/* stick the header so only its day row stays in view */
+function fm3Stick(){ const hd = document.querySelector("#app main.fm3 .fm3-stk"); if (!hd) return; const dy = hd.querySelector(".n70-dys"); if (!dy) return;
+  const off = dy.offsetTop - 6, top = -off + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0);
+  hd.style.top = top + "px"; }
+let fm3Raf = 0;
+window.addEventListener("scroll", () => { if (fm3Raf) return; fm3Raf = requestAnimationFrame(() => { fm3Raf = 0; const hd = document.querySelector("#app main.fm3 .fm3-stk"); if (!hd) return;
+  hd.classList.toggle("fm3-on", hd.getBoundingClientRect().top < 0); }); }, {passive: true});
+{ const _r3 = render; render = function(){ const r = _r3.apply(this, arguments); if (S.view === "matches") setTimeout(fm3Stick, 0); return r; }; }
+
+/* taps */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-fm3]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const k = b.dataset.fm3;
+  if (k === "open"){ fcLoad(); FM3.open = true; FM3.all = false; render(); return; }
+  if (k === "close"){ FM3.open = false; render(); return; }
+  if (k === "all"){ FM3.all = !FM3.all; render(); return; } }, true);
+/* a picked time opens the match sheet; closing it goes back to the Start a match sheet; errors stay inside the sheet.
+   (fc.js's click handler stops the click, so this listens on pointerdown, which comes first) */
+function fm3Hook(){ if (FM3.hooked || typeof sb === "undefined" || !sb || !sb.rpc) return; FM3.hooked = true;
+  const _rpc = sb.rpc.bind(sb); sb.rpc = function(fn, args){ const p = _rpc(fn, args); if (fn !== "fc_start") return p;
+    return Promise.resolve(p).then(r => { if (r && r.error && FC.sh){ FM3.err = typeof errMsg === "function" ? errMsg(r.error) : r.error.message; setTimeout(render, 0); }
+      else if (r && !r.error){ FM3.open = false; FM3.err = ""; } return r; }); }; }
+window.addEventListener("pointerdown", e => { fm3Hook(); const b = e.target.closest && e.target.closest("#app [data-fc]"); if (!b) return; const k = b.dataset.fc.split("|")[0];
+  if (k === "pick" || k === "close") FM3.err = ""; }, true);
+/* the toast for fc_start errors is not needed: the message is in the sheet */
+{ const _t3 = toast; toast = function(m){ if (FC.sh && FM3.err && m === FM3.err) return; return _t3.apply(this, arguments); }; }
+
+/* Start a match from anywhere (Home floodlight, etc.) → Find a match with the sheet open */
+fcStartBtn = function(){ if (FC.off) return false; if (FC.clubs && !FC.clubs.length) return false; FM3.open = true; FM3.all = false; if (S.view !== "matches") go("matches"); else render(); return true; };
+/* phone back: match sheet → Start sheet → page */
+if (typeof bkHandle === "function"){ const _bk3 = bkHandle; bkHandle = function(){ if (!FC.sh && FM3.open){ FM3.open = false; render(); return true; } return _bk3.apply(this, arguments); }; }
+{ const _g3 = go; go = function(v){ if (v !== "matches"){ FM3.open = false; FM3.err = ""; } return _g3.apply(this, arguments); }; }
+/* the lobby's open matches (court held, needs players) use the same O2b row with tier circles on Find a match */
+{ const _loc = lbOpenCard; lbOpenCard = function(m){ if (S.view !== "matches" || typeof omRow !== "function") return _loc.apply(this, arguments);
+  try { const need = (m.need || []).length || Math.max(0, 4 - (m.slots || []).length), pr = m.price_each != null ? +m.price_each : m.price != null ? +m.price / 4 : null;
+    let h = omRow({at: new Date(m.starts_at), club: m.club, lvLo: m.lo, lvHi: m.hi, players: (m.slots || []).map(s => ({n: s.name, l: s.level})), open: need,
+      friendly: m.kind === "fr", courtOk: true, each: pr, best: false, act: "match", actId: m.id});
+    h = h.replace(/<button type="button" class="om2-j" style="--a:1" data-match="[^"]*">/, `<button type="button" class="om2-j" style="--a:1" data-lb="join|${esc(m.id)}">`).replace(` data-match="${esc(m.id)}">`, ">");
+    return `<div class="lb-mc op fm3-lbr">${h}</div>`; } catch (e) { return _loc.apply(this, arguments); } }; }
+{ const _lck = lbCkCard; lbCkCard = function(m){ if (S.view !== "matches" || typeof omRowM !== "function") return _lck.apply(this, arguments);
+  try { return `<div class="lb-mc op u fm3-lbr">${omRowM(m, false)}</div>`; } catch (e) { return _lck.apply(this, arguments); } }; }
+{ const _lcf = lbCfCard; lbCfCard = function(h){ if (S.view !== "matches" || typeof omRow !== "function") return _lcf.apply(this, arguments);
+  try { const left = Math.max(0, 4 - (+h.joined || 0));
+    let r = omRow({at: new Date(h.starts), club: h.club, lvLo: null, lvHi: null, players: (h.players || []).map(p => ({n: p.name, l: p.level})), open: left, friendly: null, courtOk: true, each: null, best: false, act: "match", actId: h.id});
+    r = r.replace(/<button type="button" class="om2-j" style="--a:1" data-match="[^"]*">/, `<button type="button" class="om2-j" style="--a:1" data-cfjoin="${esc(h.id)}">`).replace(` data-match="${esc(h.id)}">`, ">");
+    return `<div class="lb-mc op u fm3-lbr">${r}</div>`; } catch (e) { return _lcf.apply(this, arguments); } }; }
 
 /* ===== smooth.js — less flinching when pages redraw (Talal 14 Dec 18:42 "everything is flinching, make it smoother").
    Cause found: every redraw keeps the same elements but wipes what the app-wide style layers added to them
