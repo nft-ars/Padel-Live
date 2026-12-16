@@ -4234,7 +4234,7 @@ async function refSend(mid, st){
     const job = REF.pending; REF.pending = null;
     try {
       const r = await sb.rpc("t_ref_update", { p_slug: SLUG, p_pin: REF.pin, p_mid: job.mid, p_pts: job.st, p_final: finalOf(job.st) });
-      if (r.error) throw r.error;
+      if (r.error) throw r.error; if (typeof r.data === "number" && r.data < 0) throw new Error("Wrong referee PIN");
       VERSION = r.data; REF.msg = ""; if (window.__rtBump) window.__rtBump(VERSION); if (finalOf(job.st)) setTimeout(() => syncResults(REF.pin), 500);
     } catch (e) {
       const m = (e && e.message) || "";

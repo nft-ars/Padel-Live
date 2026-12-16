@@ -9423,6 +9423,67 @@ html body #app .sx-empty.sm{padding:12px}html body #app .sx-empty.sm p{margin:0}
 html body #app .sx-eb{display:flex;gap:8px;justify-content:center}
 html body #app .sx-eb button{min-height:44px;border-radius:12px;border:0;padding:0 16px;font:800 14px var(--body);background:#2F6BFF;color:#fff}html body #app .sx-eb button.g{background:var(--sxbd);color:var(--sxink)}
 html body #app .sx-extra{margin-top:10px}
+/* pf3 (16 Dec): other players' profiles look like yours */
+html body #app main.pf3 .pf3-acts{flex:none;display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+html body #app main.pf3 .pf3-acts .pf3-f{white-space:nowrap}
+html body #app main.pf3 .pf3-acts .pf3-f.p,html body #app main.pf3 .pf3-acts .pf3-f:not(.on){background:#2F6BFF!important;color:#fff!important;border-color:#2F6BFF!important}
+html body #app main.pf3 .pf3-acts .pf3-f:not(.on) *{color:#fff!important}
+html body #app main.pf3 .pf3-acts .pf3-ic{flex:none;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;font-size:0!important;overflow:hidden}
+html body #app main.pf3 .pf3-acts .pf3-ic svg{width:18px;height:18px;font-size:initial}
+html body #app main.pf3 .l77-id .p2-nm{min-width:0;flex:1}
+html body #app main.pf3 .pf3-bt{margin-top:6px}
+html body #app main.pf3 .pfhero{margin-top:6px}
+html body #app main.pf3 [data-pf3g][hidden]{display:none!important}
+html body #app main.pf3 .l77-tp .pf3-ic{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;font-size:0!important;overflow:hidden;background:transparent!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+html body #app main.pf3 .l77-tp .pf3-ic svg{width:19px;height:19px}
+html body #app main.pf3 .l77-lv>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body #app main.pf3 .l77-lv{flex-wrap:nowrap;min-width:0}
+html body #app main.pf3 .l77-id .p2-nm{overflow:hidden}
+/* evb (16 Dec, Talal 17:23 "remove border from cards inside tournament page"): Competitive → tournament cards without outlines or glow frames */
+html body #app main.l13 .evc,html body #app main.l13 .evc.trio,html body #app main.l13 .evc.lets,html body #app main.l13 .evc.ace,html body #app main.l13 .evc.live,html body #app main.l13 .lgc,html body #app main.l13 .lghero{border:0!important;outline:0!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)!important}
+html body #app main.l13 .ev-fire{box-shadow:none!important;animation:none!important;border:0!important}
+html body #app main.l13 .ev,html body #app main.l13 .ev-fire .ev{border:0!important}
+/* tcard (16 Dec): Floodlight poster + Searchlight */
+html body #app a.tq{position:relative;display:flex;flex-direction:column;gap:8px;min-height:168px;padding:12px;border-radius:20px;overflow:hidden;isolation:isolate;color:#fff!important;text-decoration:none;border:0!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)!important}
+html body #app a.tq *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #app .tq .tq-ph{position:absolute;inset:0;z-index:-3;background-size:cover;background-repeat:no-repeat;background-position:center 78%}
+html body #app .tq .tq-tint{position:absolute;inset:0;z-index:-2;pointer-events:none}
+html body #app .tq.th-winter{--ac:#BFE8FF;--ink2:#0B2540}html body #app .tq.th-winter .tq-tint{background:linear-gradient(180deg,rgba(14,40,70,.55),rgba(8,24,44,.92)),radial-gradient(120% 90% at 80% 0%,rgba(120,190,255,.35),transparent 60%)}
+html body #app .tq.th-neon{--ac:#FF4FD8;--ink2:#2A0631}html body #app .tq.th-neon .tq-tint{background:linear-gradient(180deg,rgba(40,8,60,.5),rgba(18,4,31,.93)),radial-gradient(100% 80% at 20% 100%,rgba(255,79,216,.35),transparent 60%)}
+html body #app .tq.th-trio{--ac:#C6E02A;--ink2:#0A1838}html body #app .tq.th-trio .tq-tint{background:linear-gradient(180deg,rgba(10,24,56,.4),rgba(6,14,34,.92))}
+html body #app .tq.th-core{--ac:#5BE3A6;--ink2:#06291B}html body #app .tq.th-core .tq-tint{background:linear-gradient(180deg,rgba(8,40,28,.45),rgba(5,22,16,.93))}
+html body #app .tq.th-lets{--ac:#B98CFF;--ink2:#1E0A3C}html body #app .tq.th-lets .tq-tint{background:linear-gradient(180deg,rgba(30,10,60,.45),rgba(14,6,30,.93))}
+html body #app .tq.th-ace{--ac:#FFB020;--ink2:#3A2200}html body #app .tq.th-ace .tq-tint{background:linear-gradient(180deg,rgba(50,28,6,.45),rgba(24,14,4,.93))}
+html body #app .tq.th-rox{--ac:#FF8A45;--ink2:#3A1600}html body #app .tq.th-rox .tq-tint{background:linear-gradient(180deg,rgba(50,22,6,.45),rgba(24,10,4,.93))}
+html body #app .tq.done{filter:saturate(.6)}
+/* searchlight */
+html body #app .tq .tq-spot{position:absolute;width:170px;height:170px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,.16) 45%,transparent 70%);mix-blend-mode:screen;animation:tqRoam 6s ease-in-out infinite}
+html body #app .tq .tq-spot.s2{width:110px;height:110px;animation-duration:7.5s;animation-direction:reverse;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 70%,transparent),transparent 70%)}
+@keyframes tqRoam{0%{left:-20%;top:-30%}25%{left:55%;top:-10%}50%{left:60%;top:40%}75%{left:5%;top:35%}100%{left:-20%;top:-30%}}
+html body #app .tq.done .tq-spot{display:none}
+/* content */
+html body #app .tq .tq-hd{display:flex;align-items:center;gap:8px;min-width:0}
+html body #app .tq .tq-lg{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px var(--ac),0 0 14px var(--ac)}
+html body #app .tq .tq-lg img{width:100%;height:100%;object-fit:contain}
+html body #app .tq .tq-club{flex:1;min-width:0;font:800 13px var(--body);opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .tq .tq-st{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:800 12px var(--body);letter-spacing:.05em;text-transform:uppercase;background:rgba(0,0,0,.4)}
+html body #app .tq .tq-st i{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}
+html body #app .tq.live .tq-st{background:#E5302F}html body #app .tq.live .tq-st i{background:#fff;animation:tqPulse 1s infinite}
+@keyframes tqPulse{50%{opacity:.25}}
+html body #app .tq .tq-t{font:900 24px/1 var(--disp);text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.55);unicode-bidi:plaintext}
+html body #app .tq .tq-t em{font-style:normal;color:var(--ac)!important;-webkit-text-fill-color:var(--ac)!important}
+html body #app .tq.th-neon .tq-t{text-shadow:0 0 6px #fff,0 0 14px var(--ac),0 0 26px var(--ac)}
+html body #app .tq .tq-ft{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+html body #app .tq .tq-mt{display:flex;flex-wrap:wrap;gap:6px}
+html body #app .tq .tq-mt span{font:800 12.5px var(--body);padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.16)}
+html body #app .tq .tq-go{flex:none;min-height:44px;padding:0 14px;border-radius:14px;background:var(--ac);display:inline-flex;align-items:center;gap:6px;font:900 14px var(--body)}
+html body #app .tq .tq-go,html body #app .tq .tq-go *{color:var(--ink2)!important;-webkit-text-fill-color:var(--ink2)!important}
+html body #app .ev-fire:has(.tq){display:flex;flex-direction:column;gap:10px!important}
+@media (prefers-reduced-motion:reduce){html body #app .tq .tq-spot,html body #app .tq.live .tq-st i{animation:none}}
+html body #app a.tq,html body #app a.tq.live{align-items:stretch!important;text-align:start!important;justify-content:flex-start!important}
+html body #app a.tq .tq-hd{justify-content:flex-start!important;width:100%}
+html body #app a.tq .tq-t{text-align:start!important;align-self:stretch}
+html body #app a.tq .tq-ft{width:100%}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -9567,6 +9628,13 @@ b:has(.pp-fn)>.plink{background:linear-gradient(90deg,#FF2D1A,#FF9A1A,#FFD34D,#F
 .mm-sw{margin-inline-start:auto;display:flex;align-items:center;gap:6px;border:0;background:none;font:800 12px var(--body);color:var(--ink-3);cursor:pointer;min-height:44px}
 .mm-sw i{width:40px;height:24px;border-radius:99px;background:var(--line);position:relative}.mm-sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
 .mm-sw.on{color:#0E7A38}.mm-sw.on i{background:#2EDB72}.mm-sw.on i::after{inset-inline-start:19px}
+/* tb3 (16 Dec): Home tournament card searchlight · sc3 "+N more" */
+html body #app a.tb3{isolation:isolate}
+html body #app a.tb3 .tb3-spot{position:absolute;z-index:4;pointer-events:none;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,.12) 45%,transparent 70%);mix-blend-mode:screen;animation:tb3Roam 6s ease-in-out infinite}
+html body #app a.tb3 .tb3-spot.s2{width:130px;height:130px;animation-duration:7.5s;animation-direction:reverse;background:radial-gradient(circle,rgba(91,227,166,.5),transparent 70%)}
+@keyframes tb3Roam{0%{left:-20%;top:-25%}25%{left:55%;top:-10%}50%{left:60%;top:45%}75%{left:5%;top:40%}100%{left:-20%;top:-25%}}
+@media (prefers-reduced-motion:reduce){html body #app a.tb3 .tb3-spot{animation:none;left:10%;top:-20%}}
+html body #app .hA .sc3-more{margin-top:8px}
 </style>
 </head>
 <body>
@@ -9590,11 +9658,11 @@ const W = {
   booked:"Court booked", depositWait:"Deposit sent. The club will confirm it.", payAtClub:"Pay at reception.", date:"Date", time:"Time", booking:"Booking", showCode:"Show this code at reception", share:"Copy booking details", done:"Done",
   myGames:"My games", cancel:"Cancel", cancelled:"Cancelled", pending:"Deposit pending", confirmedS:"Confirmed", openN:"open spots",
   join:"Join", joined:"You're in", leave:"Leave", noMatches:"No open matches right now. Book a court and post your empty spots.", spotsLeft:"spots left", spotLeft:"spot left",
-  signin:"Sign in", signup:"Create account", name:"Full name", phone:"WhatsApp number", email:"Email", pass:"Password (6+ characters)", haveAcc:"I have an account", newAcc:"New here? Create an account", needSign:"Sign in to book courts and join matches.", look:"Look around first", signout:"Sign out",
+  signin:"Sign in", signup:"Create account", name:"Full name", phone:"WhatsApp number", email:"Email", pass:"Password (8+ characters)", haveAcc:"I have an account", newAcc:"New here? Create an account", needSign:"Sign in to book courts and join matches.", look:"Look around first", signout:"Sign out",
   profile:"My profile", save:"Save", saved:"Saved", lang:"Language", dark:"Dark mode", mgr:"Club manager", staffQ:"Do you manage a club?", staffCode:"Staff code", staffJoin:"Unlock manager",
   evSoon:"The next tournament is on its way.", evTxt:"The Core Padel Tournament was played live right here. Turn on notifications and you'll know the moment the next one opens.", evTag:"Next up",
   mToday:"Bookings", deps:"Deposits to confirm", noDeps:"No deposits waiting.", okBtn:"Confirm", rej:"Reject", add:"Add booking or block", who:"Name", block:"Block the court (repair, coaching…)", addBtn:"Add", prices:"Court prices (USD)", band_day:"Daytime", band_peak:"Peak", band_late:"Late", rate:"Pound rate (1 USD = ? SYP)", noBk:"No bookings this day.", bookingsN:"bookings", cash:"Expected at desk", filled:"Courts filled", walkin:"Walk-in", back:"Back to app", loadErr:"Can't reach the server. Check your connection and try again.", retry:"Try again",
-  forgot:"Forgot password?", vetK:"{n} MATCHES PLAYED", vetT:"VETERAN", vetS:"You unlocked the {t} Veteran frame.", vetS2:"It stays on your card forever.", vetBtn:"Wear it ✨", vetTag:"{n} MATCHES", lgTeamsIn:"Teams signed up", lgStartsIn:"Days to start", lgStarts:"Starts", lgToday:"Today", nLgNudge:"{x}: your league match has no time yet. Propose one before {d}.", nLgPropNudge:"{x}: the other team is waiting for your answer ({w}). Accept or suggest another time.", chKick:"League champions", chTitle:"Champions!", chSub:"{t} won {x}", chPrize:"Your prize", chCollect:"Collect your prize at {c}. Show this screen at the desk.", chShare:"Share", chClose:"Let's go", vlKick:"Season live · Round {r}/{n}", vlKickSign:"Sign-up open", vlKickDone:"Season finished", vlSub:"PLAYPAL LEAGUE", vlTeams:"{n} teams", vlPrize:"1st place prize", vlClimb:"The Climb", vlRoundOf:"Round {r} of {n}", vlDaysLeft:"{d} days left", vlSummitPrize:"Summit prize", vlLegend:"You · ▲ climbing next round · ▼ dropping", vlNext:"Your next match", vlSummit:"Summit", vlBase:"Base", vlPrizeHere:"the prize is decided here", vlMoves:"1st ▲ · last ▼", vlPast:"Round {r} · final results", vlNoTime:"No time yet. Propose one to the other team.", vlMine:"My league", vlNextS:"Next", vlStartsSoon:"You are in. Round 1 starts soon.", vlPrizeSpot:"You are in the prize spot.", vlVs:"vs", vlWon:"Won", vlLost:"Lost", lgPropose:"📅 Propose a time", lgChange:"Change the time", lgChangeProp:"Change my proposal", lgSendProp:"Send to the other team", lgPropNote:"The other team gets a notification. When they accept, the court is booked for you (90 min, pay at the club).", lgAdminNote:"As admin this sets the time directly and books the court.", lgPropSent:"Sent. You'll be notified when they accept.", lgPropMine:"You proposed {w} at {c}", lgPropWait:"Waiting for the other team to accept.", lgPropThem:"{n} propose {w} at {c}", lgPropOthers:"Proposed: {w} at {c} (waiting for {n}'s opponents)", lgAccept:"Accept and book", lgOther:"Suggest another time", lgAccepted:"Done! The court is booked.", lgBooked:"court booked", nLgProp:"{n} proposes your league match: {w} at {c}. Open it to accept.", nLgBooked:"League match confirmed: {w} · {c} {k}. The court is booked.", sndT:"Announcer voice", musT:"Background music", tooHigh:"Above your level for now", apVer:"Verified · known player (can join stronger games from day one)", phoneOrEmail:"Phone number (or email)", wrongLogin:"Wrong phone number or password.", forgotPhone:"Message the PlayPal admin on WhatsApp and they will set a new password for you.", tjLv:"Starting level: Category {c} ({l})", tjLvUp:"Starting level: {l} (top of Category C)", tjLvUpN:"You can still play Category {c}. The admin checks players from B and A tournaments and moves them up.", tjLvNote:"You can fine-tune it later with the 60-second quiz in your Me tab.", tjQuiz:"Take the level quiz instead", apPass:"New password for this player", apPassBtn:"Set password", apPassOk:"Password changed. Send it to the player on WhatsApp.", passPh:"6+ characters", needEmail:"Type your email above first.", resetSent:"Check your email for a link to set a new password.", newPassT:"Set a new password", newPass:"New password (6+ characters)", setPass:"Save new password", passSaved:"Password changed. You're signed in.",
+  forgot:"Forgot password?", vetK:"{n} MATCHES PLAYED", vetT:"VETERAN", vetS:"You unlocked the {t} Veteran frame.", vetS2:"It stays on your card forever.", vetBtn:"Wear it ✨", vetTag:"{n} MATCHES", lgTeamsIn:"Teams signed up", lgStartsIn:"Days to start", lgStarts:"Starts", lgToday:"Today", nLgNudge:"{x}: your league match has no time yet. Propose one before {d}.", nLgPropNudge:"{x}: the other team is waiting for your answer ({w}). Accept or suggest another time.", chKick:"League champions", chTitle:"Champions!", chSub:"{t} won {x}", chPrize:"Your prize", chCollect:"Collect your prize at {c}. Show this screen at the desk.", chShare:"Share", chClose:"Let's go", vlKick:"Season live · Round {r}/{n}", vlKickSign:"Sign-up open", vlKickDone:"Season finished", vlSub:"PLAYPAL LEAGUE", vlTeams:"{n} teams", vlPrize:"1st place prize", vlClimb:"The Climb", vlRoundOf:"Round {r} of {n}", vlDaysLeft:"{d} days left", vlSummitPrize:"Summit prize", vlLegend:"You · ▲ climbing next round · ▼ dropping", vlNext:"Your next match", vlSummit:"Summit", vlBase:"Base", vlPrizeHere:"the prize is decided here", vlMoves:"1st ▲ · last ▼", vlPast:"Round {r} · final results", vlNoTime:"No time yet. Propose one to the other team.", vlMine:"My league", vlNextS:"Next", vlStartsSoon:"You are in. Round 1 starts soon.", vlPrizeSpot:"You are in the prize spot.", vlVs:"vs", vlWon:"Won", vlLost:"Lost", lgPropose:"📅 Propose a time", lgChange:"Change the time", lgChangeProp:"Change my proposal", lgSendProp:"Send to the other team", lgPropNote:"The other team gets a notification. When they accept, the court is booked for you (90 min, pay at the club).", lgAdminNote:"As admin this sets the time directly and books the court.", lgPropSent:"Sent. You'll be notified when they accept.", lgPropMine:"You proposed {w} at {c}", lgPropWait:"Waiting for the other team to accept.", lgPropThem:"{n} propose {w} at {c}", lgPropOthers:"Proposed: {w} at {c} (waiting for {n}'s opponents)", lgAccept:"Accept and book", lgOther:"Suggest another time", lgAccepted:"Done! The court is booked.", lgBooked:"court booked", nLgProp:"{n} proposes your league match: {w} at {c}. Open it to accept.", nLgBooked:"League match confirmed: {w} · {c} {k}. The court is booked.", sndT:"Announcer voice", musT:"Background music", tooHigh:"Above your level for now", apVer:"Verified · known player (can join stronger games from day one)", phoneOrEmail:"Phone number (or email)", wrongLogin:"Wrong phone number or password.", forgotPhone:"Message the PlayPal admin on WhatsApp and they will set a new password for you.", tjLv:"Starting level: Category {c} ({l})", tjLvUp:"Starting level: {l} (top of Category C)", tjLvUpN:"You can still play Category {c}. The admin checks players from B and A tournaments and moves them up.", tjLvNote:"You can fine-tune it later with the 60-second quiz in your Me tab.", tjQuiz:"Take the level quiz instead", apPass:"New password for this player", apPassBtn:"Set password", apPassOk:"Password changed. Send it to the player on WhatsApp.", passPh:"8+ characters", needEmail:"Type your email above first.", resetSent:"Check your email for a link to set a new password.", newPassT:"Set a new password", newPass:"New password (8+ characters)", setPass:"Save new password", passSaved:"Password changed. You're signed in.",
   delAcc:"Delete my account", delQ:"Delete your account? Your upcoming bookings will be cancelled. This can't be undone.", delDone:"Your account was deleted.",
   install:"Add PlayPal to your phone", installS:"Get the icon on your home screen. It opens full screen like a normal app.", installBtn:"Add to home screen", iosHow:"In Safari, tap the Share button, then Add to Home Screen.", andHow:"Tap ⋮ in Chrome, then Add to Home screen (or Install app).",
   evLive:"Live scores", lvTitle:"Your level", tierE:"Iron", nTJoined:"{n} joined your team for {x} (Category {c}). Waiting for the organizer.", nTHelp:"💬 {n} sent a support message about {x}: “{m}”", nTResult:"{x}: {n}", nTStart:"{x}: {n} starts at {w} · {c}", nTRecap:"Your {x} results are in ({r}). See your new level and card.", nTRank:"🎉 Your rank is ready! {x}: you start at {c} ({l}). Open your card.", rkKick:"YOUR RANK IS HERE", rkSub:"From now on every match moves you up or down.", tjT:"You\u2019re invited", tjS:"{n} wants you as their partner", tjCat:"Category {c}", tjStep1:"Create your account", tjStep2:"Find your level (60 sec)", tjStep3:"Accept and join the team", tjYou:"You", tjPartner:"Partner", tjGo:"Accept and join", tjDone:"You\u2019re in! The organizer will confirm your team.", tjUsed:"This invite was already used.", tjClosed:"Sign-up for this tournament is closed.", tjBad:"This invite link is not valid.", wtOpen:"Sign-up open", wtSign:"Sign up your team", wtSee:"See the tournament", wtTeams:"{n} teams signed up", twAlso:"or just look around", tierD:"Bronze", tierC:"Silver", tierB:"Gold", tierA:"Diamond", plTag:"Placement {n}/5", serT:"Promotion series", serTag:"Promotion {w}–{l}", serTxt:"Win 2 of 3 against {t}-level players to reach {t}", serWeak:"Nice win, but it doesn\u2019t count for the series: the other team was below {t} level.", serFailT:"Series lost", serFail:"Keep winning and the next series starts by itself.", q6:"Which category do you usually play in?", q6x:"I don\u2019t know", q7:"Do you have a Playtomic level?", q7s:"Optional. It helps us start you at the right level.", q7ph:"e.g. 3.2", lvCapped:"Everyone starts at Silver or below (3.49 max). Gold and Diamond are won on court.", clT:"Levels to check", clFast:"⚡ Rising fast: started at {s}, now {n} after {r} matches", clS:"Category A requests, players who said they are stronger than where they started, and players rising fast. If you know them, set their real level.", clNow:"Now", clSaid:"They said", clEst:"estimate", clSet:"Set level", clOk:"Leave it", plLeft:"Play {n} more rated matches to reveal your tier", plSub:"Placement matches", plDone:"Placement complete", plRevealed:"Your tier is revealed. From now on it moves with every match.", shieldOn:"Shield active", shieldTxt:"🛡️ Shield: win your next match to stay {t}", shieldHeld:"Shield held", stillT:"Still {t}", shieldSaved:"You stayed in your tier. The shield recharges next time.", divUp:"Division up", topDiv:"Top division", lvlU:"LEVEL", catU:"Category", provisional:"Provisional", winRate:"Win rate", matchesU:"Matches", seasonU:"Season", weeks:"weeks", topCat:"Top category", needsN:"Play {n} more rated matches to unlock {c}", needsShort:"{n} more matches to unlock", danger:"Danger zone · stay above {x}", to:"to", shareCard:"Share card", seasonBtn:"Season", seasonT:"Season leaderboard", seasonRule:"Win 3 pts · played 1 pt", pts:"pts", seasonEmpty:"No confirmed matches this month yet.", rankUnlocked:"RANK UNLOCKED", youReached:"You reached", backTo:"BACK TO", climbBack:"Win your next matches to climb back.", winU:"WIN!", levelUp:"Your level went up.", matchDone:"MATCH CONFIRMED", nextTime:"Get it back next time.", orgSet:"SET BY THE ORGANIZER", okBtn2:"Nice", cardSaved:"Card saved to your downloads.", b_first_win:"First win", b_comeback:"Comeback", b_night_owl:"Night owl", b_iron_man:"Iron man", b_regular:"Regular", b_champion:"Champion", apTitle:"Players (admin)", apSearch:"Name or phone", apFind:"Find", apAok:"Allowed in category A", apTitleChk:"Won a tournament (adds a title)", apNote:"Why", apNotePh:"Won Category C, Nov 2026", edit:"Edit", provNote:"Your rank starts at the category you pick. Then every match moves you up or down. Going up to Gold or Diamond takes a promotion series.",lvIntro:"Answer a few quick questions. Your rank starts at the category you pick, then every match moves you up or down.", lvYour:"Your level", lvCat:"Category", lvAnswer:"Answer all 5 questions", lvNote:"Levels go from 0.5 to 7. Category E (Iron) is below 1.5, D (Bronze) 1.5–2.5, C (Silver) 2.5–3.5, B (Gold) 3.5–4.5, A (Diamond) 4.5 and up.",
@@ -9621,11 +9689,11 @@ evDone:"Results", evSoonT:"Coming up", evSee:"See the results", evFollow:"Follow
   booked:"تم الحجز", depositWait:"تم إرسال العربون. سيؤكده النادي.", payAtClub:"الدفع في الاستقبال.", date:"التاريخ", time:"الوقت", booking:"الحجز", showCode:"أظهر هذا الرمز في الاستقبال", share:"انسخ تفاصيل الحجز", done:"تم",
   myGames:"مبارياتي", cancel:"إلغاء", cancelled:"ملغى", pending:"عربون قيد التأكيد", confirmedS:"مؤكد", openN:"أماكن مفتوحة",
   join:"انضم", joined:"أنت مشارك", leave:"انسحب", noMatches:"لا توجد مباريات مفتوحة الآن. احجز ملعباً وانشر الأماكن الفارغة.", spotsLeft:"أماكن متبقية", spotLeft:"مكان متبقٍ",
-  signin:"تسجيل الدخول", signup:"إنشاء حساب", name:"الاسم الكامل", phone:"رقم واتساب", email:"البريد الإلكتروني", pass:"كلمة السر (٦ أحرف أو أكثر)", haveAcc:"لدي حساب", newAcc:"جديد؟ أنشئ حساباً", needSign:"سجّل الدخول لتحجز الملاعب وتنضم للمباريات.", look:"تصفح أولاً", signout:"تسجيل الخروج",
+  signin:"تسجيل الدخول", signup:"إنشاء حساب", name:"الاسم الكامل", phone:"رقم واتساب", email:"البريد الإلكتروني", pass:"كلمة السر (8 أحرف أو أكثر)", haveAcc:"لدي حساب", newAcc:"جديد؟ أنشئ حساباً", needSign:"سجّل الدخول لتحجز الملاعب وتنضم للمباريات.", look:"تصفح أولاً", signout:"تسجيل الخروج",
   profile:"ملفي", save:"حفظ", saved:"تم الحفظ", lang:"اللغة", dark:"الوضع الليلي", mgr:"لوحة النادي", staffQ:"تدير نادياً؟", staffCode:"رمز الموظفين", staffJoin:"فتح لوحة النادي",
   evSoon:"البطولة الجاية عالطريق.", evTxt:"بطولة كور بادل انلعبت مباشرة هون بالتطبيق. فعّل الإشعارات لتعرف أول ما تفتح البطولة الجاية.", evTag:"الجاية",
   mToday:"الحجوزات", deps:"عربونات للتأكيد", noDeps:"لا توجد عربونات بانتظارك.", okBtn:"تأكيد", rej:"رفض", add:"إضافة حجز أو إغلاق", who:"الاسم", block:"إغلاق الملعب (صيانة، تدريب…)", addBtn:"إضافة", prices:"أسعار الملاعب (دولار)", band_day:"نهاري", band_peak:"ذروة", band_late:"متأخر", rate:"سعر الصرف (١ دولار = ؟ ليرة)", noBk:"لا حجوزات هذا اليوم.", bookingsN:"حجوزات", cash:"المتوقع في الاستقبال", filled:"نسبة الإشغال", walkin:"حضوري", back:"العودة للتطبيق", loadErr:"تعذر الاتصال بالخادم. تحقق من الاتصال وحاول مجدداً.", retry:"حاول مجدداً",
-  forgot:"نسيت كلمة السر؟", vetK:"{n} مباراة", vetT:"محارب قديم", vetS:"فتحت إطار المحارب {t}.", vetS2:"سيبقى على بطاقتك للأبد.", vetBtn:"البسه ✨", vetTag:"{n} مباراة", lgTeamsIn:"فرق مسجلة", lgStartsIn:"يوم للبداية", lgStarts:"البداية", lgToday:"اليوم", nLgNudge:"{x}: مباراة الدوري تبعك لسا بلا وقت. اقترح وقت قبل {d}.", nLgPropNudge:"{x}: الفريق التاني ناطر ردك ({w}). وافق أو اقترح وقت تاني.", chKick:"أبطال الدوري", chTitle:"أبطال!", chSub:"{t} ربحوا {x}", chPrize:"جائزتكن", chCollect:"استلموا جائزتكن من {c}. ورجوا هالشاشة عالاستقبال.", chShare:"شارك", chClose:"يلا", vlKick:"الموسم شغال · الجولة {r}/{n}", vlKickSign:"التسجيل مفتوح", vlKickDone:"انتهى الموسم", vlSub:"دوري PLAYPAL", vlTeams:"{n} فريق", vlPrize:"جائزة المركز الأول", vlClimb:"الصعود", vlRoundOf:"الجولة {r} من {n}", vlDaysLeft:"باقي {d} يوم", vlSummitPrize:"جائزة القمة", vlLegend:"إنت · ▲ طالع الجولة الجاية · ▼ نازل", vlNext:"مباراتك الجاية", vlSummit:"القمة", vlBase:"القاعدة", vlPrizeHere:"هون بتنحسم الجائزة", vlMoves:"الأول ▲ · الأخير ▼", vlPast:"الجولة {r} · النتائج النهائية", vlNoTime:"ما في وقت لسا. اقترح وقت للفريق التاني.", vlMine:"دوريي", vlNextS:"الجاية", vlStartsSoon:"إنت مسجل. الجولة الأولى قريباً.", vlPrizeSpot:"إنت بمركز الجائزة.", vlVs:"ضد", vlWon:"ربحت", vlLost:"خسرت", lgPropose:"📅 اقترح وقت", lgChange:"غيّر الوقت", lgChangeProp:"غيّر اقتراحي", lgSendProp:"ابعتو للفريق التاني", lgPropNote:"الفريق التاني بيوصلو إشعار. لما يوافقوا بينحجز الملعب إلكن (٩٠ دقيقة، الدفع بالنادي).", lgAdminNote:"كأدمن، هاد بيحدد الوقت مباشرة وبيحجز الملعب.", lgPropSent:"انبعت. رح يوصلك إشعار لما يوافقوا.", lgPropMine:"اقترحت {w} بـ{c}", lgPropWait:"ناطرين موافقة الفريق التاني.", lgPropThem:"{n} عم يقترحوا {w} بـ{c}", lgPropOthers:"مقترح: {w} بـ{c}", lgAccept:"وافق واحجز", lgOther:"اقترح وقت تاني", lgAccepted:"تم! انحجز الملعب.", lgBooked:"الملعب محجوز", nLgProp:"{n} عم يقترح موعد مباراة الدوري: {w} بـ{c}. افتحها لتوافق.", nLgBooked:"تأكدت مباراة الدوري: {w} · {c} {k}. الملعب محجوز.", sndT:"صوت المعلّق", musT:"موسيقى بالخلفية", tooHigh:"أعلى من مستواك حالياً", apVer:"موثّق · لاعب معروف (بيقدر يلعب مع الأقوى من أول يوم)", phoneOrEmail:"رقم الموبايل (أو الإيميل)", wrongLogin:"رقم الموبايل أو كلمة السر غلط.", forgotPhone:"راسل أدمن PlayPal على واتساب ليعطيك كلمة سر جديدة.", tjLv:"مستواك المبدئي: فئة {c} ({l})", tjLvUp:"مستواك المبدئي: {l} (أعلى فئة C)", tjLvUpN:"فيك تلعب بفئة {c} عادي. الأدمن بيراجع لاعبين بطولات B و A وبيرفعهم.", tjLvNote:"فيك تضبطه بعدين بالاختبار (٦٠ ثانية) من صفحة حسابي.", tjQuiz:"اعمل اختبار المستوى بدلاً من هيك", apPass:"كلمة سر جديدة لهاللاعب", apPassBtn:"غيّر كلمة السر", apPassOk:"تغيّرت كلمة السر. ابعتها للاعب على واتساب.", passPh:"٦ أحرف أو أكثر", needEmail:"اكتب بريدك الإلكتروني أولاً.", resetSent:"تفقد بريدك، أرسلنا رابطاً لتعيين كلمة سر جديدة.", newPassT:"تعيين كلمة سر جديدة", newPass:"كلمة السر الجديدة (٦ أحرف أو أكثر)", setPass:"حفظ كلمة السر", passSaved:"تم تغيير كلمة السر وتسجيل دخولك.",
+  forgot:"نسيت كلمة السر؟", vetK:"{n} مباراة", vetT:"محارب قديم", vetS:"فتحت إطار المحارب {t}.", vetS2:"سيبقى على بطاقتك للأبد.", vetBtn:"البسه ✨", vetTag:"{n} مباراة", lgTeamsIn:"فرق مسجلة", lgStartsIn:"يوم للبداية", lgStarts:"البداية", lgToday:"اليوم", nLgNudge:"{x}: مباراة الدوري تبعك لسا بلا وقت. اقترح وقت قبل {d}.", nLgPropNudge:"{x}: الفريق التاني ناطر ردك ({w}). وافق أو اقترح وقت تاني.", chKick:"أبطال الدوري", chTitle:"أبطال!", chSub:"{t} ربحوا {x}", chPrize:"جائزتكن", chCollect:"استلموا جائزتكن من {c}. ورجوا هالشاشة عالاستقبال.", chShare:"شارك", chClose:"يلا", vlKick:"الموسم شغال · الجولة {r}/{n}", vlKickSign:"التسجيل مفتوح", vlKickDone:"انتهى الموسم", vlSub:"دوري PLAYPAL", vlTeams:"{n} فريق", vlPrize:"جائزة المركز الأول", vlClimb:"الصعود", vlRoundOf:"الجولة {r} من {n}", vlDaysLeft:"باقي {d} يوم", vlSummitPrize:"جائزة القمة", vlLegend:"إنت · ▲ طالع الجولة الجاية · ▼ نازل", vlNext:"مباراتك الجاية", vlSummit:"القمة", vlBase:"القاعدة", vlPrizeHere:"هون بتنحسم الجائزة", vlMoves:"الأول ▲ · الأخير ▼", vlPast:"الجولة {r} · النتائج النهائية", vlNoTime:"ما في وقت لسا. اقترح وقت للفريق التاني.", vlMine:"دوريي", vlNextS:"الجاية", vlStartsSoon:"إنت مسجل. الجولة الأولى قريباً.", vlPrizeSpot:"إنت بمركز الجائزة.", vlVs:"ضد", vlWon:"ربحت", vlLost:"خسرت", lgPropose:"📅 اقترح وقت", lgChange:"غيّر الوقت", lgChangeProp:"غيّر اقتراحي", lgSendProp:"ابعتو للفريق التاني", lgPropNote:"الفريق التاني بيوصلو إشعار. لما يوافقوا بينحجز الملعب إلكن (٩٠ دقيقة، الدفع بالنادي).", lgAdminNote:"كأدمن، هاد بيحدد الوقت مباشرة وبيحجز الملعب.", lgPropSent:"انبعت. رح يوصلك إشعار لما يوافقوا.", lgPropMine:"اقترحت {w} بـ{c}", lgPropWait:"ناطرين موافقة الفريق التاني.", lgPropThem:"{n} عم يقترحوا {w} بـ{c}", lgPropOthers:"مقترح: {w} بـ{c}", lgAccept:"وافق واحجز", lgOther:"اقترح وقت تاني", lgAccepted:"تم! انحجز الملعب.", lgBooked:"الملعب محجوز", nLgProp:"{n} عم يقترح موعد مباراة الدوري: {w} بـ{c}. افتحها لتوافق.", nLgBooked:"تأكدت مباراة الدوري: {w} · {c} {k}. الملعب محجوز.", sndT:"صوت المعلّق", musT:"موسيقى بالخلفية", tooHigh:"أعلى من مستواك حالياً", apVer:"موثّق · لاعب معروف (بيقدر يلعب مع الأقوى من أول يوم)", phoneOrEmail:"رقم الموبايل (أو الإيميل)", wrongLogin:"رقم الموبايل أو كلمة السر غلط.", forgotPhone:"راسل أدمن PlayPal على واتساب ليعطيك كلمة سر جديدة.", tjLv:"مستواك المبدئي: فئة {c} ({l})", tjLvUp:"مستواك المبدئي: {l} (أعلى فئة C)", tjLvUpN:"فيك تلعب بفئة {c} عادي. الأدمن بيراجع لاعبين بطولات B و A وبيرفعهم.", tjLvNote:"فيك تضبطه بعدين بالاختبار (٦٠ ثانية) من صفحة حسابي.", tjQuiz:"اعمل اختبار المستوى بدلاً من هيك", apPass:"كلمة سر جديدة لهاللاعب", apPassBtn:"غيّر كلمة السر", apPassOk:"تغيّرت كلمة السر. ابعتها للاعب على واتساب.", passPh:"8 أحرف أو أكثر", needEmail:"اكتب بريدك الإلكتروني أولاً.", resetSent:"تفقد بريدك، أرسلنا رابطاً لتعيين كلمة سر جديدة.", newPassT:"تعيين كلمة سر جديدة", newPass:"كلمة السر الجديدة (8 أحرف أو أكثر)", setPass:"حفظ كلمة السر", passSaved:"تم تغيير كلمة السر وتسجيل دخولك.",
   delAcc:"حذف حسابي", delQ:"حذف حسابك؟ سيتم إلغاء حجوزاتك القادمة ولا يمكن التراجع.", delDone:"تم حذف حسابك.",
   install:"أضف بلاي بال إلى هاتفك", installS:"ضع الأيقونة على الشاشة الرئيسية ليفتح كتطبيق عادي.", installBtn:"إضافة إلى الشاشة الرئيسية", iosHow:"في سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».", andHow:"في كروم اضغط ⋮ ثم «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».",
   evLive:"نتائج مباشرة", lvTitle:"مستواك", tierE:"حديدي", nTJoined:"{n} انضم لفريقك بـ{x} (فئة {c}). ناطرين تأكيد المنظم.", nTHelp:"💬 {n} بعت رسالة دعم عن {x}: «{m}»", nTResult:"{x}: {n}", nTStart:"{x}: {n} بتبلش الساعة {w} · {c}", nTRecap:"طلعت نتائجك بـ{x} ({r}). شوف مستواك وبطاقتك الجديدة.", nTRank:"🎉 تصنيفك جاهز! {x}: بلشت {c} ({l}). افتح بطاقتك.", rkKick:"وصل تصنيفك", rkSub:"من هلأ كل مباراة بتطلّعك أو بتنزّلك.", tjT:"معك دعوة", tjS:"{n} بده ياك شريكه", tjCat:"فئة {c}", tjStep1:"اعمل حساب", tjStep2:"اعرف مستواك (٦٠ ثانية)", tjStep3:"اقبل وانضم للفريق", tjYou:"إنت", tjPartner:"الشريك", tjGo:"اقبل وانضم", tjDone:"صرت معهن! المنظم رح يأكد فريقكن.", tjUsed:"هالدعوة انستعملت.", tjClosed:"التسجيل بهالبطولة سكّر.", tjBad:"رابط الدعوة مو صالح.", wtOpen:"التسجيل مفتوح", wtSign:"سجّل فريقك", wtSee:"شوف البطولة", wtTeams:"{n} فرق مسجلين", twAlso:"أو اتفرج بس", tierD:"برونزي", tierC:"فضي", tierB:"ذهبي", tierA:"ماسي", plTag:"تحديد المستوى {n}/5", serT:"سلسلة الترقية", serTag:"ترقية {w}–{l}", serTxt:"اربح ٢ من ٣ ضد لاعبين بمستوى {t} لتوصل {t}", serWeak:"فوز حلو، بس ما انحسب للسلسلة: الفريق التاني كان أقل من مستوى {t}.", serFailT:"خسرت السلسلة", serFail:"كفّي ربح والسلسلة الجاية بتبلش لحالها.", q6:"بأي فئة بتلعب عادةً؟", q6x:"ما بعرف", q7:"عندك مستوى على Playtomic؟", q7s:"اختياري. بيساعدنا نبدأك بالمستوى الصح.", q7ph:"مثلاً 3.2", lvCapped:"الكل بيبدأ فضي أو أقل (أعلى شي 3.49). الذهبي والماسي بينربحوا بالملعب.", clT:"مستويات لازم تتأكد", clFast:"⚡ عم يطلع بسرعة: بلش {s}، هلق {n} بعد {r} مباريات", clS:"طلبات الفئة A، ولاعبين قالوا إنهن أقوى من مستوى البداية، ولاعبين عم يطلعوا بسرعة. إذا بتعرفهن، حط مستواهن الحقيقي.", clNow:"هلأ", clSaid:"قالوا", clEst:"تقدير", clSet:"حط المستوى", clOk:"خليه", plLeft:"العب {n} مباريات مسجّلة لينكشف تصنيفك", plSub:"مباريات تحديد المستوى", plDone:"خلص تحديد المستوى", plRevealed:"انكشف تصنيفك. من هلأ بيتحرك مع كل مباراة.", shieldOn:"الدرع شغّال", shieldTxt:"🛡️ الدرع: اربح مباراتك الجاية لتبقى {t}", shieldHeld:"الدرع حماك", stillT:"لسا {t}", shieldSaved:"بقيت بتصنيفك. الدرع بيرجع يشحن المرة الجاية.", divUp:"ترقية درجة", topDiv:"أعلى درجة", lvlU:"المستوى", catU:"الفئة", provisional:"مؤقت", winRate:"نسبة الفوز", matchesU:"مباريات", seasonU:"الموسم", weeks:"أسابيع", topCat:"أعلى فئة", needsN:"العب {n} مباريات محسوبة كمان لتفتح {c}", needsShort:"{n} مباريات كمان للفتح", danger:"منطقة الخطر · خليك فوق {x}", to:"لـ", shareCard:"شارك البطاقة", seasonBtn:"الموسم", seasonT:"ترتيب الموسم", seasonRule:"الفوز ٣ نقاط · المشاركة نقطة", pts:"نقطة", seasonEmpty:"ما في مباريات مؤكدة هالشهر لسا.", rankUnlocked:"فئة جديدة", youReached:"وصلت لـ", backTo:"رجعت لـ", climbBack:"اربح مبارياتك الجاية لترجع تطلع.", winU:"فوز!", levelUp:"مستواك طلع.", matchDone:"تم تأكيد المباراة", nextTime:"المرة الجاية بترجعها.", orgSet:"حدده المنظم", okBtn2:"تمام", cardSaved:"انحفظت البطاقة بالتنزيلات.", b_first_win:"أول فوز", b_comeback:"العودة", b_night_owl:"بومة الليل", b_iron_man:"الرجل الحديدي", b_regular:"منتظم", b_champion:"بطل", apTitle:"اللاعبين (أدمن)", apSearch:"الاسم أو الرقم", apFind:"بحث", apAok:"مسموح بالفئة A", apTitleChk:"ربح بطولة (يضيف لقب)", apNote:"السبب", apNotePh:"ربح الفئة C، تشرين الثاني ٢٠٢٦", edit:"تعديل", provNote:"تصنيفك بيبلش من الفئة اللي بتختارها. بعدها كل مباراة بتطلّعك أو بتنزّلك. الطلوع للذهبي أو الماسي بدو سلسلة ترقية.",lvIntro:"جاوب على كم سؤال سريع. تصنيفك بيبلش من الفئة اللي بتختارها، وبعدها كل مباراة بتطلّعك أو بتنزّلك.", lvYour:"مستواك", lvCat:"الفئة", lvAnswer:"جاوب على الأسئلة الخمسة", lvNote:"المستويات من ٠٫٥ إلى ٧. الفئة E (حديدي) تحت ١٫٥، D (برونزي) ١٫٥–٢٫٥، C (فضي) ٢٫٥–٣٫٥، B (ذهبي) ٣٫٥–٤٫٥، A (ماسي) من ٤٫٥ وفوق.",
@@ -9679,7 +9747,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v306";
+const VERSION = "v307";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -10258,7 +10326,7 @@ V.auth = (why) => { const up = S.authMode === "up";
   <form id="authf" class="card" style="display:flex;flex-direction:column;gap:12px">
    ${up ? `<label class="fld"><span>${t("name")}</span><input id="a-name" autocomplete="name" required dir="ltr" placeholder="Omar Haddad"><small class="note">${t("nameEn")}</small></label><div class="fld"><span>${t("phone")}</span>${phField("a-phone", "963", "")}</div>`
    : `<label class="fld"><span>${t("phoneOrEmail")}</span><input id="a-email" autocomplete="username" placeholder="${t("phOrMail")}" required dir="ltr"></label>`}
-   <label class="fld"><span>${t("pass")}</span><input id="a-pass" type="password" minlength="6" placeholder="${t("passPh")}" autocomplete="${up ? "new-password" : "current-password"}" required dir="ltr"></label>
+   <label class="fld"><span>${t("pass")}</span><input id="a-pass" type="password" minlength="${S.authMode === "up" ? 8 : 6}" placeholder="${t("passPh")}" autocomplete="${up ? "new-password" : "current-password"}" required dir="ltr"></label>
    <button class="cta blue wide lime-in" type="submit"${S.busyOp ? " disabled" : ""}>${S.busyOp ? "…" : up ? t("signup") : t("signin")}</button>
    ${up ? "" : `<button class="linkbtn" type="button" data-forgot>${t("forgot")}</button>`}
    <button class="ghost" type="button" data-mode>${up ? t("haveAcc") : t("newAcc")}</button>
@@ -10293,7 +10361,7 @@ V.me = () => { if (!S.user) return V.auth();
 
 V.reset = () => { if (!S.user) return V.auth();
  return `<main>${backBar(t("newPassT"), "home")}
-  <form id="resetF" class="card" style="display:flex;flex-direction:column;gap:12px"><label class="fld"><span>${t("newPass")}</span><input id="r-pass" type="password" minlength="6" autocomplete="new-password" required></label><button class="cta blue wide" type="submit">${t("setPass")}</button></form>
+  <form id="resetF" class="card" style="display:flex;flex-direction:column;gap:12px"><label class="fld"><span>${t("newPass")}</span><input id="r-pass" type="password" minlength="8" autocomplete="new-password" required></label><button class="cta blue wide" type="submit">${t("setPass")}</button></form>
  </main>`; };
 
 V.manager = () => { if (!S.user || !S.staff.length) return V.me();
@@ -11560,6 +11628,8 @@ let tt; function toast(msg){ const el = document.getElementById("toast"); el.tex
 const errMsg = e => { const m = (e && (e.message || e.error_description)) || String(e);
   if (/^Check the set scores: a set ends/.test(m)) return t("errSets");
   if (/^You already have a level/.test(m)) return t("errOnce");
+  if (/at least 8 characters/.test(m)) return kL("The password needs at least 8 characters.", "كلمة السر لازم تكون 8 أحرف على الأقل.");
+  if (/too easy to guess/.test(m)) return kL("That password is too easy to guess. Pick another one.", "كلمة السر هي سهلة كتير. اختار وحدة تانية.");
   if (/^Enter the score at the club/.test(m)) return kL("📍 Enter the score at the club: allow location so we can check you're there (once). It works from 30 minutes before the match until 3 hours after it ends.", "📍 سجّل النتيجة وإنت بالنادي: اسمح بالموقع لنتأكد إنك هنيك (مرة وحدة). بتشتغل من قبل الماتش بنص ساعة لبعد ما يخلص بـ3 ساعات.");
   return m; };
 
@@ -14840,7 +14910,7 @@ Object.assign(W.en, {fvH1:"Your padel card is", fvH2:"waiting.", fvSub:"Answer 5
   fvLvQ:"Level ? · Rank ?", fvPlayers:"{n} players in Syria already", fvGo:"Find my level", fvLook:"Look around first", fvHave:"I already have an account",
   fvKick:"Your level · {n} of 5", fvLeft:"~{n}s left", fvSkip:"Skip", fvHelp:"No wrong answers. Your level moves with every match you play.", fvNext:"Next", fvSee:"See my level", fvOpt:"Optional",
   fvRvK:"Your level", fvRvLine:"Play rated matches to move up. Every match moves your level.", fvAtLv:"{n} players at your level", fvGames:"{m} open games this week", fvSave:"Save my card", fvSaveN:"Takes 20 seconds. Your level is kept.", fvRedo:"Take the quiz again",
-  fvAccK:"PlayPal · Account", fvAccT:"Save your card", fvKept:"Kept", fvNameH:"In English letters, as players know you", fvPassH:"At least 6 characters",
+  fvAccK:"PlayPal · Account", fvAccT:"Save your card", fvKept:"Kept", fvNameH:"In English letters, as players know you", fvPassH:"At least 8 characters",
   fvGetT:"Get your level", fvGetS:"60 seconds · then join games at your level", fvStart:"Start", fvSaveT:"Save your card", fvSaveS:"Your level {l} is waiting. Save it in 20 seconds.",
   fvOG:"Open games this week", fvOGnone:"No open games this week yet. Get your level and you'll see games at your level here.", fvJoinWhy:"Sign up to join matches and keep your rank.",
   fvTourIn:"Starts {d}", fvTourLeft:"{n} spots left", fvTourFull:"Full"});
@@ -14848,7 +14918,7 @@ Object.assign(W.ar, {fvH1:"بطاقة البادل تبعك", fvH2:"عم تست�
   fvLvQ:"المستوى ؟ · التصنيف ؟", fvPlayers:"{n} لاعب بسوريا صاروا هون", fvGo:"اعرف مستواي", fvLook:"اتفرّج أول", fvHave:"عندي حساب",
   fvKick:"مستواك · {n} من ٥", fvLeft:"باقي ~{n} ثانية", fvSkip:"تخطّي", fvHelp:"ما في جواب غلط. مستواك بيتغيّر مع كل مباراة بتلعبها.", fvNext:"التالي", fvSee:"شوف مستواي", fvOpt:"اختياري",
   fvRvK:"مستواك", fvRvLine:"العب مباريات مصنّفة لتطلع. كل مباراة بتحرّك مستواك.", fvAtLv:"{n} لاعب بمستواك", fvGames:"{m} مباراة مفتوحة هالأسبوع", fvSave:"احفظ بطاقتي", fvSaveN:"بتاخد ٢٠ ثانية. مستواك محفوظ.", fvRedo:"عيد الاختبار",
-  fvAccK:"PlayPal · الحساب", fvAccT:"احفظ بطاقتك", fvKept:"محفوظ", fvNameH:"بالأحرف الإنكليزية، متل ما بيعرفوك اللاعبين", fvPassH:"٦ أحرف على الأقل",
+  fvAccK:"PlayPal · الحساب", fvAccT:"احفظ بطاقتك", fvKept:"محفوظ", fvNameH:"بالأحرف الإنكليزية، متل ما بيعرفوك اللاعبين", fvPassH:"8 أحرف على الأقل",
   fvGetT:"اعرف مستواك", fvGetS:"٦٠ ثانية · بعدها ادخل مباريات بمستواك", fvStart:"ابدأ", fvSaveT:"احفظ بطاقتك", fvSaveS:"مستواك {l} ناطرك. احفظه بـ٢٠ ثانية.",
   fvOG:"مباريات مفتوحة هالأسبوع", fvOGnone:"لسا ما في مباريات مفتوحة هالأسبوع. اعرف مستواك وبتشوف هون المباريات يلي بمستواك.", fvJoinWhy:"سجّل لتدخل المباريات وتحافظ على تصنيفك.",
   fvTourIn:"بتبلش {d}", fvTourLeft:"باقي {n} أماكن", fvTourFull:"مكتملة"});
@@ -14918,7 +14988,7 @@ function fvSaveCard(why){ const L = +ls.get("pl-plevel"), cat = lvCat(L);
    <form id="authf" class="card" style="display:flex;flex-direction:column;gap:12px">
     <label class="fld"><span>${t("name")}</span><input id="a-name" autocomplete="name" required dir="ltr" placeholder="Omar Haddad"><small class="note">${t("fvNameH")}</small></label>
     <div class="fld"><span>${t("phone")}</span>${phField("a-phone", "963", "")}</div>
-    <label class="fld"><span>${t("pass")}</span><input id="a-pass" type="password" minlength="6" autocomplete="new-password" required dir="ltr"><small class="note">${t("fvPassH")}</small></label>
+    <label class="fld"><span>${t("pass")}</span><input id="a-pass" type="password" minlength="8" autocomplete="new-password" required dir="ltr"><small class="note">${t("fvPassH")}</small></label>
     <button class="cta blue wide" type="submit"${S.busyOp ? " disabled" : ""}>${S.busyOp ? "…" : t("fvSave")}</button>
     <button class="ghost" type="button" data-mode>${t("fvHave")}</button>
    </form>
@@ -19117,7 +19187,7 @@ V.reset = () => { if (!S.user) return V.auth();
  return `<main class="l4-rs">${backBar(t("newPassT"), "home")}
   <div class="l4-lk">${L4.lock}</div>
   <div class="l4-tt"><span>${kL("You opened the link from the reset e-mail. Pick a new password.", "فتحت الرابط من إيميل إعادة التعيين. اختار كلمة سر جديدة.")}</span></div>
-  <form id="resetF" class="l4-f"><label class="fld"><span>${t("newPass")}</span><span class="l4-pw"><input id="r-pass" type="password" minlength="6" autocomplete="new-password" required><button type="button" class="l4-eye" data-l4eye>${kL("Show", "إظهار")}</button></span></label><button class="cta blue wide" type="submit">${t("setPass")}</button></form>
+  <form id="resetF" class="l4-f"><label class="fld"><span>${t("newPass")}</span><span class="l4-pw"><input id="r-pass" type="password" minlength="8" autocomplete="new-password" required><button type="button" class="l4-eye" data-l4eye>${kL("Show", "إظهار")}</button></span></label><button class="cta blue wide" type="submit">${t("setPass")}</button></form>
  </main>`; };
 app.addEventListener("click", e => { const b = e.target.closest("[data-l4eye]"); if (!b) return; e.preventDefault(); e.stopPropagation();
   const i = document.getElementById("r-pass"); if (!i) return; const show = i.type === "password"; i.type = show ? "text" : "password"; b.textContent = show ? kL("Hide", "إخفاء") : kL("Show", "إظهار"); i.focus(); }, true);
@@ -24927,6 +24997,85 @@ function sxPastHtml(){ const R = S.results || [], lg = (S.myLgMatches || []).fil
 app.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-sxtab],[data-sxall]"); if (!b || !app.contains(b)) return; e.preventDefault(); e.stopImmediatePropagation();
   if (b.dataset.sxtab){ SX.tab = b.dataset.sxtab; SX.all = false; } else SX.all = !SX.all; render(); }, true);
 
+/* pf3 (16 Dec, Talal: "make all profiles look like my profile, not the old profile"):
+   other players' profiles get the same layout as yours — compact header (badge · name + level · Follow), counts as small tiles,
+   tabs Card · Matches · Stats with the sliding pill, tier card first. Nothing removed: every section moves into one of the tabs. */
+const PF3 = {tab: "card", id: null, pill: null};
+{ const _vp3 = V.profile; V.profile = function(){ const h = _vp3.apply(this, arguments);
+  try { if (!h.includes("l77-pf")) return h; const T = document.createElement("template"); T.innerHTML = h; const mn = T.content.querySelector("main.l77-pf"); if (!mn || mn.classList.contains("pf3")) return h;
+    if (PF3.id !== S.pfId){ PF3.id = S.pfId; PF3.tab = "card"; PF3.pill = null; }
+    mn.classList.add("p2", "pf3");
+    const ph = mn.querySelector(".l77-ph"), id = mn.querySelector(".l77-id"), bt = mn.querySelector(".l77-bt");
+    /* header row like yours: badge · name + level · Follow (Message and ⋯ as small round buttons) */
+    if (id && !id.querySelector(".p2-nm")){ const nm = id.querySelector(".l77-nm"), lv = id.querySelector(".l77-lv"), col = document.createElement("span"); col.className = "p2-nm";
+      if (nm) col.appendChild(nm); if (lv) col.appendChild(lv); id.appendChild(col);
+      if (bt){ const acts = document.createElement("span"); acts.className = "pf3-acts";
+        const tp = ph && ph.querySelector(".l77-tp"), sp = tp && tp.querySelector(".l77-sp"); if (sp) sp.remove();
+        [...bt.querySelectorAll(":scope > button")].forEach((b, i) => { if (i === 0){ b.classList.add("p2-ed", "pf3-f"); acts.appendChild(b); return; }
+          b.classList.add("l77-ib", "pf3-ic"); if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", b.textContent.trim() || kL("Add friend", "ضيف صديق"));
+          const sv = b.querySelector("svg"); if (sv){ [...b.childNodes].forEach(n => { if (n !== sv) n.remove(); }); } (tp || acts).appendChild(b); });
+        id.appendChild(acts); if (!bt.children.length) bt.remove(); else bt.classList.add("pf3-bt"); } }
+    /* tabs: Card · Matches · Stats */
+    const tabs = [["card", kL("Card", "البطاقة")], ["matches", kL("Matches", "الماتشات")], ["stats", kL("Stats", "الإحصائيات")]];
+    const tb = document.createElement("div"); tb.className = "l77-tb p2-tb pf3-tb"; tb.setAttribute("role", "tablist");
+    tb.innerHTML = '<span class="p2-pill" aria-hidden="true"></span>' + tabs.map(([k, l]) => `<button type="button" role="tab" data-pf3="${k}" class="${PF3.tab === k ? "on" : ""}" aria-selected="${PF3.tab === k}">${esc(l)}</button>`).join("");
+    if (ph) ph.after(tb);
+    /* every section goes into a tab */
+    let grp = "card"; const kids = [...mn.children].filter(e => e !== tb && e !== ph && !e.classList.contains("pf2-slim") && !e.classList.contains("pf3-bt"));
+    kids.forEach(e => { const c = e.classList, tx = (e.textContent || "").toLowerCase();
+      let g;
+      if (e.tagName === "H2"){ grp = /badge|الشارات/.test(tx) ? "card" : "stats"; g = grp; }
+      else if (c.contains("pfhero") || c.contains("lvbox")) g = "card";
+      else if (c.contains("pfstats")) { grp = "stats"; g = "stats"; }
+      else if (c.contains("fl-g")) g = "matches";
+      else if (e.tagName === "FORM") g = "card";
+      else g = grp;
+      e.setAttribute("data-pf3g", g); if (g !== PF3.tab) e.hidden = true; });
+    if (PF3.tab === "matches" && !mn.querySelector('[data-pf3g="matches"]')) mn.insertAdjacentHTML("beforeend", `<div class="card note" data-pf3g="matches">${esc(kL("No matches yet.", "ما في ماتشات لسا."))}</div>`);
+    return T.innerHTML; } catch (e) { console.warn("pf3", e); return h; } }; }
+function pf3After(){ const mn = document.querySelector("#app main.pf3"); if (!mn) return; const tb = mn.querySelector(".pf3-tb"), on = tb && tb.querySelector("button.on"), pill = tb && tb.querySelector(".p2-pill");
+  if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; if (PF3.pill && PF3.pill.x !== to.x){ pill.style.transition = "none"; pill.style.transform = `translateX(${PF3.pill.x}px)`; pill.style.width = PF3.pill.w + "px"; pill.offsetWidth; pill.style.transition = ""; }
+    pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; PF3.pill = to; tb.classList.add("p2-pon"); } }
+{ const _r3 = render; render = function(){ const r = _r3.apply(this, arguments); if (S.view === "profile") setTimeout(pf3After, 0); return r; }; }
+app.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-pf3]"); if (!b || !app.contains(b)) return; e.preventDefault(); e.stopImmediatePropagation();
+  if (PF3.tab === b.dataset.pf3) return; PF3.tab = b.dataset.pf3; render(); const tb = document.querySelector("#app .pf3-tb"); if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({block: "start"}); }, true);
+/* swipe left / right on the page changes tab, like your profile */
+{ let sx = 0, sy = 0, ok = false;
+  app.addEventListener("touchstart", e => { ok = !!document.querySelector("#app main.pf3") && !(e.target.closest && e.target.closest(".gcard-wrap, input, textarea, .rivals, .fl-g .chips, [data-tilt]")); if (!ok) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+  app.addEventListener("touchend", e => { if (!ok) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * .6) return;
+    const order = ["card", "matches", "stats"], i = order.indexOf(PF3.tab), n = i + (dx < 0 ? 1 : -1);
+    if (n >= 0 && n < order.length){ PF3.tab = order[n]; render(); } }, {passive: true}); }
+
+/* tcard (16 Dec, Talal picked A Floodlight poster + 2 Searchlight): tournament cards = the club's theme photo, the tournament's own colours,
+   a white searchlight and a smaller coloured light roaming over it. Smaller than the old cards, no outline. */
+function tqTheme(x){ const n = String(x.name || "") + " " + String(x.club || "");
+  if (/winter|snow|christmas|xmas|ice|شتاء|ثلج/i.test(n)) return "winter";
+  if (/night|neon|mixed|midnight|ليل|سهرة/i.test(n)) return "neon";
+  return /trio/i.test(n) ? "trio" : /let.?s.?\s*padel/i.test(n) ? "lets" : /ace\s*padel/i.test(n) ? "ace" : /rox/i.test(n) ? "rox" : /core/i.test(n) ? "core" : "core"; }
+/* copy the club theme photos (the art of the old cards) onto the new card's own photo layer, once */
+let tqCss = false;
+function tqPhotos(){ if (tqCss) return; tqCss = true; const map = {}; const want = {".evc-scene": "core", ".evc.trio .evc-scene": "trio", ".evc.ace .evc-scene": "ace", ".evc.lets .evc-scene": "lets"};
+  try { [...document.styleSheets].forEach(sh => { let rs; try { rs = sh.cssRules; } catch (e) { return; } [...rs].forEach(r => { const k = want[r.selectorText]; if (!k || !r.style) return;
+    const bi = r.style.getPropertyValue("background-image") || ""; if (/url\(/.test(bi)) map[k] = {bi, pos: r.style.getPropertyValue("background-position") || ""}; }); }); } catch (e) {}
+  const css = Object.keys(map).map(k => `html body #app .tq .tq-ph.ph-${k}{background-image:${map[k].bi}!important;${map[k].pos ? `background-position:${map[k].pos}!important;` : ""}}`).join("\n");
+  if (css){ const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st); } }
+evCard = function(x){ tqPhotos();
+  const end = x.ends_on ? new Date(x.ends_on + "T23:59:00+03:00") : null, st = x.starts_on ? new Date(x.starts_on + "T12:00:00+03:00") : null;
+  const done = end && end < new Date(), live = st && !done && st <= new Date();
+  const parts = String(x.name || "").split(" · "), title = parts.length > 1 ? parts.slice(1).join(" · ") : parts[0];
+  const words = title.split(" "), t1 = words.length > 1 ? words.slice(0, -1).join(" ") : "", t2 = words[words.length - 1] || "";
+  const fm = o => new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", Object.assign({timeZone: TZ}, o));
+  const dd = st && end ? (x.starts_on === x.ends_on ? fm({weekday: "short", day: "numeric", month: "short"}).format(st) : `${fm({day: "numeric"}).format(st)} – ${fm({day: "numeric", month: "short"}).format(new Date(x.ends_on + "T12:00:00+03:00"))}`) : "";
+  const who = x.club || x.name || "", trio = /trio/i.test(who), ace = /ace\s*padel/i.test(who), lets = /let.?s.?\s*padel/i.test(who);
+  const logo = lets ? "lets-logo.png" : ace ? "ace-logo.png" : trio ? "trio-logo.png" : /core/i.test(who) ? "core-logo.png" : "";
+  const th = tqTheme(x), stT = live ? kL("Live now", "مباشر هلق") : done ? kL("Finished", "خلصت") : kL("Coming up", "جاية");
+  return `<a class="tq th-${th}${live ? " live" : ""}${done ? " done" : ""}" style="--a:1" href="t.html?${encodeURIComponent(x.slug)}">
+    <span class="tq-ph ph-${trio ? "trio" : ace ? "ace" : lets ? "lets" : "core"}" aria-hidden="true"></span><span class="tq-tint"></span>
+    <span class="tq-spot"></span><span class="tq-spot s2"></span>
+    <span class="tq-hd">${logo ? `<span class="tq-lg"><img src="${logo}" alt="" onerror="this.remove()"></span>` : ""}<span class="tq-club">${esc(x.club || "")}</span><span class="tq-st"><i></i>${esc(stT)}</span></span>
+    <span class="tq-t">${t1 ? esc(t1) + " " : ""}<em>${esc(t2)}</em></span>
+    <span class="tq-ft"><span class="tq-mt">${dd ? `<span>${esc(dd)}</span>` : ""}</span><span class="tq-go">${esc(live ? kL("Live scores", "النتائج مباشر") : done ? kL("Results", "النتائج") : kL("Open", "افتح"))} <b>${lang === "ar" ? "‹" : "›"}</b></span></span></a>`; };
+
 /* ===== smooth.js — less flinching when pages redraw (Talal 14 Dec 18:42 "everything is flinching, make it smoother").
    Cause found: every redraw keeps the same elements but wipes what the app-wide style layers added to them
    (lit20/23/24/29/30/48/54: tap size, light-mode panels, outlines, one-font fixes, Arabic text) — then the layers
@@ -25004,6 +25153,33 @@ pmGet = function(k, quiet){ if (!sb) return;
     delete PMERR[k]; const was = JSON.stringify(PM.msgs[k]); PM.msgs[k] = r.data || []; if (was === JSON.stringify(PM.msgs[k])) return; if (!pmPatch()) softRender(); }).catch(() => { PMERR[k] = true; if (PM.msgs[k] == null) pmPatch(); }); };
 { const _pmM = pmMsgs; pmMsgs = function(){ if (PM.msgs[PM.k] == null && PMERR[PM.k]) return `<div class="pmx-err"><b>${esc(kL("Couldn't load this chat", "ما قدرنا نحمّل هالشات"))}</b><small>${esc(kL("Check your internet and try again.", "شيك عالنت وجرّب مرة تانية."))}</small><button type="button" data-pmretry>${esc(kL("Try again", "جرّب مرة تانية"))}</button></div>`; return _pmM.apply(this, arguments); }; }
 window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-pmretry]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); delete PMERR[PM.k]; pmPatch(); pmGet(PM.k); }, true);
+
+
+/* ===== sc3 + tb3 (16 Dec, Talal 21:35 "1 searchlight, yes build it this way") =====
+   Score cards on Home: a match that ended with players missing can never get a score → no card (it just moves to Schedule → Past);
+   a score-needed card shows on Home for 48 h after the match, then only in Schedule → Upcoming; at most ONE orange card on Home,
+   with "+N more" that opens the Schedule. Home tournament card (same layout) gets the Searchlight. ===== */
+const SC3 = {home: false, more: 0};
+sc2Need = function(){ const now = Date.now();
+  const all = (S.mine || []).filter(b => b && b.status !== "cancelled" && !b.coach && b.kind !== "lesson" && b.kind !== "class"
+      && (+b.players || 0) >= 4
+      && new Date(b.starts_at).getTime() + (+b.minutes || 90) * 60000 <= now && (!b.result || b.result === "disputed"))
+    .sort((a, b) => new Date(b.starts_at) - new Date(a.starts_at));
+  if (!SC3.home) return all;
+  const fresh = all.filter(b => now - (new Date(b.starts_at).getTime() + (+b.minutes || 90) * 60000) <= 48 * 36e5);
+  SC3.more = Math.max(0, fresh.length - 1); return fresh.slice(0, 1); };
+{ const _sc3c = sc2Card; sc2Card = function(b){ let h = _sc3c.apply(this, arguments);
+  if (SC3.home && SC3.more > 0){ const btn = `data-sc2="${esc(b.id)}">${esc(kL("Enter the score", "سجّل النتيجة"))}</button>`;
+    h = h.replace(btn, btn + `<button class="l53-b g sc3-more" data-sc3more>${esc(kL(`+${SC3.more} more`, `+${SC3.more} كمان`))}</button>`); }
+  return h; }; }
+{ const _sc3d = homeDeck; homeDeck = function(){ SC3.home = true; try { return _sc3d.apply(this, arguments); } finally { SC3.home = false; } }; }
+app.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-sc3more]"); if (!b || !app.contains(b)) return; e.preventDefault(); e.stopImmediatePropagation();
+  S.meTab = "games"; try { SX.tab = "up"; } catch (x) {} go("me"); }, true);
+
+/* Home tournament card: same layout + Searchlight */
+{ const _tb3 = homeTour; homeTour = function(){ let h = _tb3.apply(this, arguments); if (!h || !/class="wt2 l53-tw[^"]*tb2/.test(h)) return h;
+  h = h.replace(/class="wt2 l53-tw([^"]*)tb2/, 'class="wt2 l53-tw$1tb2 tb3');
+  const i = h.lastIndexOf("</a>"); return i < 0 ? h : h.slice(0, i) + '<span class="tb3-spot" aria-hidden="true"></span><span class="tb3-spot s2" aria-hidden="true"></span>' + h.slice(i); }; }
 
 render();
 boot();
