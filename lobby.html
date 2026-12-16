@@ -9635,6 +9635,13 @@ html body #app a.tb3 .tb3-spot.s2{width:130px;height:130px;animation-duration:7.
 @keyframes tb3Roam{0%{left:-20%;top:-25%}25%{left:55%;top:-10%}50%{left:60%;top:45%}75%{left:5%;top:40%}100%{left:-20%;top:-25%}}
 @media (prefers-reduced-motion:reduce){html body #app a.tb3 .tb3-spot{animation:none;left:10%;top:-20%}}
 html body #app .hA .sc3-more{margin-top:8px}
+/* ts (17 Dec): CAPTCHA box, only shown when Cloudflare asks for a tap */
+html body .ts-box{position:fixed;inset:0;z-index:10060;display:none;align-items:center;justify-content:center;background:rgba(6,12,24,.45);padding:20px}
+html body .ts-box.on{display:flex}
+html body .ts-card{background:#fff;color:#0E1726;border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:340px;width:100%}
+html[data-theme=dark] body .ts-card{background:#141B2B;color:#E8EEF8}
+html body .ts-card b{font:700 15px var(--body);text-align:center}
+html body .ts-w{min-height:65px;display:flex;justify-content:center}
 </style>
 </head>
 <body>
@@ -9747,7 +9754,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby161";
+const VERSION = "v294-lobby162";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -25180,6 +25187,54 @@ app.addEventListener("click", e => { const b = e.target.closest && e.target.clos
 { const _tb3 = homeTour; homeTour = function(){ let h = _tb3.apply(this, arguments); if (!h || !/class="wt2 l53-tw[^"]*tb2/.test(h)) return h;
   h = h.replace(/class="wt2 l53-tw([^"]*)tb2/, 'class="wt2 l53-tw$1tb2 tb3');
   const i = h.lastIndexOf("</a>"); return i < 0 ? h : h.slice(0, i) + '<span class="tb3-spot" aria-hidden="true"></span><span class="tb3-spot s2" aria-hidden="true"></span>' + h.slice(i); }; }
+
+
+/* ===== ts.js (17 Dec 2026) — CAPTCHA (Cloudflare Turnstile) on sign-in, sign-up and "forgot password".
+   Gets a fresh one-time "I'm human" token just before each of those calls and hands it to Supabase.
+   Usually invisible; if Cloudflare wants a tap, a small box appears in the middle of the screen.
+   While the Supabase switch is off the token is simply ignored, so this is safe to ship first. ===== */
+const TS_KEY = "0x4AAAAAAGzRA5wseSjfTS4l";
+const TS = {load: null, el: null, id: null, wait: null};
+function tsLoad(){
+  if (window.turnstile) return Promise.resolve();
+  if (TS.load) return TS.load;
+  TS.load = new Promise((ok, no) => { const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true;
+    s.onload = () => ok(); s.onerror = () => { TS.load = null; no(new Error("ts-load")); }; document.head.appendChild(s); });
+  return TS.load; }
+function tsBox(on){ if (!TS.el){ TS.el = document.createElement("div"); TS.el.className = "ts-box"; TS.el.setAttribute("style", "--a:1");
+    TS.el.innerHTML = `<div class="ts-card" style="--a:1"><b>${esc(kL("Quick check that you're a real person", "تأكيد سريع إنك شخص حقيقي"))}</b><div class="ts-w"></div></div>`;
+    document.body.appendChild(TS.el); }
+  TS.el.classList.toggle("on", !!on); }
+async function tsToken(){
+  try { await Promise.race([tsLoad(), new Promise((_, no) => setTimeout(() => no(new Error("ts-slow")), 12000))]); } catch (e) { return null; }
+  tsBox(false);
+  return await new Promise(res => {
+    let done = false; const fin = v => { if (done) return; done = true; tsBox(false); res(v); };
+    const opts = {sitekey: TS_KEY, execution: "execute", appearance: "interaction-only", language: lang === "ar" ? "ar" : "en",
+      theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+      callback: tk => fin(tk), "error-callback": () => fin(null), "expired-callback": () => fin(null), "timeout-callback": () => fin(null),
+      "before-interactive-callback": () => tsBox(true), "after-interactive-callback": () => tsBox(false)};
+    try {
+      const w = TS.el.querySelector(".ts-w");
+      if (TS.id !== null){ try { window.turnstile.remove(TS.id); } catch (e) {} TS.id = null; }
+      TS.id = window.turnstile.render(w, opts); window.turnstile.execute(TS.id);
+    } catch (e) { fin(null); }
+    setTimeout(() => fin(null), 60000); }); }
+function tsWrap(){ const A = sb && sb.auth;
+  if (A && A.signInWithPassword && !A.__ts){ A.__ts = true;
+    const _sip = A.signInWithPassword.bind(A), _rp = A.resetPasswordForEmail.bind(A);
+    const noTok = () => ({data: {user: null, session: null}, error: {message: kL("Couldn't check that you're a real person. Check your internet and try again.", "ما قدرنا نتأكد إنك شخص حقيقي. تأكد من الإنترنت وجرّب مرة تانية.")}});
+    A.signInWithPassword = async function(cred){ const tk = await tsToken();
+      const r = await _sip(Object.assign({}, cred, {options: Object.assign({}, cred && cred.options, tk ? {captchaToken: tk} : {})}));
+      if (r && r.error && !tk && /captcha/i.test(r.error.message || "")) return noTok();
+      return r; };
+    A.resetPasswordForEmail = async function(email, o){ const tk = await tsToken();
+      const r = await _rp(email, Object.assign({}, o, tk ? {captchaToken: tk} : {}));
+      if (r && r.error && !tk && /captcha/i.test(r.error.message || "")) return noTok();
+      return r; }; }
+  return !!(A && A.__ts); }
+{ let n = 0; const tick = () => { if (tsWrap() || ++n > 1200) return; setTimeout(tick, 50); }; tick(); }
 
 render();
 boot();
