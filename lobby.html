@@ -8929,6 +8929,11 @@ html body #app .tb2 .tb2-tm b,html body #app .tb2 .tb2-big,html body #app .tb2 .
 .tb2-tm b[dir=auto]{text-align:start}
 .tb2-tm.r b{text-align:end}
 [dir=rtl] .tb2-tm b{font-size:20px}
+/* 16 Dec: one player per line, full names */
+html body #app .tb2 .tb2-tm b.tb2-pn{font-size:18px!important;line-height:1.12!important;white-space:nowrap;overflow:visible!important;text-overflow:clip!important;display:block;max-width:100%}
+html body #app .tb2 .tb2-tm b.tb2-pn+b.tb2-pn{margin-top:1px}
+html body #app .tb2 .tb2-tm small{margin-top:4px}
+html[dir=rtl] body #app .tb2 .tb2-tm b.tb2-pn{font-size:17px!important}
 /* ===== fc.css — free courts become matches (fc.js) ===== */
 .fc-ic{display:inline-flex;width:16px;height:16px;flex:none}
 .fc-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -9263,6 +9268,12 @@ html body #app .one-li .m{flex:1;min-width:0;display:flex;flex-direction:column;
 html body #app .one-li .m b{font:800 15px var(--body);color:var(--ink)!important}
 html body #app .one-li .m small.y{font:700 12.5px var(--body);color:#B07A10!important}html body #app .one-li .m small.g{font:700 12.5px var(--body);color:#1E9E5A!important}
 html[data-theme="dark"] body #app .one-li .m small.y{color:#F2C14E!important}html[data-theme="dark"] body #app .one-li .m small.g{color:#7FE0A8!important}
+/* Arabic match card header: time + date on one line, right side (16 Dec) */
+html[dir="rtl"] body #app .m2-when{left:auto!important;right:14px!important;inset-inline-start:14px!important;display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:8px!important;white-space:nowrap!important;max-width:calc(100% - 28px)!important;flex-wrap:nowrap!important}
+html[dir="rtl"] body #app .m2-when b{white-space:nowrap!important;display:inline-flex!important;align-items:baseline;gap:5px;font-size:40px!important;font-style:normal!important}
+html[dir="rtl"] body #app .m2-when b>span{font:inherit;font-style:italic}
+html[dir="rtl"] body #app .m2-when b .m2-ap{font:800 20px Cairo,var(--body)!important;color:#fff}
+html[dir="rtl"] body #app .m2-when>span{white-space:nowrap!important;font-size:13px!important}
 /* hc2 (15 Dec): Home cards — one colour, one meaning; Barlow Semi Condensed; turf */
 html body #app .hA.hc2.hc2-gold,html body #app .l36-nx.l53.hc2.hc2-gold,html body #app .hA.hc2.hc2-gold.hlsn,html body #app .hA.hc2.hc2-gold.l53-pals,html body #app .hA.hc2.hc2-gold.today{background:linear-gradient(180deg,transparent 64%,rgba(255,255,255,.28) 64%,rgba(255,255,255,.28) 66%,transparent 66%),repeating-linear-gradient(95deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),repeating-linear-gradient(85deg,rgba(0,0,0,.06) 0 1px,transparent 1px 5px),linear-gradient(135deg,#F6C452,#DE9B1F)!important}
 html body #app .hA.hc2.hc2-blue,html body #app .l36-nx.l53.hc2.hc2-blue,html body #app .hA.hc2.hc2-blue.hlsn,html body #app .hA.hc2.hc2-blue.l53-pals,html body #app .hA.hc2.hc2-blue.today{background:linear-gradient(180deg,transparent 64%,rgba(255,255,255,.28) 64%,rgba(255,255,255,.28) 66%,transparent 66%),repeating-linear-gradient(95deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),repeating-linear-gradient(85deg,rgba(0,0,0,.06) 0 1px,transparent 1px 5px),linear-gradient(135deg,#4C86F5,#2356C9)!important}
@@ -9293,6 +9304,138 @@ html body #app .hA.hc2.today.hc2-gold{box-shadow:0 0 0 3px #fff,0 0 0 6px #DE9B1
 html body #app .hA.hc2 .hc2-now{order:-1;margin-inline-end:auto;background:#E5484D!important;color:#fff!important;border-radius:999px;padding:3px 9px;font:800 12px var(--body);white-space:nowrap}
 html body #app .hA.hc2 .hc2-ask{background:#E5484D!important;color:#fff!important;border-radius:999px;padding:3px 9px;font:800 12px var(--body);white-space:nowrap;margin-inline-start:6px}
 html body #app .hA.hc2 .l36-hd{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}html body #app .hA.hc2 .l36-hd .l36-k{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ltr (16 Dec, Talal 02:56): designed layouts don't flip in Arabic — only the words change.
+   Profile header + stats + buttons + tabs, every player card (both faces), the profile stats grid, the match lineup
+   (L / R are real court sides), the tournament VS row and the slim bars. Page titles, lists and paragraphs stay right-to-left. */
+html[dir="rtl"] body #app .l77-id,html[dir="rtl"] body #app .l77-st,html[dir="rtl"] body #app .l77-bt,html[dir="rtl"] body #app .l77-tb,
+html[dir="rtl"] body #app .p2-slim,html[dir="rtl"] body #app .pf2-slim,
+html[dir="rtl"] body #app .gcard-wrap,html[dir="rtl"] body #app .gcard-wrap *,html[dir="rtl"] body #app .l35-pfc,
+html[dir="rtl"] body #app .pfstats,html[dir="rtl"] body #app .pf-st,html[dir="rtl"] body #app .pc-badges,html[dir="rtl"] body #app .pc-prog,
+html[dir="rtl"] body #app .l37k,html[dir="rtl"] body #app .l37k *,html[dir="rtl"] body #app .tb2-vs,html[dir="rtl"] body #app .l5-rr{direction:ltr!important}
+/* Arabic words inside keep their own order */
+html[dir="rtl"] body #app .l77-id :is(b,small,span,em,bdi),html[dir="rtl"] body #app .l77-st :is(b,small,span),html[dir="rtl"] body #app .l77-bt :is(button,span),
+html[dir="rtl"] body #app .l77-tb button,html[dir="rtl"] body #app .gcard-wrap :is(b,small,span,em,i,div:not(:has(*))),html[dir="rtl"] body #app .pfstats :is(b,small,span),
+html[dir="rtl"] body #app .l37k :is(b,small,span),html[dir="rtl"] body #app .l5-rr :is(b,small,span){unicode-bidi:isolate}
+/* the profile title bar keeps its RTL back arrow, so only the blocks above are locked */
+/* sc2 (16 Dec): the score card on Home — scoreboard B */
+html body #app .hA .sc2-sb{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.2)}
+html body #app .hA .sc2-r{display:flex;align-items:center;gap:6px}
+html body #app .hA .sc2-n{flex:1;min-width:0;font:800 15px var(--body);unicode-bidi:plaintext;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir="rtl"] body #app .hA .sc2-n{text-align:right}
+html body #app .hA .sc2-r i{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.2);font:800 18px var(--body);font-style:normal}
+html body #app .hA .sc2-why{display:block;position:relative;z-index:1;margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.28);font:600 13.5px/1.4 var(--body)}
+html body #app #resF .note:empty,html body #app .card .note:empty{display:none}
+/* ow (16 Dec): Customers → Owes · Empty hours card · First match card */
+html body #app .chip.ow-chip{border-color:#F3B4AA}
+html body #app .chip.ow-chip.on,html body #app .chip.ow-chip[aria-pressed="true"]{background:#D3363C!important;color:#fff!important;border-color:#D3363C!important}
+html body #app .ow-list{padding:2px 12px!important}
+html body #app .ow-row{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;min-height:56px;border:0;border-top:1px solid var(--line,rgba(127,127,127,.16));background:none;color:inherit;text-align:start;font:inherit;cursor:pointer}
+html body #app .ow-list .ow-row:first-child{border-top:0}
+html body #app .ow-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#FDE4E1;color:#B8341B;font:800 14px var(--body)}
+html[data-theme=dark] body #app .ow-av{background:#4A2220;color:#FFB2A8}
+html body #app .ow-mid{flex:1;min-width:0}
+html body #app .ow-mid b{display:block;font:800 15px var(--body);unicode-bidi:plaintext}
+html body #app .ow-mid .ow-g{font:700 12.5px var(--body);opacity:.65}
+html body #app .ow-mid small{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+html body #app .ow-mid small i,html body #app .ow-sheet i{font:700 13px var(--body);font-style:normal;padding:2px 8px;border-radius:999px;background:rgba(211,54,60,.1);color:#B8341B}
+html[data-theme=dark] body #app .ow-mid small i{background:rgba(255,90,95,.16);color:#FF9A8F}
+html body #app .ow-amt{flex:none;font:900 17px var(--body);color:#D3363C}
+html[data-theme=dark] body #app .ow-amt{color:#FF7A7F}
+html body #app .ow-how{margin:6px 2px 10px;font-size:13px}
+html body #app .ow-owes{display:flex;align-items:center;gap:10px;width:100%;border:1.5px solid #F3B4AA!important;text-align:start;color:inherit;font:inherit;cursor:pointer;min-height:56px}
+html body #app .ow-owes>span:first-child{flex:1}html body #app .ow-owes b{display:block;font:800 15px var(--body)}html body #app .ow-owes small{font:600 13px var(--body);opacity:.7}
+html body #app .ow-see{font:800 14px var(--body);color:#2F6BFF}
+html body #app .ow-dim{position:fixed;inset:0;background:rgba(10,14,22,.5);z-index:80}
+html body #app .ow-sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;max-height:84vh;overflow:auto;background:var(--card,#fff);color:var(--ink);border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+html[data-theme=dark] body #app .ow-sheet{background:#1A2130;color:#fff}
+html body #app .ow-sheet h3{margin:0 44px 8px 0;font:900 23px var(--disp);unicode-bidi:plaintext}
+html[dir=rtl] body #app .ow-sheet h3{margin:0 0 8px 44px}
+html body #app .ow-x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(127,127,127,.15);color:inherit;font:700 24px/1 var(--body)}
+html body #app .ow-it{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(127,127,127,.18)}
+html body #app .ow-it>span{flex:1;min-width:0}html body #app .ow-it>span b{display:block;font:700 14.5px var(--body)}html body #app .ow-it small{display:block;font:600 13px var(--body);opacity:.65}
+html body #app .ow-ia{font:800 15px var(--body);white-space:nowrap}
+html body #app .ow-pay1{flex:none;min-height:44px;min-width:64px;border-radius:12px;border:1.5px solid #2EB872;background:none;color:#1E9A5C;font:800 13.5px var(--body)}
+html body #app .ow-tot{display:flex;justify-content:space-between;font:900 18px var(--body);padding:12px 0 6px;border-top:2px solid rgba(127,127,127,.3)}
+html body #app .ow-btns{display:flex;gap:10px;margin-top:8px}
+html body #app .ow-b{flex:1;min-height:48px;border-radius:14px;border:0;font:800 15px var(--body)}
+html body #app .ow-b.p{background:#2EB872;color:#fff}html body #app .ow-b.g{background:rgba(127,127,127,.15);color:inherit}
+html body #app .ow-note{font:600 13px/1.4 var(--body);opacity:.7;margin:10px 0 0}
+html body #app .eh-card{background:linear-gradient(135deg,#1F3A8A,#2F6BFF);color:#fff;border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 8px 22px rgba(47,107,255,.28)}
+html body #app .eh-card *{color:#fff}
+html body #app .eh-card small.k{font:800 13px var(--body);opacity:.85;text-transform:none}
+html body #app .eh-card h4{margin:4px 0 8px;font:900 23px var(--disp)}
+html body #app .eh-hours{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+html body #app .eh-hours span{font:700 13.5px var(--body);padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.18)}
+html body #app .eh-hours em{font-style:normal;opacity:.85;unicode-bidi:isolate}
+html body #app .eh-tip,html body #app .eh-done{font:600 13.5px/1.4 var(--body);background:rgba(0,0,0,.2);padding:9px 10px;border-radius:12px;margin-bottom:10px}
+html body #app .eh-done{background:rgba(46,184,114,.35);font-weight:800}
+html body #app .eh-btns{display:flex;flex-wrap:wrap;gap:8px}
+html body #app .eh-btns button{min-height:44px;border-radius:12px;border:0;padding:0 14px;font:800 14px var(--body)}
+html body #app .eh-btns .w{background:#fff;color:#1F3A8A!important}html body #app .eh-btns .g{background:rgba(255,255,255,.2)}
+html body #app .eh-n{font:600 13px/1.4 var(--body);opacity:.8;margin:10px 0 0}
+html body #app .hA .fm-why{display:block;margin-top:6px;font:600 13.5px/1.4 var(--body)}
+/* sx (16 Dec): Schedule as an agenda — Upcoming / Past, short rows, Home colours */
+html body #app .sx{--sxink:#141A24;--sxmut:#5D6B82;--sxbd:rgba(20,26,36,.1);--sxcd:#fff;display:flex;flex-direction:column}
+html[data-theme=dark] body #app .sx{--sxink:#EEF2F8;--sxmut:#A3B0C4;--sxbd:rgba(255,255,255,.12);--sxcd:#1A2130}
+html body #app .sx .c-blue{--k:#2F6BFF}html body #app .sx .c-green{--k:#1FA35B}html body #app .sx .c-gold{--k:#D99A00}html body #app .sx .c-purple{--k:#7B4DFF}
+html body #app .sx .c-teal{--k:#0E9F9A}html body #app .sx .c-orange{--k:#F0782D}html body #app .sx .c-grey{--k:#8A96AB}
+html body #app .sx-seg{display:flex;background:var(--sxcd);border-radius:14px;padding:4px;margin:12px 0 2px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+html body #app .sx-seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font:800 14.5px var(--body);color:var(--sxmut);position:relative}
+html body #app .sx-seg button.on{background:var(--sxink);color:var(--sxcd)}
+html body #app .sx-seg .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F26B3A;margin-inline-start:6px;vertical-align:middle}
+html body #app .sx-day{display:flex;align-items:baseline;gap:8px;margin:16px 2px 8px}
+html body #app .sx-day b{font:900 17px var(--disp);color:var(--sxink);text-transform:uppercase;letter-spacing:.01em}
+html body #app .sx-day small{font:800 13px var(--body);color:#2F6BFF}
+html body #app .sx-row{display:flex;align-items:center;gap:12px;width:100%;background:var(--sxcd);border:0;border-radius:16px;padding:12px;margin:0 0 8px;box-shadow:0 1px 3px rgba(0,0,0,.05);position:relative;overflow:hidden;min-height:68px;text-align:start;text-decoration:none;color:var(--sxink);font:inherit;cursor:pointer}
+html body #app .sx-row::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--k)}
+html body #app .sx-t{flex:none;width:56px;text-align:center}
+html body #app .sx-t b{display:block;font:900 19px/1.05 var(--disp);color:var(--sxink)}html body #app .sx-t small{font:800 13px var(--body);color:var(--sxmut)}
+html body #app .sx-m{flex:1;min-width:0;display:block}
+html body #app .sx-m b{display:block;font:800 15px var(--body);color:var(--sxink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext;text-align:start}
+html body #app .sx-m small{display:block;font:600 13px var(--body);color:var(--sxmut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+html body #app .sx-tag{flex:none;font:800 13px var(--body);padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k)}
+html body #app .sx-dots{display:flex;gap:3px;margin-top:6px}html body #app .sx-dots i{width:16px;height:5px;border-radius:3px;background:var(--sxbd)}html body #app .sx-dots i.on{background:var(--k)}
+html body #app .sx-act{display:flex;gap:8px;margin:-2px 0 8px;padding-inline-start:6px}
+html body #app .sx-act button,html body #app .sx-act a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;border:1.5px solid var(--sxbd);background:var(--sxcd);color:var(--sxink);font:800 13.5px var(--body);text-decoration:none}
+html body #app .sx-need{display:flex;align-items:center;gap:10px;width:100%;background:#FFF0EA;border:1.5px solid #F7B79F;border-radius:16px;padding:10px 12px;margin:10px 0 0;min-height:60px;text-align:start;font:inherit;cursor:pointer}
+html[data-theme=dark] body #app .sx-need{background:#3A2219;border-color:#7A3A22}
+html body #app .sx-need span{flex:1;min-width:0}html body #app .sx-need b{display:block;font:800 15px var(--body);color:#B8401B}
+html[data-theme=dark] body #app .sx-need b{color:#FFB08F}
+html body #app .sx-need small{display:block;font:600 13px var(--body);color:var(--sxmut)}
+html body #app .sx-need i{flex:none;font-style:normal;min-height:40px;display:grid;place-items:center;padding:0 14px;border-radius:12px;background:#F26B3A;color:#fff;font:800 14px var(--body)}
+html body #app .sx-need.lg{background:color-mix(in srgb,#7B4DFF 10%,var(--sxcd));border-color:color-mix(in srgb,#7B4DFF 35%,transparent)}
+html body #app .sx-need.lg b{color:#6A3DF0}html body #app .sx-need.lg i{background:#7B4DFF}
+html body #app .sx-res{display:flex;align-items:center;gap:10px;width:100%;background:var(--sxcd);border:0;border-radius:16px;padding:10px 12px;margin:0 0 8px;box-shadow:0 1px 3px rgba(0,0,0,.05);min-height:64px;text-align:start;font:inherit;color:var(--sxink);cursor:pointer}
+html body #app .sx-wl{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:900 16px var(--disp);color:#fff;background:#1FA35B}
+html body #app .sx-wl.l{background:#D3363C}html body #app .sx-wl.p{background:#8A96AB}
+html body #app .sx-sc{flex:none;text-align:end}html body #app .sx-sc b{display:block;font:900 16px var(--disp);color:var(--sxink)}html body #app .sx-sc small{font:800 13px var(--body)}
+html body #app .sx .sx-up{color:#1FA35B}html body #app .sx .sx-dn{color:#D3363C}html body #app .sx .sx-wt{color:var(--sxmut);background:none!important}
+html body #app .sx-more{display:block;width:100%;min-height:44px;text-align:center;font:800 14px var(--body);color:#2F6BFF;background:none;border:0}
+html body #app .sx-riv{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+html body #app .sx-rv{flex:none;width:112px;background:var(--sxcd);border:0;border-radius:16px;padding:10px 8px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.05);font:inherit;color:var(--sxink);cursor:pointer;display:flex;flex-direction:column;align-items:center}
+html body #app .sx-rv b{display:block;width:100%;font:800 13.5px var(--body);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .sx-rv em{font:900 16px var(--disp);font-style:normal}
+html body #app .sx-fold{background:var(--sxcd);border-radius:16px;padding:0 12px;margin-top:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+html body #app .sx-fold summary{min-height:48px;display:flex;align-items:center;font:800 15px var(--body);color:var(--sxink);cursor:pointer}
+html body #app .sx-empty{background:var(--sxcd);border-radius:16px;padding:18px 16px;margin-top:12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+html body #app .sx-empty b{display:block;font:900 18px var(--disp);color:var(--sxink)}html body #app .sx-empty p{font:600 14px/1.4 var(--body);color:var(--sxmut);margin:6px 0 12px}
+html body #app .sx-empty.sm{padding:12px}html body #app .sx-empty.sm p{margin:0}
+html body #app .sx-eb{display:flex;gap:8px;justify-content:center}
+html body #app .sx-eb button{min-height:44px;border-radius:12px;border:0;padding:0 16px;font:800 14px var(--body);background:#2F6BFF;color:#fff}html body #app .sx-eb button.g{background:var(--sxbd);color:var(--sxink)}
+html body #app .sx-extra{margin-top:10px}
+/* spot (16 Dec): Book a court spotlight */
+html body #app .cpop.spot-off,html body #app .cpop.spot-on{transition:transform .45s cubic-bezier(.2,.9,.3,1.25),filter .4s ease,box-shadow .4s ease}
+html body #app .cpop.spot-off{transform:scale(.93);filter:grayscale(.85) brightness(.55) blur(1.2px)}
+html[data-theme=light] body #app .cpop.spot-off{filter:grayscale(.9) brightness(1.02) blur(1.2px);opacity:.55}
+html body #app .cpop.spot-on{transform:scale(1.02);filter:none;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 2px rgba(255,210,63,.6)}
+html[data-theme=light] body #app .cpop.spot-on{box-shadow:0 18px 40px rgba(11,18,32,.28),0 0 0 2px rgba(224,161,0,.75)}
+html body #app .cpop.spot-on .cp-win{overflow:hidden}
+html body #app .cpop.spot-on .cp-win img{animation:spotZoom 5s ease-out both}
+html body #app .cpop.spot-on .cp-lg,html body #app .cpop.spot-on .cp-fb img{animation:spotLogo .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes spotZoom{from{scale:1}to{scale:1.14}}
+@keyframes spotLogo{from{scale:0;rotate:-120deg}to{scale:1;rotate:0deg}}
+@media (prefers-reduced-motion:reduce){html body #app .cpop.spot-off,html body #app .cpop.spot-on{transition:filter .2s}html body #app .cpop.spot-off{transform:none;filter:brightness(.7)}html body #app .cpop.spot-on{transform:none}
+  html body #app .cpop.spot-on .cp-win img,html body #app .cpop.spot-on .cp-lg,html body #app .cpop.spot-on .cp-fb img{animation:none}}
 /* ===== PlayPal Pass ===== */
 :root{--pp-court:#3E7BD4;--ppt-lime:#7A8500;--ppt-pink:#D6237A;--ppt-sky:#0B7CC4;--ppt-fire:#D2490A;--ppt-violet:#6B3FD1;--ppt-mint:#0F8F62}
 :root[data-theme="dark"]{--pp-court:#2C5FAE;--ppt-lime:#2B6EE8;--ppt-pink:#FF7DB5;--ppt-sky:#6CC8FF;--ppt-fire:#FF8A45;--ppt-violet:#B28EFF;--ppt-mint:#4BE3AE}
@@ -9549,7 +9692,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby148";
+const VERSION = "v294-lobby155";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -23721,9 +23864,18 @@ homeTour = function(x, at, live){ try {
   const me = d.me || kL("Your team", "فريقك"), vs = d.vs || kL("To be decided", "لسا ما تحدد");
   return `<a class="wt2 l53-tw tb2" href="${href}" style="${st}">${strip(kL("Your next match", "ماتشك الجاي"), sbTxt ? tb2Ic("cup") + esc(sbTxt) : "")}
     <span class="tb2-bd"><span class="tb2-nm"><b><bdi>${esc(x.name || "")}</bdi></b>${sub ? ` · <em>${sub}</em>` : ""}</span>
-    <span class="tb2-vs"><span class="tb2-tm"><b dir="auto">${esc(me)}</b>${lv(d.me_avg)}</span><em>VS</em><span class="tb2-tm r"><b dir="auto">${esc(vs)}</b>${lv(d.vs_avg)}</span></span>
+    <span class="tb2-vs"><span class="tb2-tm">${tb2Names(me)}${lv(d.me_avg)}</span><em>VS</em><span class="tb2-tm r">${tb2Names(vs)}${lv(d.vs_avg)}</span></span>
     <span class="tb2-ft"><span class="tb2-wh">${tb2Ic("cal")}<span><b>${esc(when)}</b>${d.court || x.club ? `<small>${[x.club, d.court].filter(Boolean).map(v => `<bdi>${esc(v)}</bdi>`).join(" · ")}</small>` : ""}</span></span><span class="wt2-go">${kL("Open", "افتح")} ${arr}</span></span></span></a>`;
   } catch (e) { console.warn("tour2", e); return ""; } };
+
+/* 16 Dec (Talal 00:33): every player's name shows in full — one player per line, a long name shrinks to fit (never cut) */
+function tb2Names(t){ const L = String(t || "").split(/\s*\/\s*/).filter(Boolean); if (L.length < 2) return `<b class="tb2-pn" dir="auto">${esc(t || "")}</b>`;
+  return L.map(n => `<b class="tb2-pn" dir="auto">${esc(n)}</b>`).join(""); }
+function tb2Fit(){ document.querySelectorAll("#app .tb2 .tb2-pn").forEach(e => { if (!e.clientWidth || e.dataset.fit === e.textContent) return; e.style.removeProperty("font-size"); e.style.whiteSpace = "nowrap";
+  let fs = parseFloat(getComputedStyle(e).fontSize) || 18; while (e.scrollWidth > e.clientWidth + 1 && fs > 14){ fs -= 1; e.style.setProperty("font-size", fs + "px", "important"); }
+  if (e.scrollWidth > e.clientWidth + 1) e.style.whiteSpace = "normal"; e.dataset.fit = e.textContent; }); }
+{ const _rtb = render; render = function(){ const r = _rtb.apply(this, arguments); if (S.view === "home") requestAnimationFrame(() => setTimeout(tb2Fit, 30)); return r; }; }
+try { document.fonts && document.fonts.ready.then(() => { document.querySelectorAll("#app .tb2 .tb2-pn").forEach(e => delete e.dataset.fit); tb2Fit(); }); } catch (e) {}
 
 /* ===== om2.js — Open match row O2b + J5 outline Join (Talal 15 Dec 13:39 "build the J5 outline", mock o2b_price_join + join_btn).
    One compact row for every open match (Find a match, the club page's Open matches tab, matches started on a free court):
@@ -24231,7 +24383,7 @@ function fm4Mine(){ const L = (FC.list || []).filter(m => (m.players || []).some
     return t ? t + mk : null; };
   if (typeof nText === "function"){ const _a = nText; nText = function(n){ const t = n && fm4Tx(n); return t || _a.apply(this, arguments); }; }
   if (typeof nText2 === "function"){ const _b = nText2; nText2 = function(n){ const t = n && fm4Tx(n); return t || _b.apply(this, arguments); }; } }
-window.addEventListener("click", e => { const r = e.target.closest && e.target.closest(".nrow, .nx-r, [data-ib]"); if (!r) return; const k = r.querySelector("[data-fm4n]"); if (!k) return;
+window.addEventListener("click", e => { const r = e.target.closest && e.target.closest(".nrow, .nx-r, .l12-r, [data-ib]"); if (!r) return; const k = r.querySelector("[data-fm4n]"); if (!k) return;
   e.preventDefault(); e.stopImmediatePropagation(); fm4Open(k.dataset.fm4n); }, true);
 
 /* taps */
@@ -24313,6 +24465,9 @@ fm4Open = function(id){ FM5.ids.add(String(id)); FM4.id = null; FM4.invOpen = fa
 { const _vm5 = V.match; V.match = function(){ let h = _vm5.apply(this, arguments); const m = S.match; if (!m || !/<main/.test(h)) return h;
   try { const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
     const txt = (sel, f) => mn.querySelectorAll(sel).forEach(f);
+    /* Arabic: time on one line (12:30 + small ص/م), date beside it — 16 Dec, Talal 01:15 */
+    if (lang === "ar") mn.querySelectorAll(".m2-when b").forEach(b => { const tt = b.textContent.trim(), mm = /^(.*?)\s*(ص|م|AM|PM|am|pm)$/.exec(tt);
+      if (mm && !b.querySelector(".m2-ap")) b.innerHTML = `<span dir="ltr">${esc(mm[1])}</span><small class="m2-ap">${esc(mm[2])}</small>`; });
     const heroTop = () => { let e = mn.querySelector(".m2-club"); while (e && e.parentElement && e.parentElement !== mn) e = e.parentElement; return e; };
     if (m.fc){ const d = m.fc, n = (d.players || []).length, st = fm4Stage(n, d.at), each = d.price != null ? money(Math.round(+d.price / 4 * 100) / 100) : "";
       mn.classList.add("one-fc");
@@ -24458,6 +24613,345 @@ function hc2Load(){ if (!S.user || HC2L.busy || typeof FC === "undefined" || FC.
     const was = JSON.stringify(FC.list || []); FC.list = r.data || []; FC.lat = Date.now(); if (JSON.stringify(FC.list) !== was && S.view === "home") softRender(); }, () => { HC2L.busy = false; }); }
 { const _hd2 = homeDeck; homeDeck = function(){ try { hc2Load(); } catch (e) {} return _hd2.apply(this, arguments); }; }
 setInterval(() => { if (!document.hidden && S.view === "home") hc2Load(); }, 30000);
+
+/* ===== ag2.js (16 Dec, Talal 02:11 "build all of it"; needs SQL Step 184): the agents after free-court matches.
+   · Admin → Engagement: "Free courts → matches" card with On / Paused (main switch) and today's numbers.
+   · Admin → Agents live view: a new "FC" row; the Court filler row now says it invites players to started matches.
+   · Club → Settings: the Court filler card becomes "Invite players to started matches" (on / off). It no longer holds courts itself.
+   · Inbox: PlayPal's invite ("A match at your level needs players") opens the match. ===== */
+function admFC(){ if (S.admFC === undefined){ S.admFC = null; sb.rpc("admin_fc").then(r => { S.admFC = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  const N = S.admFC, sw = N && !N.err ? `<button class="mm-sw${N.on ? " on" : ""}" data-admfc="${N.on ? "off" : "on"}" aria-pressed="${!!N.on}">${N.on ? "On" : "Paused"}<i></i></button>` : "";
+  const body = !N ? `<div class="card note">…</div>` : N.err ? `<div class="card note">${esc(/admin_fc|schema cache|does not exist/.test(N.err) ? "Run Step 184 on the SQL page." : N.err)}</div>` : `<div class="mm-card">
+    <div class="mm-kpis"><div><b>${+N.open || 0}</b><small>open now</small></div><div><b>${+N.started || 0}</b><small>started today</small></div><div><b>${+N.held || 0}</b><small>courts held 7 d</small></div><div><b>${+N.invites || 0}</b><small>invited today</small></div></div>
+    <p class="mm-s">Players start a match on a free court; the court is held at 2–3 players (Playtomic rule) and freed 4 h / 3 h / 90 min before if short. The Court filler invites players at that level${N.cf_on === false ? " (paused)" : ""} · ${+N.joined || 0} joined from an invite this week. Paused = no new matches and no holds; existing bookings stay.</p></div>`;
+  return `<div class="hd2"><h2>Free courts → matches</h2>${sw}</div>${body}`; }
+{ const _aeFC = admEng; admEng = d => admFC() + _aeFC(d); }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-admfc]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const r = await sb.rpc("admin_fc", {p_on: b.dataset.admfc === "on"}); if (r.error){ toast(errMsg(r.error)); return; } S.admFC = r.data; toast(r.data.on ? "Free courts → matches: on" : "Free courts → matches: paused"); render(); }, true);
+
+/* Agents live view */
+try { if (typeof AF_AG !== "undefined" && Array.isArray(AF_AG)){
+  const cf = AF_AG.find(z => z.id === "cf"); if (cf){ cf.n = "Court filler"; cf.does = "Started match short → invites players at that level (max 6)"; }
+  if (!AF_AG.some(z => z.id === "fc")){ const at = Math.max(0, AF_AG.findIndex(z => z.id === "cf")); AF_AG.splice(at, 0, {id: "fc", c: "FC", n: "Free courts → matches", col: "#F2C14E", in: ["pl", "bk"], out: ["push", "staff"], does: "Player starts a match → court held at 2–3 → freed if short", tab: "eng", watch: 1}); } } } catch (e) {}
+if (typeof afSub === "function"){ const _afs2 = afSub; afSub = function(a, x){ if (x && x.st === "watch" && a.id === "fc") return "Checks every 5 min"; if (x && x.st === "watch" && a.id === "cf") return "Invites every 2 h per match"; return _afs2(a, x); }; }
+
+/* Club → Settings: the Court filler card */
+if (typeof cfSettings === "function"){ const _cfs2 = cfSettings; cfSettings = function(club){ const h = _cfs2.apply(this, arguments);
+  try { const d = S.cfClub && S.cfClub[club.id]; if (!d || d.err) return h;
+    const sw = `<button class="cfl-sw${d.on ? " on" : ""}" data-cfset="on" aria-pressed="${!!d.on}" aria-label="on"><i></i></button>`;
+    const holds = (d.holds || []).length ? (() => { const tp = document.createElement("template"); tp.innerHTML = h; const hs = [...tp.content.querySelectorAll(".cfl-h")].map(x => x.outerHTML).join(""); return hs ? `<span class="cfl-lab">${t("cfHeld")}</span>${hs}` : ""; })() : "";
+    return `<div class="cfl-card"><div class="cfl-top"><span><b>${esc(kL("Court filler · invite players", "مالي الملاعب · اعزم لاعبين"))}</b><i hidden>filler عبّاه</i><small class="cfl-s">${esc(kL("When a player starts a match on one of your free courts and it's still short, PlayPal invites players at that level. At most 6 per match, 10:00–21:00.", "لما لاعب يبلّش ماتش على ملعب فاضي عندك وبعده ناقص، PlayPal بيعزم لاعبين بنفس المستوى. أكتر شي 6 لكل ماتش، من 10:00 لـ 21:00."))}</small></span>${sw}</div>
+      <small class="cfl-s">${esc(kL("PlayPal no longer holds courts by itself. Courts are held when 2–3 players are in a started match (Free courts → matches card).", "PlayPal ما عاد يحجز ملاعب لحاله. الملعب بينحجز لما يصيروا 2–3 لاعبين بماتش مبلّش (كرت الملاعب الفاضية → ماتشات)."))}</small>${holds}</div>`;
+  } catch (e) { return h; } }; }
+
+/* Inbox: PlayPal's invite */
+{ const ag2Tx = n => { if (!n || n.kind !== "fc_inv" || (n.data || {}).by !== "agent") return null; const d = n.data, mk = d.match ? `<i hidden data-fm4n="${esc(d.match)}"></i>` : "";
+    const need = Math.max(1, 4 - (+d.n || 1));
+    return kL(`🎾 A match at your level needs ${need === 1 ? "1 more player" : need + " players"}: ${esc(d.club || "")} ${esc(d.when || "")}. Tap to join.`, `🎾 في ماتش على قد مستواك ناقصه ${need === 1 ? "لاعب واحد" : need + " لاعبين"}: ${esc(d.club || "")} ${esc(d.when || "")}. دق لتنضم.`) + mk; };
+  if (typeof nText === "function"){ const _a2 = nText; nText = function(n){ return ag2Tx(n) || _a2.apply(this, arguments); }; }
+  if (typeof nText2 === "function"){ const _b2 = nText2; nText2 = function(n){ return ag2Tx(n) || _b2.apply(this, arguments); }; } }
+
+/* sc2 (16 Dec, Talal): after a match, Home asks for the score until it's entered (card B · scoreboard, coral).
+   No check-in / QR / location needed for scores for now (Step 185 switch, off). A score nobody answers counts after 2 hours. */
+const SC2 = {scroll: null, ck: false};
+Object.assign(W.en, {resNote: "A player from the other team confirms it. If nobody answers within 2 hours, it counts.",
+  nResult: "{n} entered the score. Confirm it, or it counts in 2 hours.", geoNote: ""});
+Object.assign(W.ar, {resNote: "لاعب من الفريق التاني بيأكدها. إذا ما حدا ردّ خلال ساعتين، بتنحسب.",
+  nResult: "{n} سجّل النتيجة. أكّدها، أو بتنحسب بعد ساعتين.", geoNote: ""});
+
+/* matches that ended and still need a score: newest first, up to 3 */
+function sc2Need(){ const now = Date.now();
+  return (S.mine || []).filter(b => b && b.status !== "cancelled" && !b.coach && b.kind !== "lesson" && b.kind !== "class"
+    && new Date(b.starts_at).getTime() + (+b.minutes || 90) * 60000 <= now && (!b.result || b.result === "disputed"))
+    .sort((a, b) => new Date(b.starts_at) - new Date(a.starts_at)).slice(0, 3); }
+function sc2Day(d){ const k = x => new Intl.DateTimeFormat("en-CA", {timeZone: TZ}).format(x), t0 = k(new Date()), t1 = k(new Date(Date.now() - 864e5)), v = k(d);
+  return v === t0 ? kL("Today", "اليوم") : v === t1 ? kL("Yesterday", "مبارح") : fmtDay(d); }
+function sc2Card(b){ const d = new Date(b.starts_at), n = +b.players || 0, miss = Math.max(0, 4 - n), dis = b.result === "disputed";
+  const where = hLines([[["clock", esc(sc2Day(d) + " · " + fmtTime(d))], ["pin", esc(b.club_name || "")]]]);
+  if (miss) return homeCard("coral", esc(kL("Match over", "خلص الماتش")), hSt("wait", "users", `${n} ${kL("of 4", "من 4")}`, "l53-tg"),
+    `<b class="l53-big">${esc(miss === 1 ? kL("1 player missing", "ناقص لاعب") : kL(miss + " players missing", "ناقص " + miss + " لاعبين"))}</b>`, "",
+    where + `<span class="sc2-why">${esc(kL("All 4 players must be in the match to enter the score. Send the link to the others.", "لازم الـ4 يكونوا بالماتش لتنسجّل النتيجة. ابعت الرابط للباقيين."))}</span>`,
+    `<button class="l53-b" data-match="${esc(b.id)}" data-sc2="${esc(b.id)}">${esc(kL("Open the match", "افتح الماتش"))}</button>`);
+  const row = nm => `<span class="sc2-r"><span class="sc2-n">${esc(nm)}</span><i>–</i><i>–</i><i>–</i></span>`;
+  return homeCard("coral", esc(kL("Match over", "خلص الماتش")), hSt("act", "pen", dis ? kL("Not agreed", "مو متفقين") : kL("Score needed", "بدها نتيجة"), "l53-tg"),
+    `<span class="sc2-sb" dir="ltr">${row(kL("Your team", "فريقك"))}${row(kL("The other team", "الفريق التاني"))}</span>`, "",
+    where + (dis ? `<span class="sc2-why">${esc(kL("The other team said the score wasn't right. Enter it again.", "الفريق التاني قال النتيجة مو صحيحة. سجّلها من جديد."))}</span>` : ""),
+    `<button class="l53-b" data-match="${esc(b.id)}" data-sc2="${esc(b.id)}">${esc(kL("Enter the score", "سجّل النتيجة"))}</button>`); }
+
+/* Home deck: score cards go first (after a no-show warning), the "Score waiting" card says it counts after 2 hours */
+{ const _hd = homeDeck; homeDeck = function(nc, heroM, pre){ const r = _hd.apply(this, arguments);
+  try { const need = S.user ? sc2Need() : []; const tp = document.createElement("template"); tp.innerHTML = r.deck || "";
+    const st = tp.content.querySelector(".l71-st"); let items = st ? [...st.children].map(it => it.innerHTML) : [];
+    items = items.map(h => h.includes(esc(kL("Confirm the result to update your level", "أكّد النتيجة ليتحدّث مستواك")))
+      ? h.replace(esc(kL("Confirm the result to update your level", "أكّد النتيجة ليتحدّث مستواك")), esc(kL("Confirm it, or it counts 2 hours after it was entered", "أكّدها، أو بتنحسب بعد ساعتين من تسجيلها"))) : h);
+    if (!need.length && !st) return r;
+    const cards = need.map(b => { const h = sc2Card(b); return typeof hc2Paint === "function" ? hc2Paint(h, "coral") : h; });
+    const at = items.length && /\bnsl-card\b/.test(items[0].slice(0, 300)) ? 1 : 0; items.splice(at, 0, ...cards);
+    if (!items.length) return r;
+    const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); if (sig !== HM.sig){ HM.sig = sig; HM.i = 0; } HM.i = Math.max(0, Math.min(n - 1, HM.i));
+    const its = items.map((h, k) => { const p = k - HM.i; return `<div class="l71-it" data-p="${p < 0 ? "g" : p}" aria-hidden="${p ? "true" : "false"}"${p ? " inert" : ""}>${h}</div>`; }).join("");
+    const navOld = tp.content.querySelector(".l71-nav"), sw = navOld ? (navOld.querySelector(".l71-sw") || {outerHTML: ""}).outerHTML : "";
+    const nav = n > 1 ? `<div class="l71-nav"><span class="l71-dots">${items.map((x, k) => `<i${k === HM.i ? ' class="on"' : ""}></i>`).join("")}</span>${sw || `<span class="l71-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(kL("Swipe", "اسحب"))}</span>`}</div>` : "";
+    r.deck = `<div class="l71-deck${n > 1 ? " multi" : ""}${HM.i >= n - 1 ? " l81-end" : ""}${HM.i <= 0 ? " l81-start" : ""}" style="--a: 1;"><div class="l71-st">${its}</div>${nav}</div>`;
+    if (need.length) r.cards = true; return r; } catch (e) { console.warn("sc2", e); return r; } }; }
+
+/* tapping the card opens the match and goes straight to the score form */
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-sc2]"); if (b) SC2.scroll = b.dataset.sc2; }, true);
+
+/* match page: the score form opens once the booked time is over (check-in not needed while the switch is off) */
+{ const _vm = V.match; V.match = function(){ const m = S.match; let back = null;
+  try { if (!SC2.ck && m && !m.checked_in && !m.posted && m.starts_at && new Date(m.starts_at).getTime() + (+m.minutes || 90) * 60000 <= Date.now()){ back = m.checked_in; m.checked_in = true; m.__sc2 = 1; } } catch (e) {}
+  try { if (m && m.result && m.result.status){ const x = (S.mine || []).find(b => String(b.id) === String(m.id)); if (x) x.result = m.result.status; } } catch (e) {}
+  let h; try { h = _vm.apply(this, arguments); } finally { if (m && m.__sc2){ m.checked_in = back; delete m.__sc2; } }
+  if (SC2.scroll && m && String(m.id) === String(SC2.scroll)){ SC2.scroll = null;
+    setTimeout(() => { const f = document.querySelector("#app #resF") || document.querySelector("#app .resbox"); if (f) f.scrollIntoView({block: "center", behavior: "smooth"}); }, 350); }
+  return h; }; }
+
+/* no location step for scores while check-in is off */
+if (typeof ppGeo === "function"){ const _pg = ppGeo; ppGeo = function(){ return SC2.ck ? _pg.apply(this, arguments) : Promise.resolve({err: "off"}); }; }
+if (typeof ppGeoMsg === "function"){ const _pm = ppGeoMsg; ppGeoMsg = function(g){ if (g && g.err === "off") return; return _pm.apply(this, arguments); }; }
+
+/* inbox: a score that counted by itself */
+if (typeof nText === "function"){ const _a = nText; nText = function(n){ if (n && n.kind === "result_ok" && n.data && n.data.auto) return esc(kL("Nobody answered within 2 hours, so the score counts. Your level was updated.", "ما حدا ردّ خلال ساعتين، فانحسبت النتيجة. مستواك تحدّث.")); return _a.apply(this, arguments); }; }
+
+/* Admin → Engagement: the check-in switch for scores */
+function admCK(){ if (S.admCK === undefined){ S.admCK = null; sb.rpc("admin_checkin").then(r => { S.admCK = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  const N = S.admCK, sw = N && !N.err ? `<button class="mm-sw${N.on ? " on" : ""}" data-admck="${N.on ? "off" : "on"}" aria-pressed="${!!N.on}">${N.on ? "On" : "Off"}<i></i></button>` : "";
+  const body = !N ? `<div class="card note">…</div>` : N.err ? `<div class="card note">${esc(/admin_checkin|schema cache|does not exist/.test(N.err) ? "Run Step 185 on the SQL page." : N.err)}</div>` : `<div class="mm-card">
+    <div class="mm-kpis"><div><b>${+N.waiting || 0}</b><small>scores waiting</small></div><div><b>${+N.auto7 || 0}</b><small>counted by itself · 7 d</small></div></div>
+    <p class="mm-s">Off: players enter the score once the booked time is over. No desk scan or location needed. On: scores need the desk check-in (booked courts) or the phone location at the club (posted matches), like before. Either way a score nobody answers counts after 2 hours.</p></div>`;
+  return `<div class="hd2"><h2>Check-in for scores</h2>${sw}</div>${body}`; }
+if (typeof admEng === "function"){ const _ae = admEng; admEng = d => admCK() + _ae(d); }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-admck]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const r = await sb.rpc("admin_checkin", {p_on: b.dataset.admck === "on"}); if (r.error){ toast(errMsg(r.error)); return; } S.admCK = r.data; SC2.ck = !!r.data.on; toast(r.data.on ? "Check-in for scores: on" : "Check-in for scores: off"); render(); }, true);
+
+/* ow (16 Dec, Talal): Customers → "Owes" (who owes the club what) · Empty hours agent card on the manager's Calendar · First match agent card on Home.
+   Needs SQL Step 187. Players don't see what they owe on Home (Talal). */
+const OW = {club: null, at: 0, busy: false, sheet: null, eh: {}, ehAt: {}, fm: undefined, fmAt: 0};
+const owMoney = n => typeof money === "function" ? money(+n || 0) : "$" + (+n || 0);
+function owLoad(force){ const id = S.mClub; if (!id || OW.busy) return; if (!force && OW.club === id && Date.now() - OW.at < 60000) return;
+  OW.busy = true; sb.rpc("club_owes", {p_club: id}).then(r => { OW.busy = false; OW.club = id; OW.at = Date.now();
+    S.owes = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "manager") render(); }, () => { OW.busy = false; }); }
+const owKind = (k, lbl) => ({court: kL("Court", "ملعب"), share: kL("Court share", "حصته من الملعب"), friends: kL("Friends' share", "حصة الأصحاب"), shop: kL("Shop", "الكاونتر"), ns: kL("No-show fee", "غرامة غياب")})[k] || k;
+const owChip = it => `<i>${esc(owKind(it.k))} <bdi dir="ltr">${esc(owMoney(it.amount))}</bdi></i>`;
+function owPeople(){ const O = S.owes; return O && !O.err && Array.isArray(O.people) && O.club !== false ? O.people : []; }
+function owRow(p, i){ const items = p.items || [], byK = {}; items.forEach(it => { byK[it.k] = (byK[it.k] || 0) + (+it.amount || 0); });
+  return `<button class="ow-row" data-owp="${i}"><span class="ow-av">${typeof kpIni === "function" ? kpIni(p.name) : esc((p.name || "?").slice(0, 2))}</span>
+    <span class="ow-mid"><b>${esc(p.name)}${p.guest ? ` <small class="ow-g">${kL("guest", "ضيف")}</small>` : ""}</b><small>${Object.keys(byK).map(k => `<i>${esc(owKind(k))} <bdi dir="ltr">${esc(owMoney(byK[k]))}</bdi></i>`).join("")}</small></span>
+    <span class="ow-amt" dir="ltr">${esc(owMoney(p.total))}</span></button>`; }
+
+/* Customers tab: an "Owes · N" chip first; picked → the list of who owes, highest first */
+{ const _kc = kpCustsV; kpCustsV = function(){ let h = _kc.apply(this, arguments);
+  try { if (!S.kpCusts || S.kpCusts.err) return h; owLoad(); const L = owPeople(), f = S.kpCustF || "all", on = f === "owe";
+    const chip = `<button class="chip ow-chip${on ? " on" : ""}" data-kpcf="owe" aria-pressed="${on}">${kL("Owes", "عليه دين")} · ${S.owes && !S.owes.err ? L.length : "…"}</button>`;
+    h = h.replace('<div class="chips" style="flex-wrap:wrap">', '<div class="chips" style="flex-wrap:wrap">' + chip);
+    if (!on) return h;
+    if (S.owes && S.owes.err) return h.slice(0, h.indexOf('<div class="between kp-k">')) + `<div class="card note">${esc(/club_owes|schema cache|does not exist/.test(S.owes.err) ? kL("Run Step 187 on the SQL page.", "شغّل الخطوة 187.") : S.owes.err)}</div>`;
+    const q = (S.kpCustQ || "").trim().toLowerCase(), rows = L.map((p, i) => [p, i]).filter(([p]) => !q || (p.name || "").toLowerCase().includes(q));
+    const head = h.slice(0, h.indexOf('<div class="between kp-k">'));
+    return head + `<div class="between kp-k"><span>${kL("Who owes most", "الأكتر دين أول")}</span><span>${kL("Owes", "عليه")} · <b dir="ltr">${esc(owMoney(S.owes ? S.owes.total : 0))}</b></span></div>
+      <div class="card ow-list">${!S.owes ? `<div class="note" style="padding:10px 0">…</div>` : rows.map(([p, i]) => owRow(p, i)).join("") || `<div class="note" style="padding:12px 0">${kL("Nobody owes the club anything ✓", "ما حدا عليه شي للنادي ✓")}</div>`}</div>
+      <p class="note ow-how">${kL("Courts not paid at the desk, a player's share of a split court, shop items and no-show fees, counted from the day the club started marking payments in PlayPal.", "ملاعب ما اندفعت عالكاونتر، حصة اللاعب من ملعب مقسوم، أغراض الكاونتر وغرامات الغياب، من أول يوم بلّش النادي يسجّل الدفع بـPlayPal.")}</p>
+      ${owSheet()}`; } catch (e) { console.warn("ow", e); return h; } }; }
+
+/* a player's page: what they owe, with the same sheet */
+{ const _k1 = kpCust1V; kpCust1V = function(){ let h = _k1.apply(this, arguments);
+  try { owLoad(); const L = owPeople(), i = L.findIndex(p => p.id && p.id === S.kpCustId); if (i < 0) return h + owSheet();
+    const p = L[i], line = `<button class="card ow-owes" data-owp="${i}"><span><b>${kL("Owes the club", "عليه للنادي")}</b><small>${(p.items || []).length} ${kL("unpaid", "ما اندفع")}</small></span><span class="ow-amt" dir="ltr">${esc(owMoney(p.total))}</span><span class="ow-see">${kL("See", "شوف")}</span></button>`;
+    const at = h.indexOf('<div class="card">', h.indexOf('kp-mini4')); return (at > 0 ? h.slice(0, at) + line + h.slice(at) : h + line) + owSheet(); } catch (e) { return h; } }; }
+
+function owSheet(){ const L = owPeople(), p = OW.sheet != null ? L[OW.sheet] : null; if (!p) return "";
+  const can = S.owes && S.owes.can_pay !== false;
+  const it = (p.items || []).map((x, j) => { const d = x.at ? new Date(x.at) : null;
+    return `<div class="ow-it"><span><b>${esc(owKind(x.k))}${x.label ? " · " + esc(x.label) : ""}</b><small>${d ? esc(fmtDay(d) + " · " + fmtTime(d)) : ""}</small></span><b class="ow-ia" dir="ltr">${esc(owMoney(x.amount))}</b>${can ? `<button class="ow-pay1" data-owpay="${j}">${kL("Paid", "اندفع")}</button>` : ""}</div>`; }).join("");
+  const rem = p.reminded ? `<p class="ow-note">${kL("Reminded", "انبعت تذكير")} ${esc(fmtDay(new Date(p.reminded)))}</p>` : "";
+  return `<div class="ow-dim" data-owx></div><div class="ow-sheet" role="dialog" aria-label="${esc(p.name)}"><button class="ow-x" data-owx aria-label="Close">×</button>
+    <h3>${esc(kL(`${p.name} owes`, `${p.name} عليه`))} <span dir="ltr">${esc(owMoney(p.total))}</span></h3>${it}
+    <div class="ow-tot"><span>${kL("Total", "المجموع")}</span><span dir="ltr">${esc(owMoney(p.total))}</span></div>
+    <div class="ow-btns">${can ? `<button class="ow-b p" data-owpayall>${kL("Mark all paid", "اندفع كلو")}</button>` : ""}${p.id ? `<button class="ow-b g" data-owrem>${kL("Send a reminder", "ابعت تذكير")}</button>` : ""}</div>
+    ${rem}<p class="ow-note">${p.id ? kL("The reminder goes to the player's PlayPal inbox, at most once every 3 days.", "التذكير بيوصل عالبريد بـPlayPal، مرة كل 3 أيام بالأكتر.") : kL("Guest without PlayPal: collect at the desk.", "ضيف بلا PlayPal: حصّل منه عالكاونتر.")}</p></div>`; }
+
+app.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-owp],[data-owx],[data-owpay],[data-owpayall],[data-owrem]"); if (!b || !app.contains(b)) return; e.preventDefault(); e.stopImmediatePropagation();
+  const d = b.dataset;
+  if (d.owp != null){ OW.sheet = +d.owp; render(); return; }
+  if (d.owx != null){ OW.sheet = null; render(); return; }
+  const p = owPeople()[OW.sheet]; if (!p) return;
+  if (d.owpay != null || d.owpayall != null){ const list = d.owpayall != null ? p.items : [p.items[+d.owpay]];
+    b.disabled = true; const r = await sb.rpc("club_owes_pay", {p_club: S.mClub, p_items: list.map(x => ({k: x.k, b: x.b, u: p.id || ""}))}); b.disabled = false;
+    if (r.error){ toast(errMsg(r.error)); return; } S.owes = r.data; OW.at = Date.now();
+    const i = owPeople().findIndex(x => (x.id || x.name) === (p.id || p.name)); OW.sheet = i >= 0 ? i : null; toast(kL("Marked paid ✓", "تسجّل مدفوع ✓")); render(); return; }
+  if (d.owrem != null){ b.disabled = true; const r = await sb.rpc("club_owes_remind", {p_club: S.mClub, p_user: p.id}); b.disabled = false;
+    if (r.error){ toast(errMsg(r.error)); return; } toast(kL("Reminder sent ✓", "انبعت التذكير ✓")); owLoad(true); return; } }, true);
+
+/* inbox: the reminder the player gets */
+Object.assign(W.en, {nOwe: "💳 Reminder from {c}: you owe {a}. Please pay at the desk next time you play."});
+Object.assign(W.ar, {nOwe: "💳 تذكير من {c}: عليك {a}. ادفعهن عالكاونتر أول ما تيجي تلعب."});
+if (typeof nText === "function"){ const _a = nText; nText = function(n){ if (n && n.kind === "owe_remind"){ const d = n.data || {}; return t("nOwe").replace("{c}", esc(d.club || "")).replace("{a}", esc(owMoney(d.amount))); } return _a.apply(this, arguments); }; }
+if (typeof nText2 === "function"){ const _b = nText2; nText2 = function(n){ if (n && n.kind === "owe_remind"){ const d = n.data || {}; return t("nOwe").replace("{c}", esc(d.club || "")).replace("{a}", esc(owMoney(d.amount))); } return _b.apply(this, arguments); }; }
+/* the first-match invite reads like one */
+{ const fmTx = n => { if (!n || n.kind !== "fc_inv" || !(n.data || {}).first) return null; const d = n.data, mk = d.match ? `<i hidden data-fm4n="${esc(d.match)}"></i>` : "", need = Math.max(1, 4 - (+d.n || 1));
+    const one = +d.n === 1;
+    return kL(`🎾 Your first match: ${esc(d.club || "")} ${esc(d.when || "")}. ${one ? "A player at your level is in" : "Players at your level are in"}, ${need === 1 ? "1 spot" : need + " spots"} left. Tap to join.`,
+              `🎾 أول ماتش إلك: ${esc(d.club || "")} ${esc(d.when || "")}. ${one ? "في لاعب على قد مستواك" : "في لاعبين على قد مستواك"}، باقي ${need === 1 ? "محل واحد" : need + " محلات"}. دق لتنضم.`) + mk; };
+  if (typeof nText === "function"){ const _a = nText; nText = function(n){ return fmTx(n) || _a.apply(this, arguments); }; }
+  if (typeof nText2 === "function"){ const _b = nText2; nText2 = function(n){ return fmTx(n) || _b.apply(this, arguments); }; } }
+
+/* ---------- Empty hours: the manager's Calendar ---------- */
+function ehLoad(force){ const id = S.mClub; if (!id) return; if (!force && Date.now() - (OW.ehAt[id] || 0) < 120000) return; OW.ehAt[id] = Date.now();
+  sb.rpc("club_eh", {p_club: id}).then(r => { const was = JSON.stringify(OW.eh[id] || null); OW.eh[id] = r.error ? {err: errMsg(r.error)} : r.data; if (JSON.stringify(OW.eh[id]) !== was && S.view === "manager" && S.mTab === "day") render(); }, () => {}); }
+const ehHr = d => { const x = new Date(d), h = +new Intl.DateTimeFormat("en-GB", {hour: "numeric", hour12: false, timeZone: TZ}).format(x) % 24, h12 = h % 12 || 12; return {h12, am: h < 12}; };
+const ehRange = r => { const a = ehHr(r.from), b = ehHr(r.to); const s = x => lang === "ar" ? `${x.h12} ${x.am ? "ص" : "م"}` : `${x.h12} ${x.am ? "am" : "pm"}`; return a.am === b.am && lang !== "ar" ? `${a.h12}–${b.h12} ${b.am ? "am" : "pm"}` : lang === "ar" ? `${s(a)} – ${s(b)}` : `${s(a)}–${s(b)}`; };
+function ehCard(){ const E = OW.eh[S.mClub]; if (!E || E.err || !E.day || E.on === false) return ""; if (E.no_at && !E.fill_at && !E.off_at) return "";
+  const rs = (E.ranges || []).filter(r => new Date(r.to) > new Date()); if (!rs.length) return "";
+  const day = new Date(E.day + "T12:00:00+03:00"), isTom = E.day !== new Intl.DateTimeFormat("en-CA", {timeZone: TZ}).format(new Date());
+  const hrs = rs.map(r => `<span><b>${esc(r.court)}</b> <em${lang === "ar" ? "" : ' dir="ltr"'}>${esc(ehRange(r))}</em></span>`).join("");
+  const done = [E.fill_at ? kL(`✓ ${E.sent || 0} players told`, `✓ انبعت لـ${E.sent || 0} لاعب`) : "", E.off_pct ? kL(`✓ ${E.off_pct}% off these hours`, `✓ خصم ${E.off_pct}% عهالساعات`) : ""].filter(Boolean);
+  const tip = +E.usual ? kL(`${E.usual} of these ${E.hours} hours were also empty on most of the last 4 ${fmtDay(day).split(" ")[0]}s.`, `${E.usual} من هالـ${E.hours} ساعة كانوا فاضيين كمان بأغلب آخر 4 أسابيع بنفس اليوم.`) : "";
+  const btn = [!E.fill_at && E.can_fill ? `<button class="w" data-eh="fill">${kL("Tell players", "خبّر اللاعبين")}</button>` : "",
+    E.can_off ? (E.off_pct ? `<button class="g" data-eh="unoff">${kL("Back to normal price", "رجّع السعر العادي")}</button>` : `<button class="g" data-eh="off">${kL("20% off these hours", "خصم 20% عهالساعات")}</button>`) : "",
+    !E.fill_at && !E.off_at ? `<button class="g" data-eh="no">${kL("Not now", "مو هلق")}</button>` : ""].join("");
+  return `<div class="eh-card" data-ehday="${esc(E.day)}"><small class="k">${kL("Empty hours", "ساعات فاضية")} · ${isTom ? kL("tomorrow", "بكرا") : kL("today", "اليوم")}</small>
+    <h4>${esc(fmtDay(day))} · ${esc(kL(`${E.hours} empty hour${E.hours === 1 ? "" : "s"}`, `${E.hours} ساعة فاضية`))}</h4>
+    <div class="eh-hours">${hrs}</div>${tip ? `<div class="eh-tip">${esc(tip)}</div>` : ""}${done.length ? `<div class="eh-done">${done.map(esc).join(" · ")}</div>` : ""}
+    <div class="eh-btns">${btn}</div><p class="eh-n">${kL("Tell players: a message to up to 20 players who played here lately. 20% off: only these hours, only new bookings.", "خبّر اللاعبين: رسالة لـ20 لاعب لعبوا هون مؤخراً. الخصم: بس هالساعات، وبس عالحجوزات الجديدة.")}</p></div>`; }
+if (typeof kpTodo === "function"){ const _kt = kpTodo; kpTodo = function(){ const h = _kt.apply(this, arguments); try { if (S.mTab !== "day") return h; ehLoad(); return h + ehCard(); } catch (e) { return h; } }; }
+app.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-eh]"); if (!b || !app.contains(b)) return; e.preventDefault(); e.stopImmediatePropagation();
+  const c = b.closest("[data-ehday]"), a = b.dataset.eh; if (!c) return; b.disabled = true;
+  const r = await sb.rpc("club_eh_act", {p_club: S.mClub, p_day: c.dataset.ehday, p_act: a, p_pct: 20}); b.disabled = false;
+  if (r.error){ toast(errMsg(r.error)); return; } OW.eh[S.mClub] = r.data;
+  toast(a === "fill" ? kL(`Sent to ${r.data.sent || 0} players ✓`, `انبعت لـ${r.data.sent || 0} لاعب ✓`) : a === "off" ? kL("20% off these hours ✓", "خصم 20% ✓") : a === "unoff" ? kL("Normal price again", "رجع السعر العادي") : kL("OK, hidden", "تمام")); render(); }, true);
+
+/* ---------- First match: the player's Home ---------- */
+function fmLoad(){ if (!S.user || Date.now() - OW.fmAt < 300000) return; OW.fmAt = Date.now();
+  sb.rpc("my_first_match").then(r => { const was = JSON.stringify(OW.fm || null); OW.fm = r.error ? null : r.data; if (JSON.stringify(OW.fm || null) !== was && S.view === "home") softRender(); }, () => {}); }
+function fmCard(){ const m = OW.fm; if (!m || !m.id || new Date(m.at) < new Date()) return ""; const at = new Date(m.at), need = Math.max(1, 4 - (+m.n || 1));
+  const h = homeCard("green", esc(kL("Your first match", "أول ماتش إلك")), hSt("act", "users", kL(`${m.n} of 4 in`, `${m.n} من 4`), "l53-tg"), `<b class="l53-big">${esc(fmtDay(at) + " · " + fmtTime(at))}</b>`, "",
+    hLines([[["pin", esc(m.club || "")], ["users", esc(kL("Players at your level", "لاعبين على قد مستواك"))]]]) + `<span class="fm-why">${esc(+m.n === 1 ? kL("A player at your level already joined this one. Jump in.", "في لاعب على قد مستواك انضم لهالماتش. فوت معه.") : kL("Players at your level already joined this one. Jump in.", "في لاعبين على قد مستواك انضموا لهالماتش. فوت معهم."))}</span>`,
+    `<button class="l53-b" data-fm4="open|${esc(m.id)}">${esc(need === 1 ? kL("Join · last spot", "انضم · آخر محل") : kL(`Join · ${need} spots left`, `انضم · باقي ${need}`))}</button><button class="l53-b g" data-go="matches">${esc(kL("Other games", "ماتشات تانية"))}</button>`);
+  return typeof hc2Paint === "function" ? hc2Paint(h, "green") : h; }
+{ const _hd = homeDeck; homeDeck = function(nc, heroM, pre){ const r = _hd.apply(this, arguments);
+  try { if (!S.user) return r; fmLoad(); const card = fmCard(); if (!card) return r;
+    const tp = document.createElement("template"); tp.innerHTML = r.deck || ""; const st = tp.content.querySelector(".l71-st"); let items = st ? [...st.children].map(it => it.innerHTML) : [];
+    let at = 0; while (at < items.length && /data-sc2=|\bnsl-card\b/.test(items[at].slice(0, 4000))) at++; items.splice(at, 0, card);
+    const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); if (sig !== HM.sig){ HM.sig = sig; HM.i = 0; } HM.i = Math.max(0, Math.min(n - 1, HM.i));
+    const its = items.map((h, k) => { const p = k - HM.i; return `<div class="l71-it" data-p="${p < 0 ? "g" : p}" aria-hidden="${p ? "true" : "false"}"${p ? " inert" : ""}>${h}</div>`; }).join("");
+    const navOld = tp.content.querySelector(".l71-nav"), sw = navOld ? (navOld.querySelector(".l71-sw") || {outerHTML: ""}).outerHTML : "";
+    const nav = n > 1 ? `<div class="l71-nav"><span class="l71-dots">${items.map((x, k) => `<i${k === HM.i ? ' class="on"' : ""}></i>`).join("")}</span>${sw || `<span class="l71-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(kL("Swipe", "اسحب"))}</span>`}</div>` : "";
+    r.deck = `<div class="l71-deck${n > 1 ? " multi" : ""}${HM.i >= n - 1 ? " l81-end" : ""}${HM.i <= 0 ? " l81-start" : ""}" style="--a: 1;"><div class="l71-st">${its}</div>${nav}</div>`; r.cards = true; return r; } catch (e) { console.warn("fm", e); return r; } }; }
+
+/* ---------- Admin → Engagement: both agents' switches + the live view ---------- */
+function admEF(){ if (S.admEF === undefined){ S.admEF = null; sb.rpc("admin_eh_fm").then(r => { S.admEF = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => {}); }
+  const N = S.admEF; if (!N) return `<div class="card note">…</div>`;
+  if (N.err) return `<div class="hd2"><h2>Empty hours · First match</h2></div><div class="card note">${esc(/admin_eh_fm|schema cache|does not exist/.test(N.err) ? "Run Step 187 on the SQL page." : N.err)}</div>`;
+  const sw = (k, on) => `<button class="mm-sw${on ? " on" : ""}" data-admef="${k}|${on ? "off" : "on"}" aria-pressed="${!!on}">${on ? "On" : "Off"}<i></i></button>`;
+  return `<div class="hd2"><h2>Empty hours (clubs)</h2>${sw("eh", N.eh_on)}</div><div class="mm-card"><div class="mm-kpis"><div><b>${+N.eh_days7 || 0}</b><small>club days · 7 d</small></div><div><b>${+N.eh_fill7 || 0}</b><small>told players</small></div><div><b>${+N.eh_off7 || 0}</b><small>20% off</small></div></div>
+    <p class="mm-s">Every evening at 19:00 each club's manager sees tomorrow's empty hours on the Calendar, with Tell players (up to 20 who played there lately) or 20% off those hours. Nothing changes until staff tap.</p></div>
+    <div class="hd2"><h2>First match (players)</h2>${sw("fm", N.fm_on)}</div><div class="mm-card"><div class="mm-kpis"><div><b>${+N.fm_sent7 || 0}</b><small>invited · 7 d</small></div><div><b>${+N.fm_joined || 0}</b><small>joined</small></div></div>
+    <p class="mm-s">Every day at 17:00: a player who signed up 3+ days ago and never played gets one invite to an open match at their level, and a green card on Home until it starts.</p></div>`; }
+if (typeof admEng === "function"){ const _ae = admEng; admEng = d => admEF() + _ae(d); }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-admef]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const [k, v] = b.dataset.admef.split("|"), r = await sb.rpc("admin_eh_fm", k === "eh" ? {p_eh: v === "on"} : {p_fm: v === "on"}); if (r.error){ toast(errMsg(r.error)); return; }
+  S.admEF = r.data; toast((k === "eh" ? "Empty hours: " : "First match: ") + (v === "on" ? "on" : "off")); render(); }, true);
+try { if (typeof AF_AG !== "undefined" && Array.isArray(AF_AG)){
+  if (!AF_AG.some(z => z.id === "eh")){ const at = AF_AG.findIndex(z => z.id === "cl"); AF_AG.splice(at < 0 ? AF_AG.length : at, 0, {id: "eh", c: "EH", n: "Empty hours", col: "#5B8CFF", in: ["bk", "club"], out: ["staff"], does: "Tomorrow's empty hours → manager → tell players / 20% off", tab: "clubs", at: [1140]}); }
+  if (!AF_AG.some(z => z.id === "fm")){ const at = AF_AG.findIndex(z => z.id === "mm"); AF_AG.splice(at < 0 ? AF_AG.length : at, 0, {id: "fm", c: "FM", n: "First match", col: "#34D399", in: ["pl"], out: ["push"], does: "New player, no match yet → one invite at their level", tab: "eng", at: [1020]}); } } } catch (e) {}
+
+/* sx (16 Dec, Talal picked A): Profile → Schedule as an agenda.
+   Upcoming / Past switch · day headings · one short row per game (time · place · players · colour tag, same colours as Home)
+   · score needed / confirm on top · Past = compact results, rivals as small cards, past bookings folded.
+   Nothing removed: calendar + directions sit under the next game; classes, memberships and referee duties stay at the bottom. */
+const SX = {tab: "up", all: false};
+const sxCol = {open: "c-blue", full: "c-green", nocourt: "c-gold", league: "c-purple", lesson: "c-teal", tour: "c-orange", wait: "c-grey", need: "c-coral"};
+const sxKey = d => new Intl.DateTimeFormat("en-CA", {timeZone: TZ}).format(d);
+function sxTime(d){ const parts = new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true}).formatToParts(d);
+  return [parts.filter(p => p.type !== "dayPeriod").map(p => p.value).join("").trim(), (parts.find(p => p.type === "dayPeriod") || {}).value || ""]; }
+const sxDots = (n, col) => `<span class="sx-dots" aria-label="${n}/4">${[0, 1, 2, 3].map(i => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</span>`;
+function sxRow(x){ const d = new Date(x.at), [tm, ap] = sxTime(d);
+  return `<${x.tag || "button"} class="sx-row ${x.col}" ${x.go || ""}><span class="sx-t"><b>${esc(tm)}</b><small>${esc(ap)}</small></span>
+    <span class="sx-m"><b>${esc(x.title)}</b><small>${esc(x.sub || "")}</small>${x.n != null ? sxDots(x.n) : ""}</span><span class="sx-tag">${esc(x.tagT)}</span></${x.tag || "button"}>`; }
+
+/* everything coming up, in one list */
+function sxUpcoming(){ const out = [];
+  let its = []; try { its = schedItems(); S.schedView = its; } catch (e) {}
+  its.forEach((x, i) => {
+    if (x.kind === "book"){ const b = (S.mine || []).find(m => String(m.id) === String(x.id)) || {}; const n = +b.players || 0;
+      const lesson = b.kind === "lesson" || b.coach, full = n >= 4 || (!+b.open_spots && n >= 4), pend = b.status && b.status !== "confirmed";
+      out.push({at: x.at, i, col: lesson ? sxCol.lesson : pend ? sxCol.wait : +b.open_spots ? sxCol.open : full ? sxCol.full : sxCol.open,
+        title: lesson ? kL("Lesson", "درس") + (b.coach ? " · " + b.coach : "") : [b.club_name || x.club, b.court_name || x.court].filter(Boolean).join(" · "),
+        sub: lesson ? [b.club_name, b.court_name].filter(Boolean).join(" · ") : n ? (+b.open_spots ? kL(`${n} of 4 in · ${b.open_spots} spot${+b.open_spots === 1 ? "" : "s"} left`, `${n} من 4 · باقي ${b.open_spots}`) : kL(`${n} of 4 · ${(b.minutes || 90)} min`, `${n} من 4 · ${(b.minutes || 90)} د`)) : `${b.minutes || 90} ${t("min")}`,
+        n: lesson ? null : Math.min(4, n), tagT: lesson ? kL("Lesson", "درس") : pend ? kL("Pending", "ناطر") : +b.open_spots ? kL(`${b.open_spots} spot${+b.open_spots === 1 ? "" : "s"}`, `باقي ${b.open_spots}`) : kL("Full", "مكتمل"),
+        go: `data-match="${esc(x.id)}"`, club: b.club_name || x.club}); }
+    else if (x.kind === "league") out.push({at: x.at, i, col: sxCol.league, title: x.title || kL("League", "الدوري"), sub: x.vs ? `${t("vsL")} ${x.vs}` : [x.club, x.court].filter(Boolean).join(" · "), tagT: kL("League", "دوري"), go: `data-league="${esc(x.league_id || "")}"`, club: x.club});
+    else out.push({at: x.at, i, col: sxCol.tour, title: x.title || kL("Tournament", "بطولة"), sub: [x.vs ? `${t("vsL")} ${x.vs}` : "", [x.club, x.court].filter(Boolean).join(" · ")].filter(Boolean).join(" · "), tagT: kL("Tournament", "بطولة"), tag: "a", go: `href="t.html?${encodeURIComponent(x.slug || "")}"`, club: x.club}); });
+  /* matches you started or joined on a free court (no court yet) */
+  try { (typeof FC !== "undefined" && FC.list || []).filter(m => (m.players || []).some(p => p.me) && m.status !== "held" && !m.booking_id && new Date(m.at) > new Date()).forEach(m => {
+    const n = (m.players || []).length; out.push({at: m.at, col: sxCol.nocourt, title: kL("Find a match · no court yet", "لاقي ماتش · بلا ملعب لسا"), sub: [m.club_name, kL(`${n} of 4 in`, `${n} من 4`)].filter(Boolean).join(" · "), n, tagT: kL("No court", "بلا ملعب"), go: `data-fm4="open|${esc(m.id)}"`}); }); } catch (e) {}
+  return out.filter(x => x.at && new Date(new Date(x.at).getTime() + 90 * 60000) > new Date()).sort((a, b) => new Date(a.at) - new Date(b.at)); }
+
+function sxNeeds(){ let h = "";
+  try { (typeof sc2Need === "function" ? sc2Need() : []).forEach(b => { const d = new Date(b.starts_at);
+    h += `<button class="sx-need" data-match="${esc(b.id)}" data-sc2="${esc(b.id)}"><span><b>${esc(b.result === "disputed" ? kL("Score not agreed", "النتيجة مو متفق عليها") : kL("Score needed", "بدها نتيجة"))}</b><small>${esc(fmtDay(d) + " · " + (b.club_name || ""))}</small></span><i>${esc(kL("Enter", "سجّل"))}</i></button>`; }); } catch (e) {}
+  try { pendingScores().forEach(b => { const d = new Date(b.starts_at);
+    h += `<button class="sx-need" data-match="${esc(b.id)}"><span><b>${esc(kL("Confirm the score", "أكّد النتيجة"))}</b><small>${esc(fmtDay(d) + " · " + (b.club_name || ""))}</small></span><i>${esc(kL("Open", "افتح"))}</i></button>`; }); } catch (e) {}
+  try { (S.myLgMatches || []).filter(m => (m.status === "open" || m.status === "reported") && !m.at).forEach(m => {
+    h += `<button class="sx-need lg" data-league="${esc(m.league)}"><span><b>${esc(t("league") + " · " + t("vlVs") + " " + (m.vs || ""))}</b><small>${esc(t("lgNoTime"))}</small></span><i>${esc(kL("Open", "افتح"))}</i></button>`; }); } catch (e) {}
+  return h; }
+
+function sxUpHtml(){ const L = sxUpcoming(); let h = sxNeeds(), last = "";
+  if (!L.length) h += `<div class="sx-empty"><b>${esc(t("scEmptyT"))}</b><p>${esc(kL("Find a match at your level or book a court, and it shows up here.", "لاقي ماتش على قد مستواك أو احجز ملعب، وبيطلع هون."))}</p><span class="sx-eb"><button data-go="matches">${esc(kL("Find a match", "لاقي ماتش"))}</button><button data-go="events" class="g">${esc(t("tEvents"))}</button></span></div>`;
+  L.forEach((x, k) => { const d = new Date(x.at), key = sxKey(d);
+    if (key !== last){ last = key; const rel = typeof inDays === "function" ? inDays(d) : "", tod = key === sxKey(new Date());
+      h += `<div class="sx-day"><b>${esc(tod ? kL("Today", "اليوم") : fmtDay(d))}</b>${rel && !tod ? `<small>${esc(rel)}</small>` : ""}</div>`; }
+    h += sxRow(x);
+    if (k === 0){ const dir = typeof mapsUrl === "function" ? mapsUrl({club: x.club || ""}) : "";
+      h += `<div class="sx-act">${x.i != null ? `<button data-cal="s|${x.i}">${esc(t("calAdd"))}</button>` : ""}${x.club && dir ? `<a href="${esc(dir)}" target="_blank" rel="noopener">${esc(t("scDir"))}</a>` : ""}</div>`; } });
+  let extra = ""; try { extra = (typeof myRefCard === "function" ? myRefCard() : "") + (typeof meExtras === "function" ? meExtras() : ""); } catch (e) {}
+  return h + (extra ? `<div class="sx-extra">${extra}</div>` : ""); }
+
+function sxResRow(x){ const won = x.my_team === x.winner, th = x.my_team === 0 ? x.team_b : x.team_a, sh = s => s.split(" ").map((w, i) => i ? w[0] + "." : w).join(" ");
+  const st = (() => { try { return setsStr(x.sets.map(s => x.my_team === 0 ? s : [s[1], s[0]])); } catch (e) { return ""; } })();
+  const conf = x.status === "confirmed", sub = conf ? (x.delta != null ? `<small class="${+x.delta >= 0 ? "sx-up" : "sx-dn"}" dir="ltr">${+x.delta >= 0 ? "+" : ""}${(+x.delta).toFixed(2)}</small>` : `<small class="sx-wt">${esc(kL("Friendly", "ودّي"))}</small>`)
+    : `<small class="sx-wt">${esc(x.status === "pending" ? t("waitConfirm") : x.status === "held" ? kL("Being checked", "عم تنراجع") : x.status === "void" ? kL("Didn't count", "ما انحسبت") : t("disputedS"))}</small>`;
+  return `<button class="sx-res" data-match="${esc(x.booking_id)}"><span class="sx-wl ${!conf ? "p" : won ? "" : "l"}">${conf ? (won ? kL("W", "ر") : kL("L", "خ")) : "…"}</span>
+    <span class="sx-m"><b>${esc(t("vs"))} <bdi>${esc((th || []).map(sh).join(" + "))}</bdi></b><small>${esc(fmtDay(new Date(x.starts_at)) + (x.club ? " · " + x.club : ""))}</small></span><span class="sx-sc"><b dir="ltr">${esc(st)}</b>${sub}</span></button>`; }
+function sxLgRes(m){ return `<button class="sx-res" data-league="${esc(m.league)}"><span class="sx-wl ${m.won ? "" : "l"}">${m.won ? kL("W", "ر") : kL("L", "خ")}</span><span class="sx-m"><b>${esc(t("vlVs"))} <bdi>${esc(m.vs || "")}</bdi></b><small>${esc(t("league"))}</small></span><span class="sx-sc"><b dir="ltr">${esc(m.score || (m.status === "walkover" ? "W/O" : ""))}</b></span></button>`; }
+
+function sxPastHtml(){ const R = S.results || [], lg = (S.myLgMatches || []).filter(m => m.status === "confirmed" || m.status === "walkover");
+  const all = lg.map(m => ({lg: m, at: m.at || 0})).concat(R.map(x => ({r: x, at: x.starts_at}))).sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
+  const show = SX.all ? all : all.slice(0, 6);
+  let h = `<div class="sx-day"><b>${esc(t("myResults"))}</b>${all.length ? `<small>${all.length}</small>` : ""}</div>`;
+  h += show.map(z => z.lg ? sxLgRes(z.lg) : sxResRow(z.r)).join("") || `<div class="sx-empty sm"><p>${esc(t("noResults"))}</p></div>`;
+  if (all.length > 6) h += `<button class="sx-more" data-sxall>${esc(SX.all ? kL("Show less", "أقل") : kL(`All ${all.length} results`, `كل النتايج · ${all.length}`))}</button>`;
+  const rv = S.rivals || [];
+  if (rv.length) h += `<div class="sx-day"><b>${esc(String(t("rvT")).replace(/^[^\p{L}]+/u, ""))}</b></div><div class="sx-riv">${rv.map(r => `<button class="sx-rv" data-profile="${esc(r.id)}">${typeof avF === "function" ? avF(r.name, r.level, r.b) : ""}<b>${esc(r.name)}</b><em class="${r.w > r.l ? "sx-up" : r.w < r.l ? "sx-dn" : ""}" dir="ltr">${r.w}–${r.l}</em></button>`).join("")}</div>`;
+  const up = upcoming(), past = (S.mine || []).filter(b => !up.includes(b) && b.result !== "pending");
+  if (past.length) h += `<details class="sx-fold"><summary>${esc(t("pastG"))} · ${past.length}</summary><div class="glist">${past.map(gameRow).join("")}</div></details>`;
+  return h; }
+
+{ const _vme = V.me; V.me = function(){ const h = _vme.apply(this, arguments);
+  try { if (!S.user || S.meTab !== "games") return h;
+    const tp = document.createElement("template"); tp.innerHTML = h; const m = tp.content.querySelector("main"), tb = m && m.querySelector(".l77-tb"); if (!tb) return h;
+    let n = tb.nextElementSibling; while (n){ const x = n.nextElementSibling; n.remove(); n = x; }
+    const nUp = sxUpcoming().length, nNeed = (typeof sc2Need === "function" ? sc2Need().length : 0) + pendingScores().length;
+    const box = document.createElement("div"); box.className = "sx";
+    box.innerHTML = `<div class="sx-seg" role="tablist"><button role="tab" data-sxtab="up" aria-selected="${SX.tab === "up"}" class="${SX.tab === "up" ? "on" : ""}">${esc(kL("Upcoming", "الجاي"))}${nUp ? ` · ${nUp}` : ""}${nNeed ? `<i class="dot"></i>` : ""}</button><button role="tab" data-sxtab="past" aria-selected="${SX.tab === "past"}" class="${SX.tab === "past" ? "on" : ""}">${esc(kL("Past", "السابق"))}</button></div>`
+      + (SX.tab === "past" ? sxPastHtml() : sxUpHtml());
+    m.appendChild(box); return tp.innerHTML; } catch (e) { console.warn("sx", e); return h; } }; }
+app.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-sxtab],[data-sxall]"); if (!b || !app.contains(b)) return; e.preventDefault(); e.stopImmediatePropagation();
+  if (b.dataset.sxtab){ SX.tab = b.dataset.sxtab; SX.all = false; } else SX.all = !SX.all; render(); }, true);
+
+/* spot (16 Dec, Talal picked E): Book a court — the club in the middle of the screen is lit (full colour, gold edge, photo slowly zooms,
+   logo spins in); the others go grey, soft and a little smaller until they reach the middle. Normal scroll, every club still on the page. */
+const SPOT = {cur: null, raf: 0};
+function spotTick(){ SPOT.raf = 0; const L = S.view === "clubs" ? [...document.querySelectorAll("#app main .cpop")] : [];
+  if (L.length < 2){ L.forEach(c => c.classList.remove("spot-on", "spot-off")); SPOT.cur = null; return; }
+  const mid = innerHeight * .46; let best = null, bd = 1e9;
+  L.forEach(c => { const r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const d = Math.abs(r.top + r.height * .4 - mid); if (d < bd){ bd = d; best = c; } });
+  if (!best) return; if (best === SPOT.cur && best.classList.contains("spot-on")) return; SPOT.cur = best;
+  L.forEach(c => { const on = c === best; c.classList.toggle("spot-on", on); c.classList.toggle("spot-off", !on); }); }
+const spotKick = () => { if (!SPOT.raf) SPOT.raf = requestAnimationFrame(spotTick); };
+addEventListener("scroll", spotKick, {passive: true}); addEventListener("resize", spotKick);
+new MutationObserver(() => { if (S.view === "clubs"){ SPOT.cur = null; spotKick(); } }).observe(document.getElementById("app") || document.body, {childList: true, subtree: true});
 
 /* ===== smooth.js — less flinching when pages redraw (Talal 14 Dec 18:42 "everything is flinching, make it smoother").
    Cause found: every redraw keeps the same elements but wipes what the app-wide style layers added to them
