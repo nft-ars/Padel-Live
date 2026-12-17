@@ -9648,6 +9648,62 @@ html:not(.m2-rising) body #app main.h3 .wt2{animation:none}
  html body #app .l5-t{min-width:0!important;padding-inline:8px!important}
  html body #app .l5-t b{font-size:clamp(13px,4.1vw,15px)!important;line-height:1.05!important;letter-spacing:-.01em;overflow-wrap:anywhere}
  html body #app .l5-t small,html body #app .l5-t span:not(.l5-i){font-size:13px!important}}
+/* 17 Dec (Talal): a selected court tab fills with its own colour — blue, red or green (only red did) */
+html body #app .seg button[data-court][aria-pressed="true"]{background:#2B6EE8;border-color:#2B6EE8;color:#fff;box-shadow:none}
+html body #app .seg button[data-court].c-red[aria-pressed="true"]{background:#E5533D;border-color:#E5533D;color:#fff}
+html body #app .seg button[data-court].c-green[aria-pressed="true"]{background:#1E9E5A;border-color:#1E9E5A;color:#fff}
+/* 17 Dec: sticky date pills + court tabs on the club booking page */
+html body #app main.l8-club>.bc-st{position:sticky;top:0;z-index:25;margin:0 -16px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;background:var(--bg,#EEF2F7);display:flex;flex-direction:column;gap:10px}
+html[data-theme="dark"] body #app main.l8-club>.bc-st{background:#0B1220}
+html body #app main.l8-club>.bc-st>*{margin-top:0!important;margin-bottom:0!important}
+html body #app main.l8-club>.bc-st.on{box-shadow:0 10px 16px -12px rgba(11,18,32,.35)}
+/* 17 Dec: tournament days (K · bunting) */
+html body #app main .days.tm-has{padding-top:46px!important}
+html body #app main .days .day.tm-off{position:relative;overflow:visible!important;cursor:not-allowed;border-color:rgba(242,193,78,.55)!important;background:var(--card)!important;color:var(--ink)!important;box-shadow:none!important}
+html body #app main .days .day.tm-off>small,html body #app main .days .day.tm-off>b{opacity:.4}
+html body #app main .days .day.tm-run::before{content:"";position:absolute;top:-26px;left:-4px;right:-4px;height:22px;background-repeat:round!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='22'%3E%3Cpath d='M0 3H88' stroke='%239AA3B5' stroke-width='1.5'/%3E%3Cpath d='M3 3h16l-8 14z' fill='%232B6EE8'/%3E%3Cpath d='M25 3h16l-8 14z' fill='%23F2C14E'/%3E%3Cpath d='M47 3h16l-8 14z' fill='%23E5533D'/%3E%3Cpath d='M69 3h16l-8 14z' fill='%231E9E5A'/%3E%3C/svg%3E") 0 0/88px 22px;pointer-events:none}
+html body #app main .days .day.tm-run.tm-a::before{left:2px}html body #app main .days .day.tm-run.tm-z::before{right:2px}
+html body #app main .days .tm-lbl{position:absolute;top:-46px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:1px 8px;border-radius:8px;background:var(--bg,#EEF2F7);font:800 13px/1.25 var(--body);color:#9A6C00;z-index:1;pointer-events:none}
+html[data-theme="dark"] body #app main .days .tm-lbl{background:#0B1220;color:#F2C14E}
+html body #app main .days .tm-lbl.ev{left:calc(100% + 4px)}
+html[dir="rtl"] body #app main .days .tm-lbl.ev{left:auto;right:calc(100% + 4px);transform:translateX(50%)}
+html body #app main .days .tm-lbl svg{flex:none}
+/* 17 Dec: club picker D + 90 min pick */
+html body #app .zp-w{position:relative;margin:2px 0 14px}
+html body #app .zp-d{width:100%;min-height:76px;border:0;border-radius:18px;display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:start;position:relative;overflow:hidden;cursor:pointer;
+ background:color-mix(in srgb,var(--cc) 82%,transparent)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff!important;box-shadow:0 10px 24px color-mix(in srgb,var(--cc) 28%,transparent)}
+html body #app .zp-d:before{content:"";position:absolute;inset:8px;border:2px solid rgba(255,255,255,.26);border-radius:10px;pointer-events:none}
+html body #app .zp-d:after{content:"";position:absolute;top:8px;bottom:8px;left:50%;border-left:2px solid rgba(255,255,255,.26);pointer-events:none}
+html body #app .zp-d>*{position:relative;z-index:1}
+html body #app .zp-lg{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;font:800 14px var(--disp);color:#0B1220}
+html body #app .zp-lg img{width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box;display:block}
+html body #app .zp-stk{display:flex;flex:none}html body #app .zp-stk .zp-lg{width:36px;height:36px;margin-inline-start:-15px}html body #app .zp-stk .zp-lg:first-child{margin-inline-start:0}
+html body #app .zp-t{flex:1;min-width:0;padding:2px 4px}
+html body #app .zp-t b{display:block;font:800 italic 19px/1.15 var(--disp);color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+html body #app .zp-t small{display:block;font:700 13px/1.3 var(--body);color:rgba(255,255,255,.9)!important}
+html body #app .zp-ch{display:flex;align-items:center;gap:4px;font:800 14px var(--body);font-style:normal;background:#fff;color:var(--cc)!important;padding:0 12px;min-height:44px;border-radius:999px;flex:none}
+html body #app .zp-ch svg{width:18px;height:18px;transition:transform .2s}html body #app .zp-d[aria-expanded="true"] .zp-ch svg{transform:rotate(180deg)}
+html body #app .zp-m{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:#fff!important;border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 36px rgba(10,20,40,.24);padding:6px;max-height:340px;overflow:auto}
+html[data-theme=dark] body #app .zp-m{background:#131C2E!important;border-color:#26324A}
+html body #app .zp-m button{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:6px 10px;border:0;border-radius:12px;background:transparent;color:var(--ink);text-align:start;cursor:pointer}
+html body #app .zp-m button.on{background:color-mix(in srgb,var(--cc,#2B6EE8) 14%,transparent)}
+html body #app .zp-m .zp-lg{width:40px;height:40px}
+html body #app .zp-m b{flex:1;min-width:0;font:800 italic 17px/1.2 var(--disp);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .zp-m small{font:700 13px var(--body);color:var(--ink-2);flex:none}
+html body #app .zp-m .zp-tk{width:20px;height:20px;flex:none;color:var(--cc,#2B6EE8)}
+html body #app .zp-all{background:#2B6EE8!important;border-color:#2B6EE8!important}html body #app .zp-all svg{width:20px;height:20px;color:#fff}
+html body #app .fc-cp.zp-s{background:#2B6EE8!important;box-shadow:0 6px 16px rgba(43,110,232,.35)}
+html body #app .fc-cp.zp-s>b,html body #app .fc-cp.zp-s>small{color:#fff!important;opacity:1}
+html body #app .fc-cp.zp-in{box-shadow:inset 0 0 0 2px #2B6EE8;background:color-mix(in srgb,#2B6EE8 22%,var(--card))!important}
+html body #app .fc-cp.zp-gh{background:transparent!important;box-shadow:inset 0 0 0 2px #2B6EE8;cursor:default}
+html body #app .fc-cp.zp-gh>b,html body #app .fc-cp.zp-gh>small{color:#2B6EE8!important;opacity:1}
+html[data-theme=dark] body #app .fc-cp.zp-in{background:color-mix(in srgb,#2B6EE8 45%,#0E1626)!important}
+html[data-theme=dark] body #app .fc-cp.zp-gh>b,html[data-theme=dark] body #app .fc-cp.zp-gh>small{color:#8FB4FF!important}
+html body #app .zp-bar{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 6px 20px rgba(16,32,60,.12)}
+html body #app .zp-bar>span{flex:1;min-width:0}html body #app .zp-bar b{display:block;font:800 16px/1.2 var(--disp);color:var(--ink)}html body #app .zp-bar small{display:block;font:600 13px/1.3 var(--body);color:var(--ink-2)}
+html body #app .zp-go{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#2B6EE8;color:#fff!important;font:800 15px var(--body);cursor:pointer;flex:none}
+@media (max-width:379px){html body #app .zp-d{gap:8px;padding:10px 10px}html body #app .zp-stk .zp-lg:nth-child(n+3){display:none}html body #app .zp-lg{width:40px;height:40px}
+ html body #app .zp-ch{padding:0;width:44px;justify-content:center}html body #app .zp-ch span{display:none}html body #app .zp-t b{font-size:17px}}
 /* 17 Dec: one-way wallet */
 .wb-sec{display:flex;flex-direction:column;gap:10px}
 .wb-back{align-self:flex-start;min-height:44px;font-size:14px}
@@ -9772,7 +9828,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby164";
+const VERSION = "v294-lobby166";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -13978,7 +14034,7 @@ function clubSoonHtml(c){ const n = S.courts.filter(x => x.club_id === c.id).len
 Object.assign(W.en, {rxSoon:"Opening soon", rxSoonK:"OPENING SOON", rxSoonT:"{c} is almost ready", rxSoonS:"{n} new courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonS0:"New courts in {a}. You'll be able to post matches here as soon as it opens.", rxSoonToast:"This club opens soon. You can post matches there once it opens."});
 Object.assign(W.ar, {rxSoon:"قريباً", rxSoonK:"بيفتح قريباً", rxSoonT:"{c} قرّب يفتح", rxSoonS:"{n} ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonS0:"ملاعب جديدة بـ{a}. فيك تنشر ماتشات هون أول ما يفتح.", rxSoonToast:"هالنادي بيفتح قريباً. فيك تنشر ماتشات فيه أول ما يفتح."});
 /* ---------- New layout: Home · Community · Profile, page headers, Find a Match, Community (feed, groups, chat) ---------- */
-Object.assign(W.en, {rhLeftS:"{n} LEFT", rhGoS:"{x} XP to go →", rhLvS:"Level {l} of 20", rhKS:"{d} DAYS LEFT", pfGoS:"What other players see · form, partners, rivals", stPl:"Played", stWn:"Won", stWr:"Win rate", stSk:"Streak", rhK:"SEASON {s} · {d} DAYS LEFT", rhLeft:"{n} OF 3 LEFT", rhGone:"ALL 3 WON", rhT1:"Win a", rhT2:"Juan Lebrón racket", rhS:"Babolat Viper Soft 3.0. The first 3 players to reach level 20 take it home.", rhMe:"You · Level {l} of 20", rhGo:"{x} XP to level {n}", rhCta:"Play to climb the Pass", rhCta2:"Play to climb · double XP Fri & Sat", fmSub:"Booked with the club? Post and invite your friends to make it count.", fmAll:"All", fmFilt:"Filters", fmNone:"No open matches yet", fmNoneS:"Be the first. Post one ↑", gDel:"Delete group", gDelQ:"Delete this group and its chat for everyone?", gDeleted:"Group deleted", ctFound1:"1 friend on PlayPal", hSoon:"Not available", gGone:"This group isn't available any more.", ppWelcome:"🎁 Welcome gift: +{p} points from your PlayPal Pass!", nChamp:"🏆 You're the champion of {x} · {c}!", ctAskT:"Find your friends on PlayPal", ctAskS:"PlayPal checks which of your contacts already play, so you can add each other and fill matches faster. You pick the contacts; nothing is posted.", ctLater:"Later", frAddL:"+ Add friends", frAddT:"Add friends", frAddS:"Search players already on PlayPal, or find them in your contacts.", frNone:"Search a name to find players.", frMore:"Find friends", frMoreS:"Search names or your contacts", frMoreS2:"Search names or invite", frFind:"Find", tCom:"Players", tProfile:"Profile", khPlay:"PLAYPAL · PLAY", khBook:"PLAYPAL · BOOK", khComp:"PLAYPAL · COMPETE", khPro:"PLAYPAL · PROFILE", khCom:"PLAYPAL · PLAYERS",
+Object.assign(W.en, {rhLeftS:"{n} LEFT", rhGoS:"{x} XP to go →", rhLvS:"Level {l} of 20", rhKS:"{d} DAYS LEFT", pfGoS:"What other players see · form, partners, rivals", stPl:"Played", stWn:"Won", stWr:"Win rate", stSk:"Streak", rhK:"SEASON {s} · {d} DAYS LEFT", rhLeft:"{n} OF 3 LEFT", rhGone:"ALL 3 WON", rhT1:"Win a", rhT2:"Juan Lebrón racket", rhS:"Babolat Viper Soft 3.0. The first 3 players to reach level 20 take it home.", rhMe:"You · Level {l} of 20", rhGo:"{x} XP to level {n}", rhCta:"Play to climb the Pass", rhCta2:"Play to climb · double XP Fri & Sat", fmSub:"Booked with the club? Post and invite your friends to make it count.", fmAll:"All", fmFilt:"Filters", fmNone:"No open matches yet", fmNoneS:"Be the first. Start one ↓", gDel:"Delete group", gDelQ:"Delete this group and its chat for everyone?", gDeleted:"Group deleted", ctFound1:"1 friend on PlayPal", hSoon:"Not available", gGone:"This group isn't available any more.", ppWelcome:"🎁 Welcome gift: +{p} points from your PlayPal Pass!", nChamp:"🏆 You're the champion of {x} · {c}!", ctAskT:"Find your friends on PlayPal", ctAskS:"PlayPal checks which of your contacts already play, so you can add each other and fill matches faster. You pick the contacts; nothing is posted.", ctLater:"Later", frAddL:"+ Add friends", frAddT:"Add friends", frAddS:"Search players already on PlayPal, or find them in your contacts.", frNone:"Search a name to find players.", frMore:"Find friends", frMoreS:"Search names or your contacts", frMoreS2:"Search names or invite", frFind:"Find", tCom:"Players", tProfile:"Profile", khPlay:"PLAYPAL · PLAY", khBook:"PLAYPAL · BOOK", khComp:"PLAYPAL · COMPETE", khPro:"PLAYPAL · PROFILE", khCom:"PLAYPAL · PLAYERS",
   fmT:"Find a Match", bkT:"Book a Court", ctOpen:"{n} OPEN", ctClubs:"{n} CLUBS", ctLive:"{n} LIVE", ctSoon:"{n} COMING UP", ctToday:"{n} ACTIVE TODAY",
   fmPost:"Post a match", fmNote:"📞 Already booked a court with the club? Post it here so it counts for your level and Pass XP.", fmSwipe:"SWIPE FOR MORE →",
   pkWhere:"Where did you book?", pkWhereS:"Pick your club, then the court, day and time.",
@@ -14003,7 +14059,7 @@ Object.assign(W.en, {rhLeftS:"{n} LEFT", rhGoS:"{x} XP to go →", rhLvS:"Level 
   gK:"GROUP · {c} · {n} PLAYERS", gK0:"GROUP · {n} PLAYERS", gCreated:"{n} created the group", gJoined:"{n} joined", gLeftS:"{n} left", gHost:"Posted by {n}", gWants:"{n} wants to join", gAccept:"Accept",
   gNotIn:"Join this group to see the chat.", gAddT:"Add players", gAdded:"Added ✓", noFriends:"Add friends from Suggested for you on Home.",
   nFriend:"{n} added you as a friend 👋", nTag:"{n} tagged you in a post", nLike:"{n} liked your post ❤️", nCmt:"{n} commented on your post 💬", nGAdd:"{n} added you to {x}", nGAsk:"{n} wants to join {x}"});
-Object.assign(W.ar, {rhLeftS:"باقي {n}", rhGoS:"باقي {x} XP ←", rhLvS:"المستوى {l} من 20", rhKS:"باقي {d} يوم", pfGoS:"شو بيشوفوا اللاعبين · الفورمة، الشركاء، المنافسين", stPl:"لعبت", stWn:"ربحت", stWr:"نسبة الربح", stSk:"سلسلة", rhK:"الموسم {s} · باقي {d} يوم", rhLeft:"باقي {n} من 3", rhGone:"انربحوا الـ3", rhT1:"اربح مضرب", rhT2:"خوان ليبرون", rhS:"Babolat Viper Soft 3.0. أول 3 لاعبين بيوصلوا للمستوى 20 بياخدوه.", rhMe:"إنت · المستوى {l} من 20", rhGo:"{x} XP للمستوى {n}", rhCta:"العب لتطلع بالباس", rhCta2:"العب لتطلع · XP مضاعف الجمعة والسبت", fmSub:"حجزت من النادي؟ انشره وادعي رفقاتك لتنحسب.", fmAll:"الكل", fmFilt:"فلاتر", fmNone:"ما في ماتشات مفتوحة لسا", fmNoneS:"كون أول واحد. انشر واحد ↑", gDel:"احذف المجموعة", gDelQ:"تحذف المجموعة والشات للكل؟", gDeleted:"انحذفت المجموعة", ctFound1:"صديق واحد عـPlayPal", hSoon:"غير متاح", gGone:"هالمجموعة ما عادت موجودة.", ppWelcome:"🎁 هدية ترحيب: +{p} نقطة من باس PlayPal!", nChamp:"🏆 إنت بطل {x} · {c}!", ctAskT:"لاقي رفقاتك عـPlayPal", ctAskS:"PlayPal بيشوف مين من جهات اتصالك عم يلعب، لتضيفوا بعض وتكمّلوا الماتشات أسرع. إنت بتختار الجهات، وما بينتشر شي.", ctLater:"بعدين", frAddL:"+ ضيف رفقات", frAddT:"ضيف رفقات", frAddS:"دوّر على لاعبين عـPlayPal، أو لاقيهم بجهات اتصالك.", frNone:"اكتب اسم لتلاقي لاعبين.", frMore:"لاقي رفقات", frMoreS:"دوّر بالاسم أو بجهات اتصالك", frMoreS2:"دوّر بالاسم أو ادعي", frFind:"دوّر", tCom:"اللاعبين", tProfile:"حسابي", khPlay:"PLAYPAL · العب", khBook:"PLAYPAL · احجز", khComp:"PLAYPAL · تنافس", khPro:"PLAYPAL · حسابي", khCom:"PLAYPAL · اللاعبين",
+Object.assign(W.ar, {rhLeftS:"باقي {n}", rhGoS:"باقي {x} XP ←", rhLvS:"المستوى {l} من 20", rhKS:"باقي {d} يوم", pfGoS:"شو بيشوفوا اللاعبين · الفورمة، الشركاء، المنافسين", stPl:"لعبت", stWn:"ربحت", stWr:"نسبة الربح", stSk:"سلسلة", rhK:"الموسم {s} · باقي {d} يوم", rhLeft:"باقي {n} من 3", rhGone:"انربحوا الـ3", rhT1:"اربح مضرب", rhT2:"خوان ليبرون", rhS:"Babolat Viper Soft 3.0. أول 3 لاعبين بيوصلوا للمستوى 20 بياخدوه.", rhMe:"إنت · المستوى {l} من 20", rhGo:"{x} XP للمستوى {n}", rhCta:"العب لتطلع بالباس", rhCta2:"العب لتطلع · XP مضاعف الجمعة والسبت", fmSub:"حجزت من النادي؟ انشره وادعي رفقاتك لتنحسب.", fmAll:"الكل", fmFilt:"فلاتر", fmNone:"ما في ماتشات مفتوحة لسا", fmNoneS:"كون أول واحد. بلّش واحد ↓", gDel:"احذف المجموعة", gDelQ:"تحذف المجموعة والشات للكل؟", gDeleted:"انحذفت المجموعة", ctFound1:"صديق واحد عـPlayPal", hSoon:"غير متاح", gGone:"هالمجموعة ما عادت موجودة.", ppWelcome:"🎁 هدية ترحيب: +{p} نقطة من باس PlayPal!", nChamp:"🏆 إنت بطل {x} · {c}!", ctAskT:"لاقي رفقاتك عـPlayPal", ctAskS:"PlayPal بيشوف مين من جهات اتصالك عم يلعب، لتضيفوا بعض وتكمّلوا الماتشات أسرع. إنت بتختار الجهات، وما بينتشر شي.", ctLater:"بعدين", frAddL:"+ ضيف رفقات", frAddT:"ضيف رفقات", frAddS:"دوّر على لاعبين عـPlayPal، أو لاقيهم بجهات اتصالك.", frNone:"اكتب اسم لتلاقي لاعبين.", frMore:"لاقي رفقات", frMoreS:"دوّر بالاسم أو بجهات اتصالك", frMoreS2:"دوّر بالاسم أو ادعي", frFind:"دوّر", tCom:"اللاعبين", tProfile:"حسابي", khPlay:"PLAYPAL · العب", khBook:"PLAYPAL · احجز", khComp:"PLAYPAL · تنافس", khPro:"PLAYPAL · حسابي", khCom:"PLAYPAL · اللاعبين",
   fmT:"لاقي ماتش", bkT:"احجز ملعب", ctOpen:"{n} مفتوح", ctClubs:"{n} نوادي", ctLive:"{n} مباشر", ctSoon:"{n} جاي", ctToday:"{n} نشط اليوم",
   fmPost:"انشر ماتش", fmNote:"📞 حجزت ملعب من النادي؟ انشره هون ليتحسب لمستواك وXP الباس.", fmSwipe:"اسحب لتشوف أكتر ←",
   pkWhere:"وين حجزت؟", pkWhereS:"اختار النادي، بعدين الملعب واليوم والوقت.",
@@ -23818,7 +23874,7 @@ const P2TABS = () => [...document.querySelectorAll("#app main.l77-me .l77-tb > b
 /* after each draw: pill position (slides from the last tab), count-up when Profile opens, slide-in class cleared */
 function p2After(){ const mn = document.querySelector("#app main.l77-me.p2"); if (!mn) return; { const fl = mn.querySelector(".p2-fl.on"); if (fl) p2Fit(fl); }
   const tb = mn.querySelector(".l77-tb"), on = tb && tb.querySelector("button.on"), pill = tb && tb.querySelector(".p2-pill");
-  if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; if (P2.pill && (P2.pill.x !== to.x)){ pill.style.transition = "none"; pill.style.transform = `translateX(${P2.pill.x}px)`; pill.style.width = P2.pill.w + "px"; pill.offsetWidth; pill.style.transition = ""; }
+  if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; { const mv = P2.pill && P2.pill.x !== to.x; if (mv || !pill.style.width){ const fr = mv ? P2.pill : to; /* 17 Dec: a new pill appears in place, it only slides when the tab changes (was: grew from 0 on every visit = the blue tab blinked) */ pill.style.transition = "none"; pill.style.transform = `translateX(${fr.x}px)`; pill.style.width = fr.w + "px"; pill.offsetWidth; pill.style.transition = ""; } }
     pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; P2.pill = to; tb.classList.add("p2-pon"); }
   if (P2.dir){ setTimeout(() => { mn.classList.remove("p2-inr", "p2-inl"); }, 320); P2.dir = 0; }
   if (P2.anim){ P2.anim = false; if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -23916,7 +23972,7 @@ function m2After(){
     const seg = cm.querySelector(".cm2-seg"), on = seg && seg.querySelector("button.on");
     if (seg && !seg.querySelector(".m2-pill")) seg.insertAdjacentHTML("afterbegin", '<span class="m2-pill" aria-hidden="true"></span>');
     const pill = seg && seg.querySelector(".m2-pill");
-    if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; if (M2.pill && M2.pill.x !== to.x){ pill.style.transition = "none"; pill.style.transform = `translateX(${M2.pill.x}px)`; pill.style.width = M2.pill.w + "px"; pill.offsetWidth; pill.style.transition = ""; }
+    if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; { const mv = M2.pill && M2.pill.x !== to.x; if (mv || !pill.style.width){ const fr = mv ? M2.pill : to; /* 17 Dec: a new pill appears in place, it only slides when the tab changes (was: grew from 0 on every visit = the blue tab blinked) */ pill.style.transition = "none"; pill.style.transform = `translateX(${fr.x}px)`; pill.style.width = fr.w + "px"; pill.offsetWidth; pill.style.transition = ""; } }
       pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; M2.pill = to; seg.classList.add("m2-pon"); }
     if (!cm.querySelector(".m2-cs")){ const rings = [...cm.querySelectorAll(".cm2-sts .cm2-ring")].slice(0, 4).map(r => r.innerHTML).join(""), me = cm.querySelector('.cm2-sts [data-l35^="lfp|"]');
       const bar = document.createElement("div"); bar.className = "m2-cs";
@@ -25000,7 +25056,7 @@ function sxRow(x){ const d = new Date(x.at), [tm, ap] = sxTime(d);
 function sxUpcoming(){ const out = [];
   let its = []; try { its = schedItems(); S.schedView = its; } catch (e) {}
   its.forEach((x, i) => {
-    if (x.kind === "book"){ const b = (S.mine || []).find(m => String(m.id) === String(x.id)) || {}; const n = +b.players || 0;
+    if (x.kind === "book"){ const b = (S.mine || []).find(m => String(m.id) === String(x.id)) || {}; const n = b.kind === "lesson" || b.coach ? +b.players || 0 : Math.min(4, Math.max(+b.players || 0, 4 - Math.max(0, +b.open_spots || 0))); /* 17 Dec: friends from a private booking fill the seats too: no open spots = 4 of 4 */
       const lesson = b.kind === "lesson" || b.coach, full = n >= 4 || (!+b.open_spots && n >= 4), pend = b.status && b.status !== "confirmed";
       out.push({at: x.at, i, col: lesson ? sxCol.lesson : pend ? sxCol.wait : +b.open_spots ? sxCol.open : full ? sxCol.full : sxCol.open,
         title: lesson ? kL("Lesson", "درس") + (b.coach ? " · " + b.coach : "") : [b.club_name || x.club, b.court_name || x.court].filter(Boolean).join(" · "),
@@ -25103,7 +25159,7 @@ const PF3 = {tab: "card", id: null, pill: null};
     if (PF3.tab === "matches" && !mn.querySelector('[data-pf3g="matches"]')) mn.insertAdjacentHTML("beforeend", `<div class="card note" data-pf3g="matches">${esc(kL("No matches yet.", "ما في ماتشات لسا."))}</div>`);
     return T.innerHTML; } catch (e) { console.warn("pf3", e); return h; } }; }
 function pf3After(){ const mn = document.querySelector("#app main.pf3"); if (!mn) return; const tb = mn.querySelector(".pf3-tb"), on = tb && tb.querySelector("button.on"), pill = tb && tb.querySelector(".p2-pill");
-  if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; if (PF3.pill && PF3.pill.x !== to.x){ pill.style.transition = "none"; pill.style.transform = `translateX(${PF3.pill.x}px)`; pill.style.width = PF3.pill.w + "px"; pill.offsetWidth; pill.style.transition = ""; }
+  if (pill && on){ const to = {x: on.offsetLeft, w: on.offsetWidth}; { const mv = PF3.pill && PF3.pill.x !== to.x; if (mv || !pill.style.width){ const fr = mv ? PF3.pill : to; pill.style.transition = "none"; pill.style.transform = `translateX(${fr.x}px)`; pill.style.width = fr.w + "px"; pill.offsetWidth; pill.style.transition = ""; } }
     pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; PF3.pill = to; tb.classList.add("p2-pon"); } }
 { const _r3 = render; render = function(){ const r = _r3.apply(this, arguments); if (S.view === "profile") setTimeout(pf3After, 0); return r; }; }
 app.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-pf3]"); if (!b || !app.contains(b)) return; e.preventDefault(); e.stopImmediatePropagation();
@@ -25300,6 +25356,119 @@ function tsWrap(){ const A = sb && sb.auth;
 
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mpmode],[data-mpadd]"); if (!b) return; e.preventDefault(); e.stopPropagation();
   S.sheet = null; S.mp = null; S.mpMode = b.dataset.mpmode || "add"; if (S.view === "mpoints") render(); else go("mpoints"); }, true);
+
+/* 17 Dec (Talal): Book a court → club page: the date pills + the court tabs stay on top while you scroll the times */
+{ const _vcS = V.club; V.club = function(){ const h = _vcS.apply(this, arguments); if (S.view !== "club" || !/class="days/.test(h)) return h;
+  try { const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main.l8-club") || tp.content.querySelector("main"); if (!mn || mn.querySelector(".bc-st")) return h;
+    const days = [...mn.children].find(e => e.classList.contains("days")); if (!days) return h;
+    const st = document.createElement("div"); st.className = "bc-st"; days.before(st); st.appendChild(days);
+    const nx = st.nextElementSibling; if (nx && nx.classList.contains("seg") && nx.querySelector("[data-court]")) st.appendChild(nx);
+    return tp.innerHTML; } catch (e) { return h; } }; }
+
+/* shadow under the sticky bar only once it is stuck */
+window.addEventListener("scroll", () => { const st = document.querySelector("#app main.l8-club>.bc-st"); if (st) st.classList.toggle("on", st.getBoundingClientRect().top <= 1 && window.scrollY > 40); }, {passive: true});
+
+/* 17 Dec (Talal picked K): tournament days on a club's date pills — greyed out, bunting flags over them, "Talals · Tournament" (or "· Live" while it's on). Tapping a greyed day explains why. */
+function tmDays(clubId){ const L = S.feedT; if (!Array.isArray(L)) return {};
+  const out = {}; L.filter(x => x && x.club_id === clubId && x.starts_on).forEach(x => { let d = new Date(x.starts_on + "T12:00:00Z"); const e = new Date((x.ends_on || x.starts_on) + "T12:00:00Z");
+    for (let i = 0; i < 14 && d <= e; i++){ out[d.toISOString().slice(0, 10)] = x; d = new Date(d.getTime() + 864e5); } }); return out; }
+{ const _vcT = V.club; V.club = function(){ const h = _vcT.apply(this, arguments); if (S.view !== "club") return h;
+  if (!Array.isArray(S.feedT) && !S._ftLoad && sb){ S._ftLoad = 1; Promise.resolve(sb.rpc("feed_tours")).then(r => { if (r && !r.error){ S.feedT = typeof noHid === "function" ? noHid(r.data || []) : (r.data || []); render(); } }).catch(() => {}); }
+  try { const club = S.clubId || (S.club && S.club.id); const TD = tmDays(club); if (!Object.keys(TD).length) return h;
+    const tp = document.createElement("template"); tp.innerHTML = h; const days = tp.content.querySelector("main .days"); if (!days) return h;
+    const pills = [...days.querySelectorAll(".day[data-day]")]; let any = false, run = [];
+    const today = typeof dayKey === "function" ? dayKey(new Date()) : new Date().toISOString().slice(0, 10);
+    const flush = () => { if (!run.length) return; const x = TD[run[0].dataset.day], live = today >= x.starts_on && today <= (x.ends_on || x.starts_on);
+      const mid = run[Math.floor((run.length - 1) / 2)], lb = document.createElement("span"); lb.className = "tm-lbl" + (run.length % 2 ? "" : " ev");
+      lb.innerHTML = `${TMCUP}<span>${esc(x.name || "")} · ${live ? kL("Live", "مباشر") : kL("Tournament", "بطولة")}</span>`; mid.appendChild(lb);
+      run.forEach((p, i) => { p.classList.add("tm-run"); if (i === 0) p.classList.add("tm-a"); if (i === run.length - 1) p.classList.add("tm-z"); }); run = []; };
+    pills.forEach(p => { const x = TD[p.dataset.day]; if (x){ any = true; p.classList.add("tm-off"); p.setAttribute("aria-disabled", "true"); p.setAttribute("data-tmday", x.slug || ""); p.setAttribute("aria-pressed", "false");
+        if (run.length && TD[run[run.length - 1].dataset.day] !== x) flush(); run.push(p); } else flush(); });
+    flush(); if (!any) return h; days.classList.add("tm-has");
+    /* the selected day is a tournament day: jump to the first day you can book */
+    if (TD[S.day] && !S._tmMove){ const nd = pills.find(p => !TD[p.dataset.day]); if (nd){ S._tmMove = 1; setTimeout(async () => { try { setDay(nd.dataset.day); render(); await loadBusy(); render(); } catch (e) {} S._tmMove = 0; }, 0); } }
+    return tp.innerHTML; } catch (e) { return h; } }; }
+const TMCUP = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>';
+/* a greyed tournament day: no booking, say why */
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app .days .day.tm-off"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const x = (S.feedT || []).find(t => t.slug === b.dataset.tmday) || {}; toast(kL(`The courts are used for ${x.name || "a tournament"} on this day`, `الملاعب محجوزة لبطولة ${x.name || ""} بهاليوم`)); }, true);
+
+/* ===== 17 Dec (Talal 16:04 "I pick D ... slightly transparent, cool fonts, clear logos, build them all"):
+   · Start a match sheet: club picker (D, court lines, club colour, slightly see-through). All clubs by default, remembers the last club, hidden when only one club takes matches on free courts.
+   · Free time chips: tap = pick (the 90 min block lights up, by the clock), then Continue opens the match sheet as before. Tap again = unpick.
+   · A time only counts a court as free when no started match overlaps any part of the 90 min (was: same start time only). ===== */
+fcTimes = function(c, day){
+  const cfg = fcCfg(c.id); if (!cfg) return [];
+  const busy = FC.busy[c.id + day]; if (!busy) return [];
+  const keep = S.fBusy; let r;
+  try { S.fBusy = Object.assign({}, S.fBusy, {[c.id]: busy}); r = clubFree(c, day, FC_LEN); } catch (e) { r = {list: []}; } finally { S.fBusy = keep; }
+  const soon = Date.now() + 2 * 3600000, len = FC_LEN * 60000;
+  return (r.list || []).map(x => { let courts = x.courts || []; if (cfg.courts && cfg.courts.length) courts = courts.filter(id => cfg.courts.includes(id));
+      const a = x.d.getTime(), b = a + len;
+      const taken = FC.list.filter(m => { if (m.club !== c.id) return false; const s = new Date(m.at).getTime(); if (!s) return false; const e = s + (+m.minutes || FC_LEN) * 60000; return s < b && e > a; }).length;
+      return {iso: x.iso, d: x.d, price: x.price, deal: x.deal, free: courts.length - taken}; })
+    .filter(x => x.free > 0 && x.d.getTime() >= soon && (cfg.mode !== "quiet" || fcQuiet(x.d))); };
+
+const CP = {k: "pl-fc-club"};
+const cpSaved = () => { try { return localStorage.getItem(CP.k) || ""; } catch (e) { return ""; } };
+const cpSave = v => { try { v ? localStorage.setItem(CP.k, v) : localStorage.removeItem(CP.k); } catch (e) {} };
+const cpClubs = () => (FC.clubs || []).map(x => fcClub(x.club)).filter(Boolean);
+function cpLogo(c){ const k = c ? clubSkin(c) : {}; return `<span class="zp-lg">${k.logo ? `<img src="${esc(k.logo)}" alt="" decoding="sync" onerror="this.remove()">` : esc(initials((c && c.name) || ""))}</span>`; }
+const cpChev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function cpPicker(){ const L = cpClubs(); if (L.length < 2) return ""; const day = fcYmd(OM.day || 0);
+  const n = c => fcTimes(c, day).length, sel = L.find(c => c.id === FM3.club) || null;
+  const cc = sel ? (clubSkin(sel).a || "#2B6EE8") : "#1E3A8A", tot = L.reduce((a, c) => a + n(c), 0);
+  const btn = `<button type="button" class="zp-d" style="--a:1;--cc:${cc}" data-cp="tog" aria-expanded="${FM3.dd ? "true" : "false"}" aria-haspopup="listbox">
+    ${sel ? cpLogo(sel) : `<span class="zp-stk">${L.slice(0, 4).map(cpLogo).join("")}</span>`}
+    <span class="zp-t"><b>${sel ? `<bdi>${esc(sel.name)}</bdi>` : kL("All clubs", "كل النوادي")}</b><small>${sel ? esc(tfL("{n} free times", "{n} وقت فاضي", n(sel))) : esc(tfL("{n} clubs", "{n} نوادي", L.length)) + " · " + esc(tfL("{n} times", "{n} وقت", tot))}</small></span>
+    <i class="zp-ch"><span>${kL("Change", "غيّر")}</span>${cpChev}</i></button>`;
+  const tick = '<svg class="zp-tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+  const menu = FM3.dd ? `<div class="zp-m" style="--a:1" role="listbox">
+    <button type="button" style="--a:1;--cc:#2B6EE8" class="${sel ? "" : "on"}" data-cp="pick|" role="option" aria-selected="${!sel}"><span class="zp-lg zp-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span><b>${kL("All clubs", "كل النوادي")}</b><small>${esc(tfL("{n} times", "{n} وقت", tot))}</small>${sel ? "" : tick}</button>
+    ${L.map(c => `<button type="button" style="--a:1;--cc:${clubSkin(c).a || "#2B6EE8"}" class="${sel && sel.id === c.id ? "on" : ""}" data-cp="pick|${esc(c.id)}" role="option" aria-selected="${!!(sel && sel.id === c.id)}">${cpLogo(c)}<b><bdi>${esc(c.name)}</bdi></b><small>${esc(tfL("{n} times", "{n} وقت", n(c)))}</small>${sel && sel.id === c.id ? tick : ""}</button>`).join("")}</div>` : "";
+  return `<div class="zp-w" style="--a:1">${btn}${menu}</div>`; }
+
+{ const _fs4 = fm3Sheet; fm3Sheet = function(){
+  if (!FM3.open){ FM3.club = undefined; FM3.dd = false; return _fs4.apply(this, arguments); }
+  if (FM3.club === undefined){ const ids = cpClubs().map(c => c.id), sv = cpSaved(); FM3.club = OM.club && ids.includes(OM.club) ? OM.club : ids.includes(sv) ? sv : ""; }
+  if (cpClubs().length < 2) FM3.club = OM.club || "";
+  const keep = OM.club; let h; try { OM.club = FM3.club || ""; h = _fs4.apply(this, arguments); } finally { OM.club = keep; }
+  if (!h) return h; const p = cpPicker(); if (!p) return h;
+  return h.replace(/(<div class="fm3-hd">[\s\S]*?<\/button><\/div>)/, (m) => m + p); }; }
+
+/* chips: tap picks a time, the 90 min block lights up, Continue opens the match sheet */
+fcChips = function(c, list, key, max){
+  const sel = FC.pk && FC.pk.club === c.id ? FC.pk : null;
+  const all = FC.more[key]; let show = all ? list.slice() : list.slice(0, max);
+  const win = sel ? [0, 1, 2].map(i => new Date(new Date(sel.iso).getTime() + i * 1800000)) : [];
+  if (sel && list.some(x => x.iso === sel.iso)){ const t0 = win[0].getTime(), t1 = t0 + FC_LEN * 60000;
+    list.forEach(x => { const t = x.d.getTime(); if (t >= t0 && t < t1 && !show.includes(x)) show.push(x); }); }
+  const items = show.map(x => ({x, t: x.d.getTime()}));
+  if (sel && list.some(x => x.iso === sel.iso)) win.forEach(d => { const t = d.getTime(); if (!items.some(i => i.t === t)) items.push({gh: d, t}); });
+  items.sort((a, b) => a.t - b.t);
+  const rest = list.length - show.length, t0 = sel ? new Date(sel.iso).getTime() : 0, t1 = t0 + FC_LEN * 60000;
+  const chip = i => { if (i.gh) return `<span class="fc-cp zp-gh" style="--a:1" aria-hidden="true"><b>${esc(fmtTime(i.gh))}</b><small>${kL("in your match", "ضمن ماتشك")}</small></span>`;
+    const x = i.x, on = sel && i.t === t0, inn = sel && i.t > t0 && i.t < t1;
+    return `<button type="button" style="--a:1" class="fc-cp${on ? " zp-s" : inn ? " zp-in" : ""}" aria-pressed="${on ? "true" : "false"}" data-cpk="${esc(c.id)}|${esc(x.iso)}|${x.price == null ? "" : x.price}"><b>${esc(fmtTime(x.d))}</b><small>${x.deal ? kL("deal", "عرض") + " · " : ""}${fcEach(x.price)} ${kL("each", "عالشخص")}</small></button>`; };
+  let bar = "";
+  if (sel && list.some(x => x.iso === sel.iso)){ const s0 = new Date(sel.iso), e0 = new Date(t1), pr = sel.price === "" ? null : +sel.price;
+    bar = `<div class="zp-bar" style="--a:1"><span><b>${esc(fmtTime(s0))} – ${esc(fmtTime(e0))}</b><small>${FC_LEN} ${kL("min", "د")} · <bdi>${esc(c.name)}</bdi>${pr != null ? " · " + fcEach(pr) + " " + kL("each", "عالشخص") : ""}</small></span><button type="button" class="zp-go" style="--a:1" data-fc="pick|${esc(c.id)}|${esc(sel.iso)}|${sel.price}">${kL("Continue", "كمّل")}</button></div>`; }
+  return `<div class="fc-chips">${items.map(chip).join("")}${rest > 0 ? `<button type="button" style="--a:1" class="fc-cp more" data-fc="more|${esc(key)}">${esc(tfL("+{n} more", "+{n} كمان", rest))}</button>` : ""}</div>${bar}`; };
+
+window.addEventListener("click", e => {
+  const k = e.target.closest && e.target.closest("#app [data-cpk]");
+  if (k){ e.preventDefault(); e.stopImmediatePropagation(); const [club, iso, price] = k.dataset.cpk.split("|");
+    FC.pk = FC.pk && FC.pk.club === club && FC.pk.iso === iso ? null : {club, iso, price}; FM3.dd = false; render(); return; }
+  const b = e.target.closest && e.target.closest("#app [data-cp]");
+  if (b){ e.preventDefault(); e.stopImmediatePropagation(); const [a, v] = b.dataset.cp.split("|");
+    if (a === "tog"){ FM3.dd = !FM3.dd; render(); return; }
+    if (a === "pick"){ FM3.club = v || ""; cpSave(FM3.club); FM3.dd = false; FC.pk = null; render(); return; } }
+  if (FM3.dd && !(e.target.closest && e.target.closest("#app .zp-w"))){ FM3.dd = false; render(); }
+}, true);
+/* a new day / part of the day / closing the sheet clears the picked time */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest('#app [data-fc^="tod|"], #app [data-fm3="close"], #app [data-fm3="open"], #app [data-om^="day|"], #app .n70-dys button'); if (b){ FC.pk = null; FM3.dd = false; } }, true);
+/* phone back closes the club list first */
+if (typeof bkHandle === "function"){ const _bkcp = bkHandle; bkHandle = function(){ if (FM3.dd){ FM3.dd = false; render(); return true; } return _bkcp.apply(this, arguments); }; }
 
 render();
 boot();
