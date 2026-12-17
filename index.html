@@ -9704,6 +9704,155 @@ html body #app .zp-bar>span{flex:1;min-width:0}html body #app .zp-bar b{display:
 html body #app .zp-go{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#2B6EE8;color:#fff!important;font:800 15px var(--body);cursor:pointer;flex:none}
 @media (max-width:379px){html body #app .zp-d{gap:8px;padding:10px 10px}html body #app .zp-stk .zp-lg:nth-child(n+3){display:none}html body #app .zp-lg{width:40px;height:40px}
  html body #app .zp-ch{padding:0;width:44px;justify-content:center}html body #app .zp-ch span{display:none}html body #app .zp-t b{font-size:17px}}
+/* 17 Dec: the Home deck keeps its tallest card's height on every card (a later .wt2.tb2 236px rule beat it, so the page moved on swipe) */
+html body #app .l71-deck.multi .l71-it[data-p="0"]>*:not(#l81z){min-height:var(--l71h,0px)!important}
+/* 18 Dec: pay before (1A rows) + Sham Cash steps + club / admin cards */
+html body #app .pr-box{display:flex;flex-direction:column;gap:8px}
+html body #app .pr-box > button.opt{display:flex!important;align-items:center;gap:12px;min-height:68px;border-radius:16px!important;padding:10px 12px!important;text-align:start}
+html body #app .pr-box > button.opt > i{order:3;flex:none}
+html body #app .pr-box > button.opt > span:not(.pr-ic){flex:1;min-width:0;order:2}
+html body #app .pr-ic{order:1;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+html body #app .pr-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html body #app .pr-tag{display:inline-block;margin-top:4px;font:800 13px var(--body);color:#157A45;background:color-mix(in srgb,#1E9E5A 14%,transparent);padding:2px 8px;border-radius:999px}
+html body #app .pr-soon{opacity:.55}
+html body #app .pr-share{width:100%;min-height:48px;border-radius:14px;border:1.5px solid #2B6EE8;background:transparent;color:#2B6EE8;font:800 15px var(--body);cursor:pointer}
+html body #app .pr-share[aria-pressed="true"]{background:#2B6EE8;color:#fff}
+html body #app .pr-sec{display:flex;gap:8px;align-items:flex-start;font:600 13px/1.4 var(--body);color:var(--ink-2)}
+html body #app .pr-sec svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+html body #app .ps-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:16px;background:#0E8C6B;color:#fff;font:800 16px var(--body);margin:6px 0;cursor:pointer}
+html body #app .ps-wait{color:#A15C00!important}
+/* the Sham Cash sheet (outside #app) */
+#ps-root .ps-dim{position:fixed;inset:0;background:rgba(8,14,28,.5);z-index:9998}
+#ps-root .ps-sh{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--card,#fff);color:var(--ink,#0B1220);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:94vh;overflow:auto;box-shadow:0 -10px 30px rgba(0,0,0,.25);font-family:var(--body);max-width:640px;margin:0 auto}
+#ps-root svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#ps-root .hdl{width:44px;height:5px;border-radius:3px;background:var(--line,#ddd);margin:0 auto 10px}
+#ps-root .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}#ps-root .hd h4{flex:1;margin:0;font:800 italic 22px/1.15 var(--disp)}
+#ps-root .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg,#f1f4f8);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}#ps-root .x svg{width:20px;height:20px}
+#ps-root .tm{display:flex;align-items:center;gap:8px;font:800 14px var(--body);color:#A15C00;background:color-mix(in srgb,#F2A33A 16%,transparent);border-radius:12px;padding:8px 12px;margin-bottom:10px}#ps-root .tm svg{width:18px;height:18px}
+#ps-root .st{background:var(--bg,#f1f4f8);border-radius:16px;padding:12px;margin-bottom:10px}
+#ps-root .st h5{margin:0 0 8px;font:800 15px var(--body);display:flex;gap:8px;align-items:center}
+#ps-root .st h5 i{width:24px;height:24px;border-radius:50%;background:#2B6EE8;color:#fff;font:800 13px/24px var(--body);font-style:normal;text-align:center;flex:none}
+#ps-root .qr{display:flex;gap:12px;align-items:center}
+#ps-root .qr img{width:112px;height:112px;border-radius:12px;background:#fff;padding:6px;object-fit:contain;flex:none;border:1px solid var(--line,#ddd)}
+#ps-root .qr small{font:600 13px/1.4 var(--body);color:var(--ink-2)}
+#ps-root .cp{display:flex;align-items:center;gap:8px;background:var(--card,#fff);border:1px dashed var(--line,#ccc);border-radius:12px;padding:8px 10px;margin-top:6px}
+#ps-root .cp span{flex:1;min-width:0}#ps-root .cp small{display:block;font:600 13px var(--body);color:var(--ink-2)}#ps-root .cp b{display:block;font:800 17px var(--disp);letter-spacing:.4px;word-break:break-all}
+#ps-root .cp button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:color-mix(in srgb,#2B6EE8 12%,transparent);color:#2B6EE8;font:800 14px var(--body);cursor:pointer}
+#ps-root input{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line,#ccc);background:var(--card,#fff);color:var(--ink);padding:0 12px;font:700 17px var(--body)}
+#ps-root input:focus{outline:2px solid #2B6EE8;outline-offset:1px}
+#ps-root .go{width:100%;min-height:54px;border:0;border-radius:16px;background:#2B6EE8;color:#fff;font:800 17px var(--body);margin-top:4px;cursor:pointer}#ps-root .go[disabled]{opacity:.6}
+#ps-root .note{display:flex;gap:8px;font:600 13px/1.4 var(--body);color:var(--ink-2);margin-top:10px}#ps-root .note svg{width:18px;height:18px;flex:none;margin-top:1px}
+#ps-root .err{font:700 13px var(--body);color:#C2410C;margin:6px 0 0}
+/* club settings + admin cards */
+html body #app .cpz-card .cpz-r{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+html body #app .cpz-card label{font:700 13px var(--body);color:var(--ink-2)}
+html body #app .cpz-card input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:700 16px var(--body)}
+html body #app .cpz-qr{display:flex;gap:12px;align-items:center}
+html body #app .cpz-qr img{width:96px;height:96px;border-radius:12px;background:#fff;object-fit:contain;padding:4px;border:1px solid var(--line)}
+html body #app .cpz-qr .cpz-none{width:96px;height:96px;border-radius:12px;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;font:700 13px var(--body);color:var(--ink-2);text-align:center}
+html body #app .cpz-btns{display:flex;gap:8px;flex-wrap:wrap}
+html body #app .cpz-btns label,html body #app .cpz-btns button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 14px var(--body);display:inline-flex;align-items:center;cursor:pointer}
+html body #app .cpz-save{background:#2B6EE8!important;color:#fff!important;border-color:#2B6EE8!important}
+html body #app .cpz-st{display:inline-block;font:800 13px var(--body);padding:3px 9px;border-radius:999px;margin-top:6px}
+html body #app .cpz-st.on{background:color-mix(in srgb,#1E9E5A 15%,transparent);color:#157A45}html body #app .cpz-st.off{background:var(--bg);color:var(--ink-2)}
+html body #app .pyk-card{border:1.5px solid color-mix(in srgb,#F2A33A 55%,var(--line))}
+html body #app .pyk-r{background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:8px}
+html body #app .pyk-h{display:flex;justify-content:space-between;gap:8px}html body #app .pyk-h b{font:800 15px var(--body)}html body #app .pyk-h em{font:800 17px var(--disp);font-style:normal}
+html body #app .pyk-r > small{display:block;font:600 13px var(--body);color:var(--ink-2)}
+html body #app .pyk-l{display:flex;justify-content:space-between;gap:8px;font:600 13px var(--body);color:var(--ink-2);padding:6px 0;border-bottom:1px dashed var(--line)}html body #app .pyk-l b{color:var(--ink);font:800 14px var(--body)}
+html body #app .pyk-b{display:flex;gap:8px;margin-top:8px}html body #app .pyk-b button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 14px var(--body);cursor:pointer}
+html body #app .pyk-b button.ok{background:#1E9E5A;border-color:#1E9E5A;color:#fff}html body #app .pyk-b button[disabled]{opacity:.45;cursor:not-allowed}
+html body #app .ps-go svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html body #app .ps-go{max-width:100%;padding:0 16px}
+/* 17 Dec · v314: You owe · promo codes · nearest · who can join */
+#app .q4-np{background:color-mix(in srgb,#F2A33A 20%,transparent)!important;color:#A15C00!important;border-color:transparent!important}
+html[data-theme=dark] #app .q4-np{color:#FFC46B!important}
+#app .q4-rem{width:100%;min-height:50px;border:0;border-radius:14px;background:#2B6EE8;color:#fff;font:800 15px var(--body);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;cursor:pointer}
+#app .q4-rem:disabled{opacity:.6}
+#app .q4-rem svg,#app .q4-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#app .q4-note{font:600 13px/1.4 var(--body);color:var(--ink-2);margin:8px 0 0}
+#app .q4-h{display:block;font:800 17px var(--disp);color:var(--ink)}
+#app .q4-pc .q4-row{display:flex;gap:8px;margin-top:10px}
+#app .q4-pc input,#app .q4-f input,#app .q4-f select{flex:1;min-width:0;width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:800 16px var(--body);letter-spacing:.5px;box-sizing:border-box}
+#app .q4-pc input.ok{border-color:#1E9E5A}
+#app .q4-btn{min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 14px var(--body);cursor:pointer;flex:none}
+#app .q4-btn.pri{background:#2B6EE8;border-color:#2B6EE8;color:#fff}
+#app .q4-btn:disabled{opacity:.55}
+#app .q4-open{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;border:1.5px dashed var(--line);border-radius:14px;background:transparent;color:var(--ink);font:800 15px var(--body);padding:0 14px;cursor:pointer;text-align:start}
+#app .q4-open .q4-ic{color:#2B6EE8}
+#app .q4-ok{font:800 13px var(--body);color:#157A45;margin:8px 0 0}
+html[data-theme=dark] #app .q4-ok{color:#6BD69A}
+#app .q4-err{font:700 13px var(--body);color:#C2272D;margin:8px 0 0}
+html[data-theme=dark] #app .q4-err{color:#FF8A8F}
+#app .q4-dl span:last-child{color:#157A45;font-weight:800}
+html[data-theme=dark] #app .q4-dl span:last-child{color:#6BD69A}
+/* club manager cards */
+#app .q4-code{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+#app .q4-code:last-of-type{border-bottom:0}
+#app .q4-code>div{flex:1;min-width:0}
+#app .q4-code b{display:block;font:800 16px var(--disp);letter-spacing:.5px;color:var(--ink)}
+#app .q4-code small{display:block;font:600 13px/1.35 var(--body);color:var(--ink-2)}
+#app .q4-bar{height:6px;border-radius:3px;background:var(--bg);margin:6px 0 3px;overflow:hidden;max-width:180px}
+#app .q4-bar i{display:block;height:100%;background:#2B6EE8}
+#app .q4-sw{width:52px;height:44px;flex:none;border:0;background:transparent;position:relative;cursor:pointer;padding:0}
+#app .q4-sw:before{content:"";position:absolute;left:1px;right:1px;top:7px;height:30px;border-radius:15px;background:var(--line)}
+#app .q4-sw:after{content:"";position:absolute;top:10px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+#app .q4-sw[aria-pressed=true]:before{background:#1E9E5A}
+#app .q4-sw[aria-pressed=true]:after{left:24px}
+#app .q4-add{width:100%;min-height:48px;border-radius:14px;border:1.5px solid #2B6EE8;background:transparent;color:#2B6EE8;font:800 15px var(--body);margin-top:10px;cursor:pointer}
+html[data-theme=dark] #app .q4-add{color:#8FB4FF;border-color:#8FB4FF}
+#app .q4-f{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#app .q4-f label{display:grid;gap:5px;font:700 13px var(--body);color:var(--ink-2)}
+#app .q4-f .q4-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#app .q4-seg{display:flex;gap:6px;flex-wrap:wrap}
+#app .q4-seg button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 14px var(--body);cursor:pointer}
+#app .q4-seg button[aria-pressed=true]{border-color:#2B6EE8;box-shadow:inset 0 0 0 1px #2B6EE8;color:#2B6EE8}
+html[data-theme=dark] #app .q4-seg button[aria-pressed=true]{color:#8FB4FF;border-color:#8FB4FF;box-shadow:inset 0 0 0 1px #8FB4FF}
+#app .q4-ck{display:flex!important;grid-template-columns:none!important;align-items:center;gap:10px!important;min-height:44px;font:700 14px var(--body)!important;color:var(--ink)!important}
+#app .q4-ck input{width:22px;height:22px;min-height:0;flex:none}
+#app .q4-vc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#app .q4-vc>div{border-radius:16px;padding:12px;color:#fff;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;background:linear-gradient(135deg,#2B6EE8,#0B1A4F)}
+#app .q4-vc>div.used{background:linear-gradient(135deg,#6B7280,#1F2937)}
+#app .q4-vc b{font:800 italic 24px var(--disp);color:#fff}
+#app .q4-vc small{font:700 13px var(--body);color:#fff;opacity:.92;overflow-wrap:anywhere}
+#app .q4-vc .q4-vx{align-self:flex-start;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:800 13px var(--body);cursor:pointer}
+#app .q4-new{margin-top:12px;padding:14px;border-radius:16px;background:color-mix(in srgb,#1E9E5A 12%,transparent);text-align:center}
+#app .q4-new b{display:block;font:800 28px var(--disp);letter-spacing:2px;color:var(--ink);margin:4px 0 8px}
+#app .q4-loc{display:flex;gap:10px;align-items:center;font:700 13px/1.4 var(--body);color:var(--ink-2);margin:4px 0 6px}
+#app .q4-loc .q4-ic{color:#2B6EE8}
+#app .q4-loc b{color:var(--ink)}
+#app .q4-loc .q4-btn{margin-inline-start:auto;min-height:44px;font-size:13px}
+/* book a court */
+#app .q4-chips{display:flex;gap:8px;overflow-x:auto;margin:4px 0 6px;scrollbar-width:none}
+#app .q4-chips::-webkit-scrollbar{display:none}
+#app .q4-chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 14px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#app .q4-chips button[aria-pressed=true]{background:#0B1220;color:#fff;border-color:#0B1220}
+html[data-theme=dark] #app .q4-chips button[aria-pressed=true]{background:#2B6EE8;border-color:#2B6EE8}
+#app .q4-chips .q4-ic{width:16px;height:16px}
+#app .q4-kmw{display:block;margin:2px 0 4px}
+#app .q4-km{display:inline-flex;align-items:center;gap:5px;font:800 13px var(--body);color:#fff;background:rgba(11,18,32,.74);padding:5px 10px;border-radius:999px;white-space:nowrap;width:max-content}
+#app .q4-km .q4-ic{width:14px;height:14px;stroke-width:2.4}
+/* find a match */
+#app .q4-tag{display:inline-flex;align-items:center;font:800 13px var(--body);padding:3px 9px;border-radius:999px;margin-inline-end:6px;vertical-align:1px;white-space:nowrap}
+#app .q4-w{background:color-mix(in srgb,#D6409F 15%,transparent);color:#A3237A}
+#app .q4-mx{background:color-mix(in srgb,#2B6EE8 14%,transparent);color:#1C55C4}
+#app .q4-m{background:color-mix(in srgb,#0E8C6B 15%,transparent);color:#0B6F55}
+html[data-theme=dark] #app .q4-w{color:#F59AD0}
+html[data-theme=dark] #app .q4-mx{color:#8FB4FF}
+html[data-theme=dark] #app .q4-m{color:#6ED6B4}
+#app .q4-none{font:700 14px/1.4 var(--body);color:var(--ink-2);text-align:center;padding:18px 10px}
+/* who can join (match sheet + profile) */
+.q4-lbl{font:800 15px var(--body);margin:12px 0 4px;color:var(--ink)}
+.q4-who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.q4-who button{min-height:60px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 15px var(--body);text-align:start;padding:8px 12px;cursor:pointer}
+.q4-who button small{display:block;font:600 13px var(--body);color:var(--ink-2)}
+.q4-who button[aria-pressed=true]{border-color:#2B6EE8;box-shadow:inset 0 0 0 1px #2B6EE8}
+.q4-who button:disabled{opacity:.45}
+.q4-gp{border-radius:14px;padding:12px;background:color-mix(in srgb,#2B6EE8 9%,transparent);margin:-4px 0 12px}
+.q4-gp p{font:700 13px/1.4 var(--body);color:var(--ink);margin:0 0 8px}
+.q4-gp div{display:flex;gap:8px}
+.q4-gp button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 14px var(--body);cursor:pointer}
+
 /* 17 Dec: one-way wallet */
 .wb-sec{display:flex;flex-direction:column;gap:10px}
 .wb-back{align-self:flex-start;min-height:44px;font-size:14px}
@@ -9828,7 +9977,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v311";
+const VERSION = "v314";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -9899,7 +10048,7 @@ async function boot(){
 }
 async function loadClubs(){
   let [c, ct, p, cl] = await Promise.all([
-    sb.from("clubs").select("id,slug,name,city,about,opens,closes,peak_from,late_from,usd_syp_rate,cancel_hours,area,photo,maps_url,phone,weekend_days,book_days,deal_pct,deal_hours,booking_on,soon").order("name"),
+    sb.from("clubs").select("id,slug,name,city,about,opens,closes,peak_from,late_from,usd_syp_rate,cancel_hours,area,photo,maps_url,phone,weekend_days,book_days,deal_pct,deal_hours,booking_on,soon,lat,lng").order("name"),
     sb.from("courts").select("*").order("sort"),
     sb.from("prices").select("*"),
     sb.from("closures").select("*")]);
@@ -10287,7 +10436,7 @@ function lobbyCard(m){ const L = S.lobby; if (!L || !L.vis) return ""; const pub
       <div class="row" style="gap:8px"><input id="lb-ph" inputmode="tel" dir="ltr" placeholder="+963 9XX XXX XXX" style="flex:1"><button type="button" class="sbtn" data-lbph="${m.id}">${t("pvAdd")}</button></div>` : ""}
       <div class="invbtns"><button type="button" data-lbmore>${t("lobMore")}</button><button type="button" data-lbshare="${m.id}">${t("lobShare")}</button></div>
       ${m.open_spots > 0 && !pub ? `<button class="cta blue wide" data-lbopen="${m.id}">${t("lobOpen")}</button><span class="note">${t("lobOpenS")}</span>` : ""}` : ""}</div>`; }
-V.checkout = () => { const c = S.club; const sl = c && slotsFor(c).list.find(x => x.iso === S.slot && !x.off);
+V.checkout = () => { const c = S.club; let sl = c && slotsFor(c).list.find(x => x.iso === S.slot && !x.off); if (sl && typeof q4Sl === "function") sl = q4Sl(c, sl);
  if (!sl) { S.view = "club"; return V.club(); }
  if (!S.user) return V.auth(t("needSign"));
  const ct = S.courts.find(x => x.id === S.court);
@@ -11887,7 +12036,7 @@ app.addEventListener("click", async e => {
   if ("confirm" in d){
     const refEl = document.getElementById("ref"); if (refEl) S.ref = refEl.value;
     S.busyOp = true; render();
-    const r = await sb.rpc("create_booking", {p_coach: coachSel() ? S.coach : null, p_court: S.court, p_start: S.slot, p_minutes: S.dur, p_pay: S.pay, p_ref: S.pay === "club" || S.pay === "wallet" ? null : S.ref, p_open: S.openSpots, p_level: null, p_vis: S.openSpots ? (S.vis || "public") : "public", p_invite: S.openSpots && (S.vis || "public") !== "public" ? (S.invSel || []) : null, p_phones: S.openSpots && (S.vis || "public") !== "public" ? (S.invPh || []) : null, p_hours: S.vis === "friends" ? (S.vHours || 6) : null, p_split: !!(S.split && S.openSpots), p_lmin: S.openSpots && (S.vis || "public") === "public" && S.lvRange !== "any" && myLevel() != null ? Math.max(0.5, myLevel() - +S.lvRange) : null, p_lmax: S.openSpots && (S.vis || "public") === "public" && S.lvRange !== "any" && myLevel() != null ? Math.min(7, myLevel() + +S.lvRange) : null});
+    const r = await sb.rpc("create_booking", {p_coach: coachSel() ? S.coach : null, p_court: S.court, p_start: S.slot, p_minutes: S.dur, p_pay: S.pay, ...(Q4.pr.off > 0 && Q4.pr.code ? {p_code: Q4.pr.code} : {}), p_ref: S.pay === "club" || S.pay === "wallet" ? null : S.ref, p_open: S.openSpots, p_level: null, p_vis: S.openSpots ? (S.vis || "public") : "public", p_invite: S.openSpots && (S.vis || "public") !== "public" ? (S.invSel || []) : null, p_phones: S.openSpots && (S.vis || "public") !== "public" ? (S.invPh || []) : null, p_hours: S.vis === "friends" ? (S.vHours || 6) : null, p_split: !!(S.split && S.openSpots), p_lmin: S.openSpots && (S.vis || "public") === "public" && S.lvRange !== "any" && myLevel() != null ? Math.max(0.5, myLevel() - +S.lvRange) : null, p_lmax: S.openSpots && (S.vis || "public") === "public" && S.lvRange !== "any" && myLevel() != null ? Math.min(7, myLevel() + +S.lvRange) : null});
     S.busyOp = false;
     if (r.error){ toast(errMsg(r.error)); await loadBusy(); render(); return; }
     S.last = Array.isArray(r.data) ? r.data[0] : r.data;
@@ -24255,7 +24404,7 @@ window.addEventListener("click", e => { const b = e.target.closest && e.target.c
   if (k === "fr"){ FC.fr = a === "1"; render(); return; }
   if (k === "priv"){ const c = fcClub(FC.sh && FC.sh.club); FC.sh = null; if (c){ S.club = c; FC.ctab[c.id] = "book"; go("club"); } return; }
   if (k === "go"){ const s = FC.sh; if (!s || b.disabled) return; b.disabled = true;
-    sb.rpc("fc_start", {p_club: s.club, p_start: s.iso, p_minutes: FC_LEN, p_friendly: FC.fr}).then(r => { b.disabled = false;
+    sb.rpc("fc_start", {p_club: s.club, p_start: s.iso, p_minutes: FC_LEN, p_friendly: FC.fr, ...(Q4.ok && Q4.fcWho !== "any" ? {p_who: Q4.fcWho} : {})}).then(r => { b.disabled = false;
       if (r.error){ toast(errMsg ? errMsg(r.error) : r.error.message); return; }
       FC.sh = null; toast(r.data && r.data.booking ? kL("Match started ✓ Court held", "بلّش الماتش ✓ الملعب محجوز") : kL("Match started ✓ Players at your level can join now", "بلّش الماتش ✓ اللاعبين بمستواك فيهن ينضمّوا هلّق"));
       FC.lat = 0; FC.busy = {}; fcLoad(true); render(); }); return; }
@@ -25469,6 +25618,426 @@ window.addEventListener("click", e => {
 window.addEventListener("click", e => { const b = e.target.closest && e.target.closest('#app [data-fc^="tod|"], #app [data-fm3="close"], #app [data-fm3="open"], #app [data-om^="day|"], #app .n70-dys button'); if (b){ FC.pk = null; FM3.dd = false; } }, true);
 /* phone back closes the club list first */
 if (typeof bkHandle === "function"){ const _bkcp = bkHandle; bkHandle = function(){ if (FM3.dd){ FM3.dd = false; render(); return true; } return _bkcp.apply(this, arguments); }; }
+
+/* ===== 17 Dec (Talal 16:49 video: the Home deck got shorter / taller on each swipe): every card is measured at the deck's real width,
+   and measured again when the fonts finish loading, when a logo / photo loads, when the phone turns, and whenever the card on top
+   grows past the stored height. The deck always keeps the height of its tallest card, so swiping never moves the page. ===== */
+homeMeasure = function(){ requestAnimationFrame(() => { try { hcFit(document.querySelector("#app")); const dk = document.querySelector("#app .l71-deck.multi"); if (!dk) return;
+  const its = [...dk.querySelectorAll(".l71-it")]; const top = dk.querySelector('.l71-it[data-p="0"]') || its[0]; const w = top ? top.getBoundingClientRect().width : 0; if (!w) return;
+  const hs = its.map(it => { const el = it.firstElementChild; if (!el) return 0; const sv = [it.style.display, it.style.position, it.style.visibility, it.style.width, it.style.left, it.style.transform, el.style.minHeight, el.style.height];
+    it.style.setProperty("display", "block", "important"); it.style.position = "absolute"; it.style.visibility = "hidden"; it.style.width = w + "px"; it.style.left = "0"; it.style.transform = "none"; el.style.minHeight = "0px"; el.style.height = "auto"; hcFit(it);
+    const h = Math.ceil(Math.max(el.getBoundingClientRect().height, el.scrollHeight));
+    it.style.display = sv[0]; it.style.position = sv[1]; it.style.visibility = sv[2]; it.style.width = sv[3]; it.style.left = sv[4]; it.style.transform = sv[5]; el.style.minHeight = sv[6]; el.style.height = sv[7]; return h; });
+  const mx = Math.max(0, ...hs); if (mx > 0 && String(mx) !== dk.dataset.l81h){ dk.style.setProperty("--l71h", mx + "px"); dk.dataset.l81h = String(mx); }
+  hmWatch(dk); } catch (e) {} }); };
+let hmT = 0; const hmAgain = () => { clearTimeout(hmT); hmT = setTimeout(() => { if (S.view === "home") homeMeasure(); }, 80); };
+function hmWatch(dk){ if (dk.dataset.l81w) return; dk.dataset.l81w = "1";
+  dk.querySelectorAll("img").forEach(im => { if (!im.complete) im.addEventListener("load", hmAgain, {once: true}); });
+  if (typeof ResizeObserver === "function"){ const ro = new ResizeObserver(() => { const top = dk.querySelector('.l71-it[data-p="0"]>*'); if (!top || !dk.isConnected){ ro.disconnect(); return; }
+      if (Math.max(top.scrollHeight, top.getBoundingClientRect().height) > (+dk.dataset.l81h || 0) + 1) hmAgain(); });
+    dk.querySelectorAll(".l71-it>*").forEach(x => ro.observe(x)); } }
+try { if (document.fonts){ document.fonts.ready.then(hmAgain); document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", hmAgain); } } catch (e) {}
+window.addEventListener("resize", hmAgain, {passive: true});
+window.addEventListener("orientationchange", hmAgain, {passive: true});
+
+/* ===== 18 Dec (Talal 18:46 "1A rows, pay my share stays" · 18:48 "build both hidden"): pay before.
+   · Admin → Points: two switches, Sham Cash and Card / bank app (Paymera). Both start off. While off, checkout is like before (cash at the desk, wallet); the old greyed "ShamCash · Soon" row is hidden.
+   · Club Manager → Settings: the club's Sham Cash address + QR picture. A club shows Sham Cash only when the switch is on AND its address is filled in.
+   · Checkout = 1A rows (icon · name · line · radio): Card or bank app (only when its switch is on; "Coming soon" until Paymera is connected) · Sham Cash · Wallet · At the desk; "Pay my share only" on open matches.
+   · Sham Cash: Continue → the court is held (deposit pending, released by the autopilot after 45 min) → sheet: send to the club (QR / address), write the payment code PP-<booking no.> in the note, paste the transfer number → the club desk checks it ("Payments to check").
+   Needs SQL Step 193. Without it nothing changes. ===== */
+const PS = {want: false, b: null, open: false, busy: false, err: "", ref: "", tick: 0};
+const CPI = {};      /* club id → {sham, addr, qr, paymera} */
+const payFlags = () => { try { return (typeof L66 === "object" && L66.f) || JSON.parse(localStorage.getItem("pl-flags") || "{}") || {}; } catch (e) { return {}; } };
+const payShamOn = () => payFlags().pay_sham === "on", payPmOn = () => payFlags().pay_paymera === "on";
+function cpiLoad(id){ if (!id || !(payShamOn() || payPmOn()) || CPI[id] === null || (CPI[id] && Date.now() - CPI[id].t < 60000)) return; CPI[id] = null;
+  sb.rpc("club_pay_info", {p_club: id}).then(r => { CPI[id] = Object.assign({t: Date.now()}, r.error ? {sham: false} : (r.data || {sham: false})); softRender(); }).catch(() => { CPI[id] = {t: Date.now(), sham: false}; }); }
+const cpShamOK = id => payShamOn() && !!(CPI[id] && CPI[id].sham && CPI[id].addr);
+const PAYI = {card: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  sham: '<svg viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13h2"/></svg>',
+  wallet: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4M12 7.5v1.5M12 15v1.5"/></svg>',
+  cash: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+
+/* the old "ShamCash · Soon" grey-out keeps working everywhere else; at checkout Sham Cash is live when the club takes it */
+{ const _l67p = l67Pay; l67Pay = function(){ const ok = S.view === "checkout" && S.club && cpShamOK(S.club.id), keep = S.pay;
+    if (ok && keep === "shamcash") S.pay = "club";
+    const r = _l67p.apply(this, arguments);
+    if (ok && keep === "shamcash") S.pay = "shamcash";
+    return r; }; }
+
+/* checkout: 1A rows */
+function payRows(){ try { if (S.view !== "checkout" || !S.club) return; const mn = document.querySelector("#app main"); if (!mn) return;
+  cpiLoad(S.club.id); const clubBtn = mn.querySelector('button[data-pay="club"]'); if (!clubBtn) return; const box = clubBtn.parentElement; if (!box || box.dataset.pr === "1") return; box.dataset.pr = "1"; box.classList.add("pr-box");
+  const okSham = cpShamOK(S.club.id);
+  box.querySelectorAll('[data-pay="syriatel"]').forEach(x => x.remove());
+  const sham = box.querySelector('[data-pay="shamcash"]');
+  if (sham){ if (!okSham) sham.remove(); else { sham.disabled = false; sham.removeAttribute("aria-disabled"); sham.removeAttribute("data-l67"); sham.classList.remove("l67-soon"); sham.querySelectorAll(".l67-tag").forEach(x => x.remove());
+      const sp = sham.querySelector("span"); if (sp) sp.innerHTML = `<b>${esc(kL("Sham Cash", "شام كاش"))}</b><span>${esc(kL("Pay from your Sham Cash app. The court is held while the club checks it.", "ادفع من تطبيق شام كاش. الملعب بيضل محجوز لحتى يتأكد النادي."))}</span>`; } }
+  const ic = (btn, k, col) => { if (!btn || btn.querySelector(".pr-ic")) return; const s = document.createElement("span"); s.className = "pr-ic"; s.style.background = col; s.innerHTML = PAYI[k]; btn.prepend(s);
+    const b = btn.querySelector("b"); if (b) b.textContent = b.textContent.replace(/^[^\w\u0600-\u06FF]+/, ""); };
+  ic(box.querySelector('[data-pay="wallet"]'), "wallet", "#7B4FD6"); ic(clubBtn, "cash", "#6B7280"); ic(box.querySelector('[data-pay="shamcash"]'), "sham", "#0E8C6B");
+  const cb = clubBtn.querySelector("b"); if (cb) cb.textContent = kL("At the desk", "عالمكتب");
+  if (payPmOn()){ const pm = document.createElement("button"); pm.type = "button"; pm.className = "opt pr-soon"; pm.disabled = true; pm.setAttribute("aria-disabled", "true");
+    pm.innerHTML = `<i></i><span><b>${esc(kL("Card or bank app", "بطاقة أو تطبيق البنك"))}</b><span>${esc(kL("Visa, Mastercard, local cards, bank QR · by Paymera", "Visa، Mastercard، بطاقات محلية، QR البنك · عبر Paymera"))}</span><em class="pr-tag">${esc(kL("Coming soon", "قريباً"))}</em></span>`; ic(pm, "card", "#2B6EE8"); box.prepend(pm); }
+  /* order: Card · Sham Cash · Wallet · Desk */
+  const w = box.querySelector('[data-pay="wallet"]'), sc = box.querySelector('[data-pay="shamcash"]'), top = box.querySelector(".pr-soon");
+  [top, sc, w, clubBtn].filter(Boolean).forEach(x => box.appendChild(x)); const wl = box.querySelector("[data-wtopfor]"); if (wl && w) w.after(wl);
+  /* the reference box: Sham Cash asks for it after the court is held */
+  if (S.pay === "shamcash"){ const ref = mn.querySelector("#ref"); const lb = ref && ref.closest("label"); if (lb) lb.remove(); }
+  /* Pay my share only (open matches, same switch as before) */
+  if (S.openSpots && !coachSel()){ const sl = slotsFor(S.club).list.find(x => x.iso === S.slot); const each = sl ? money(sl.price / 4) : "";
+    const b2 = document.createElement("button"); b2.type = "button"; b2.className = "pr-share"; b2.dataset.split = S.split ? "0" : "1"; b2.setAttribute("aria-pressed", String(!!S.split)); b2.textContent = S.split ? kL(`Paying my share only (${each}) · tap to pay all`, `عم تدفع حصتك بس (${each}) · اضغط لتدفع الكل`) : kL(`Pay my share only (${each})`, `ادفع حصتي بس (${each})`); box.after(b2); }
+  if (S.pay === "shamcash"){ const n = document.createElement("p"); n.className = "pr-sec"; n.innerHTML = `${PAYI.info}<span>${esc(kL("Next: send the money from your Sham Cash app. The court is held for 45 minutes while the club checks it.", "بعدها: حوّل المصاري من تطبيق شام كاش. الملعب بيضل محجوزلك 45 دقيقة لحتى يتأكد النادي."))}</span>`; (mn.querySelector(".pr-share") || box).after(n);
+    const cf = document.querySelector("#app [data-confirm]"); if (cf && !S.busyOp) cf.textContent = kL("Continue to Sham Cash", "كمّل لشام كاش"); }
+} catch (e) { console.warn("payRows", e); } }
+
+/* Continue with Sham Cash: hold the court first, the transfer number comes after */
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-confirm]"); if (!b || S.view !== "checkout" || S.pay !== "shamcash") return;
+  if (!(S.club && cpShamOK(S.club.id))){ S.pay = "club"; return; } S.ref = "waiting"; PS.want = true; }, true);
+
+/* the Sham Cash sheet */
+const psCode = b => "PP-" + (b && b.booking_no || "");
+function psLeft(b){ const t0 = b && b.created_at ? new Date(b.created_at).getTime() : 0; if (!t0) return ""; const ms = t0 + 45 * 60000 - Date.now(); if (ms <= 0) return kL("Time is up · the court may be released", "خلص الوقت · ممكن الملعب يرجع متاح");
+  const m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60; return kL(`Court held for you · ${m}:${String(s).padStart(2, "0")} left`, `الملعب محجوز إلك · باقي ${m}:${String(s).padStart(2, "0")}`); }
+function psOpen(b){ PS.b = b; PS.open = true; PS.err = ""; PS.ref = ""; if (b && b.club_id) cpiLoad(b.club_id); psDraw(); clearInterval(PS.tick); PS.tick = setInterval(() => { const el = document.querySelector("#ps-root .tm span"); if (!PS.open){ clearInterval(PS.tick); return; } if (el) el.textContent = psLeft(PS.b); }, 1000); }
+function psClose(){ PS.open = false; clearInterval(PS.tick); psDraw(); }
+function psDraw(){ let root = document.getElementById("ps-root"); if (!PS.open){ if (root) root.innerHTML = ""; document.body.classList.remove("ps-on"); return; }
+  if (!root){ root = document.createElement("div"); root.id = "ps-root"; root.setAttribute("style", "--a:1"); document.body.appendChild(root); }
+  const b = PS.b || {}, ci = CPI[b.club_id] || {}, amt = b.split ? +b.price / 4 : +b.price, club = (S.clubs || []).find(x => x.id === b.club_id) || {}, left = psLeft(b);
+  const copy = (lbl, val, k) => `<div class="cp"><span><small>${esc(lbl)}</small><b dir="ltr">${esc(val)}</b></span><button type="button" data-pscopy="${k}">${esc(kL("Copy", "نسخ"))}</button></div>`;
+  root.innerHTML = `<div class="ps-dim" data-psx="1"></div><div class="ps-sh" role="dialog" aria-modal="true" aria-labelledby="ps-t"><div class="hdl"></div>
+    <div class="hd"><h4 id="ps-t">${esc(kL("Pay with Sham Cash", "الدفع بشام كاش"))}</h4><button type="button" class="x" data-psx="1" aria-label="${esc(kL("Close", "سكّر"))}">${PAYI.x}</button></div>
+    ${left ? `<div class="tm">${PAYI.clock}<span>${esc(left)}</span></div>` : ""}
+    <div class="st"><h5><i>1</i>${esc(kL(`Send ${money(amt)} to ${club.name || "the club"}`, `حوّل ${money(amt)} لـ ${club.name || "النادي"}`))}</h5>
+      <div class="qr">${ci.qr ? `<img src="${esc(ci.qr)}" alt="${esc(kL("Club's Sham Cash QR code", "QR شام كاش تبع النادي"))}">` : ""}<div style="flex:1;min-width:0"><small>${esc(ci.qr ? kL("Scan the QR or copy the address in your Sham Cash app.", "امسح الـ QR أو انسخ العنوان بتطبيق شام كاش.") : kL("Copy the address into your Sham Cash app.", "انسخ العنوان لتطبيق شام كاش."))}</small>${ci.addr ? copy(kL("Club address", "عنوان النادي"), ci.addr, "addr") : `<p class="err">${esc(kL("The club's address isn't available right now. Pay at the desk instead.", "عنوان النادي مو متاح هلّق. ادفع عالمكتب."))}</p>`}</div></div></div>
+    <div class="st"><h5><i>2</i>${esc(kL("Write this code in the note", "اكتب هالكود بالملاحظة"))}</h5>${copy(kL("Payment code", "كود الدفع"), psCode(b), "code")}</div>
+    <div class="st"><h5><i>3</i>${esc(kL("Paste the transfer number", "الصق رقم التحويل"))}</h5><input id="ps-ref" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="${esc(kL("e.g. 704182365", "مثلاً 704182365"))}" value="${esc(PS.ref)}">${PS.err ? `<p class="err" role="alert">${esc(PS.err)}</p>` : ""}</div>
+    <button type="button" class="go" data-psgo="1"${PS.busy ? " disabled" : ""}>${PS.busy ? "…" : esc(kL("I've paid", "دفعت"))}</button>
+    <div class="note">${PAYI.info}<span>${esc(kL("The club checks it and your booking turns green. If nothing arrives in 45 minutes, the court is released.", "النادي بيتأكد وحجزك بيصير أخضر. إذا ما وصل شي خلال 45 دقيقة، الملعب بيرجع متاح."))}</span></div></div>`;
+  document.body.classList.add("ps-on"); }
+document.addEventListener("input", e => { if (e.target && e.target.id === "ps-ref") PS.ref = e.target.value; });
+document.addEventListener("click", async e => { const t = e.target.closest && e.target.closest("#ps-root [data-psx], #ps-root [data-pscopy], #ps-root [data-psgo], #app [data-psopen]"); if (!t) return; e.preventDefault(); e.stopPropagation();
+  if (t.dataset.psopen){ const id = t.dataset.psopen; const m = (S.match && S.match.id === id) ? S.match : (S.last && S.last.id === id ? S.last : null); if (m) psOpen(m); return; }
+  if (t.dataset.psx){ psClose(); return; }
+  if (t.dataset.pscopy){ const ci = CPI[(PS.b || {}).club_id] || {}, v = t.dataset.pscopy === "addr" ? ci.addr : psCode(PS.b); try { await navigator.clipboard.writeText(v); toast(kL("Copied ✓", "انسخ ✓")); } catch (x) { toast(v); } return; }
+  if (t.dataset.psgo){ if (PS.busy) return; const v = (PS.ref || "").replace(/\s+/g, ""); if (!/^[A-Za-z0-9-]{4,40}$/.test(v)){ PS.err = kL("Type the transfer number from your Sham Cash app.", "اكتب رقم التحويل من تطبيق شام كاش."); psDraw(); return; }
+    PS.busy = true; PS.err = ""; psDraw(); try { const r = await sb.rpc("booking_pay_ref", {p_booking: PS.b.id, p_ref: v}); PS.busy = false;
+      if (r.error){ PS.err = errMsg(r.error); psDraw(); return; }
+      if (S.last && S.last.id === PS.b.id) S.last.pay_ref = v; if (S.match && S.match.id === PS.b.id) S.match.pay_ref = v;
+      psClose(); toast(kL("Sent ✓ The club will check your transfer", "انبعت ✓ النادي رح يتأكد من تحويلك")); try { const mine = await sb.rpc("my_bookings"); if (!mine.error) S.mine = noHid(mine.data || []); } catch (x) {} render(); }
+    catch (x) { PS.busy = false; PS.err = kL("No answer from the server, try again", "ما في رد من السيرفر، جرّب مرة تانية"); psDraw(); } } }, true);
+if (typeof bkHandle === "function"){ const _bkps = bkHandle; bkHandle = function(){ if (PS.open){ psClose(); return true; } return _bkps.apply(this, arguments); }; }
+
+/* after booking: open the sheet · on the done page and the match page: a button to finish it later */
+function payAfter(){ try {
+  if (PS.want && S.view === "done" && S.last && S.last.pay_method === "shamcash" && S.last.status === "deposit_pending"){ PS.want = false; psOpen(S.last); }
+  const mn = document.querySelector("#app main"); if (!mn || mn.querySelector(".ps-go")) return;
+  let b = null; if (S.view === "done" && S.last && S.last.status === "deposit_pending" && S.last.pay_method === "shamcash") b = S.last;
+  if (S.view === "match" && S.match && S.match.host && S.match.status === "deposit_pending" && cpShamOK(S.match.club_id)) b = S.match;
+  if (S.view === "match" && S.match && S.match.club_id) cpiLoad(S.match.club_id);
+  if (!b) return; const btn = document.createElement("button"); btn.type = "button"; btn.className = "ps-go"; btn.dataset.psopen = b.id; btn.innerHTML = `${PAYI.sham}<span>${esc(b.pay_ref && b.pay_ref !== "waiting" ? kL("Sham Cash · change the transfer number", "شام كاش · غيّر رقم التحويل") : kL("Sham Cash · send the transfer number", "شام كاش · ابعت رقم التحويل"))}</span>`;
+  const anchor = mn.querySelector(".check, h1, .card"); if (anchor && anchor.parentElement === mn) anchor.after(btn); else mn.prepend(btn); } catch (e) {} }
+
+/* the desk list: a booking still waiting for its transfer number */
+{ const _vmp = V.manager; V.manager = function(){ const h = _vmp.apply(this, arguments); return typeof h === "string" ? h.replace(/Ref waiting/g, `<span class="ps-wait">${esc(kL("No transfer number yet", "لسا ما في رقم تحويل"))}</span>`) : h; }; }
+
+/* Club Manager → Settings: Sham Cash payments */
+const CPZ = {};
+function cpzCard(id){ const d = CPZ[id]; if (d === undefined){ CPZ[id] = null; sb.rpc("club_pay_get", {p_club: id}).then(r => { CPZ[id] = r.error ? false : Object.assign({}, r.data, {addr: (r.data || {}).sham_addr || "", qr: (r.data || {}).sham_qr || ""}); softRender(); }).catch(() => { CPZ[id] = false; }); return ""; }
+  if (!d) return "";
+  return `<div class="card cpz-card" style="--a:1"><b style="font:800 17px var(--disp)">${esc(kL("Sham Cash payments", "الدفع بشام كاش"))}</b>
+    <div><span class="cpz-st ${d.on ? "on" : "off"}">${esc(d.on ? kL("On in PlayPal", "شغّال بـ PlayPal") : kL("Off · PlayPal hasn't turned Sham Cash on yet", "مطفي · PlayPal لسا ما شغّل شام كاش"))}</span></div>
+    <p class="note" style="margin:8px 0 0">${esc(kL("Players send the money to this address and type the transfer number. You check it in Payments to check. Leave it empty to not take Sham Cash.", "اللاعبين بيحوّلوا عهالعنوان وبيكتبوا رقم التحويل. إنت بتتأكد من \"دفعات للتأكيد\". خلّيه فاضي إذا ما بدك شام كاش."))}</p>
+    <div class="cpz-r"><label for="cpz-a">${esc(kL("Your Sham Cash address", "عنوان شام كاش تبعك"))}</label><input type="text" id="cpz-a" dir="ltr" maxlength="120" autocomplete="off" value="${esc(d.addr)}"></div>
+    <div class="cpz-r"><label>${esc(kL("QR code picture", "صورة الـ QR"))}</label><div class="cpz-qr">${d.qr ? `<img src="${esc(d.qr)}" alt="">` : `<span class="cpz-none">${esc(kL("No picture", "ما في صورة"))}</span>`}<div class="cpz-btns"><label>${esc(d.qr ? kL("Change picture", "غيّر الصورة") : kL("Add picture", "ضيف صورة"))}<input type="file" accept="image/*" data-cpzf="${esc(id)}" hidden></label>${d.qr ? `<button type="button" data-cpzrm="${esc(id)}">${esc(kL("Remove", "شيل"))}</button>` : ""}</div></div></div>
+    <div class="cpz-btns" style="margin-top:12px"><button type="button" class="cpz-save" data-cpzsave="${esc(id)}">${esc(kL("Save", "احفظ"))}</button></div></div>`; }
+{ const _vmz = V.manager; V.manager = function(){ const h = _vmz.apply(this, arguments); try { if (!S.mClub || (S.mTab || "day") !== "set") return h; const card = cpzCard(S.mClub); if (!card) return h;
+  const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h; const first = mn.querySelector(".fc-set, .card, section"); if (first) first.insertAdjacentHTML("beforebegin", card); else mn.insertAdjacentHTML("beforeend", card); return tp.innerHTML; } catch (e) { return h; } }; }
+document.addEventListener("input", e => { if (e.target && e.target.id === "cpz-a" && S.mClub && CPZ[S.mClub]) CPZ[S.mClub].addr = e.target.value; });
+document.addEventListener("change", e => { const f = e.target && e.target.dataset && e.target.dataset.cpzf; if (!f) return; const file = e.target.files && e.target.files[0]; if (!file) return;
+  const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 480 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); if (CPZ[f]) CPZ[f].qr = c.toDataURL("image/png"); render(); }; im.src = rd.result; }; rd.readAsDataURL(file); });
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("#app [data-cpzsave], #app [data-cpzrm]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.cpzsave || b.dataset.cpzrm, d = CPZ[id]; if (!d) return; if (b.dataset.cpzrm){ d.qr = ""; render(); return; }
+  b.disabled = true; try { const r = await sb.rpc("club_pay_set", {p_club: id, p_addr: d.addr, p_qr: d.qr || null}); if (r.error){ toast(errMsg(r.error)); b.disabled = false; return; }
+    CPZ[id] = Object.assign({}, r.data, {addr: r.data.sham_addr || "", qr: r.data.sham_qr || ""}); delete CPI[id]; toast(kL("Saved ✓", "انحفظ ✓")); render(); } catch (x) { b.disabled = false; toast(kL("No answer from the server, try again", "ما في رد من السيرفر، جرّب مرة تانية")); } }, true);
+
+/* Admin → Points: the two payment switches */
+function payAdmin(){ try { if (S.view !== "admin" || S.admTab !== "points" || !(S.profile && S.profile.is_admin)) return; const f = payFlags(); if (!("pay_sham" in f)) return;
+  const mn = document.querySelector("#app main"); if (!mn || mn.querySelector(".pya-card")) return;
+  const row = (k, name, on, sub) => `<div class="l66-row" style="margin-top:10px"><span class="l66-t"><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="l66-seg" role="group" aria-label="${esc(name)}"><button type="button" class="${on ? "on" : ""}" data-pyasw="${k}|on" aria-pressed="${on}">${esc(kL("On", "شغّال"))}</button><button type="button" class="${on ? "" : "off"}" data-pyasw="${k}|off" aria-pressed="${!on}">${esc(kL("Off", "مطفي"))}</button></span></div>`;
+  const c = document.createElement("div"); c.className = "card l66-card pya-card"; c.style.setProperty("--a", "1");
+  c.innerHTML = `<b style="font:800 17px var(--disp)">${esc(kL("Pay before", "الدفع المسبق"))}</b>${row("pay_sham", kL("Sham Cash", "شام كاش"), f.pay_sham === "on", f.pay_sham === "on" ? kL("On · clubs with an address show Sham Cash at checkout", "شغّال · النوادي يلي عندها عنوان بتبيّن شام كاش") : kL("Off · checkout shows the desk and the wallet only", "مطفي · الدفع عالمكتب والمحفظة بس"))}${row("pay_paymera", kL("Card or bank app (Paymera)", "بطاقة أو تطبيق البنك (Paymera)"), f.pay_paymera === "on", kL("Keep off until Paymera is connected · on shows it as Coming soon", "خلّيه مطفي لحتى ينربط Paymera · إذا شغّلته بيبيّن قريباً"))}`;
+  const l66 = mn.querySelector(".l66-card"); if (l66) l66.after(c); else { const a = mn.querySelector(".card, section, h2"); if (a) a.before(c); else mn.appendChild(c); } } catch (e) {} }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-pyasw]"); if (!b) return; e.preventDefault(); e.stopPropagation(); const [k, v] = b.dataset.pyasw.split("|");
+  if (payFlags()[k] === v) return; try { const r = await sb.rpc("admin_set_flag", {p_k: k, p_v: v}); if (r.error){ toast(errMsg(r.error)); return; }
+    if (typeof L66 === "object") L66.f = r.data; localStorage.setItem("pl-flags", JSON.stringify(r.data)); Object.keys(CPI).forEach(x => delete CPI[x]); toast(v === "on" ? kL("Turned on ✓", "اشتغل ✓") : kL("Turned off ✓", "انطفى ✓"));
+    const old = document.querySelector(".pya-card"); if (old) old.remove(); render(); } catch (x) { toast(kL("No answer from the server, try again", "ما في رد من السيرفر، جرّب مرة تانية")); } }, true);
+
+{ const _rpay = render; render = function(){ const r = _rpay.apply(this, arguments); payRows(); payAfter(); payAdmin(); if (PS.open && !document.querySelector("#ps-root .ps-sh")) psDraw(); return r; }; }
+
+/* the club desk (day view): Payments to check — shows only when something is waiting */
+const PYK = {arm: null, at: 0};
+function pykCard(){ const md = S.mData || {}, L = (md.deps || []); if (!L.length) return "";
+  const row = d => { const pid = d.player_id ? `${d.id}|${d.player_id}` : d.id, wait = !d.pay_ref || d.pay_ref === "waiting", armed = PYK.arm === pid && Date.now() - PYK.at < 4000;
+    return `<div class="pyk-r"><div class="pyk-h"><b>${esc(d.who || "")}${d.kind === "share" ? ` · ${esc(kL("share", "حصة"))}` : ""}</b><em>${money(d.price)}</em></div>
+      <small>${esc(fmtDay(new Date(d.starts_at)))} ${esc(fmtTime(new Date(d.starts_at)))} · ${esc(d.court_name || "")}</small>
+      <div class="pyk-l"><span>${esc(payName(d.pay_method))} ${esc(kL("transfer", "تحويل"))}</span><b dir="ltr" class="${wait ? "ps-wait" : ""}">${wait ? esc(kL("Not sent yet", "لسا ما انبعت")) : esc(d.pay_ref)}</b></div>
+      <div class="pyk-l"><span>${esc(kL("Payment code", "كود الدفع"))}</span><b dir="ltr">PP-${esc(String(d.booking_no || ""))}</b></div>
+      <div class="pyk-b">${d.player_id ? `<button type="button" class="ok" data-share="${d.id}|${d.player_id}|paid"${wait ? " disabled" : ""}>${esc(kL("Received", "وصل"))}</button>` : `<button type="button" class="ok" data-st="${d.id}" data-to="confirmed"${wait ? " disabled" : ""}>${esc(kL("Received", "وصل"))}</button>`}<button type="button" data-pynf="${esc(pid)}">${esc(armed ? kL("Tap again: cancel it", "اضغط كمان: إلغاء") : kL("Not found", "ما وصل"))}</button></div></div>`; };
+  return `<div class="card pyk-card" style="--a:1"><b style="font:800 17px var(--disp)">${esc(kL("Payments to check", "دفعات للتأكيد"))} · ${L.length}</b><p class="note" style="margin:4px 0 8px">${esc(kL("Check the transfer in your Sham Cash app, then tap Received. Not found cancels the booking (or the player's share).", "تأكد من التحويل بتطبيق شام كاش، بعدين اضغط وصل. ما وصل بيلغي الحجز (أو حصة اللاعب)."))}</p>${L.map(row).join("")}</div>`; }
+{ const _vmk = V.manager; V.manager = function(){ const h = _vmk.apply(this, arguments); try { if (!S.mClub || (S.mTab || "day") !== "day" || typeof h !== "string" || h.includes("mg-deps")) return h; const card = pykCard(); if (!card) return h;
+  const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h; const first = mn.querySelector(".card, section"); if (first) first.insertAdjacentHTML("beforebegin", card); else mn.insertAdjacentHTML("afterbegin", card); return tp.innerHTML; } catch (e) { return h; } }; }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("#app [data-pynf]"); if (!b) return; e.preventDefault(); e.stopPropagation(); const pid = b.dataset.pynf;
+  if (!(PYK.arm === pid && Date.now() - PYK.at < 4000)){ PYK.arm = pid; PYK.at = Date.now(); render(); return; } PYK.arm = null;
+  const [bk, pl] = pid.split("|"); try { const r = pl ? await sb.rpc("staff_set_share", {p_booking: bk, p_player: pl, p_paid: "unpaid"}) : await sb.rpc("staff_set_status", {p_booking: bk, p_status: "cancelled"}); toast(r.error ? errMsg(r.error) : "✓"); await loadManager(); render(); } catch (x) { toast(kL("No answer from the server, try again", "ما في رد من السيرفر، جرّب مرة تانية")); } }, true);
+
+/* ===== 17 Dec · v314: You owe · Promo codes + gift vouchers · Nearest clubs · Who can join (Men / Women / Mixed) ===== */
+const Q4 = {ok: null, probing: false, g: null, owed: null, owAt: 0, owBusy: false,
+  pr: {key: "", code: "", off: 0, label: "", err: "", open: false, busy: false, base: 0},
+  near: null, who: "all", fcWho: "any", gAsk: false, promo: {}, vouch: {}, pf: null, vf: null, vNew: null, locMsg: "", locBusy: false};
+try { const v = JSON.parse(localStorage.getItem("pl-near") || "null"); if (v && Date.now() - v.at < 12 * 3600e3) Q4.near = v; } catch (e) {}
+let q4Sort = "az"; try { q4Sort = localStorage.getItem("pl-sort") || "az"; } catch (e) {}
+const q4I = {
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
+  pin: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  az: '<path d="M4 18 8 6l4 12M5.5 14h5M14 6h6l-6 12h6"/>',
+  cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  nav: '<path d="M3 11 21 3l-8 18-2-8z"/>'};
+const q4Ic = k => `<svg class="q4-ic" viewBox="0 0 24 24" aria-hidden="true">${q4I[k] || ""}</svg>`;
+const q4Gone = e => /function|schema cache|does not exist|Could not find/i.test((e && (e.message || e.details)) || "");
+
+/* is Step 194 in the database? (one quiet call; the new parts stay hidden until it is) */
+function q4Probe(){ if (!S.user || Q4.ok !== null || Q4.probing) return; Q4.probing = true;
+  sb.rpc("my_play_gender").then(r => { Q4.probing = false;
+    if (r.error){ if (q4Gone(r.error)) Q4.ok = false; return; }
+    Q4.ok = true; Q4.g = r.data || null; softRender(); }, () => { Q4.probing = false; }); }
+
+/* ---------- 1 · You owe (Home deck card, same size as the others) ---------- */
+function q4OwLoad(force){ if (!S.user || !Q4.ok || Q4.owBusy || (!force && Date.now() - Q4.owAt < 60000)) return; Q4.owBusy = true;
+  sb.rpc("my_owed").then(r => { Q4.owBusy = false; Q4.owAt = Date.now(); const was = JSON.stringify(Q4.owed);
+    Q4.owed = r.error ? [] : (r.data || []); if (JSON.stringify(Q4.owed) !== was && S.view === "home") softRender(); }, () => { Q4.owBusy = false; }); }
+function q4OwCard(o){ const at = new Date(o.at), id = esc(o.id), paid = Math.max(0, Math.min(4, +o.paid_n || 0));
+  return hc2Paint(`<button type="button" style="--a:1" class="l36-nx l53 hA l53-violet open q4-ow" data-q4ow="open|${id}"><span class="l36-sq"></span>
+    <span class="l36-hd"><span class="l36-k">${esc(o.host ? kL(`Your share · ${o.host} booked`, `حصتك · ${o.host} حجز`) : kL("Your share", "حصتك"))}</span><span class="l36-tg hcs q4-np" style="--a:1">${esc(kL("Not paid", "مو مدفوعة"))}</span></span>
+    <span class="l36-big">${esc(kL("You owe ", "عليك ") + money(o.share))}</span>
+    <span class="hcl"><span>${hIc("pin")}<bdi>${esc([o.club, o.court].filter(Boolean).join(" · "))}</bdi></span><span>${hIc("clock")}<bdi>${esc(fmtDay(at) + " · " + fmtTime(at))}</bdi></span></span>
+    <span class="hcp"><span class="l36-bar hcp-b">${[0, 1, 2, 3].map(i => `<i class="${i < paid ? "on" : ""}"></i>`).join("")}</span><b dir="ltr">${paid}/4</b><span class="hcp-t">${esc(kL("paid · reminder 3 h before", "دفعوا · تذكير قبل 3 ساعات"))}</span></span>
+    <span class="l53-pl"><span class="l53-p" data-q4ow="pay|${id}">${esc(kL("Pay ", "ادفع ") + money(o.share))}</span><span class="l53-p g" data-q4ow="desk|${id}">${esc(kL("At the desk", "عالديسك"))}</span></span></button>`, "gold"); }
+{ const _hd = homeDeck; homeDeck = function(nc, heroM, pre){ const r = _hd.apply(this, arguments);
+  try { if (!S.user) return r; q4Probe(); if (!Q4.ok) return r; q4OwLoad(); const L = (Q4.owed || []).slice(0, 2); if (!L.length) return r;
+    const tp = document.createElement("template"); tp.innerHTML = r.deck || ""; const st = tp.content.querySelector(".l71-st"); let items = st ? [...st.children].map(it => it.innerHTML) : [];
+    let at = 0; while (at < items.length && /data-sc2=|\bnsl-card\b/.test(items[at].slice(0, 4000))) at++; items.splice(at, 0, ...L.map(q4OwCard));
+    const n = items.length; HM.i = hmPick(items);
+    const its = items.map((h, k) => { const p = k - HM.i; return `<div class="l71-it" data-p="${p < 0 ? "g" : p}" aria-hidden="${p ? "true" : "false"}"${p ? " inert" : ""}>${h}</div>`; }).join("");
+    const navOld = tp.content.querySelector(".l71-nav"), sw = navOld ? (navOld.querySelector(".l71-sw") || {outerHTML: ""}).outerHTML : "";
+    const nav = n > 1 ? `<div class="l71-nav"><span class="l71-dots">${items.map((x, k) => `<i${k === HM.i ? ' class="on"' : ""}></i>`).join("")}</span>${sw || `<span class="l71-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(kL("Swipe", "اسحب"))}</span>`}</div>` : "";
+    r.deck = `<div class="l71-deck${n > 1 ? " multi" : ""}${HM.i >= n - 1 ? " l81-end" : ""}${HM.i <= 0 ? " l81-start" : ""}" style="--a: 1;"><div class="l71-st">${its}</div>${nav}</div>`; r.cards = true; return r; } catch (e) { console.warn("q4 owe", e); return r; } }; }
+window.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("#app [data-q4ow]"); if (!b) return;
+  const card = b.closest(".l71-it"); if (card && card.getAttribute("aria-hidden") === "true") return;
+  e.preventDefault(); e.stopImmediatePropagation(); const [k, id] = b.dataset.q4ow.split("|"); if (Q4.owBusy2) return;
+  if (k === "open"){ await loadMatch(id); go("match"); return; }
+  Q4.owBusy2 = true; const r = await sb.rpc(k === "pay" ? "share_pay_wallet" : "share_desk", {p_booking: id}); Q4.owBusy2 = false;
+  if (r.error){ toast(errMsg(r.error)); return; }
+  Q4.owed = r.data || []; Q4.owAt = Date.now();
+  toast(k === "pay" ? kL("Paid ✓ from your wallet", "انْدفعت ✓ من محفظتك") : kL("OK. Pay at the desk when you arrive. No more reminders.", "تمام. ادفع عالديسك لما توصل. ما في تذكيرات بعد هلق."));
+  if (k === "pay" && typeof loadWallet === "function") { try { await loadWallet(); } catch (er) {} }
+  render(); }, true);
+
+/* the new notification */
+{ const _nt = nText2; nText2 = function(n){ if (n && n.kind === "share_due"){ const d = n.data || {};
+    return esc(kL(`Your share for ${d.club || ""} · ${d.when || ""} is $${d.x || ""}. Pay now in the app or at the desk.`, `حصتك بماتش ${d.club || ""} · ${d.when || ""} هي $${d.x || ""}. ادفع هلق من التطبيق أو عالديسك.`)); }
+  return _nt.apply(this, arguments); }; }
+
+/* match page: who paid + Remind (the player who booked) */
+function q4Match(){ const m = S.match, mn = document.querySelector("#app main"); if (!mn || !m || !m.split || !m.host || mn.querySelector(".q4-rem")) return;
+  if (new Date(m.starts_at) <= new Date() || m.status !== "confirmed") return;
+  const due = (m.players || []).filter(p => !p.booker && p.paid !== "paid" && p.paid !== "pending");
+  mn.querySelectorAll(".tag.b").forEach(t => { t.textContent = kL("Not paid", "مو مدفوعة"); t.classList.add("q4-np"); t.style.setProperty("--a", "1"); });
+  if (!due.length) return;
+  const h2 = [...mn.querySelectorAll("h2")].find(h => /players|اللاعب/i.test(h.textContent)); let box = h2 && h2.nextElementSibling;
+  if (!box){ const tg = mn.querySelector(".q4-np"); box = tg && (tg.closest(".card") || tg.parentElement && tg.parentElement.parentElement); }
+  if (!box) return;
+  box.insertAdjacentHTML("beforeend", `<button type="button" class="q4-rem" style="--a:1" data-q4rem="${esc(m.id)}"><svg viewBox="0 0 24 24">${q4I.bell}</svg>${esc(due.length === 1 ? kL("Remind the 1 who hasn't paid", "ذكّر اللي ما دفع") : kL(`Remind the ${due.length} who haven't paid`, `ذكّر الـ${due.length} اللي ما دفعوا`))}</button><p class="q4-note">${esc(kL("PlayPal also reminds them by itself 24 hours and 3 hours before the match.", "PlayPal كمان بيذكّرهم لحاله قبل الماتش بـ24 ساعة و3 ساعات."))}</p>`); }
+window.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("#app [data-q4rem]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); if (b.disabled) return;
+  b.disabled = true; const r = await sb.rpc("share_remind", {p_booking: b.dataset.q4rem}); b.disabled = false;
+  if (r.error){ toast(errMsg(r.error)); return; }
+  const n = +(r.data && r.data.sent) || 0; toast(n ? kL(`Reminder sent to ${n} ✓`, `انبعت التذكير لـ${n} ✓`) : kL("Everyone has paid or will pay at the desk", "الكل دفع أو رح يدفع عالديسك")); }, true);
+
+/* ---------- 2 · Promo code / gift voucher at checkout ---------- */
+function q4Sl(c, sl){ const P = Q4.pr, key = [c.id, sl.iso, S.dur, coachSel() ? S.coach : ""].join("|");
+  if (P.key !== key){ P.key = key; P.off = 0; P.label = ""; P.err = ""; }
+  P.base = sl.price; if (!P.off) return sl;
+  return Object.assign({}, sl, {price: Math.max(0, Math.round((sl.price - P.off) * 100) / 100)}); }
+function q4Checkout(){ if (!Q4.ok) return; const mn = document.querySelector("#app main"), lines = mn && mn.querySelector(".card.lines"); if (!lines || mn.querySelector(".q4-pc")) return;
+  const P = Q4.pr; let h;
+  if (P.off) h = `<b class="q4-h">${esc(kL("Promo code or voucher", "كود خصم أو قسيمة"))}</b><div class="q4-row"><input class="ok" value="${esc(P.code)}" readonly aria-label="${esc(kL("Code", "الكود"))}"><button type="button" class="q4-btn" data-q4pc="rm">${esc(kL("Remove", "شيل"))}</button></div><p class="q4-ok">✓ ${esc(P.label)}</p>`;
+  else if (!P.open) h = `<button type="button" class="q4-open" data-q4pc="open">${q4Ic("tag")}${esc(kL("Have a promo code or gift voucher?", "عندك كود خصم أو قسيمة هدية؟"))}</button>`;
+  else h = `<b class="q4-h">${esc(kL("Promo code or voucher", "كود خصم أو قسيمة"))}</b><div class="q4-row"><input id="q4code" value="${esc(P.code)}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${esc(kL("Type the code", "اكتب الكود"))}" aria-label="${esc(kL("Code", "الكود"))}"><button type="button" class="q4-btn pri" style="--a:1" data-q4pc="go"${P.busy ? " disabled" : ""}>${P.busy ? "…" : esc(kL("Apply", "طبّق"))}</button></div>${P.err ? `<p class="q4-err">${esc(P.err)}</p>` : ""}`;
+  lines.insertAdjacentHTML("beforebegin", `<div class="card q4-pc" style="--a:1">${h}</div>`);
+  if (P.off){ const tot = lines.querySelector(".tot"); if (tot) tot.insertAdjacentHTML("beforebegin", `<div class="q4-dl"><span>${esc(P.label)}</span><span dir="ltr">−${esc(money(P.off))}</span></div>`);
+    const first = lines.firstElementChild && lines.firstElementChild.lastElementChild; if (first && first.tagName === "SPAN") first.textContent = money(P.base); } }
+document.addEventListener("input", e => { if (e.target && e.target.id === "q4code") Q4.pr.code = e.target.value; });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target && e.target.id === "q4code"){ e.preventDefault(); const b = document.querySelector('#app [data-q4pc="go"]'); if (b) b.click(); } });
+window.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("#app [data-q4pc]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const P = Q4.pr, k = b.dataset.q4pc;
+  if (k === "open"){ P.open = true; P.err = ""; render(); setTimeout(() => { const i = document.getElementById("q4code"); if (i) i.focus(); }, 30); return; }
+  if (k === "rm"){ P.off = 0; P.label = ""; P.err = ""; P.open = true; render(); return; }
+  const inp = document.getElementById("q4code"); if (inp) P.code = inp.value; const code = (P.code || "").replace(/\s+/g, "").toUpperCase();
+  if (!code){ P.err = kL("Type the code first.", "اكتب الكود أول."); render(); return; }
+  if (P.busy || !S.club) return; P.busy = true; P.err = ""; render();
+  const r = await sb.rpc("promo_check", {p_club: S.club.id, p_code: code, p_start: S.slot, p_amount: (+P.base || 0) + (coachSel() ? +coachFee() || 0 : 0)}); P.busy = false;
+  if (r.error){ P.err = errMsg(r.error); render(); return; }
+  P.code = code; P.off = Math.max(0, +r.data.off || 0); P.label = r.data.label || code; P.err = "";
+  if (!P.off) P.err = kL("This code takes nothing off this booking.", "هالكود ما بينزّل شي من هالحجز.");
+  toast(P.off ? kL(`Code applied ✓ −${money(P.off)}`, `انطبّق الكود ✓ −${money(P.off)}`) : P.err); render(); }, true);
+
+/* club manager → Settings: Promo codes, Gift vouchers, Club location */
+function q4Promo(id){ const L = Q4.promo[id]; if (L === undefined){ Q4.promo[id] = null; sb.rpc("promo_list", {p_club: id}).then(r => { Q4.promo[id] = r.error ? false : (r.data || []); softRender(); }, () => { Q4.promo[id] = false; }); return ""; }
+  if (!L) return "";
+  const f = Q4.pf, day = d => { try { return fmtDay(new Date(d + "T12:00:00")); } catch (e) { return d; } };
+  const rows = L.map(p => { const amt = p.pct != null ? `${+p.pct}% ${kL("off", "خصم")}` : `${money(p.usd)} ${kL("off", "خصم")}`;
+    const ended = p.ends && new Date(p.ends + "T23:59:59") < new Date(), used = +p.used || 0;
+    const sub = [amt, p.first ? kL("first booking only", "لأول حجز بس") : "", ended ? kL("ended ", "خلص ") + day(p.ends) : p.ends ? kL("until ", "لحد ") + day(p.ends) : kL("no end date", "بلا تاريخ نهاية")].filter(Boolean).join(" · ");
+    return `<div class="q4-code"><div><b dir="ltr">${esc(p.code)}</b><small>${esc(sub)}</small>${p.max ? `<div class="q4-bar"><i style="width:${Math.min(100, Math.round(100 * used / p.max))}%"></i></div>` : ""}<small>${esc(p.max ? kL(`${used} of ${p.max} used`, `انستعمل ${used} من ${p.max}`) : kL(`${used} used · no limit`, `انستعمل ${used} · بلا حد`))}</small></div><button type="button" class="q4-sw" style="--a:1" aria-pressed="${p.on ? "true" : "false"}" aria-label="${esc(p.code)}" data-q4po="${esc(p.id)}|${p.on ? 0 : 1}"></button></div>`; }).join("");
+  const form = f ? `<div class="q4-f"><label>${esc(kL("Code", "الكود"))}<input id="q4pfc" value="${esc(f.code || "")}" maxlength="20" autocapitalize="characters" placeholder="WINTER10"></label>
+      <div class="q4-seg" role="group"><button type="button" aria-pressed="${f.kind !== "usd"}" data-q4pk="pct">% ${esc(kL("off", "خصم"))}</button><button type="button" aria-pressed="${f.kind === "usd"}" data-q4pk="usd">$ ${esc(kL("off", "خصم"))}</button></div>
+      <div class="q4-2"><label>${esc(f.kind === "usd" ? kL("Dollars off", "كم دولار") : kL("Percent off", "كم بالمية"))}<input id="q4pfa" inputmode="decimal" value="${esc(f.amt || "")}"></label><label>${esc(kL("Max uses (optional)", "أكتر عدد (اختياري)"))}<input id="q4pfm" inputmode="numeric" value="${esc(f.max || "")}"></label></div>
+      <label>${esc(kL("Last day (optional)", "آخر يوم (اختياري)"))}<input id="q4pfe" type="date" value="${esc(f.ends || "")}"></label>
+      <label class="q4-ck"><input id="q4pff" type="checkbox"${f.first ? " checked" : ""}>${esc(kL("Only for a player's first booking here", "بس لأول حجز للاعب هون"))}</label>
+      <div class="q4-row" style="display:flex;gap:8px"><button type="button" class="q4-btn" data-q4pf="x">${esc(kL("Cancel", "إلغاء"))}</button><button type="button" class="q4-btn pri" style="--a:1;flex:1" data-q4pf="save">${esc(kL("Save code", "احفظ الكود"))}</button></div></div>` : `<button type="button" class="q4-add" data-q4pf="new">+ ${esc(kL("New code", "كود جديد"))}</button>`;
+  return `<div class="card q4-zc" style="--a:1"><b class="q4-h">${esc(kL("Promo codes", "أكواد الخصم"))}</b><p class="q4-note" style="margin-top:4px">${esc(kL("Players type the code at checkout. One use per player.", "اللاعب بيكتب الكود وقت الدفع. مرة وحدة لكل لاعب."))}</p>${rows || `<p class="q4-note">${esc(kL("No codes yet.", "لسا ما في أكواد."))}</p>`}${form}</div>`; }
+function q4Vouch(id){ const L = Q4.vouch[id]; if (L === undefined){ Q4.vouch[id] = null; sb.rpc("voucher_list", {p_club: id}).then(r => { Q4.vouch[id] = r.error ? false : (r.data || []); softRender(); }, () => { Q4.vouch[id] = false; }); return ""; }
+  if (!L) return "";
+  const f = Q4.vf, own = Array.isArray(Q4.promo[id]);
+  const cards = L.slice(0, 6).map(v => `<div class="${v.status === "active" ? "" : "used"}" style="--a:1"><small dir="ltr">${esc(v.code)}</small><b>${esc(money(v.value))}</b><small>${esc(v.status === "void" ? kL("Cancelled", "ملغية") : v.status === "used" ? kL("Used up", "خلصت") : +v.left < +v.value ? kL(`${money(v.left)} left`, `باقي ${money(v.left)}`) : kL("Not used yet", "لسا ما انستعملت"))}${v.note ? " · " + esc(v.note) : ""}</small>${own && v.status === "active" ? `<button type="button" class="q4-vx" data-q4vx="${esc(v.id)}">${esc(kL("Cancel", "ألغِ"))}</button>` : ""}</div>`).join("");
+  const nv = Q4.vNew && Q4.vNew.club === id ? `<div class="q4-new" style="--a:1"><small class="q4-note" style="margin:0">${esc(kL("Give this code to the buyer", "أعطِ هالكود للي اشترى"))}</small><b dir="ltr">${esc(Q4.vNew.code)}</b><button type="button" class="q4-btn" data-q4vc="${esc(Q4.vNew.code)}">${esc(kL("Copy code", "انسخ الكود"))}</button></div>` : "";
+  const form = f ? `<div class="q4-f"><div class="q4-seg" role="group">${[25, 50, 100].map(v => `<button type="button" aria-pressed="${+f.amt === v}" data-q4va="${v}">${money(v)}</button>`).join("")}</div>
+      <div class="q4-2"><label>${esc(kL("Value ($)", "القيمة ($)"))}<input id="q4vfa" inputmode="decimal" value="${esc(f.amt || "")}"></label><label>${esc(kL("Buyer (optional)", "مين اشترى (اختياري)"))}<input id="q4vfn" maxlength="60" value="${esc(f.note || "")}"></label></div>
+      <div class="q4-row" style="display:flex;gap:8px"><button type="button" class="q4-btn" data-q4vf="x">${esc(kL("Cancel", "إلغاء"))}</button><button type="button" class="q4-btn pri" style="--a:1;flex:1" data-q4vf="save">${esc(kL("Make voucher", "اعمل القسيمة"))}</button></div></div>` : `<button type="button" class="q4-add" data-q4vf="new">+ ${esc(kL("New voucher", "قسيمة جديدة"))}</button>`;
+  return `<div class="card q4-zv" style="--a:1"><b class="q4-h">${esc(kL("Gift vouchers", "قسائم الهدايا"))}</b><p class="q4-note" style="margin-top:4px">${esc(kL("Sell at the desk, take the money, give the code. It works like money at checkout.", "بيعها عالديسك، خود المصاري، وأعطِ الكود. بيشتغل متل المصاري وقت الدفع."))}</p>${nv}${cards ? `<div class="q4-vc">${cards}</div>` : ""}${form}</div>`; }
+function q4Loc(id){ const c = (S.clubs || []).find(x => x.id === id); if (!c) return "";
+  const set = c.lat != null && c.lng != null;
+  return `<div class="card q4-zl" style="--a:1"><b class="q4-h">${esc(kL("Club location", "موقع النادي"))}</b><p class="q4-note" style="margin-top:4px">${esc(kL("Players see how far you are and can sort clubs by Nearest.", "اللاعبين بيشوفوا قديش بعيدين وبيقدروا يرتّبوا النوادي حسب الأقرب."))}</p>
+    <p class="q4-loc">${q4Ic("pin")}<span>${set ? `<b dir="ltr">${(+c.lat).toFixed(5)}, ${(+c.lng).toFixed(5)}</b>` : esc(kL("Not set yet", "لسا مو محدّد"))}</span></p>
+    <button type="button" class="q4-btn pri" style="--a:1;width:100%" data-q4loc="here"${Q4.locBusy ? " disabled" : ""}>${Q4.locBusy ? "…" : esc(kL("Use my location (stand at the club)", "استعمل موقعي (وأنا بالنادي)"))}</button>
+    <div class="q4-f"><label>${esc(kL("Or paste from Google Maps", "أو الصق من غوغل ماب"))}<input id="q4locin" dir="ltr" placeholder="33.5138, 36.2765"></label><button type="button" class="q4-btn" data-q4loc="paste">${esc(kL("Save location", "احفظ الموقع"))}</button></div>${Q4.locMsg ? `<p class="q4-err">${esc(Q4.locMsg)}</p>` : ""}</div>`; }
+{ const _vm = V.manager; V.manager = function(){ const h = _vm.apply(this, arguments); try { if (!Q4.ok || !S.mClub || (S.mTab || "day") !== "set" || typeof h !== "string" || h.includes("q4-zc")) return h;
+    /* promo_list answers only the club manager / owner: the location card shows when it does */
+    const pc = q4Promo(S.mClub), own = Array.isArray(Q4.promo[S.mClub]);
+    const add = pc + q4Vouch(S.mClub) + (own ? q4Loc(S.mClub) : ""); if (!add) return h;
+    const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+    const first = mn.querySelector(".card"); if (first) first.insertAdjacentHTML("beforebegin", add); else mn.insertAdjacentHTML("beforeend", add);
+    return tp.innerHTML; } catch (e) { console.warn("q4 mgr", e); return h; } }; }
+const q4Val = id => { const e = document.getElementById(id); return e ? (e.type === "checkbox" ? e.checked : e.value.trim()) : ""; };
+function q4KeepPf(){ if (!Q4.pf) return; Q4.pf.code = q4Val("q4pfc"); Q4.pf.amt = q4Val("q4pfa"); Q4.pf.max = q4Val("q4pfm"); Q4.pf.ends = q4Val("q4pfe"); Q4.pf.first = q4Val("q4pff"); }
+function q4KeepVf(){ if (!Q4.vf) return; Q4.vf.amt = q4Val("q4vfa"); Q4.vf.note = q4Val("q4vfn"); }
+function q4SaveLoc(lat, lng){ const id = S.mClub; Q4.locBusy = true; Q4.locMsg = ""; render();
+  sb.rpc("club_loc_set", {p_club: id, p_lat: lat, p_lng: lng}).then(r => { Q4.locBusy = false;
+    if (r.error){ Q4.locMsg = errMsg(r.error); render(); return; }
+    const c = (S.clubs || []).find(x => x.id === id); if (c){ c.lat = r.data.lat; c.lng = r.data.lng; } toast(kL("Location saved ✓", "انحفظ الموقع ✓")); render(); }, () => { Q4.locBusy = false; render(); }); }
+window.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("#app [data-q4po], #app [data-q4pf], #app [data-q4pk], #app [data-q4vf], #app [data-q4va], #app [data-q4vx], #app [data-q4vc], #app [data-q4loc]"); if (!b) return;
+  e.preventDefault(); e.stopImmediatePropagation(); const id = S.mClub, d = b.dataset;
+  if (d.q4po){ const [pid, on] = d.q4po.split("|"); b.disabled = true; const r = await sb.rpc("promo_onoff", {p_id: pid, p_on: on === "1"}); if (r.error){ toast(errMsg(r.error)); b.disabled = false; return; } Q4.promo[id] = r.data || []; render(); return; }
+  if (d.q4pk){ q4KeepPf(); Q4.pf.kind = d.q4pk; render(); return; }
+  if (d.q4pf === "new"){ Q4.pf = {kind: "pct"}; render(); return; }
+  if (d.q4pf === "x"){ Q4.pf = null; render(); return; }
+  if (d.q4pf === "save"){ q4KeepPf(); const f = Q4.pf, a = +String(f.amt || "").replace(",", ".");
+    if (!a){ toast(kL("Type how much off", "اكتب قديش الخصم")); return; } b.disabled = true;
+    const r = await sb.rpc("promo_save", {p_club: id, p_code: f.code, p_pct: f.kind === "usd" ? null : a, p_usd: f.kind === "usd" ? a : null, p_max: +f.max || null, p_ends: f.ends || null, p_first: !!f.first});
+    b.disabled = false; if (r.error){ toast(errMsg(r.error)); return; } Q4.promo[id] = r.data || []; Q4.pf = null; toast(kL("Code saved ✓", "انحفظ الكود ✓")); render(); return; }
+  if (d.q4vf === "new"){ Q4.vf = {amt: "50"}; Q4.vNew = null; render(); return; }
+  if (d.q4vf === "x"){ Q4.vf = null; render(); return; }
+  if (d.q4va){ q4KeepVf(); Q4.vf.amt = d.q4va; render(); return; }
+  if (d.q4vf === "save"){ q4KeepVf(); const a = +String(Q4.vf.amt || "").replace(",", "."); if (!a){ toast(kL("Type the value", "اكتب القيمة")); return; } b.disabled = true;
+    const r = await sb.rpc("voucher_make", {p_club: id, p_value: a, p_note: Q4.vf.note || null}); b.disabled = false;
+    if (r.error){ toast(errMsg(r.error)); return; } Q4.vouch[id] = r.data.list || []; Q4.vNew = {club: id, code: r.data.code}; Q4.vf = null; render(); return; }
+  if (d.q4vx){ if (b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = kL("Tap again", "اكبس كمان مرة"); setTimeout(() => { if (b.isConnected){ b.dataset.armed = ""; b.textContent = kL("Cancel", "ألغِ"); } }, 4000); return; }
+    const r = await sb.rpc("voucher_void", {p_id: d.q4vx}); if (r.error){ toast(errMsg(r.error)); return; } Q4.vouch[id] = r.data || []; render(); return; }
+  if (d.q4vc){ try { await navigator.clipboard.writeText(d.q4vc); toast(kL("Copied ✓", "انتسخ ✓")); } catch (er) { toast(d.q4vc); } return; }
+  if (d.q4loc === "here"){ if (!navigator.geolocation){ Q4.locMsg = kL("This phone can't share its location.", "هالموبايل ما بيقدر يعطي موقعه."); render(); return; }
+    navigator.geolocation.getCurrentPosition(p => q4SaveLoc(p.coords.latitude, p.coords.longitude), () => { Q4.locMsg = kL("Allow location for PlayPal, then try again.", "اسمح لـPlayPal يشوف الموقع وجرّب كمان مرة."); render(); }, {enableHighAccuracy: true, timeout: 15000}); return; }
+  if (d.q4loc === "paste"){ const v = q4Val("q4locin"), m = v.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/) || v.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if (!m){ Q4.locMsg = kL("Paste numbers like 33.5138, 36.2765", "الصق أرقام متل 33.5138, 36.2765"); render(); return; } q4SaveLoc(+m[1], +m[2]); return; } }, true);
+
+/* ---------- 3 · Book a court: Nearest · A–Z · Cheapest ---------- */
+function q4Km(c){ const n = Q4.near; if (!n || c.lat == null || c.lng == null) return null; const R = 6371, r = x => x * Math.PI / 180;
+  const dLa = r(c.lat - n.lat), dLo = r(c.lng - n.lng), a = Math.sin(dLa / 2) ** 2 + Math.cos(r(n.lat)) * Math.cos(r(+c.lat)) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a)); }
+function q4KmTxt(km){ const road = km * 1.3, min = Math.max(2, Math.round(road / 30 * 60));
+  const d = km < 10 ? km.toFixed(1) : String(Math.round(km));
+  return kL(`${d} km · ${min} min by car`, `${d} كم · ${min} د بالسيارة`); }
+function q4Cheap(c){ const L = (S.prices || []).filter(p => p.club_id === c.id && p.price != null && p.minutes === 60).map(p => +p.price); return L.length ? Math.min(...L) : Infinity; }
+function q4Order(list){ const soon = c => c.soon ? 1 : 0, nm = (a, b) => String(a.name || "").localeCompare(String(b.name || ""));
+  const L = list.slice();
+  if (q4Sort === "near" && Q4.near) L.sort((a, b) => soon(a) - soon(b) || ((q4Km(a) ?? 1e9) - (q4Km(b) ?? 1e9)) || nm(a, b));
+  else if (q4Sort === "cheap") L.sort((a, b) => soon(a) - soon(b) || (q4Cheap(a) - q4Cheap(b)) || nm(a, b));
+  else if (q4Sort === "az") L.sort((a, b) => soon(a) - soon(b) || nm(a, b));
+  return L; }
+{ const _vc = V.clubs; V.clubs = function(){ const keep = S.clubs; let h; S.clubs = q4Order(keep || []); try { h = _vc.apply(this, arguments); } finally { S.clubs = keep; }
+  try { if (typeof h !== "string" || !/class="cpop/.test(h)) return h; const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+    const cc = mn.querySelector(".city-chips"), ch = `<div class="q4-chips" role="group" aria-label="${esc(kL("Sort clubs", "رتّب النوادي"))}">${[["near", "nav", kL("Nearest", "الأقرب")], ["az", "az", kL("A–Z", "أ–ي")], ["cheap", "cash", kL("Cheapest", "الأرخص")]].map(([k, ic, l]) => `<button type="button" style="--a:1" data-q4sort="${k}" aria-pressed="${q4Sort === k && (k !== "near" || !!Q4.near)}">${q4Ic(ic)}${esc(l)}</button>`).join("")}</div>`;
+    const anyLoc = (keep || []).some(c => c.lat != null && c.lng != null);
+    const line = q4Sort === "near" && Q4.near ? `<p class="q4-loc" style="--a:1">${q4Ic("pin")}<span>${anyLoc ? `${esc(kL("Nearest to you", "الأقرب إلك"))} · <b>${esc(kL("from where you are now", "من مكانك هلق"))}</b>` : esc(kL("Clubs are still adding their location. Showing them A–Z for now.", "النوادي لسا عم تضيف موقعها. معروضين أ–ي لهلق."))}</span><button type="button" class="q4-btn" data-q4sort="near!">${esc(kL("Update", "حدّث"))}</button></p>` : "";
+    if (cc) cc.insertAdjacentHTML("afterend", ch + line); else { const f = mn.querySelector(".cpop"); if (f) f.insertAdjacentHTML("beforebegin", ch + line); }
+    if (Q4.near) mn.querySelectorAll(".cp-win[data-club]").forEach(w => { const c = (keep || []).find(x => x.id === w.dataset.club), km = c && q4Km(c), card = w.closest(".cpop") || w.parentElement; if (km == null || !card) return;
+      const pill = `<span class="q4-km" style="--a:1">${q4Ic("pin")}${esc(q4KmTxt(km))}</span>`;
+      /* under the club's address line (the deepest element holding the area name) */
+      const has = e => c.area && e.textContent.includes(c.area), ad = [...card.querySelectorAll("*")].filter(e => !e.closest(".cp-win") && has(e) && ![...e.children].some(has)).pop();
+      if (ad) ad.insertAdjacentHTML("afterend", `<span class="q4-kmw" style="--a:1">${pill}</span>`); else w.insertAdjacentHTML("afterend", `<span class="q4-kmw" style="--a:1">${pill}</span>`); });
+    return tp.innerHTML; } catch (e) { console.warn("q4 clubs", e); return h; } }; }
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-q4sort]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const k = b.dataset.q4sort, save = v => { q4Sort = v; try { localStorage.setItem("pl-sort", v); } catch (er) {} };
+  if (k !== "near" && k !== "near!"){ save(k); render(); return; }
+  if (Q4.near && k === "near"){ save("near"); render(); return; }
+  if (!navigator.geolocation){ toast(kL("This phone can't share its location.", "هالموبايل ما بيقدر يعطي موقعه.")); return; }
+  toast(kL("Finding where you are…", "عم دوّر وين إنت…"));
+  navigator.geolocation.getCurrentPosition(p => { Q4.near = {lat: Math.round(p.coords.latitude * 1000) / 1000, lng: Math.round(p.coords.longitude * 1000) / 1000, at: Date.now()};
+      try { localStorage.setItem("pl-near", JSON.stringify(Q4.near)); } catch (er) {} save("near"); render(); },
+    () => toast(kL("Allow location for PlayPal to sort by Nearest.", "اسمح لـPlayPal يشوف موقعك لترتّب حسب الأقرب.")), {enableHighAccuracy: false, timeout: 12000, maximumAge: 600000}); }, true);
+
+/* ---------- 4 · Men / Women / Mixed ---------- */
+const q4WhoL = w => w === "w" ? kL("Women", "نسائي") : w === "m" ? kL("Men", "رجالي") : w === "mx" ? kL("Mixed", "مختلط") : "";
+function q4Find(){ if (!Q4.ok) return; const mn = document.querySelector("#app main.om4"), list = mn && mn.querySelector(".n70-list"); if (!list) return;
+  if (!mn.querySelector(".q4-chips")) list.insertAdjacentHTML("beforebegin", `<div class="q4-chips" role="group" style="margin:8px 0">${[["all", kL("All", "الكل")], ["w", kL("Women", "نسائي")], ["m", kL("Men", "رجالي")], ["mx", kL("Mixed", "مختلط")]].map(([k, l]) => `<button type="button" style="--a:1" data-q4who="${k}" aria-pressed="${Q4.who === k}">${esc(l)}</button>`).join("")}</div>`);
+  let shown = 0; const rows = [...list.querySelectorAll(".om2-r")];
+  rows.forEach(r => { const id = ((r.getAttribute("data-fm4") || "").split("|")[1]) || "", m = id && (FC.list || []).find(x => x.id === id), w = (m && m.who) || "any";
+    if (w !== "any" && !r.querySelector(".q4-tag")){ const tg = `<span class="q4-tag q4-${w}" style="--a:1">${esc(q4WhoL(w))}</span>`, ln = r.querySelector(".om2-s") || r.querySelector(".om2-n");
+      if (ln) ln.insertAdjacentHTML("afterbegin", tg); }
+    const ok = Q4.who === "all" || w === Q4.who; r.style.display = ok ? "" : "none"; if (ok) shown++; });
+  const old = list.querySelector(".q4-none"); if (old) old.remove();
+  if (Q4.who !== "all" && rows.length && !shown) list.insertAdjacentHTML("afterbegin", `<p class="q4-none">${esc(kL(`No ${({w: "women's", m: "men's", mx: "mixed"})[Q4.who]} matches on this day yet. Start one below.`, `لسا ما في ماتشات ${q4WhoL(Q4.who)} بهاليوم. بلّش واحد تحت.`))}</p>`); }
+window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-q4who]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); Q4.who = b.dataset.q4who; render(); }, true);
+/* the match sheet: Who can join */
+{ const _fs = fcSheet; fcSheet = function(){ const h = _fs.apply(this, arguments); try { if (!h || !Q4.ok) return h; const at = h.indexOf('data-fc="fr|0"'); if (at < 0) return h; const ln = h.lastIndexOf('<div class="fc-ln"', at); if (ln < 0) return h;
+    const g = Q4.g, opt = (k, a, b) => `<button type="button" style="--a:1" data-q4fw="${k}" aria-pressed="${Q4.fcWho === k}"${(k === "w" && g === "m") || (k === "m" && g === "w") ? " disabled" : ""}>${esc(a)}<small>${esc(b)}</small></button>`;
+    const block = `<p class="q4-lbl">${esc(kL("Who can join", "مين فيه ينضم"))}</p><div class="q4-who" role="group">${opt("any", kL("Anyone", "أي حدا"), kL("Open to all", "مفتوح للكل"))}${opt("w", kL("Women", "نسائي"), kL("Only women players", "بس لاعبات"))}${opt("m", kL("Men", "رجالي"), kL("Only men players", "بس لاعبين رجال"))}${opt("mx", kL("Mixed", "مختلط"), kL("2 women + 2 men", "2 بنات + 2 شباب"))}</div>${Q4.fcWho !== "any" && !g ? q4GPick(kL("First tell us: you play in", "قلّنا أول: إنت بتلعب")) : ""}`;
+    return h.slice(0, ln) + block + h.slice(ln); } catch (e) { return h; } }; }
+function q4GPick(q){ return `<div class="q4-gp" style="--a:1"><p>${esc(q)}</p><div><button type="button" data-q4g="w" aria-pressed="${Q4.g === "w"}">${esc(kL("Women's matches", "ماتشات نسائية"))}</button><button type="button" data-q4g="m" aria-pressed="${Q4.g === "m"}">${esc(kL("Men's matches", "ماتشات رجالية"))}</button></div><p style="margin:8px 0 0;font-weight:600;color:var(--ink-2)">${esc(kL("Only used for Women / Men / Mixed matches. Never shown on your profile.", "بس للماتشات النسائية والرجالية والمختلطة. ما بينعرض أبداً ببروفايلك."))}</p></div>`; }
+document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-q4fw], [data-q4g]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  if (b.dataset.q4fw){ Q4.fcWho = b.dataset.q4fw; render(); return; }
+  const g = b.dataset.q4g; const r = await sb.rpc("set_play_gender", {p_g: g}); if (r.error){ toast(errMsg(r.error)); return; }
+  Q4.g = r.data || g; if ((Q4.fcWho === "w" && Q4.g === "m") || (Q4.fcWho === "m" && Q4.g === "w")) Q4.fcWho = "any"; toast(kL("Saved ✓", "انحفظ ✓")); render(); }, true);
+/* profile → Settings: I play in */
+{ const _vme = V.me; V.me = function(){ const h = _vme.apply(this, arguments); try { if (!Q4.ok || !S.user || S.meTab !== "set" || typeof h !== "string" || h.includes("q4-gp")) return h;
+    const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
+    const card = `<div class="card" style="--a:1"><b class="q4-h">${esc(kL("I play in", "بلعب بـ"))}</b>${q4GPick(kL("Pick once. It decides which Women / Men / Mixed matches you can join.", "اختار مرة وحدة. منها منعرف أي ماتشات نسائية أو رجالية أو مختلطة فيك تنضم إلها."))}</div>`;
+    const first = mn.querySelector("h2.l10-g") || mn.querySelector(".card"); if (first) first.insertAdjacentHTML("beforebegin", card); else mn.insertAdjacentHTML("beforeend", card); return tp.innerHTML; } catch (e) { return h; } }; }
+
+/* after each draw */
+{ const _r = render; render = function(){ const out = _r.apply(this, arguments);
+  try { if (S.user) q4Probe();
+    if (S.view === "match") q4Match();
+    else if (S.view === "checkout") q4Checkout();
+    else if (S.view === "matches") q4Find();
+    if (S.view === "done" && Q4.pr.off){ Q4.pr = {key: "", code: "", off: 0, label: "", err: "", open: false, busy: false, base: 0}; q4OwLoad(true); }
+    if (S.view === "match" && Q4.ok && Q4.owAt && Date.now() - Q4.owAt > 20000) q4OwLoad(true);
+  } catch (e) { console.warn("q4", e); } return out; }; }
 
 render();
 boot();
