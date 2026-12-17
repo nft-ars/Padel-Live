@@ -9642,6 +9642,24 @@ html body .ts-card{background:#fff;color:#0E1726;border-radius:18px;padding:16px
 html[data-theme=dark] body .ts-card{background:#141B2B;color:#E8EEF8}
 html body .ts-card b{font:700 15px var(--body);text-align:center}
 html body .ts-w{min-height:65px;display:flex;justify-content:center}
+/* 17 Dec: smooth on every phone — entrance animations only when Home opens, never on a background redraw */
+html:not(.m2-rising) body #app main.h3 .wt2{animation:none}
+@media (max-width:379px){html body #app .l5-tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ html body #app .l5-t{min-width:0!important;padding-inline:8px!important}
+ html body #app .l5-t b{font-size:clamp(13px,4.1vw,15px)!important;line-height:1.05!important;letter-spacing:-.01em;overflow-wrap:anywhere}
+ html body #app .l5-t small,html body #app .l5-t span:not(.l5-i){font-size:13px!important}}
+/* 17 Dec: one-way wallet */
+.wb-sec{display:flex;flex-direction:column;gap:10px}
+.wb-back{align-self:flex-start;min-height:44px;font-size:14px}
+.wb-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.wb-sum span{display:flex;align-items:center;gap:8px;font-size:15px}.wb-sum b{font-size:22px}.wb-sum em{font-style:normal;font-weight:800;font-size:17px}
+.wb-next{margin-top:4px}
+.wb-code{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.wb-code .wb-hint{color:#fff;font-size:15px}
+.wb-row{display:flex;gap:8px;width:100%;margin-top:6px}.wb-row>*{flex:1;min-height:46px}
+.l11-wl .wpack[aria-pressed=true]{color:var(--ink)}.l11-wl .wpack[aria-pressed=true] small{color:var(--ink-3)}
+.wb-code .note{color:var(--ink-3)!important}.wb-code small{color:var(--ink-3)!important}.wb-code .wb-hint{color:var(--ink)}
+.wb-pp{margin-top:4px}.wb-fix{align-self:center;min-height:44px;font-size:14px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -9754,7 +9772,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v308";
+const VERSION = "v309";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -9983,7 +10001,7 @@ const V = {};
 V.home = () => { const next = S.mine.find(b => b.status !== "cancelled" && new Date(b.starts_at) > new Date());
  const name = S.profile && S.profile.full_name ? S.profile.full_name.split(" ")[0] : "";
  return `<main>
-  <div class="top hm-top"><div class="hm-id"><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><div class="hello">${S.user ? `${t("hi")} ${esc(name)}` : t("guest")}</div></div>
+  <div class="top hm-top"><div class="hm-id"><div class="logo"><img class="lgword" decoding="sync" src="playpal-word.png" alt="PlayPal"></div><div class="hello">${S.user ? `${t("hi")} ${esc(name)}` : t("guest")}</div></div>
    <div class="row">${themeBtn()}${bell()}<button class="pill" data-lang>${lang === "en" ? "عربي" : "EN"}</button>${S.user ? "" : `<button class="pill" data-go="auth">${t("signin")}</button>`}</div></div>
   ${homeInstall()}
   ${welcomeHome()}
@@ -11495,14 +11513,22 @@ function liteCalm(){ if (!LITE || !document.getAnimations) return;
     if (props.size && [...props].every(x => x === "transform" || x === "opacity")) continue; /* cheap for the phone: keep */
     a.pause(); } } catch (e) {} }
 let lastHtml = "", lastView = "";
+/* 17 Dec: first visit on a phone — keep the logo screen (max 2.5 s) until the app's fonts are in, so cards don't resize when the fonts swap in */
+let FONT_OK = false;
+function fontGate(){ if (fontGate.on) return; fontGate.on = 1; const done = () => { if (FONT_OK) return; FONT_OK = true; try { render(); } catch (e) {} };
+  try { const f = ['800 20px "Barlow Condensed"', 'italic 800 20px "Barlow Condensed"', '800 20px "Barlow Semi Condensed"', '400 16px Barlow', '700 16px Barlow'];
+    if (lang === "ar") f.push('800 16px Cairo', '400 16px "IBM Plex Sans Arabic"', '700 16px "IBM Plex Sans Arabic"');
+    if (!document.fonts || !document.fonts.load) return done(); Promise.all(f.map(x => document.fonts.load(x))).then(done, done); } catch (e) { return done(); }
+  setTimeout(done, 2500); }
 function render(soft){
   if (S.ptOpen && S.ptOpen.rolling && document.getElementById("ptstrip")) return;
+  if (S.loaded && !FONT_OK && !S.err && !app.querySelector("main")){ fontGate(); if (!FONT_OK){ if (!app.querySelector(".splash")) app.innerHTML = `<div class="splash"><img class="spw" src="${SPLASH}" alt="PlayPal"><span></span></div>`; return; } }
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   app.classList.toggle("mgr", S.view === "manager"); document.documentElement.classList.toggle("wa-on", false);
-  if (S.err && !S.clubs.length){ lastHtml = ""; app.innerHTML = `<main><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><div class="card">${esc(S.err)}</div><button class="cta" data-retry>${t("retry")}</button><button class="ghost" data-resetapp>Reset app (signs you out)</button><p class="note" style="font-size:11px;opacity:.7">${VERSION} · ${esc(S.step || "")}${S.lastErr ? " · " + esc(S.lastErr) : ""}</p></main>`; return; }
+  if (S.err && !S.clubs.length){ lastHtml = ""; app.innerHTML = `<main><div class="logo"><img class="lgword" decoding="sync" src="playpal-word.png" alt="PlayPal"></div><div class="card">${esc(S.err)}</div><button class="cta" data-retry>${t("retry")}</button><button class="ghost" data-resetapp>Reset app (signs you out)</button><p class="note" style="font-size:11px;opacity:.7">${VERSION} · ${esc(S.step || "")}${S.lastErr ? " · " + esc(S.lastErr) : ""}</p></main>`; return; }
   if (!S.loaded){ lastHtml = ""; const secs = Math.round((Date.now() - T0) / 1000);
     if (secs < 6){ if (!app.querySelector(".splash")) app.innerHTML = `<div class="splash"><img class="spw" src="${SPLASH}" alt="PlayPal"><span></span></div>`; return; }
-    app.innerHTML = `<main><div class="logo"><img class="lgword" src="${SPLASH}" alt="PlayPal"></div><div class="card note">… ${secs}s</div>
+    app.innerHTML = `<main><div class="logo"><img class="lgword" decoding="sync" src="${SPLASH}" alt="PlayPal"></div><div class="card note">… ${secs}s</div>
     <button class="cta" data-reload>${t("retry")}</button><button class="ghost" data-resetapp>Reset app (signs you out)</button>
     <p class="note" style="font-size:11px;opacity:.7">${esc(S.step || "start")}${S.lastErr ? " · " + esc(S.lastErr) : ""}</p></main>`; return; }
   try { const html = (V[S.view] || V.home)() + (S.view === "welcome" ? tourBanner() : "") + sheetHtml(), key = html.replace('<nav class="tabs pop"', '<nav class="tabs"');
@@ -11573,7 +11599,8 @@ function prefetchPages(){ if (S.prefetched || !S.user) return; S.prefetched = tr
   const run = async () => { for (const v of ["matches", "clubs", "events", "me"]){ if (S.seen && S.seen[v]) continue; try { await goLoad(v); S.seen = S.seen || {}; S.seen[v] = 1; } catch (e) {} } };
   (window.requestIdleCallback || (f => setTimeout(f, 1)))(() => setTimeout(run, 1500)); }
 async function go(v){
-  if (!V[v]) v = "home"; try { sessionStorage.setItem("pl-ctx", JSON.stringify({m: S.matchId || null, p: S.pfId || null, g: S.grpId || null, l: S.leagueId || null, c: S.club ? S.club.id : null})); } catch (e) {} if (!S._back && S.view && S.view !== v && S.loaded) S.navStack = (S.navStack || []).concat(S.view).slice(-30); S._back = false; S.view = v;
+  if (!V[v]) v = "home"; try { sessionStorage.setItem("pl-ctx", JSON.stringify({m: S.matchId || null, p: S.pfId || null, g: S.grpId || null, l: S.leagueId || null, c: S.club ? S.club.id : null})); } catch (e) {} if (!S._back && S.view && S.view !== v && S.loaded){ /* 17 Dec: back = like a native app. A page already in the trail cuts the trail back to it, so going back and forth never piles up extra back presses */
+    let st = (S.navStack || []).filter(x => x && x !== S.view); const k = st.lastIndexOf(v); S.navStack = (k >= 0 ? st.slice(0, k) : st.concat(S.view)).slice(-12); } S._back = false; S.view = v;
   if (v === "events") voice("events");
   if (location.hash !== "#" + v) history.replaceState(history.state, "", "#" + v);
   const seq = ++goSeq; S.seen = S.seen || {};
@@ -12808,7 +12835,7 @@ V.welcome = () => { const x = (S.wi && S.wi.tours || [])[0], clubs = (S.clubs ||
   const ev = (S.tours || []).filter(z => !evPast(z))[0] || x;
   const card = playerCard({name: t("wgYou"), placement: 5, rated: 0, category: "D", level: 0, level_set: true, wins: 0, losses: 0, streak: 0, badges: [], titles: 0});
   return `<main class="wg">
-  <div class="wg-top"><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><div class="wg-lang">${[["ar", "ع"], ["en", "EN"]].map(([k, l]) => `<button data-wlang="${k}" aria-pressed="${lang === k}">${l}</button>`).join("")}</div></div>
+  <div class="wg-top"><div class="logo"><img class="lgword" decoding="sync" src="playpal-word.png" alt="PlayPal"></div><div class="wg-lang">${[["ar", "ع"], ["en", "EN"]].map(([k, l]) => `<button data-wlang="${k}" aria-pressed="${lang === k}">${l}</button>`).join("")}</div></div>
   <h1 class="wg-h">${t("wgH1")}<br>${t("wgH2")} <em>${t("wgH3")}</em></h1>
   <p class="wg-s">${t("wgSub")}</p>
   <div class="wg-card">${card.replace(/<div class="pc-av">[^<]*<\/div>/, '<div class="pc-av">?</div>')}</div>
@@ -13501,7 +13528,7 @@ Object.assign(W.en, {wPay:"Wallet", wT:"My wallet", wTotal:"Total balance", wAt:
   wSent:"Sent. It's added once the club confirms the transfer.", wNone:"No wallet activity yet.", wOpt:"Pay from wallet", wOptS:"{c} balance: {x}", wLow:"Not enough. Top up {x} more", wTopLink:"Top up",
   wCardS:"Pay instantly. Refunds come back here automatically.", wPendT:"Wallet top-ups to confirm", wOk:"Confirm", wNo:"Reject",
   mwT:"Top up a wallet", mwS:"Cash at the desk goes straight into the player's wallet at this club.", mwFind:"Find player", mwPhone:"Player's phone number", mwAdd:"Add {x} cash", mwDone:"Added. New balance: {x}",
-  mwCor:"To correct a mistake, type a minus amount (for example -5).", fabW:"Top up a wallet", fabWS:"Cash at the desk into a player's wallet",
+  mwCor:"To correct a mistake, type a minus amount (for example -5).", fabW:"Top up a wallet", fabWS:"Cash at the desk, with the player's desk code",
   kTopup:"Top-up", kCharge:"Paid", kRefund:"Refund", kAdjust:"Correction", sPend:"waiting", sRej:"rejected",
   nWRefund:"{x} refunded to your wallet at {c}.", nWTopup:"{x} added to your wallet at {c}.", nWNo:"Your {x} top-up at {c} was not confirmed. Check the transfer and try again.", nWReq:"{n} sent a {x} wallet top-up. Check and confirm it."});
 Object.assign(W.ar, {wPay:"المحفظة", wT:"محفظتي", wTotal:"الرصيد الكلي", wAt:"رصيدك بـ{c}", wPend:"{x} ناطرين تأكيد النادي", wTop:"اشحن", wHist:"السجل",
@@ -13509,7 +13536,7 @@ Object.assign(W.ar, {wPay:"المحفظة", wT:"محفظتي", wTotal:"الرص�
   wSent:"انبعت. بينضاف لما النادي يأكد التحويل.", wNone:"ما في حركات لسا.", wOpt:"ادفع من المحفظة", wOptS:"رصيدك بـ{c}: {x}", wLow:"ما بيكفي. اشحن {x} كمان", wTopLink:"اشحن",
   wCardS:"ادفع فوراً. المرتجع بيرجع لهون تلقائياً.", wPendT:"شحن محافظ لازم يتأكد", wOk:"تأكيد", wNo:"رفض",
   mwT:"اشحن محفظة", mwS:"الكاش بالاستقبال بيدخل مباشرة على محفظة اللاعب بهالنادي.", mwFind:"لاقي اللاعب", mwPhone:"رقم موبايل اللاعب", mwAdd:"أضف {x} كاش", mwDone:"انضاف. الرصيد الجديد: {x}",
-  mwCor:"لتصحيح غلطة، اكتب مبلغ بالسالب (مثلاً -5).", fabW:"اشحن محفظة", fabWS:"كاش بالاستقبال على محفظة لاعب",
+  mwCor:"لتصحيح غلطة، اكتب مبلغ بالسالب (مثلاً -5).", fabW:"اشحن محفظة", fabWS:"كاش بالاستقبال مع كود اللاعب",
   kTopup:"شحن", kCharge:"دفع", kRefund:"مرتجع", kAdjust:"تصحيح", sPend:"بالانتظار", sRej:"مرفوض",
   nWRefund:"رجعلك {x} على محفظتك بـ{c}.", nWTopup:"انضاف {x} على محفظتك بـ{c}.", nWNo:"ما تأكد شحن {x} بـ{c}. شيك التحويل وجرب مرة تانية.", nWReq:"{n} بعت شحن محفظة {x}. شيك وأكّد."});
 
@@ -13586,7 +13613,7 @@ const ITEM_IC = {1: "grip", 2: "balls", 3: "shirt", 4: "hoodie", 5: "court", 6: 
 const PRIZE_IC = {1: "coins1", 2: "coins2", 3: "grip", 4: "balls", 5: "shirt", 6: "hoodie", 7: "court", 8: "coach", 9: "racket"};
 const icI = x => ICN(ITEM_IC[x.id]) || x.emoji, icP = x => ICN(PRIZE_IC[x.id]) || x.emoji, icK = k => ICN(k) || k;
 /* ---------- PlayPal points: rewards to claim, wallet points, top-ups +10% ---------- */
-const PT_USD = 200, PT_TOP = 220, PT_PACKS = [5, 10, 15, 20, 30];
+const PT_USD = 100, PT_TOP = 100, PT_PACKS = [5, 10, 15, 20, 30]; /* 17 Dec: $1 = 100 points, no top-up bonus */
 Object.assign(W.en, {ptEarnT:"Earn", ptSpendT:"Spend", ptHeld:"Unlocks in {x}", ptHeldN:"Posted matches unlock 48 hours after the score is confirmed.",
   ptBoxT:"PlayPal Box", ptBoxS:"Win merch, a free court hour, a lesson with coach Ghaith Slim or a padel racket. The rarer the prize, the bigger it is.", ptBoxOpen:"Open for {p} pts", ptBoxDay:"1 box a day", ptBoxOdds:"What's inside",
   ptBoxWait:"Opening…", ptBoxWon:"You got", ptBoxPick:"Pick it up at the next PlayPal event.", ptBoxPts:"{p} points added to your wallet.", ptShopT:"PlayPal shop", ptShopS:"Picked up at PlayPal events.",
@@ -13597,25 +13624,25 @@ Object.assign(W.en, {ptEarnT:"Earn", ptSpendT:"Spend", ptHeld:"Unlocks in {x}", 
   ptBookT:"Court bookings", ptBookS:"When you book in the app, your points pay first from the wallet.",
   nPtsPaid:"You paid {x} with {p} points at {c}.", nPtsRemoved:"{p} points were removed: the activity couldn't be confirmed as real.", nPtsHeld:"You earned {p} points. They unlock in 48 hours.",
   rkTourS2:"Tournament · checked in and played", rkLeagueS2:"League · finished",
-  mpT:"Take a points payment", mpS:"The player opens Rewards → Spend → Pay at a club desk and shows you a 6-digit code.", mpPhone:"Player's phone", mpCode:"Code from their phone", mpAmt:"Amount ($)", mpNote:"What for (optional)",
+  mpT:"Take a points payment", mpS:"The player opens Profile → Wallet → Desk code and shows you a 6-digit code.", mpPhone:"Player's phone", mpCode:"Code from their phone", mpAmt:"Amount ($)", mpNote:"What for (optional)",
   mpGo:"Charge {x} in points", mpDone:"Paid: {n} · {p} points. The club gets this money in PlayPal's monthly settle-up.", fabP:"Take a points payment", fabPS:"Player pays with PlayPal points",
   rwT:"Rewards", ptPts:"pts", ptWorth:"Worth {x}", ptReady:"Ready to claim", ptClaimAll:"Claim all · {p} pts", ptClaim:"Claim",
   ptToClaim:"{p} points to claim", ptN:"{n} rewards", ptN1:"1 reward", ptFirst:"first one expires in {x}", ptHs:"{n}h", ptDs:"{n} days", ptD1:"1 day",
   ptLeft:"{x} left", ptExpNote:"Unclaimed rewards expire after 7 days", rwNone:"Nothing to claim right now. Play, post or share a match to earn points.",
   ptWays:"Ways to earn", ptHow:"How it works", ptHow1:"Play and earn", ptHow1s:"Rewards land in \"Ready to claim\"", ptHow2:"Claim within 7 days", ptHow2s:"Or they expire",
-  ptHow3:"Spend in your wallet", ptHow3s:"200 pts = $1 · shop, PlayPal Box, fees or club desk", ptHow4:"Club matches count after the desk check-in. Posted matches count when a trusted player from the other team confirms the score, and unlock after 48 hours.",
+  ptHow3:"Spend in your wallet", ptHow3s:"100 pts = $1 · shop, PlayPal Box, fees or club desk", ptHow4:"Club matches count after the desk check-in. Posted matches count when a trusted player from the other team confirms the score, and unlock after 48 hours.",
   ptEPost:"Post a match", ptEBook:"Book a court", ptEJoin:"Join a match", ptEScore:"Enter a score", ptETour:"Join a tournament", ptELeague:"Join a league",
   ptEFriend:"Friend joins with your link", ptEFriendS:"after their first match", ptEShare:"Share a match", ptEShareS:"5 a week", ptELb:"Weekly leaderboard · top 3 · all clubs",
-  ptELbV:"#1 +500 · #2 +300 · #3 +200", ptEStreak:"Play every week · streak bonus", ptEStreakV:"+100 every 4 weeks", ptEDay:"1 match a day earns", ptEClubB:"Book a court · checked in", ptEClubJ:"Club match · checked in", ptEClubS:"Enter a club score", ptEPostD:"Post a match", ptEPostJ:"Play a posted match", ptEDaily:"every day", ptEFriendS2:"after their first club match",
+  ptELbV:"#1 +250 · #2 +150 · #3 +100", ptEStreak:"Play every week · streak bonus", ptEStreakV:"+50 every 4 weeks", ptEDay:"1 match a day earns", ptEClubB:"Book a court · checked in", ptEClubJ:"Club match · checked in", ptEClubS:"Enter a club score", ptEPostD:"Post a match", ptEPostJ:"Play a posted match", ptEDaily:"every day", ptEFriendS2:"after their first club match",
   rkPost:"You posted a match", rkBook:"You booked a court", rkJoin:"You played a match", rkScore:"You entered a score", rkFriend:"{n} joined with your link", rkFriendS:"Friend invite",
   rkTour:"You joined {n}", rkTourS:"Tournament", rkLeague:"You joined {n}", rkLeagueS:"League", rkShare:"You shared a match", rkLb:"#{r} on the weekly leaderboard", rkLbS:"{w} wins · all clubs",
   rkStreak:"4 weeks in a row", rkStreakS:"Streak bonus", ptExpired:"Expired", ptAdded:"Added to your wallet", ptBalance:"Points balance", ptWorthS:"Worth", ptOpenW:"Open wallet →", ptDoneB:"Done",
-  ptShared:"+10 points for sharing. Claim them in Rewards.", ptMeS:"{p} pts · {x}", ptMeGo:"{n} to claim",
-  wPts:"Points", wClub:"Club money", wAny:"any club", wGet:"You get {p} points", wGetS:"Pay {x} → get {y}", wGetBtn:"Get {p} points", wBonus:"+10% bonus",
-  wDesk:"Pay at the desk of", kPClaim:"Rewards claimed", kPTop:"Top-up · +10% bonus", kPSpend:"Paid with points", kPRef:"Points refunded", kPAdj:"Correction",
+  ptShared:"+5 points for sharing. Claim them in Rewards.", ptMeS:"{p} pts · {x}", ptMeGo:"{n} to claim",
+  wPts:"Points", wClub:"Club money", wAny:"any club", wGet:"You get {p} points", wGetS:"Pay {x} → get {y}", wGetBtn:"Get {p} points", wBonus:"",
+  wDesk:"Pay at the desk of", kPClaim:"Rewards claimed", kPTop:"Top-up", kPSpend:"Paid with points", kPRef:"Points refunded", kPAdj:"Correction",
   nPtsNew:"You earned {p} points. Claim them in Rewards within 7 days.", nPtsRefund:"{p} points refunded to your wallet ({c}).",
-  nWTopupP:"Your {x} top-up at {c} is in: {p} points with the 10% bonus.", lbTopPrize:"🎁 Top 3 this week win 500 · 300 · 200 points", lbAll:"All clubs", lbOpenS2:"This week · all clubs · resets Monday",
-  mwS2:"Cash at the desk becomes PlayPal points for the player, with a 10% bonus ($1 = 220 points). The club keeps the cash for PlayPal."});
+  nWTopupP:"Your {x} top-up at {c} is in: {p} points.", lbTopPrize:"🎁 Top 3 this week win 250 · 150 · 100 points", lbAll:"All clubs", lbOpenS2:"This week · all clubs · resets Monday",
+  mwS2:"Cash at the desk becomes PlayPal points for the player, ($1 = 100 points). The club keeps the cash for PlayPal."});
 Object.assign(W.ar, {ptEarnT:"اجمع", ptSpendT:"اصرف", ptHeld:"بتنفتح بعد {x}", ptHeldN:"المباريات المنشورة بتنفتح نقاطها بعد ٤٨ ساعة من تأكيد النتيجة.",
   ptBoxT:"صندوق PlayPal", ptBoxS:"اربح أغراض، ساعة ملعب مجانية، درس مع الكوتش غيث سليم أو مضرب بادل. كل ما كانت الجائزة أندر، كانت أكبر.", ptBoxOpen:"افتحه بـ{p} نقطة", ptBoxDay:"صندوق واحد باليوم", ptBoxOdds:"شو في جوا",
   ptBoxWait:"عم ينفتح…", ptBoxWon:"طلعلك", ptBoxPick:"استلمها بأول فعالية لـPlayPal.", ptBoxPts:"انضافت {p} نقطة لمحفظتك.", ptShopT:"متجر PlayPal", ptShopS:"بتستلمها بفعاليات PlayPal.",
@@ -13626,25 +13653,25 @@ Object.assign(W.ar, {ptEarnT:"اجمع", ptSpendT:"اصرف", ptHeld:"بتنفت
   ptBookT:"حجز الملاعب", ptBookS:"لما تحجز بالتطبيق، نقاطك بتدفع أول شي من المحفظة.",
   nPtsPaid:"دفعت {x} بـ{p} نقطة بـ{c}.", nPtsRemoved:"انشالت {p} نقطة: ما قدرنا نتأكد إنو النشاط حقيقي.", nPtsHeld:"ربحت {p} نقطة. بتنفتح بعد ٤٨ ساعة.",
   rkTourS2:"بطولة · حضرت ولعبت", rkLeagueS2:"دوري · خلص",
-  mpT:"قبض بالنقاط", mpS:"اللاعب بيفتح المكافآت ← اصرف ← ادفع عند الاستقبال وبيفرجيك كود من ٦ أرقام.", mpPhone:"رقم اللاعب", mpCode:"الكود من موبايله", mpAmt:"المبلغ ($)", mpNote:"لشو (اختياري)",
+  mpT:"قبض بالنقاط", mpS:"اللاعب بيفتح حسابي ← المحفظة ← كود الاستقبال وبيفرجيك كود من ٦ أرقام.", mpPhone:"رقم اللاعب", mpCode:"الكود من موبايله", mpAmt:"المبلغ ($)", mpNote:"لشو (اختياري)",
   mpGo:"اقبض {x} بالنقاط", mpDone:"انقبض: {n} · {p} نقطة. النادي بياخد المبلغ بتسوية PlayPal الشهرية.", fabP:"قبض بالنقاط", fabPS:"اللاعب بيدفع بنقاط PlayPal",
   rwT:"المكافآت", ptPts:"نقطة", ptWorth:"قيمتها {x}", ptReady:"جاهزة للاستلام", ptClaimAll:"استلم الكل · {p} نقطة", ptClaim:"استلم",
   ptToClaim:"{p} نقطة للاستلام", ptN:"{n} مكافآت", ptN1:"مكافأة وحدة", ptFirst:"أول وحدة بتنتهي بعد {x}", ptHs:"{n} ساعة", ptDs:"{n} أيام", ptD1:"يوم",
   ptLeft:"باقي {x}", ptExpNote:"المكافآت يلي ما بتنستلم بتنتهي بعد ٧ أيام", rwNone:"ما في شي تستلمه هلق. العب أو انشر أو شارك مباراة لتجمع نقاط.",
   ptWays:"كيف تجمع نقاط", ptHow:"كيف بتشتغل", ptHow1:"العب واجمع", ptHow1s:"المكافآت بتوصل على \"جاهزة للاستلام\"", ptHow2:"استلم خلال ٧ أيام", ptHow2s:"أو بتنتهي",
-  ptHow3:"اصرف من محفظتك", ptHow3s:"٢٠٠ نقطة = ١$ · المتجر، الصندوق، الرسوم أو استقبال النادي", ptHow4:"مباريات النادي بتنحسب بعد التسجيل عالاستقبال. المباريات المنشورة بتنحسب لما لاعب موثوق من الفريق التاني يأكد النتيجة، وبتنفتح بعد ٤٨ ساعة.",
+  ptHow3:"اصرف من محفظتك", ptHow3s:"١٠٠ نقطة = ١$ · المتجر، الصندوق، الرسوم أو استقبال النادي", ptHow4:"مباريات النادي بتنحسب بعد التسجيل عالاستقبال. المباريات المنشورة بتنحسب لما لاعب موثوق من الفريق التاني يأكد النتيجة، وبتنفتح بعد ٤٨ ساعة.",
   ptEPost:"انشر مباراة", ptEBook:"احجز ملعب", ptEJoin:"انضم لمباراة", ptEScore:"سجّل نتيجة", ptETour:"شارك ببطولة", ptELeague:"شارك بدوري",
   ptEFriend:"صاحبك ينضم برابطك", ptEFriendS:"بعد أول مباراة إله", ptEShare:"شارك مباراة", ptEShareS:"٥ بالأسبوع", ptELb:"ترتيب الأسبوع · أول ٣ · كل النوادي",
-  ptELbV:"#1 +500 · #2 +300 · #3 +200", ptEStreak:"العب كل أسبوع · مكافأة الاستمرار", ptEStreakV:"+100 كل ٤ أسابيع", ptEDay:"مباراة وحدة باليوم بتنحسب", ptEClubB:"احجز ملعب · مع تسجيل حضور", ptEClubJ:"مباراة بالنادي · مع تسجيل حضور", ptEClubS:"سجّل نتيجة مباراة نادي", ptEPostD:"انشر مباراة", ptEPostJ:"العب مباراة منشورة", ptEDaily:"كل يوم", ptEFriendS2:"بعد أول مباراة إله بالنادي",
+  ptELbV:"#1 +250 · #2 +150 · #3 +100", ptEStreak:"العب كل أسبوع · مكافأة الاستمرار", ptEStreakV:"+50 كل ٤ أسابيع", ptEDay:"مباراة وحدة باليوم بتنحسب", ptEClubB:"احجز ملعب · مع تسجيل حضور", ptEClubJ:"مباراة بالنادي · مع تسجيل حضور", ptEClubS:"سجّل نتيجة مباراة نادي", ptEPostD:"انشر مباراة", ptEPostJ:"العب مباراة منشورة", ptEDaily:"كل يوم", ptEFriendS2:"بعد أول مباراة إله بالنادي",
   rkPost:"نشرت مباراة", rkBook:"حجزت ملعب", rkJoin:"لعبت مباراة", rkScore:"سجّلت نتيجة", rkFriend:"{n} انضم برابطك", rkFriendS:"دعوة صديق",
   rkTour:"شاركت بـ{n}", rkTourS:"بطولة", rkLeague:"شاركت بـ{n}", rkLeagueS:"دوري", rkShare:"شاركت مباراة", rkLb:"#{r} بترتيب الأسبوع", rkLbS:"{w} فوز · كل النوادي",
   rkStreak:"٤ أسابيع ورا بعض", rkStreakS:"مكافأة الاستمرار", ptExpired:"منتهية", ptAdded:"انضافت على محفظتك", ptBalance:"رصيد النقاط", ptWorthS:"قيمتها", ptOpenW:"افتح المحفظة ←", ptDoneB:"تم",
-  ptShared:"+10 نقاط عالمشاركة. استلمها من المكافآت.", ptMeS:"{p} نقطة · {x}", ptMeGo:"{n} للاستلام",
-  wPts:"النقاط", wClub:"رصيد النادي", wAny:"أي نادي", wGet:"بتاخد {p} نقطة", wGetS:"ادفع {x} ← خود {y}", wGetBtn:"خود {p} نقطة", wBonus:"+10% بونص",
-  wDesk:"ادفع عند استقبال", kPClaim:"استلام مكافآت", kPTop:"شحن · +10% بونص", kPSpend:"دفع بالنقاط", kPRef:"رجعت النقاط", kPAdj:"تصحيح",
+  ptShared:"+5 نقاط عالمشاركة. استلمها من المكافآت.", ptMeS:"{p} نقطة · {x}", ptMeGo:"{n} للاستلام",
+  wPts:"النقاط", wClub:"رصيد النادي", wAny:"أي نادي", wGet:"بتاخد {p} نقطة", wGetS:"ادفع {x} ← خود {y}", wGetBtn:"خود {p} نقطة", wBonus:"",
+  wDesk:"ادفع عند استقبال", kPClaim:"استلام مكافآت", kPTop:"شحن", kPSpend:"دفع بالنقاط", kPRef:"رجعت النقاط", kPAdj:"تصحيح",
   nPtsNew:"ربحت {p} نقطة. استلمها من المكافآت خلال ٧ أيام.", nPtsRefund:"رجعلك {p} نقطة على محفظتك ({c}).",
-  nWTopupP:"وصل شحن {x} بـ{c}: {p} نقطة مع بونص ١٠٪.", lbTopPrize:"🎁 أول ٣ هالأسبوع بيربحوا 500 · 300 · 200 نقطة", lbAll:"كل النوادي", lbOpenS2:"هالأسبوع · كل النوادي · بيتصفّر يوم الاثنين",
-  mwS2:"الكاش بالاستقبال بيصير نقاط PlayPal للاعب مع بونص ١٠٪ (١$ = ٢٢٠ نقطة). النادي بيحتفظ بالكاش لـPlayPal."});
+  nWTopupP:"وصل شحن {x} بـ{c}: {p} نقطة.", lbTopPrize:"🎁 أول ٣ هالأسبوع بيربحوا 250 · 150 · 100 نقطة", lbAll:"كل النوادي", lbOpenS2:"هالأسبوع · كل النوادي · بيتصفّر يوم الاثنين",
+  mwS2:"الكاش بالاستقبال بيصير نقاط PlayPal للاعب (١$ = ١٠٠ نقطة). النادي بيحتفظ بالكاش لـPlayPal."});
 
 async function loadPoints(){ if (!S.user) return; try { const r = await sb.rpc("my_points"); if (!r.error && r.data) S.pts = r.data; } catch (e) {} }
 const ptBal = () => S.pts ? +S.pts.bal : (S.wallet && S.wallet.points != null ? +S.wallet.points : 0);
@@ -13685,16 +13712,9 @@ V.wallet = () => { if (!S.user) return V.auth(); const w = S.wallet || {clubs: [
     <div class="ptsplit"><div class="ptbx"><small>💳 ${t("wClub")}</small><b>${money(cm)}</b><span>${esc(w.clubs.filter(c => +c.balance).map(c => `${c.club} ${money(+c.balance)}`).join(" · ") || "–")}</span></div>
      <button class="ptbx p" data-go="rewards"><small>${coin()} ${t("wPts")}</small><b>${ptFmt(pb)}</b><span>${t("wAny")}</span></button></div>
     ${w.clubs.some(c => +c.pending) ? `<div class="wclubs">${w.clubs.filter(c => +c.pending).map(c => `<span>${esc(c.club)} <small>+${money(+c.pending)} ⏳</small></span>`).join("")}</div>` : ""}</div>
-   <section class="card twsec" id="wtop"><b>${t("wBuyT")}</b>
-    <span class="note">${t("wBuyS")}</span><div class="wpacks">${PT_PACKS.map(a => `<button class="wpack" data-wfa="${a}" aria-pressed="${+f.amt === a}">${coin("md")}<b>${ptFmt(Math.round(a * PT_TOP))}</b><small>${t("ptPts")}</small><span>${money(a)}</span></button>`).join("")}</div>
-    <span class="note">${t("wDesk")}</span>
-    <div class="chips" style="flex-wrap:wrap">${S.clubs.map(c => `<button class="chip" data-wfc="${c.id}" aria-pressed="${f.club === c.id}">${esc(c.name)}</button>`).join("")}</div>
-    <span class="note">${t("wHow")}</span>
-    <div style="display:flex;flex-direction:column;gap:8px">${[["cash", "wCash", "wCashS"], ["shamcash", "p2", "p2s"], ["syriatel", "p3", "p3s"]].map(([k, a, b]) => `<button class="opt" data-wfp="${k}" aria-pressed="${f.pay === k}"><i></i><span><b>${k === "cash" ? t(a) : payName(k)}</b><span>${t(b)}</span></span></button>`).join("")}</div>
-    ${f.pay === "cash" ? `<div class="card wcash"><span class="note">${t("wPhone")}</span><b dir="ltr">${esc((S.profile && S.profile.phone) || "—")}</b></div>`
-      : `${rate ? `<span class="note">≈ ${Math.round(amt * rate).toLocaleString("en-US")} SYP</span>` : ""}<label class="fld"><span>${t("ref")}</span><input id="w-ref" inputmode="numeric" autocomplete="off" value="${esc(f.ref)}"></label><button class="cta blue" data-wsend>${esc(tf("wGetBtn", {p: ptFmt(get)}))} · ${money(amt)}</button>`}
-   </section>
-   <h2>${t("wHist")}</h2>
+   ${wBuyHtml(f, rate)}
+   ${ptPayHtml()}
+  <h2>${t("wHist")}</h2>
    <div class="card wtx">${rows.map(r => r.html).join("") || `<p class="note" style="margin:0">${t("wNone")}</p>`}</div>
   </main>${nav("me")}`; };
 
@@ -13703,6 +13723,48 @@ async function loadShop(){ if (!S.user) return; try { const [s, f] = await Promi
 const itName = x => (lang === "ar" && x.name_ar) || x.name;
 const przName = x => (lang === "ar" && x.label_ar) || x.label;
 const TIER_C = {common: "#9fb0a8", rare: "#4f9dff", epic: "#b26bff", legend: "#ffb020", jackpot: "#ffe14f"};
+/* 17 Dec: Pay at a club desk + Entry fees live on the Wallet page (moved from Rewards → Spend) */
+/* 17 Dec: one way to buy points — pick a pack → how you pay → desk code (cash) or transfer (ShamCash / Syriatel).
+   The same desk code is used to pay with points. */
+function wDeskCode(amt, get){ const c = S.ptCode && new Date(S.ptCode.expires_at) > new Date() ? S.ptCode : null;
+  if (!c && !S._wcLoad && sb && Date.now() - (S._wcTried || 0) > 15000){ S._wcLoad = 1; S._wcTried = Date.now(); Promise.resolve(sb.rpc("points_code")).then(r => { S._wcLoad = 0; if (r && !r.error && r.data){ S.ptCode = r.data; render(); } else if (r) toast(errMsg(r.error)); }).catch(() => { S._wcLoad = 0; }); }
+  return `<div class="ptcode wb-code"><span class="note" style="color:#b5c4bc">${esc(kL("Show this code at any club desk", "فرجي هالكود بأي استقبال نادي"))}</span>
+    <span class="cd" dir="ltr">${c ? esc(c.code) : "······"}</span>
+    <b class="wb-hint">${amt ? esc(kL(`Pay ${money(amt)} cash · get ${ptFmt(get)} pts`, `ادفع ${money(amt)} كاش · خود ${ptFmt(get)} نقطة`)) : esc(kL("Pay with your points: the staff type the amount", "ادفع بنقاطك: الموظف بيكتب المبلغ"))}</b>
+    <small style="color:#9fb0a8">${t("ptDeskExp")}</small>
+    <div class="wb-row"><button class="ghost" data-wfnew>${esc(kL("New code", "كود جديد"))}</button><button class="cta blue" data-wfdone>${esc(kL("Done", "تم"))}</button></div></div>`; }
+function wBuyHtml(f, rate){ const amt = +f.amt || 0, get = Math.round(amt * PT_TOP), st = f.stage || "pack";
+  const sec = x => `<section class="card twsec wb-sec" id="wtop">${x}</section>`;
+  const sum = `<div class="wb-sum"><span>${coin("md")}<b>${ptFmt(get)}</b> ${t("ptPts")}</span><em dir="ltr">${money(amt)}</em></div>`;
+  const back = to => `<button class="linkbtn wb-back" data-wfback="${to}">${lang === "ar" ? "→" : "←"} ${esc(to === "pay" ? kL("Change how you pay", "غيّر طريقة الدفع") : kL("Back", "رجوع"))}</button>`;
+  if (st === "code") return sec(`${back("pack")}<b>${esc(kL("Pay with points at a club", "ادفع بالنقاط بالنادي"))}</b>${wDeskCode(0, 0)}`);
+  if (st === "pay") return sec(`${back("pack")}<b>${esc(kL("How do you want to pay?", "كيف بدك تدفع؟"))}</b>${sum}
+    <div style="display:flex;flex-direction:column;gap:8px">${[["cash", kL("Cash at a club desk", "كاش باستقبال النادي"), kL("Show your desk code and pay the staff", "فرجي كود الاستقبال وادفع للموظف")],
+      ["shamcash", "ShamCash", kL("Send the money, then type the transfer reference", "ابعت المبلغ وبعدين اكتب رقم التحويل")],
+      ["syriatel", "Syriatel Cash", kL("Send the money, then type the transfer reference", "ابعت المبلغ وبعدين اكتب رقم التحويل")]].map(([k, a, b]) => `<button class="opt" data-wfp="${k}" aria-pressed="${f.pay === k}"><i></i><span><b>${esc(a)}</b><span>${esc(b)}</span></span></button>`).join("")}</div>
+    <button class="cta blue" data-wfgo${f.pay ? "" : " disabled"}>${esc(kL("Continue", "كمّل"))}</button>`);
+  if (st === "go" && f.pay === "cash") return sec(`${back("pay")}${wDeskCode(amt, get)}`);
+  if (st === "go") return sec(`${back("pay")}<b>${esc(payName(f.pay))}</b>${sum}
+    <span class="note">${esc(kL("Which club confirms your transfer?", "أي نادي بيأكد تحويلك؟"))}</span>
+    <div class="chips" style="flex-wrap:wrap">${S.clubs.map(c => `<button class="chip" data-wfc="${c.id}" aria-pressed="${f.club === c.id}">${esc(c.name)}</button>`).join("")}</div>
+    ${rate ? `<span class="note">≈ ${Math.round(amt * rate).toLocaleString("en-US")} SYP</span>` : ""}<label class="fld"><span>${t("ref")}</span><input id="w-ref" inputmode="numeric" autocomplete="off" value="${esc(f.ref)}"></label><button class="cta blue" data-wsend>${esc(tf("wGetBtn", {p: ptFmt(get)}))} · ${money(amt)}</button>`);
+  return sec(`<b>${t("wBuyT")}</b><span class="note">${t("wBuyS")}</span><div class="wpacks">${PT_PACKS.map(a => `<button class="wpack" data-wfa="${a}" aria-pressed="${amt === a}">${coin("md")}<b>${ptFmt(Math.round(a * PT_TOP))}</b><small>${t("ptPts")}</small><span>${money(a)}</span></button>`).join("")}</div>
+    <button class="cta blue wb-next" data-wfnext${amt ? "" : " disabled"}>${esc(kL("Continue", "كمّل"))}${amt ? ` · ${money(amt)}` : ""}</button>`); }
+document.addEventListener("click", e => { const el = e.target.closest && e.target.closest("[data-wfnext],[data-wfback],[data-wfgo],[data-wfcode],[data-wfnew],[data-wfdone]"); if (!el) return; const d = el.dataset;
+  const f = S.wf || (S.wf = {club: (S.clubs[0] || {}).id, amt: 10, pay: "cash", ref: ""});
+  if ("wfnext" in d){ if (!+f.amt) return; f.stage = "pay"; }
+  else if (d.wfback) f.stage = d.wfback;
+  else if ("wfgo" in d){ if (!f.pay) return; f.stage = "go"; }
+  else if ("wfcode" in d) f.stage = "code";
+  else if ("wfnew" in d){ S.ptCode = null; S._wcLoad = 0; S._wcTried = 0; }
+  else if ("wfdone" in d){ f.stage = "pack"; S.ptCode = null; Promise.resolve(loadWallet()).then(() => render()).catch(() => {}); }
+  render(); if (!("wfnew" in d)) setTimeout(() => { const w = document.getElementById("wtop"); if (w && w.getBoundingClientRect().top < 60) w.scrollIntoView({block: "start", behavior: "smooth"}); }, 30); });
+function ptPayHtml(){ const bal = ptBal(), fees = S.myFees || {t: [], l: []};
+  if (!S.myFees && !S._wpLoad && Date.now() - (S._wpTried || 0) > 60000){ S._wpLoad = 1; S._wpTried = Date.now(); Promise.resolve(loadShop()).then(() => { S._wpLoad = 0; if (S.myFees) render(); }).catch(() => { S._wpLoad = 0; }); }
+  return `<div class="w-pay"><div class="ptfee wb-pp"><span class="bigic">${ICN("desk")}</span><span class="tx"><b>${esc(kL("Pay with points at a club", "ادفع بالنقاط بالنادي"))}</b><small>${esc(kL("Show your desk code. The staff take the points.", "فرجي كود الاستقبال. الموظف بيقبض النقاط."))}</small></span><button data-wfcode>${esc(kL("Desk code", "كود الاستقبال"))}</button></div>
+   ${fees.t.length || fees.l.length ? `<h2>${t("ptFeesT")}</h2><div style="display:flex;flex-direction:column;gap:8px">
+     ${fees.t.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}${f.cat ? " · " + esc(f.cat) : ""}</b><small>${t("ptFeeHalfP")}</small></span><button data-pttfee="${f.id}"${bal < Math.ceil(f.half * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.half * PT_USD))}))}</button></div>`).join("")}
+     ${fees.l.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}</b><small>${t("ptFeeTeamP")}</small></span><button data-ptlfee="${f.id}"${bal < Math.ceil(f.fee * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.fee * PT_USD))}))}</button></div>`).join("")}</div>` : ""}</div>`; }
 function ptSpend(){ const sh = S.shop, bal = ptBal(); if (!sh) return `<div class="card note">…</div>`;
   const box = sh.items.find(x => x.kind === "box" && x.active), items = sh.items.filter(x => x.kind === "item" && x.active), prizes = box ? sh.prizes.filter(p => p.box === box.id) : [];
   const fees = S.myFees || {t: [], l: []}, usedBox = +sh.boxes_today > 0;
@@ -13715,12 +13777,6 @@ function ptSpend(){ const sh = S.shop, bal = ptBal(); if (!sh) return `<div clas
    <h2>${t("ptShopT")}</h2><span class="note" style="margin-top:-8px">${t("ptShopS")}</span>
    <div class="ptshop">${items.map(x => { const out = x.stock != null && x.stock <= 0, lack = bal < x.pts, sure = S.ptSure === x.id;
      return `<div class="ptitem"><span class="em">${icI(x)}</span><b>${esc(itName(x))}</b><span class="pr">${coin()}${ptFmt(x.pts)}</span><button data-ptbuy="${x.id}" class="${sure ? "sure" : ""}"${out || lack ? " disabled" : ""}>${out ? t("ptSold") : lack ? esc(tf("ptNeed", {p: ptFmt(x.pts - bal)})) : sure ? t("ptSure") : t("ptBuy")}</button></div>`; }).join("")}</div>
-   <h2>${t("ptDeskT")}</h2>
-   ${code ? `<div class="ptcode"><span class="note" style="color:#b5c4bc">${t("ptDeskS")}</span><span class="cd" dir="ltr">${esc(code.code)}</span><small style="color:#9fb0a8">${t("ptDeskExp")}</small></div>`
-     : `<div class="ptfee"><span class="bigic">${ICN("desk")}</span><span class="tx"><b>${t("ptDeskT")}</b><small>${t("ptDeskS")}</small></span><button data-ptcode>${t("ptDeskBtn")}</button></div>`}
-   ${fees.t.length || fees.l.length ? `<h2>${t("ptFeesT")}</h2><div style="display:flex;flex-direction:column;gap:8px">
-     ${fees.t.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}${f.cat ? " · " + esc(f.cat) : ""}</b><small>${t("ptFeeHalfP")}</small></span><button data-pttfee="${f.id}"${bal < Math.ceil(f.half * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.half * PT_USD))}))}</button></div>`).join("")}
-     ${fees.l.map(f => `<div class="ptfee"><span class="bigic">${ICN("ticket")}</span><span class="tx"><b>${esc(f.name)}</b><small>${t("ptFeeTeamP")}</small></span><button data-ptlfee="${f.id}"${bal < Math.ceil(f.fee * PT_USD) ? " disabled" : ""}>${esc(tf("ptFeePay", {p: ptFmt(Math.ceil(f.fee * PT_USD))}))}</button></div>`).join("")}</div>` : ""}
    <h2>${t("ptBookT")}</h2><span class="note" style="margin-top:-8px">${t("ptBookS")}</span>
    ${sh.orders.length ? `<h2>${t("ptOrdT")}</h2><div class="card wtx">${sh.orders.map(o => `<div class="wtx-r"><div><b>${esc(o.label)}</b><small>${esc(fmtDay(new Date(o.created_at)))} · ${o.status === "waiting" ? t("ptOrdWait") : o.status === "handed" ? t("ptOrdHand") : o.status === "done" ? t("ptOrdDone") : t("ptOrdCanc")}</small></div>${+o.pts ? `<span class="down">−${ptFmt(o.pts)}</span>` : `<span class="up">${t("ppOrdPass")}</span>`}</div>`).join("")}</div>` : ""}`; }
 function ptReelTiles(win){ const P = ((S.shop && S.shop.prizes) || []).filter(p => p.box === (S.ptOpen && S.ptOpen.box)); const tot = P.reduce((a, p) => a + +p.chance, 0) || 1;
@@ -13742,20 +13798,20 @@ function ptSpin(){ const s = document.getElementById("ptstrip"); if (!s) return;
     S.ptOpen.rolling = false; try { await Promise.all([loadShop(), loadPoints()]); } catch (x) {} if (!S.ptOpen) return; S.ptOpen.shown = true; if (S.pts) S.pts.bal = S.ptOpen.bal; try { ding(); } catch (x) {} render(); };
   s.addEventListener("transitionend", fin, {once: true}); setTimeout(fin, 6500); }
 /* staff: charge points with the player's code */
-V.mpoints = () => { if (!S.user || !S.staff.length) return V.me(); const m = S.mp || (S.mp = {});
-  return `<main>${backBar(t("mpT"), "manager")}<span class="note" style="margin-top:-6px">${t("mpS")}</span>
+V.mpoints = () => { if (!S.user || !S.staff.length) return V.me(); const m = S.mp || (S.mp = {}); const add = S.mpMode === "add";
+  return `<main>${backBar(add ? esc(kL("Add cash as points", "ضيف كاش كنقاط")) : t("mpT"), "manager")}<span class="note" style="margin-top:-6px">${add ? esc(kL("The player pays you cash and shows the desk code from Profile → Wallet. They get 100 points for every $1.", "اللاعب بيدفعلك كاش وبيفرجيك كود الاستقبال من حسابي ← المحفظة. بياخد ١٠٠ نقطة على كل ١$.")) : t("mpS")}</span>
    <form id="mpF" class="card" style="display:flex;flex-direction:column;gap:10px">
     <label class="fld"><span>${t("mpPhone")}</span><input id="mp-phone" inputmode="tel" dir="ltr" autocomplete="off" value="${esc(m.phone || "")}"></label>
     <label class="fld"><span>${t("mpCode")}</span><input id="mp-code" inputmode="numeric" dir="ltr" maxlength="6" autocomplete="off" value=""></label>
     <label class="fld"><span>${t("mpAmt")}</span><input id="mp-amt" inputmode="decimal" dir="ltr" autocomplete="off" value="${esc(m.amt || "")}"></label>
     <label class="fld"><span>${t("mpNote")}</span><input id="mp-note" autocomplete="off" value=""></label>
-    <button class="cta blue" type="submit">${t("mpT")}</button></form>
+    <button class="cta blue" type="submit">${add ? esc(kL("Add cash as points", "ضيف كاش كنقاط")) : t("mpT")}</button></form>
    ${m.done ? `<div class="card" style="background:var(--green-soft)"><b>✓ ${esc(m.done)}</b></div>` : ""}</main>`; };
 app.addEventListener("submit", async e => { if (e.target.id !== "mpF") return; e.preventDefault(); const v = id => (document.getElementById(id) || {}).value || "";
   const amt = +v("mp-amt").replace(/[^\d.]/g, ""); const btn = e.target.querySelector("button"); btn.disabled = true;
-  const r = await sb.rpc("staff_points_charge", {p_club: S.mClub, p_phone: v("mp-phone"), p_code: v("mp-code").trim(), p_usd: amt, p_note: v("mp-note")}); btn.disabled = false;
+  const add = S.mpMode === "add"; const r = await sb.rpc(add ? "staff_points_add" : "staff_points_charge", {p_club: S.mClub, p_phone: v("mp-phone"), p_code: v("mp-code").trim(), p_usd: amt, p_note: v("mp-note")}); btn.disabled = false;
   if (r.error){ toast(errMsg(r.error)); return; }
-  S.mp = {done: tf("mpDone", {n: r.data.name, p: ptFmt(r.data.pts)}) + ` · ${money(amt)}`}; render(); });
+  S.mp = {done: (add ? kL(`Added: ${r.data.name} · ${ptFmt(r.data.pts)} points`, `انضاف: ${r.data.name} · ${ptFmt(r.data.pts)} نقطة`) : tf("mpDone", {n: r.data.name, p: ptFmt(r.data.pts)})) + ` · ${money(amt)}`}; render(); });
 
 /* admin: watch list, orders, prices */
 function admPtWatch(){ const W2 = S.admW; if (!W2){ if (!S.admWL){ S.admWL = true; sb.rpc("admin_points_watch").then(r => { S.admWL = false; S.admW = r.error ? {err: errMsg(r.error)} : r.data; if (S.view === "admin") render(); }).catch(() => { S.admWL = false; }); } return `<div class="card note">…</div>`; }
@@ -13765,7 +13821,7 @@ function admPtWatch(){ const W2 = S.admW; if (!W2){ if (!S.admWL){ S.admWL = tru
      ${W2.top.length ? W2.top.map(u => `<details${S.admWOpen === u.id ? " open" : ""}><summary class="between" style="padding:8px 0;cursor:pointer"><b>${esc(u.name)}${u.new_acc ? '<span class="fl">new account</span>' : ""}${u.posted ? `<span class="fl">${u.posted} posted</span>` : ""}</b><span>${ptFmt(u.pts)} XP · ${u.n} <button class="sbtn" data-ppban="${u.id}|1">Lock Pass</button></span></summary>
        ${u.items.map(it => `<div class="row2"><span>${kindTxt(it.kind)}${it.data && it.data.club ? " · " + esc(it.data.club) : ""}${it.data && it.data.name ? " · " + esc(it.data.name) : ""} · ${esc(fmtDay(new Date(it.at)))}${(it.flags || []).map(f => `<span class="fl">${esc(f)}</span>`).join("")}${it.hold ? '<span class="fl">held 48h</span>' : ""}${it.claimed ? " · claimed" : ""}</span><span style="display:flex;gap:6px;align-items:center"><b>+${ptFmt(it.pts)}</b><button class="sbtn" data-ptrm="${it.id}|${u.id}">Remove</button></span></div>`).join("")}</details>`).join("") : `<p class="note">No rewards yet this week.</p>`}</div>
    <div class="card"><h2 style="font-size:17px">📦 Orders to hand over · ${W2.orders.length}</h2>${W2.orders.map(o => `<div class="dep-row"><div class="who"><b>${esc(o.name)} · ${esc(o.label)}</b><small>${esc(fmtDay(new Date(o.at)))}${o.phone ? " · " + esc(o.phone) : ""}</small></div><div class="row" style="gap:6px"><button class="sbtn ok" data-ptord="${o.id}|0">Handed</button><button class="sbtn" data-ptord="${o.id}|1">Cancel</button></div></div>`).join("") || `<p class="note" style="margin:0">Nothing waiting.</p>`}</div>
-   <div class="card adm-shop"><h2 style="font-size:17px">🛍️ Shop prices (200 pts = $1)</h2>${W2.shop.map(x => `<div class="dep-row"><div class="who"><b>${x.emoji} ${esc(x.name)}</b><small>${x.kind === "box" ? "Box" : "Item"} · ${money(x.pts / PT_USD)}</small></div><div class="row" style="gap:6px;align-items:center"><input id="sp-${x.id}" inputmode="numeric" value="${x.pts}" aria-label="Points"><input id="ss-${x.id}" inputmode="numeric" value="${x.stock == null ? "" : x.stock}" placeholder="stock ∞" aria-label="Stock"><button class="sbtn ok" data-ptshop="${x.id}">Save</button><button class="sbtn" data-ptshopon="${x.id}|${x.active ? 0 : 1}">${x.active ? "Hide" : "Show"}</button></div></div>`).join("")}</div>`; }
+   <div class="card adm-shop"><h2 style="font-size:17px">🛍️ Shop prices (100 pts = $1)</h2>${W2.shop.map(x => `<div class="dep-row"><div class="who"><b>${x.emoji} ${esc(x.name)}</b><small>${x.kind === "box" ? "Box" : "Item"} · ${money(x.pts / PT_USD)}</small></div><div class="row" style="gap:6px;align-items:center"><input id="sp-${x.id}" inputmode="numeric" value="${x.pts}" aria-label="Points"><input id="ss-${x.id}" inputmode="numeric" value="${x.stock == null ? "" : x.stock}" placeholder="stock ∞" aria-label="Stock"><button class="sbtn ok" data-ptshop="${x.id}">Save</button><button class="sbtn" data-ptshopon="${x.id}|${x.active ? 0 : 1}">${x.active ? "Hide" : "Show"}</button></div></div>`).join("")}</div>`; }
 
 app.addEventListener("click", async e => {
   const el = e.target.closest("[data-pttab],[data-ptbox],[data-ptbuy],[data-ptcode],[data-pttfee],[data-ptlfee],[data-ptopenx],[data-ptrm],[data-ptord],[data-ptshop],[data-ptshopon],[data-mpopen]"); if (!el) return; const d = el.dataset;
@@ -13776,7 +13832,7 @@ app.addEventListener("click", async e => {
   if (d.ptopenx != null){ if (el.classList.contains("ptopen") && e.target !== el) return; S.ptOpen = null; render(); return; }
   if (d.ptbuy){ const id = +d.ptbuy; if (S.ptSure !== id){ S.ptSure = id; render(); return; } S.ptSure = null; el.disabled = true;
     const r = await sb.rpc("shop_buy", {p_item: id}); if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } toast(t("ptBought")); await Promise.all([loadShop(), loadPoints()]); render(); return; }
-  if ("ptcode" in d){ const r = await sb.rpc("points_code"); if (r.error){ toast(errMsg(r.error)); return; } S.ptCode = r.data; render(); setTimeout(() => { if (S.view === "rewards") render(); }, 600500); return; }
+  if ("ptcode" in d){ const r = await sb.rpc("points_code"); if (r.error){ toast(errMsg(r.error)); return; } S.ptCode = r.data; render(); setTimeout(() => { if (S.view === "rewards" || (S.view === "me" && S.meTab === "wallet")) render(); }, 600500); return; }
   if (d.pttfee || d.ptlfee){ el.disabled = true; const r = d.pttfee ? await sb.rpc("t_pay_points", {p_entry: d.pttfee}) : await sb.rpc("league_pay_points", {p_entry: d.ptlfee});
     if (r.error){ el.disabled = false; toast(errMsg(r.error)); return; } toast(t("ptFeeDone")); await Promise.all([loadShop(), loadPoints()]); render(); return; }
   if (d.ptrm){ const [id, uid] = d.ptrm.split("|"); const why = prompt("Why are you removing these points? (the player sees this)", "Not real activity"); if (why === null) return;
@@ -13786,7 +13842,7 @@ app.addEventListener("click", async e => {
     const r = await sb.rpc("admin_shop_set", {p_item: id, p_pts: pts, p_stock: st === "" ? null : +st, p_active: null}); if (r.error){ toast(errMsg(r.error)); return; } toast("Saved"); S.admW = null; render(); return; }
   if (d.ptshopon){ const [id, on] = d.ptshopon.split("|"); const x = (S.admW.shop || []).find(s => s.id === +id) || {};
     const r = await sb.rpc("admin_shop_set", {p_item: +id, p_pts: x.pts, p_stock: x.stock, p_active: on === "1"}); if (r.error){ toast(errMsg(r.error)); return; } S.admW = null; render(); return; }
-  if ("mpopen" in d){ S.sheet = null; S.mp = null; go("mpoints"); return; }
+  if ("mpopen" in d){ S.sheet = null; S.mp = null; if (d.mpopen !== "keep") S.mpMode = "take"; go("mpoints"); return; }
 });
 
 /* admin: monthly settle-up with each club */
@@ -14011,7 +14067,7 @@ function nav3(cur){ cur = NAV_OF(cur === "clubs" || cur === "matches" || cur ===
   return `<nav class="tabs tabs3${pop ? " pop" : ""}" aria-label="Main">${[["home", IC.home, "home"], ["community", IC.com, "tCom"], ["me", IC.me, "tProfile"]].map(([v, i, k]) => `<button data-go="${v}"${cur === v ? ' aria-current="page"' : ""}>${i}${t(k)}${v === "community" ? kpNavBadge() : ""}</button>`).join("")}</nav>`; }
 
 /* ---------- Home ---------- */
-function hNeon(){ return `<div class="hneon"><button class="hn" data-go="matches">${NEON.match}<span>${t("hFind")}</span></button><button class="hn" data-go="events">${NEON.trophy}<span>${t("hComp")}</span></button>${bookLive() ? `<button class="hn" data-hbook>${NEON.book}<span>${t("hBook")}</span></button>` : `<button class="hn off" disabled aria-disabled="true"><em class="hn-soon">${t("hSoon")}</em>${NEON.book}<span>${t("hBook")}</span></button>`}</div>`; }
+function hNeon(){ if (typeof l5Tiles === "function") return l5Tiles(); /* 17 Dec (Talal): the signed-in tiles everywhere, also signed out */ return `<div class="hneon"><button class="hn" data-go="matches">${NEON.match}<span>${t("hFind")}</span></button><button class="hn" data-go="events">${NEON.trophy}<span>${t("hComp")}</span></button>${bookLive() ? `<button class="hn" data-hbook>${NEON.book}<span>${t("hBook")}</span></button>` : `<button class="hn off" disabled aria-disabled="true"><em class="hn-soon">${t("hSoon")}</em>${NEON.book}<span>${t("hBook")}</span></button>`}</div>`; }
 function hPass(){ const P = S.pass; if (!S.user || !P || !P.season) return "";
   const L = P.levels || [], lv = +P.lvl || 0, left = P.racket_left == null ? 3 : +P.racket_left, toGo = P.next ? Math.max(0, P.next - P.xp) : 0;
   const dd = Math.max(0, Math.floor((new Date(P.season.ends_at) - Date.now()) / 864e5)), x2 = S.passInfo && S.passInfo.double_weekend;
@@ -14035,7 +14091,7 @@ function hNews(){ let all = []; try { all = wnItems(); const big = wnBig(); if (
   const cov = x => x.cover || (x.cname && coverOf(x.cname)) || (() => { const lg = x.logo || x.logoA; const c = lg && (S.clubs || []).find(c => clubSkin(c).logo === lg); return c ? clubCover(c) : ""; })();
   const row = x => { const k = x.k || (x.ic === "👑" ? "nkChamp" : x.ic === "💥" ? "nkHit" : x.go === "season" || x.ic === "🏆" && x.bd === "📝" ? "nkLeague" : K[x.bd] || "nkClub");
     const attr = x.href ? `href="${x.href}"` : x.deal ? `data-dealclub="${x.deal}"` : x.clubId ? `data-club="${x.clubId}"` : x.club ? `data-club="${x.club}"` : x.prof ? `data-profile="${x.prof}"` : x.go ? `data-go="${x.go}"` : "", tag = x.href ? "a" : "button", c = cov(x);
-    return `<${tag} class="hn-r" ${attr}>${x.x2 ? `<span class="hn-th led">2× XP</span>` : c ? `<img class="hn-th" src="${esc(c)}" alt="" loading="lazy">` : `<span class="hn-th led">${x.ic || x.bd || "•"}</span>`}<span class="hn-tx"><span class="hn-k" style="--c:${KC[k] || "#A7B5AE"}">${t(k)}</span><b>${x.t}</b><small>${x.sub || ""}</small></span></${tag}>`; };
+    return `<${tag} class="hn-r" ${attr}>${x.x2 ? `<span class="hn-th led">2× XP</span>` : c ? `<img class="hn-th" src="${esc(c)}" alt="" decoding="sync">` : `<span class="hn-th led">${x.ic || x.bd || "•"}</span>`}<span class="hn-tx"><span class="hn-k" style="--c:${KC[k] || "#A7B5AE"}">${t(k)}</span><b>${x.t}</b><small>${x.sub || ""}</small></span></${tag}>`; };
   return `<div class="hd2"><h2>${t("hNews")}</h2>${all.length > 3 ? `<button class="lnk" data-go="feed">${t("hSeeAll")}</button>` : ""}</div><div class="hnews">${list.map(row).join("")}</div>`; }
 V.home = () => { const name = S.profile && S.profile.full_name ? first(S.profile.full_name) : "";
  return `<main class="h3">
@@ -14074,7 +14130,7 @@ async function comLoad(v){ if (!S.user) return; S.com = S.com || {tab: "feed"};
 async function comFeed(more){ const before = more && S.com.feed && S.com.feed.length ? S.com.feed[S.com.feed.length - 1].at : null;
   try { const r = await sb.rpc("feed_list", {p_before: before}); if (r.error) throw r.error; const list = r.data || [];
     S.com.feed = more ? (S.com.feed || []).concat(list) : list; S.com.more = list.length === 20; S.com.err = null; } catch (e) { S.com.err = errMsg(e); if (!more) S.com.feed = S.com.feed || []; } }
-async function comGroups(){ try { const r = await sb.rpc("group_list"); if (!r.error){ S.com.groups = r.data; S.comUnread = (r.data.mine || []).some(g => +g.unread > 0); } } catch (e) {} }
+async function comGroups(){ S.com = S.com || {}; S.com.grAt = Date.now(); /* 17 Dec: remember when we asked, so a failed answer is not asked again in a loop */ try { const r = await sb.rpc("group_list"); if (!r.error){ S.com.groups = r.data; S.comUnread = (r.data.mine || []).some(g => +g.unread > 0); } } catch (e) {} }
 async function homeSug(){ if (!S.user) return;
   try { let r = await sb.rpc("suggest_players"); if (r.error){ const p = await sb.rpc("my_partners"); S.sug = (p.data || []).map(x => Object.assign({why: "played"}, x)); } else S.sug = r.data || []; } catch (e) {}
   try { const f = await sb.rpc("my_friends"); if (!f.error) S.frIds = (f.data || []).map(x => x.id); } catch (e) {} }
@@ -14403,7 +14459,7 @@ app.addEventListener("click", async e => { const el = e.target.closest("[data-hl
 const KICKV = {match: "PLAY", matches: "PLAY", pickclub: "PLAY", rewards: "PASS", inbox: "INBOX", profile: "PLAYER", club: "CLUB", clubs: "BOOK", checkout: "BOOK", done: "BOOK", league: "COMPETE", season: "COMPETE", tjoin: "COMPETE", feed: "NEWS", admin: "ADMIN", manager: "CLUB", level: "PROFILE", wallet: "PASS", mwallet: "PASS", mpoints: "CLUB", group: "HUB", npost: "HUB", ngroup: "HUB", reset: "ACCOUNT", tnew: "ADMIN", checkin: "CLUB", sensor: "PLAY", reveal: "PROFILE"};
 function hmBar(){ const n = S.user && S.pts ? ppCollectN() : 0;
   const pts = S.user && S.pts ? `<button class="ppop" data-go="rewards" aria-label="${t("rwT")}">${coin()}<span dir="ltr">${ptFmt(ptBal())}</span>${n ? `<i>${n}</i>` : ""}</button>` : "";
-  return `<div class="top hm-top hm2"><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><span class="hm-sp"></span>${pts}<div class="hm-dock">${themeBtn()}<button class="hd-l" data-lang aria-label="Language">${lang === "en" ? "ع" : "EN"}</button>${bell()}</div>${S.user ? "" : `<button class="pill" data-go="auth">${t("signin")}</button>`}</div>`; }
+  return `<div class="top hm-top hm2"><div class="logo"><img class="lgword" decoding="sync" src="playpal-word.png" alt="PlayPal"></div><span class="hm-sp"></span>${pts}<div class="hm-dock">${themeBtn()}<button class="hd-l" data-lang aria-label="Language">${lang === "en" ? "ع" : "EN"}</button>${bell()}</div>${S.user ? "" : `<button class="pill" data-go="auth">${t("signin")}</button>`}</div>`; }
 /* section titles: no emoji in front (the blue bar replaces them) */
 const EMOJI_LEAD = /^[\s‍️☀-➿⬀-⯿←-⇿⌀-⏿㊗㊙©®]*(?:[\uD83C-\uD83E][\uDC00-\uDFFF][\s‍️]*)*/;
 function stripTitleEmoji(root){ (root || document).querySelectorAll("#app main > h2, #app .hd2 > h2").forEach(h => { const n = h.firstChild; if (!n || n.nodeType !== 3) return; const v = n.nodeValue, w = v.replace(EMOJI_LEAD, ""); if (w !== v && w.trim()) n.nodeValue = w; }); }
@@ -14941,7 +14997,7 @@ function fvTourRow(){ const x = (S.wi && S.wi.tours || [])[0]; if (!x || !x.slug
   return `<a class="fv-tr" href="t.html?${encodeURIComponent(x.slug)}#signup" data-wseen><span class="fv-tri">🏆</span><span class="fv-trt"><b>${esc(x.name)}</b><small>${esc(fmtDay(d1))}${x.club ? " · " + esc(x.club) : ""}</small></span><span class="fv-pill">${esc(pill)}</span></a>`; }
 function fvWelcome(){ const G = fvGov(), n = G && G.players;
   return `<main class="wg fv">
-  <div class="wg-top"><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><div class="wg-lang">${[["en", "EN"], ["ar", "ع"]].map(([k, l]) => `<button data-wlang="${k}" aria-pressed="${lang === k}">${l}</button>`).join("")}</div></div>
+  <div class="wg-top"><div class="logo"><img class="lgword" decoding="sync" src="playpal-word.png" alt="PlayPal"></div><div class="wg-lang">${[["en", "EN"], ["ar", "ع"]].map(([k, l]) => `<button data-wlang="${k}" aria-pressed="${lang === k}">${l}</button>`).join("")}</div></div>
   <h1 class="fv-h">${t("fvH1")} <em>${t("fvH2")}</em></h1>
   <p class="fv-s">${t("fvSub")}</p>
   ${fvYouCard()}
@@ -16874,7 +16930,7 @@ const QA_IC = {
 };
 function qaIcon(k){ const d = QA_IC[k]; return `<span class="qa-ic" style="--f:${d[0]};--c:${d[1]};--g1:${d[0]}26;--g2:${d[0]}66;--g3:${d[0]}40;--g4:${d[0]}22;--b:${d[0]}88"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d[2]}</svg></span>`; }
 function qaRow(k, attr, a, b){ return `<button class="fab-it qa-it" ${attr}>${qaIcon(k)}<div><b>${t(a)}</b><small>${t(b)}</small></div><i class="qa-chev" aria-hidden="true"></i></button>`; }
-function qaSheet(){ return `<div class="qa-h"><b>${t("fabT")}</b></div>` + qaRow("ci", "data-ciopen", "fabCi", "fabCiS") + qaRow("book", 'data-fabgo="book"', "fabBook", "fabBookS") + qaRow("wal", "data-mwopen", "fabW", "fabWS") + qaRow("pts", "data-mpopen", "fabP", "fabPS")
+function qaSheet(){ return `<div class="qa-h"><b>${t("fabT")}</b></div>` + qaRow("ci", "data-ciopen", "fabCi", "fabCiS") + qaRow("book", 'data-fabgo="book"', "fabBook", "fabBookS") + qaRow("wal", "data-mpadd", "fabW", "fabWS") + qaRow("pts", "data-mpopen", "fabP", "fabPS")
   + (S.profile && S.profile.is_admin ? qaRow("post", 'data-fabgo="post"', "fabPost", "fabPostS") : "") + qaRow("deal", 'data-fabgo="deal"', "fabDeal", "fabDealS"); }
 /* "New booking" opens the calendar's booking sheet at the next free half hour (old Add form is gone when the calendar is on) */
 app.addEventListener("click", e => { const b = e.target.closest('[data-fabgo="book"]'); if (!b || typeof DS === "undefined" || !DS.ok) return; e.preventDefault(); e.stopImmediatePropagation();
@@ -17191,7 +17247,7 @@ Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppN
   ppCollectAll:"Collect {n} rewards", ppCollect1:"Collect your reward", ppCollect:"Collect", ppPickC:"Pick a colour:", ppBlack:"Black", ppWhite:"White", ppDone:"Collected", ppLvlXp:"Level {n} · {x} XP",
   ppFinT:"LEVEL 20 · THE RACKET", ppFinS:"Babolat Viper Soft Juan Lebrón 3.0 · first 3 players only", ppFinLeft:"{n} of 3 left", ppFinGone:"All 3 won · level 20 still gets the Season trophy",
   ppQT:"THIS WEEK'S QUESTS", ppQReset:"Resets Monday", ppQ1:"Play 3 matches", ppQ2:"Enter 3 scores", ppQDone:"Done ✓",
-  ppFeed:"Recent XP", ppFeedNone:"Play a match to start your road.", ppWays:"Ways to earn XP", ppCap:"Up to 1,500 XP a week from matches, scores, invites and shares.",
+  ppFeed:"Recent XP", ppFeedNone:"Play a match to start your road.", ppWays:"Ways to earn XP", ppCap:"Up to 750 XP a week from matches, scores, invites and shares.",
   ppHowT:"How the Pass works", ppHow1:"Play and get XP right away", ppHow1s:"Nothing to claim: XP lands by itself", ppHow2:"Climb the road", ppHow2s:"Each level needs {s} XP more · level 20 = {x} XP",
   ppHow3:"Collect your rewards", ppHow3s:"Points, looks, box discounts and real PlayPal merch", ppFree:"FREE",
   ppOver:"{s} is over. Collect what you reached before {d}.", ppNone:"The next season starts soon.",
@@ -17201,15 +17257,15 @@ Object.assign(W.en, {ppTab:"Pass", ppLeft:"{d}D {h}H LEFT", ppLevel:"LEVEL", ppN
   ppSubFire:"Your name burns red all season", ppSubLeg:"Flames around your photo all season", ppSubDisc:"On every box you buy this season", ppSubItem:"Pick up at a PlayPal event", ppSubShirt:"Black or white · logo on the left chest", ppSubRk:"First 3 players only", ppCap:"First {c} players only · {n} left", ppCapGone:"All {c} given · +{p} points instead", ppCapPts:"+{p} points",
   ppBarT:"Level {n} reached!", ppBarS:"{n} rewards waiting on your PlayPal Pass", ppBarS1:"1 reward waiting on your PlayPal Pass", ppBarNo:"PlayPal Pass · level {n} · {x} XP",
   ppDisc:"-{n}% Pass discount", ppOpenIt:"OPEN IT!", rkQuest:"Weekly quest done", rkQuest1:"3 matches played", rkQuest2:"3 scores entered", ppUnlock:"unlocks in {x}",
-  ptMeS:"Level {l} · {p} pts", ptMeGo:"{n} to collect", nPtsNew:"+{p} XP for your PlayPal Pass.", nPtsHeld:"+{p} XP for your PlayPal Pass. It counts in 48 hours.", ptShared:"+10 XP for sharing.",
-  ptBoxS:"Win 1,000 or 1,500 points, PlayPal merch, a free court hour or a padel racket.", ppOrdPass:"Pass reward", ppEmo:"Emotes", admPassT:"PlayPal Pass", ppEPostS:"Score of a posted match", ppX2On:"🔥 DOUBLE XP TODAY · every match and score counts 2×", ppX2Off:"🔥 Double XP every Friday and Saturday", ppX2Note:"Matches played on Friday and Saturday give double XP this season.", ppHow4P:"Posted matches count when a trusted player from the other team confirms the score, and unlock after 48 hours.", wBuyT:"Buy points", wLow2:"Not enough, buy more points", wBuyS:"Pick a pack", wPtsOnly:"PlayPal points", ptOddsShow:"See the odds", ptOddsHide:"Hide the odds", tr_common:"Common", tr_rare:"Rare", tr_epic:"Epic", tr_legend:"Legendary", tr_jackpot:"Jackpot",
-  kPTop:"Bought points", nWTopupP:"Your {x} at {c} is in: {p} points.", nPtsPaid:"You paid with {p} points at {c}.", ptFeeHalfP:"Pay your half with points", ptFeeTeamP:"Pay the team fee with points", ptHow3s:"Shop, PlayPal Box, entry fees or the club desk", lbTopPrize:"🎁 Top 3 this week win 500 · 300 · 200 XP"});
+  ptMeS:"Level {l} · {p} pts", ptMeGo:"{n} to collect", nPtsNew:"+{p} XP for your PlayPal Pass.", nPtsHeld:"+{p} XP for your PlayPal Pass. It counts in 48 hours.", ptShared:"+5 XP for sharing.",
+  ptBoxS:"Win 500 or 750 points, PlayPal merch, a free court hour or a padel racket.", ppOrdPass:"Pass reward", ppEmo:"Emotes", admPassT:"PlayPal Pass", ppEPostS:"Score of a posted match", ppX2On:"🔥 DOUBLE XP TODAY · every match and score counts 2×", ppX2Off:"🔥 Double XP every Friday and Saturday", ppX2Note:"Matches played on Friday and Saturday give double XP this season.", ppHow4P:"Posted matches count when a trusted player from the other team confirms the score, and unlock after 48 hours.", wBuyT:"Buy points", wLow2:"Not enough, buy more points", wBuyS:"Pick a pack", wPtsOnly:"PlayPal points", ptOddsShow:"See the odds", ptOddsHide:"Hide the odds", tr_common:"Common", tr_rare:"Rare", tr_epic:"Epic", tr_legend:"Legendary", tr_jackpot:"Jackpot",
+  kPTop:"Bought points", nWTopupP:"Your {x} at {c} is in: {p} points.", nPtsPaid:"You paid with {p} points at {c}.", ptFeeHalfP:"Pay your half with points", ptFeeTeamP:"Pay the team fee with points", ptHow3s:"Shop, PlayPal Box, entry fees or the club desk", lbTopPrize:"🎁 Top 3 this week win 250 · 150 · 100 XP"});
 Object.assign(W.ar, {ppTab:"الباس", ppLeft:"باقي {d} يوم {h} ساعة", ppLevel:"المستوى", ppNext:"الجاي: {r}", ppXp:"{a}/{b} XP", ppToGo:"باقي {x} XP · تقريباً {n} مباريات", ppToGo1:"باقي {x} XP · تقريباً مباراة وحدة",
   ppMax:"خلّصت الطريق! كملت الموسم.", ppPend:"+{x} XP بالطريق · المباريات المنشورة بتنحسب بعد ٤٨ ساعة من تأكيد النتيجة",
   ppCollectAll:"استلم {n} مكافآت", ppCollect1:"استلم مكافأتك", ppCollect:"استلم", ppPickC:"اختار اللون:", ppBlack:"أسود", ppWhite:"أبيض", ppDone:"استلمتها", ppLvlXp:"المستوى {n} · {x} XP",
   ppFinT:"المستوى ٢٠ · المضرب", ppFinS:"Babolat Viper Soft Juan Lebrón 3.0 · لأول ٣ لاعبين بس", ppFinLeft:"باقي {n} من ٣", ppFinGone:"انربحوا الـ٣ · المستوى ٢٠ لسا إله كأس الموسم",
   ppQT:"مهمات هالأسبوع", ppQReset:"بتتجدد يوم الاثنين", ppQ1:"العب ٣ مباريات", ppQ2:"سجّل ٣ نتائج", ppQDone:"تمّت ✓",
-  ppFeed:"آخر XP", ppFeedNone:"العب مباراة لتبلّش طريقك.", ppWays:"كيف تجمع XP", ppCap:"لحد 1,500 XP بالأسبوع من المباريات والنتائج والدعوات والمشاركة.",
+  ppFeed:"آخر XP", ppFeedNone:"العب مباراة لتبلّش طريقك.", ppWays:"كيف تجمع XP", ppCap:"لحد 750 XP بالأسبوع من المباريات والنتائج والدعوات والمشاركة.",
   ppHowT:"كيف بيشتغل الباس", ppHow1:"العب وخود XP فوراً", ppHow1s:"ما في شي تستلمه: الـXP بيوصل لحاله", ppHow2:"اطلع عالطريق", ppHow2s:"كل مستوى بدو {s} XP زيادة · المستوى ٢٠ = {x} XP",
   ppHow3:"استلم مكافآتك", ppHow3s:"نقاط، ستايلات، خصومات عالصندوق وأغراض PlayPal حقيقية", ppFree:"مجاني",
   ppOver:"خلص {s}. استلم يلي وصلتله قبل {d}.", ppNone:"الموسم الجاي قريباً.",
@@ -17219,9 +17275,9 @@ Object.assign(W.ar, {ppTab:"الباس", ppLeft:"باقي {d} يوم {h} ساع�
   ppSubFire:"اسمك بيولّع أحمر كل الموسم", ppSubLeg:"نار حوالين صورتك كل الموسم", ppSubDisc:"على كل صندوق بتشتريه هالموسم", ppSubItem:"بتستلمها بفعالية لـPlayPal", ppSubShirt:"أسود أو أبيض · اللوغو عاليسار", ppSubRk:"لأول ٣ لاعبين بس", ppCap:"لأول {c} لاعبين بس · باقي {n}", ppCapGone:"خلصوا الـ{c} · بدالهن +{p} نقطة", ppCapPts:"+{p} نقطة",
   ppBarT:"وصلت للمستوى {n}!", ppBarS:"في {n} مكافآت ناطرينك بالباس", ppBarS1:"في مكافأة ناطرتك بالباس", ppBarNo:"باس PlayPal · المستوى {n} · {x} XP",
   ppDisc:"خصم الباس -{n}%", ppOpenIt:"افتحه!", rkQuest:"خلّصت مهمة الأسبوع", rkQuest1:"لعبت ٣ مباريات", rkQuest2:"سجّلت ٣ نتائج", ppUnlock:"بتنحسب بعد {x}",
-  ptMeS:"المستوى {l} · {p} نقطة", ptMeGo:"{n} للاستلام", nPtsNew:"+{p} XP لباس PlayPal.", nPtsHeld:"+{p} XP لباس PlayPal. بتنحسب بعد ٤٨ ساعة.", ptShared:"+10 XP عالمشاركة.",
-  ptBoxS:"اربح 1,000 أو 1,500 نقطة، أغراض PlayPal، ساعة ملعب مجانية أو مضرب بادل.", ppOrdPass:"مكافأة الباس", ppEmo:"إيموجيات", admPassT:"باس PlayPal", ppEPostS:"نتيجة مباراة منشورة", ppX2On:"🔥 XP مضاعف اليوم · كل مباراة ونتيجة بتنحسب ٢×", ppX2Off:"🔥 XP مضاعف كل جمعة وسبت", ppX2Note:"المباريات يلي بتنلعب يوم الجمعة والسبت بتعطي XP مضاعف هالموسم.", ppHow4P:"المباريات المنشورة بتنحسب لما لاعب موثوق من الفريق التاني يأكد النتيجة، وبتنفتح بعد ٤٨ ساعة.", wBuyT:"اشتري نقاط", wLow2:"ما بيكفي، اشتري نقاط كمان", wBuyS:"اختار باقة", wPtsOnly:"نقاط PlayPal", ptOddsShow:"شوف الاحتمالات", ptOddsHide:"خبّي الاحتمالات", tr_common:"عادي", tr_rare:"نادر", tr_epic:"ملحمي", tr_legend:"أسطوري", tr_jackpot:"الجائزة الكبرى",
-  kPTop:"شراء نقاط", nWTopupP:"وصلت {x} بـ{c}: {p} نقطة.", nPtsPaid:"دفعت {p} نقطة بـ{c}.", ptFeeHalfP:"ادفع حصتك بالنقاط", ptFeeTeamP:"ادفع رسوم الفريق بالنقاط", ptHow3s:"المتجر، صندوق PlayPal، رسوم المشاركة أو استقبال النادي", lbTopPrize:"🎁 أول ٣ هالأسبوع بياخدوا 500 · 300 · 200 XP"});
+  ptMeS:"المستوى {l} · {p} نقطة", ptMeGo:"{n} للاستلام", nPtsNew:"+{p} XP لباس PlayPal.", nPtsHeld:"+{p} XP لباس PlayPal. بتنحسب بعد ٤٨ ساعة.", ptShared:"+5 XP عالمشاركة.",
+  ptBoxS:"اربح 500 أو 750 نقطة، أغراض PlayPal، ساعة ملعب مجانية أو مضرب بادل.", ppOrdPass:"مكافأة الباس", ppEmo:"إيموجيات", admPassT:"باس PlayPal", ppEPostS:"نتيجة مباراة منشورة", ppX2On:"🔥 XP مضاعف اليوم · كل مباراة ونتيجة بتنحسب ٢×", ppX2Off:"🔥 XP مضاعف كل جمعة وسبت", ppX2Note:"المباريات يلي بتنلعب يوم الجمعة والسبت بتعطي XP مضاعف هالموسم.", ppHow4P:"المباريات المنشورة بتنحسب لما لاعب موثوق من الفريق التاني يأكد النتيجة، وبتنفتح بعد ٤٨ ساعة.", wBuyT:"اشتري نقاط", wLow2:"ما بيكفي، اشتري نقاط كمان", wBuyS:"اختار باقة", wPtsOnly:"نقاط PlayPal", ptOddsShow:"شوف الاحتمالات", ptOddsHide:"خبّي الاحتمالات", tr_common:"عادي", tr_rare:"نادر", tr_epic:"ملحمي", tr_legend:"أسطوري", tr_jackpot:"الجائزة الكبرى",
+  kPTop:"شراء نقاط", nWTopupP:"وصلت {x} بـ{c}: {p} نقطة.", nPtsPaid:"دفعت {p} نقطة بـ{c}.", ptFeeHalfP:"ادفع حصتك بالنقاط", ptFeeTeamP:"ادفع رسوم الفريق بالنقاط", ptHow3s:"المتجر، صندوق PlayPal، رسوم المشاركة أو استقبال النادي", lbTopPrize:"🎁 أول ٣ هالأسبوع بياخدوا 250 · 150 · 100 XP"});
 
 async function loadPass(){ if (!S.user) return; try { const [r, i] = await Promise.all([sb.rpc("my_pass"), S.passInfo ? null : Promise.resolve(sb.rpc("pass_season_info")).catch(() => null)]); if (!r.error && r.data) S.pass = r.data; if (i && !i.error) S.passInfo = i.data || {}; } catch (e) {} }
 const ppCurve = P => { const L = (P && P.levels) || [], n = k => (L.find(l => l.lvl === k) || {}).need || 0; return {s: (n(4) - n(3)) - (n(3) - n(2)) || 20, x: ptFmt(n(20))}; };
@@ -17333,9 +17389,9 @@ function ppPassTab(){ const P = S.pass; if (!P) return `<div class="card note">�
   const quests = `<div class="card pp-q"><div class="between"><b class="pp-qt">${t("ppQT")}</b><small class="note">${t("ppQReset")}</small></div>${Q.map(q => `<div class="pp-qr${q.n >= q.goal ? " done" : ""}"><span class="pp-qn">${q.n}/${q.goal}</span><b>${t(q.k === 1 ? "ppQ1" : "ppQ2")}</b><span class="pp-qx">${q.n >= q.goal ? t("ppQDone") : "+" + q.xp + " XP"}</span></div>`).join("")}</div>`;
   const ea = (e, a, v, sx, cls) => `<div class="ptea${cls ? " " + cls : ""}"><span class="e">${icK(e)}</span><div><b>${a}</b><span>${v}</span>${sx ? ` <small>${sx}</small>` : ""}</div></div>`;
   const club = bookLive();
-  const ways = `<h2>${t("ppWays")}</h2><div class="ptgrid">${club ? ea("book", t("ptEClubB"), "+50 XP") + ea("match", t("ptEClubJ"), "+30 XP") + ea("score", t("ptEClubS"), "+20 XP") : ""}${ea("pjoin", t("ptEPostJ"), "+15 XP", t("ptEDaily"))}${ea("score", t("ppEPostS"), "+10 XP", t("ptEDaily"))}
-    ${ea("trophy", t("ptETour"), "+200 XP")}${ea("league", t("ptELeague"), "+300 XP")}${ea("friend", t("ptEFriend"), "+100 XP", t("ptEFriendS"))}${ea("share", t("ptEShare"), "+10 XP", t("ptEShareS"))}
-    ${ea("crown", t("ptELb"), "+500 · +300 · +200 XP", "", "wide")}${ea("flame", t("ptEStreak"), kL("+100 XP · 4 weeks","+100 XP · ٤ أسابيع"), "", "wide gold")}</div><span class="note" style="text-align:center">${S.passInfo && S.passInfo.double_weekend ? t("ppX2Note") + " " : ""}${t("ppCap")} ${club ? t("ptHow4") : t("ppHow4P")}</span>`;
+  const ways = `<h2>${t("ppWays")}</h2><div class="ptgrid">${club ? ea("book", t("ptEClubB"), "+25 XP") + ea("match", t("ptEClubJ"), "+15 XP") + ea("score", t("ptEClubS"), "+10 XP") : ""}${ea("pjoin", t("ptEPostJ"), "+8 XP", t("ptEDaily"))}${ea("score", t("ppEPostS"), "+5 XP", t("ptEDaily"))}
+    ${ea("trophy", t("ptETour"), "+100 XP")}${ea("league", t("ptELeague"), "+150 XP")}${ea("friend", t("ptEFriend"), "+50 XP", t("ptEFriendS"))}${ea("share", t("ptEShare"), "+5 XP", t("ptEShareS"))}
+    ${ea("crown", t("ptELb"), "+250 · +150 · +100 XP", "", "wide")}${ea("flame", t("ptEStreak"), kL("+50 XP · 4 weeks","+50 XP · ٤ أسابيع"), "", "wide gold")}</div><span class="note" style="text-align:center">${S.passInfo && S.passInfo.double_weekend ? t("ppX2Note") + " " : ""}${t("ppCap")} ${club ? t("ptHow4") : t("ppHow4P")}</span>`;
   const feed = `<h2>${t("ppFeed")}</h2>${(P.feed || []).length ? `<div style="display:flex;flex-direction:column;gap:9px">${P.feed.map(ppFeedRow).join("")}</div>` : `<div class="card note">${t("ppFeedNone")}</div>`}`;
   const how = `<h2>${t("ppHowT")}</h2><div style="display:flex;flex-direction:column;gap:9px">${[["1", "ppHow1", "ppHow1s"], ["2", "ppHow2", "ppHow2s"], ["3", "ppHow3", "ppHow3s"]].map(([n, a, b]) => `<div class="ptrw"><span class="ic">${n}</span><span class="tx"><b>${t(a)}</b><small>${b === "ppHow2s" ? esc(tf(b, ppCurve(P))) : t(b)}</small></span></div>`).join("")}<div class="ptrw pp-rule"><span class="ic">⚠️</span><span class="tx"><b>${t("ppRule")}</b><small>${t("ppHow4P")}</small></span></div></div>`;
   if (!S.ppScrolled){ S.ppScrolled = true; setTimeout(() => { const n = document.querySelector(".pp-node.ready") || document.querySelector(".pp-node.now"); if (n && +n.dataset.lvl > 2) n.scrollIntoView({block: "center", behavior: "smooth"}); }, 350); }
@@ -17494,10 +17550,10 @@ app.addEventListener("click", async e => {
   const el = e.target.closest("[data-wfc],[data-wfa],[data-wfp],[data-wsend],[data-wtopfor],[data-mwa],[data-mwgo],[data-wdec],[data-mwopen]"); if (!el) return; const d = el.dataset;
   const keep = () => { const a = document.getElementById("w-amt"), r = document.getElementById("w-ref"); if (a && a.value) S.wf.amt = a.value.replace(/[^\d.]/g, ""); if (r) S.wf.ref = r.value; };
   if (d.wfc){ keep(); S.wf.club = d.wfc; render(); return; }
-  if (d.wfa){ keep(); S.wf.amt = +d.wfa; const a = document.getElementById("w-amt"); if (a) a.value = ""; render(); return; }
+  if (d.wfa){ keep(); S.wf.amt = +d.wfa; S.wf.stage = "pack"; const a = document.getElementById("w-amt"); if (a) a.value = ""; render(); return; }
   if (d.wfp){ keep(); S.wf.pay = d.wfp; render(); return; }
   if ("wsend" in d){ keep(); const f = S.wf; const r = await sb.rpc("wallet_topup_request", {p_club: f.club, p_amount: +f.amt, p_pay: f.pay, p_ref: f.ref}); if (r.error){ toast(errMsg(r.error)); return; }
-    toast(t("wSent")); S.wf.ref = ""; await loadWallet(); render(); return; }
+    toast(t("wSent")); S.wf.ref = ""; S.wf.stage = "pack"; await loadWallet(); render(); return; }
   if (d.wtopfor){ S.wf = {club: d.wtopfor, amt: 20, pay: "cash", ref: ""}; go("wallet"); return; }
   if (d.mwa){ S.mw.amt = +d.mwa; render(); return; }
   if ("mwgo" in d){ const a = document.getElementById("mw-amt"); if (a && a.value) S.mw.amt = a.value.replace(/[^\d.-]/g, ""); el.disabled = true;
@@ -19651,16 +19707,16 @@ l18T("checkin", "l18-ci", mn => { const cam = mn.querySelector(".ci-cam");
     res.querySelectorAll(".ci-p").forEach(p => { const nm = p.childNodes[1] && p.childNodes[1].nodeType === 3 ? p.childNodes[1].nodeValue : ""; p.insertAdjacentHTML("afterbegin", l18Hx(nm)); }); } });
 
 /* ---------- G · Desk wallet: Add cash | Take points ---------- */
-const l18Tabs = on => `<div class="l18-seg"><button class="${on === "cash" ? "on" : ""}" ${on === "cash" ? "disabled" : "data-mwopen"}>${kL("Add cash", "ضيف كاش")}</button><button class="${on === "pts" ? "on" : ""}" ${on === "pts" ? "disabled" : "data-mpopen"}>${kL("Take points", "اقبض نقاط")}</button></div>`;
+const l18Tabs = on => { const md = on === "pts" ? (S.mpMode === "add" ? "add" : "take") : ""; return `<div class="l18-seg"><button class="${md === "add" ? "on" : ""}" ${md === "add" ? "disabled" : 'data-mpmode="add"'}>${kL("Add cash", "ضيف كاش")}</button><button class="${md === "take" ? "on" : ""}" ${md === "take" ? "disabled" : 'data-mpmode="take"'}>${kL("Take points", "اقبض نقاط")}</button></div>`; };
 l18T("mwallet", "l18-mw", mn => { const h1 = mn.querySelector(".kh-t h1"); if (h1) h1.textContent = kL("Desk wallet", "محفظة الكاونتر"); const top = mn.querySelector(".top"); if (top) top.insertAdjacentHTML("afterend", l18Tabs("cash"));
   const m = S.mw || {}; const sec = mn.querySelector(".twsec"); if (!sec || !m.p) return;
   const hd = sec.querySelector(".between"); if (hd) hd.outerHTML = `<div class="l18-pl">${l18Hx(m.p.name)}<span><b>${esc(m.p.name)}</b></span><em>${money(+m.p.balance)}</em></div>`;
   const amt = +m.amt || 0; const go = sec.querySelector("[data-mwgo]");
-  if (go){ go.className = "cta gold l18-big"; if (amt > 0) go.insertAdjacentHTML("beforeend", `<small>${esc(kL(`${m.p.name.split(" ")[0]} gets ${ptFmt(Math.round(amt * 220))} points right away`, `${m.p.name.split(" ")[0]} بياخد ${ptFmt(Math.round(amt * 220))} نقطة فوراً`))}</small>`);
-    if (amt > 0) go.insertAdjacentHTML("beforebegin", `<div class="l18-cv"><span class="l17-sp"></span><div><small>${kL("Cash in", "كاش داخل")}</small><b dir="ltr">${money(amt)}</b></div><i>${lang === "ar" ? "←" : "→"}</i><div><small>${kL("Points out", "نقاط طالعة")}</small><b class="g" dir="ltr">${ptFmt(Math.round(amt * 220))}</b></div></div>`); } });
+  if (go){ go.className = "cta gold l18-big"; if (amt > 0) go.insertAdjacentHTML("beforeend", `<small>${esc(kL(`${m.p.name.split(" ")[0]} gets ${ptFmt(Math.round(amt * PT_TOP))} points right away`, `${m.p.name.split(" ")[0]} بياخد ${ptFmt(Math.round(amt * PT_TOP))} نقطة فوراً`))}</small>`);
+    if (amt > 0) go.insertAdjacentHTML("beforebegin", `<div class="l18-cv"><span class="l17-sp"></span><div><small>${kL("Cash in", "كاش داخل")}</small><b dir="ltr">${money(amt)}</b></div><i>${lang === "ar" ? "←" : "→"}</i><div><small>${kL("Points out", "نقاط طالعة")}</small><b class="g" dir="ltr">${ptFmt(Math.round(amt * PT_TOP))}</b></div></div>`); } });
 l18T("mpoints", "l18-mp", mn => { const h1 = mn.querySelector(".kh-t h1"); if (h1) h1.textContent = kL("Desk wallet", "محفظة الكاونتر"); const top = mn.querySelector(".top"); if (top) top.insertAdjacentHTML("afterend", l18Tabs("pts"));
-  const nt = mn.querySelector("#mp-note"); if (nt) nt.closest("label").insertAdjacentHTML("afterend", `<div class="l18-for">${[["Court", "ملعب"], ["Drinks", "مشروبات"], ["Lesson", "درس"], ["Gear", "معدات"]].map(([e, a]) => `<button type="button" data-l18for="${esc(kL(e, a))}">${esc(kL(e, a))}</button>`).join("")}</div>`);
-  const dn = mn.querySelector('.card[style*="green-soft"]'); if (dn){ dn.removeAttribute("style"); dn.className = "card l18-rc"; dn.innerHTML = `<span class="l18-okc">${L5(L18I.ok, "#fff")}</span><b>${esc((S.mp && S.mp.done) || "")}</b><button class="cta blue" data-mpopen>${kL("Next player", "اللاعب التالي")}</button>`; } });
+  const nt = mn.querySelector("#mp-note"); if (S.mpMode === "add"){ const fm = mn.querySelector("#mpF"); if (fm) fm.insertAdjacentHTML("afterend", `<button class="linkbtn wb-fix" data-mwopen>${esc(kL("Fix a mistake (minus amount)", "صحّح غلطة (مبلغ بالسالب)"))}</button>`); } if (nt && S.mpMode !== "add") nt.closest("label").insertAdjacentHTML("afterend", `<div class="l18-for">${[["Court", "ملعب"], ["Drinks", "مشروبات"], ["Lesson", "درس"], ["Gear", "معدات"]].map(([e, a]) => `<button type="button" data-l18for="${esc(kL(e, a))}">${esc(kL(e, a))}</button>`).join("")}</div>`);
+  const dn = mn.querySelector('.card[style*="green-soft"]'); if (dn){ dn.removeAttribute("style"); dn.className = "card l18-rc"; dn.innerHTML = `<span class="l18-okc">${L5(L18I.ok, "#fff")}</span><b>${esc((S.mp && S.mp.done) || "")}</b><button class="cta blue" data-mpopen="keep">${kL("Next player", "اللاعب التالي")}</button>`; } });
 app.addEventListener("click", e => { const b = e.target.closest("[data-l18for]"); if (!b) return; e.preventDefault(); const i = document.getElementById("mp-note"); if (i){ i.value = b.dataset.l18for; document.querySelectorAll("[data-l18for]").forEach(x => x.classList.toggle("on", x === b)); } });
 
 /* ===== lit19 (7 Dec): lit club tools — Desk + Manager (approved mock club_final A–E). Every tool stays; only the frame, tabs, sizes and icons change. ===== */
@@ -22895,7 +22951,7 @@ function homeDeck(nc, heroM, pre){
   if (tc.length){ const at = hero ? items.indexOf(hero) + 1 : ns ? 1 : 0; items.splice(at, 0, ...tc); }
   const rest = tp.innerHTML;
   if (!items.length) return {deck: "", used, rest, cards: false};
-  const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); if (sig !== HM.sig){ HM.sig = sig; HM.i = 0; } HM.i = Math.max(0, Math.min(n - 1, HM.i));
+  const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); HM.i = hmPick(items); /* 17 Dec: stay on the card you were on (was: back to card 1 on every redraw) */
   const its = items.map((h, k) => { const p = k - HM.i; return `<div class="l71-it" data-p="${p < 0 ? "g" : p}" aria-hidden="${p ? "true" : "false"}"${p ? " inert" : ""}>${h}</div>`; }).join("");
   const nav = n > 1 ? `<div class="l71-nav"><span class="l71-dots">${items.map((x, k) => `<i${k === HM.i ? ' class="on"' : ""}></i>`).join("")}</span><span class="l71-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(kL("Swipe", "اسحب"))}</span></div>` : "";
   const deck = `<div class="l71-deck${n > 1 ? " multi" : ""}${HM.i >= n - 1 ? " l81-end" : ""}${HM.i <= 0 ? " l81-start" : ""}" style="--a: 1;"><div class="l71-st">${its}</div>${nav}</div>`;
@@ -22922,7 +22978,7 @@ function homeMenu(){ const pts = !!(S.user && S.pts), passOff = (typeof l66Off =
     <div class="l80-r"><span class="l">${kL("Theme", "المظهر")}</span><span class="l80-sg"><button type="button" class="${dark ? "" : "on"}"${dark ? " data-dark" : ""} aria-label="${kL("Light", "فاتح")}">${HMI.sun}</button><button type="button" class="${dark ? "on" : ""}"${dark ? "" : " data-dark"} aria-label="${kL("Dark", "غامق")}">${HMI.moon}</button></span></div>
     <div class="l80-r"><span class="l">${kL("Language", "اللغة")}</span><span class="l80-sg"><button type="button" class="${ar ? "" : "on"}"${ar ? " data-lang" : ""}>EN</button><button type="button" class="${ar ? "on" : ""}"${ar ? "" : " data-lang"}>ع</button></span></div></div>`; }
 function homeBar(){ const pts = !!(S.user && S.pts), passOff = (typeof l66Off === "function" && l66Off()) || !pts, rw = pts ? ppCollectN() : 0;
-  return `<div class="top hm-top hm2 l80-top"><div class="logo"><img class="lgword" src="playpal-word.png" alt="PlayPal"></div><span class="hm-sp"></span><div class="hm-dock">${bell()}<button class="l80-mb${HM.open ? " on" : ""}" data-l80="menu" type="button" aria-label="${kL("Menu", "القائمة")}" aria-expanded="${HM.open}">${HM.open ? HMI.x : HMI.menu}${!HM.open && rw > 0 && !passOff ? '<i class="l80-dot"></i>' : ""}</button></div>${S.user ? "" : `<button class="pill" data-go="auth">${t("signin")}</button>`}${homeMenu()}</div>`; }
+  return `<div class="top hm-top hm2 l80-top"><div class="logo"><img class="lgword" decoding="sync" src="playpal-word.png" alt="PlayPal"></div><span class="hm-sp"></span><div class="hm-dock">${bell()}<button class="l80-mb${HM.open ? " on" : ""}" data-l80="menu" type="button" aria-label="${kL("Menu", "القائمة")}" aria-expanded="${HM.open}">${HM.open ? HMI.x : HMI.menu}${!HM.open && rw > 0 && !passOff ? '<i class="l80-dot"></i>' : ""}</button></div>${S.user ? "" : `<button class="pill" data-go="auth">${t("signin")}</button>`}${homeMenu()}</div>`; }
 
 /* ---------- Home ---------- */
 const homeGuest = V.home;
@@ -22959,9 +23015,15 @@ function homeMeasure(){ requestAnimationFrame(() => { try { hcFit(document.query
       const h = el.scrollHeight; it.style.display = sv[0]; it.style.position = sv[1]; it.style.visibility = sv[2]; el.style.minHeight = sv[3]; return h; });
     const mx = Math.max(...hs); if (mx > 0){ dk.style.setProperty("--l71h", mx + "px"); dk.dataset.l81h = String(mx); } } catch (e) {} }); }
 
+/* 17 Dec: each Home card gets a steady key (its data-… links, or its words without numbers), so a redraw keeps the card you swiped to */
+function hmKey(h){ try { const t = (String(h).match(/<[^>]+>/) || [""])[0];
+  const d = [...String(h).matchAll(/\sdata-(match|club|go|l53a|fm4|sc2|t|slug|lg|cls|bk|booking|id)="([^"]+)"/g)].slice(0, 2).map(m => m[1] + "=" + m[2]).join("&");
+  const c = (t.match(/class="([^"]*)"/) || [0, ""])[1].split(" ")[0];
+  return c + "|" + d + "|" + String(h).replace(/<[^>]+>/g, " ").replace(/[\d\s:·.,٠-٩]+/g, " ").trim().slice(0, 40); } catch (e) { return ""; } }
+function hmPick(items){ const n = items.length; let i = -1; if (HM.key) i = items.map(hmKey).indexOf(HM.key); if (i < 0) i = HM.i || 0; return Math.max(0, Math.min(n - 1, i)); }
 /* show card i without redrawing the page */
 function homeLay(){ const dk = document.querySelector("#app .l71-deck"); if (!dk) return; const its = [...dk.querySelectorAll(".l71-it")], n = its.length; if (!n) return;
-  HM.i = Math.max(0, Math.min(n - 1, HM.i || 0));
+  HM.i = Math.max(0, Math.min(n - 1, HM.i || 0)); try { if (HM.i > 0 || HM.key) HM.key = hmKey(its[HM.i].innerHTML); } catch (e) {}
   its.forEach((it, k) => { const p = k - HM.i; it.dataset.p = p < 0 ? "g" : String(p); it.setAttribute("aria-hidden", p ? "true" : "false"); it.inert = !!p; it.style.transform = ""; it.classList.remove("l81-up"); });
   dk.classList.toggle("l81-end", HM.i >= n - 1); dk.classList.toggle("l81-start", HM.i <= 0);
   dk.querySelectorAll(".l71-dots i").forEach((d, k) => d.classList.toggle("on", k === HM.i)); }
@@ -23105,7 +23167,7 @@ function cmTags(html){ try { const t = document.createElement("template"); t.inn
     if (!S.sug && typeof homeSug === "function" && !L74.sug){ L74.sug = 1; homeSug().then(() => { if (S.view === "community") softRender(); }); }
     l35LfpLoad(); const q = l35Squad(); if (q && !L35.off.rd) l35RdLoad(q.L.id);
     if (ct === "feed" && S.com.feed == null && !L74.fd){ L74.fd = 1; comFeed().then(() => { L74.fd = 0; if (S.view === "community") softRender(); }); }
-    if (ct === "groups" && S.com.groups == null && !L74.gr){ L74.gr = 1; comGroups().then(() => { L74.gr = 0; if (S.view === "community") softRender(); }); } } catch (e) {}
+    if (ct === "groups" && S.com.groups == null && !L74.gr && Date.now() - (S.com.grAt || 0) > 15000){ L74.gr = 1; comGroups().then(() => { L74.gr = 0; if (S.view === "community") softRender(); }); } } catch (e) {}
   const mine = PL.d ? l74Mine() : null, iv = PL.d ? l74Invites() : [];
   const chips = `<div class="l74-ch" role="tablist">${[["chats", kL("Chats & friends", "الشات والرفقات")], ["groups", kL("Groups", "المجموعات")], ["feed", kL("Feed", "المنشورات")]].map(([v, t2]) => `<button type="button" role="tab" aria-selected="${ct === v}" class="${ct === v ? "on" : ""}" data-l74ct="${v}">${esc(t2)}${v === "chats" && l38Un() ? `<em>${l38Un()}</em>` : ""}</button>`).join("")}</div>`;
   let body = "";
@@ -23577,7 +23639,7 @@ function cm2New(){ const F = ((PM.d || {}).friends || []).slice().sort((a, b) =>
     if (S.frIn === undefined && typeof kpFrLoad === "function"){ S.frIn = null; kpFrLoad().then(() => { if (S.view === "community") softRender(); }); }
     l35LfpLoad(); cm2Load(); if (typeof civLoad === "function") civLoad();
     if (ct === "feed" && S.com.feed == null && !CM2.fd){ CM2.fd = 1; comFeed().then(() => { CM2.fd = 0; if (S.view === "community") softRender(); }); }
-    if (S.com.groups == null && !CM2.gr){ CM2.gr = 1; comGroups().then(() => { CM2.gr = 0; if (S.view === "community") softRender(); }); }
+    if (S.com.groups == null && !CM2.gr && Date.now() - (S.com.grAt || 0) > 15000){ CM2.gr = 1; comGroups().then(() => { CM2.gr = 0; if (S.view === "community") softRender(); }); }
     if (S.board == null && !CM2.bd && typeof loadBoard === "function"){ CM2.bd = 1; Promise.resolve(loadBoard()).then(() => { if (S.view === "community") softRender(); }, () => {}); } } catch (e) {}
   if (CM2.newc) return cm2New();
   const civ = typeof CIV !== "undefined" && CIV.list.length ? `<div class="civ">${CIV.list.map(civRow).join("")}</div>` : "";
@@ -23682,7 +23744,7 @@ qaSheet = function(){ const row = (k, attr, a, b) => `<button class="fab-it d2-q
   const grp = (l, rows) => rows ? `<div class="d2-gl">${l}</div><div class="d2-rows">${rows}</div>` : "";
   return `<div class="d2-qh"><b>${t("fabT")}</b></div>`
     + grp(kL("At the desk", "عالكاونتر"), row("ci", "data-ciopen", "fabCi", "fabCiS") + row("book", 'data-fabgo="book"', "fabBook", "fabBookS"))
-    + grp(kL("Money", "المصاري"), row("wal", "data-mwopen", "fabW", "fabWS") + row("pts", "data-mpopen", "fabP", "fabPS"))
+    + grp(kL("Money", "المصاري"), row("wal", "data-mpadd", "fabW", "fabWS") + row("pts", "data-mpopen", "fabP", "fabPS"))
     + grp(kL("Bring players in", "جيب لاعبين"), (S.profile && S.profile.is_admin ? row("post", 'data-fabgo="post"', "fabPost", "fabPostS") : "") + row("deal", 'data-fabgo="deal"', "fabDeal", "fabDealS")); };
 
 /* ---------- Desk wallet: numbered steps ---------- */
@@ -23697,17 +23759,17 @@ d2T("mpoints", mn => { const f = mn.querySelector("#mpF"); if (!f) return; mn.cl
   const lab = id => { const i = f.querySelector("#" + id); return i && i.closest("label"); };
   const ph = lab("mp-phone"), cd = lab("mp-code"), am = lab("mp-amt"), nt = lab("mp-note");
   if (ph){ ph.insertAdjacentHTML("beforebegin", d2Step(1, kL("Player's phone", "موبايل اللاعب"))); const sp = ph.querySelector("span"); if (sp) sp.remove(); const i = ph.querySelector("input"); if (i) i.setAttribute("placeholder", "09…"); }
-  if (cd){ cd.insertAdjacentHTML("beforebegin", d2Step(2, kL("Code from their phone", "الكود من موبايله"), kL("Rewards → Spend → Pay at a club desk", "المكافآت ← اصرف ← ادفع عالكاونتر")));
+  if (cd){ cd.insertAdjacentHTML("beforebegin", d2Step(2, kL("Code from their phone", "الكود من موبايله"), kL("Profile → Wallet → Desk code", "حسابي ← المحفظة ← كود الاستقبال")));
     const inp = cd.querySelector("#mp-code"); inp.type = "hidden"; const sp = cd.querySelector("span"); if (sp) sp.remove();
     cd.insertAdjacentHTML("beforeend", `<span class="d2-code" dir="ltr">${[0, 1, 2, 3, 4, 5].map(i => `<input inputmode="numeric" maxlength="1" data-d2c="${i}" autocomplete="one-time-code" aria-label="${i + 1}">`).join("")}</span>`); }
-  if (am){ am.insertAdjacentHTML("beforebegin", d2Step(3, kL("Amount", "المبلغ"))); const sp = am.querySelector("span"); if (sp) sp.remove(); am.classList.add("d2-amt");
+  if (am){ am.insertAdjacentHTML("beforebegin", d2Step(3, kL("Amount", "المبلغ"), S.mpMode === "add" ? kL("Cash the player gives you", "الكاش يلي عطاك ياه اللاعب") : "")); const sp = am.querySelector("span"); if (sp) sp.remove(); am.classList.add("d2-amt");
     am.insertAdjacentHTML("afterbegin", `<em>$</em>`); am.insertAdjacentHTML("beforeend", `<small class="d2-pts" dir="auto"></small>`); }
   if (nt){ const sp = nt.querySelector("span"); if (sp) sp.textContent = kL("What for (optional)", "لشو (اختياري)"); }
   const go = f.querySelector("button[type=submit]"); if (go) go.classList.add("d2-charge");
   setTimeout(d2Amt, 0); });
 function d2Amt(){ const a = document.getElementById("mp-amt"); if (!a) return; const usd = +String(a.value).replace(/[^\d.]/g, "") || 0, pts = Math.ceil(usd * (typeof PT_USD !== "undefined" ? PT_USD : 200)), s = document.querySelector(".d2-pts"), go = document.querySelector(".d2-charge");
   if (s) s.textContent = usd ? kL(`= ${ptFmt(pts)} points`, `= ${ptFmt(pts)} نقطة`) : "";
-  if (go) go.innerHTML = usd ? esc(kL("Charge ", "اقبض ")) + `<bdi dir="ltr">${esc(money(usd))}</bdi>` + esc(kL(" in points", " نقاط")) : esc(t("mpT")); }
+  const add = S.mpMode === "add"; if (go) go.innerHTML = usd ? (add ? esc(kL("Add ", "ضيف ")) + `<bdi dir="ltr">${esc(money(usd))}</bdi>` + esc(kL(` · ${ptFmt(Math.round(usd * PT_TOP))} points`, ` · ${ptFmt(Math.round(usd * PT_TOP))} نقطة`)) : esc(kL("Charge ", "اقبض ")) + `<bdi dir="ltr">${esc(money(usd))}</bdi>` + esc(kL(" in points", " نقاط"))) : esc(add ? kL("Add cash as points", "ضيف كاش كنقاط") : t("mpT")); }
 document.addEventListener("input", e => { const x = e.target; if (!x) return;
   if (x.id === "mp-amt") d2Amt();
   if (x.dataset && x.dataset.d2c != null){ const v = x.value.replace(/\D/g, ""); x.value = v.slice(-1);
@@ -23765,7 +23827,7 @@ function p2After(){ const mn = document.querySelector("#app main.l77-me.p2"); if
       b.textContent = "0"; const tn = b.firstChild; const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); tn.nodeValue = String(k < 1 ? Math.round(v * e) : v); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
     const bar = mn.querySelector(".pc-prog .bar i"); if (bar){ const w = bar.style.width || getComputedStyle(bar).width; bar.style.transition = "none"; bar.style.width = "0"; bar.offsetWidth; bar.style.transition = "width .9s cubic-bezier(.2,.8,.2,1)"; bar.style.width = w; } } }
 { const _r2 = render; render = function(){ const r = _r2.apply(this, arguments); if (S.view === "me") setTimeout(p2After, 0); return r; }; }
-{ const _g2 = go; go = function(v){ if (v === "me" && S.view !== "me"){ P2.anim = true; P2.pill = null; P2.flip = false; } return _g2.apply(this, arguments); }; }
+{ const _g2 = go; go = function(v){ if (v === "me" && S.view !== "me"){ P2.anim = !P2.did; P2.did = true; /* 17 Dec: numbers count up once per app open */ P2.pill = null; P2.flip = false; } return _g2.apply(this, arguments); }; }
 /* remember which way we move when a tab is tapped */
 window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app main.l77-me .l77-tb > button"); if (!b) return; const L = P2TABS(), i = L.indexOf(b), j = L.findIndex(x => x.classList.contains("on")); if (i >= 0 && j >= 0 && i !== j) P2.dir = i > j ? 1 : -1; }, true);
 
@@ -23829,7 +23891,7 @@ try { document.fonts && document.fonts.ready.then(() => { document.querySelector
    Community  D header + friends row fold into a slim bar, tabs stick under it · E swipe between Feed · Groups · Chats, the pill slides. ===== */
 const M2 = {rise: false, pill: null, dir: 0, ct: ""};
 const M2BALL = '<svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#D8F06A" stroke="#9DB52A" stroke-width="2"/><path d="M5 12c8 3 18 3 26 10M5 24c8-3 18-3 26-10" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
-{ const _gm2 = go; go = function(v){ if (v === "home" && S.view !== "home" && !matchMedia("(prefers-reduced-motion: reduce)").matches){ const H = document.documentElement; H.classList.remove("m2-rising"); clearTimeout(M2.rt); setTimeout(() => H.classList.add("m2-rising"), 0); M2.rt = setTimeout(() => H.classList.remove("m2-rising"), 1000); } if (v === "community" && S.view !== "community") M2.pill = null; return _gm2.apply(this, arguments); }; }
+{ const _gm2 = go; go = function(v){ if (v === "home" && S.view !== "home" && !M2.rose && !matchMedia("(prefers-reduced-motion: reduce)").matches){ M2.rose = 1; /* 17 Dec: rise in once per app open, not on every switch back to Home (Talal's clips: the top card went blank each time) */ const H = document.documentElement; H.classList.remove("m2-rising"); clearTimeout(M2.rt); setTimeout(() => H.classList.add("m2-rising"), 0); M2.rt = setTimeout(() => H.classList.remove("m2-rising"), 1000); } if (v === "community" && S.view !== "community") M2.pill = null; return _gm2.apply(this, arguments); }; }
 { const _rm2 = render; render = function(){ const r = _rm2.apply(this, arguments); if (S.view === "home" || S.view === "community") setTimeout(m2After, 0); return r; }; }
 
 /* the next-match chip for the Home slim bar, read from the match card in the deck */
@@ -24031,7 +24093,7 @@ function fcQuiet(d){ const p = new Intl.DateTimeFormat("en-GB", {timeZone: TZ, w
   return h < 6 || (["Sun", "Mon", "Tue", "Wed", "Thu"].includes(wd) && h >= 10 && h < 17); }
 function fcTod(d){ const h = +new Intl.DateTimeFormat("en-GB", {timeZone: TZ, hour: "2-digit", hourCycle: "h23"}).format(d); return h < 6 || h >= 17 ? "eve" : h < 12 ? "morn" : "aft"; }
 const fcEach = p => p == null ? "" : money(Math.round(p / 4 * 100) / 100);
-const fcRange = () => { const l = +((S.profile || {}).level); if (!(l > 0)) return null; return [Math.max(0.5, Math.round((l - 0.25) * 100) / 100), Math.min(7, Math.round((l + 0.75) * 100) / 100)]; };
+const fcRange = () => { const l = +((S.profile || {}).level); if (!(l > 0)) return null; return [Math.max(0.5, Math.round((l - 0.5) * 100) / 100), Math.min(7, Math.round((l + 1) * 100) / 100)]; }; /* 17 Dec: competitive = your level −0.5 / +1 */
 const fcSide = () => { const s = (S.profile || {}).side; return s === "L" ? kL("Left", "يسار") : s === "R" ? kL("Right", "يمين") : kL("Both", "الجهتين"); };
 const fcIc = {lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
@@ -24658,7 +24720,7 @@ function hc2FcCard(m){ const ps = m.players || [], n = ps.length, at = new Date(
       const before = mine.filter(m => new Date(m.at).getTime() < at0).map(hc2FcCard), after = mine.filter(m => new Date(m.at).getTime() >= at0).map(hc2FcCard);
       const at = first < 0 ? items.length : first; items.splice(at, 0, ...before); const a2 = (first < 0 ? items.length : first + before.length + 1); items.splice(Math.min(a2, items.length), 0, ...after); }
     if (!items.length) return r;
-    const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); if (sig !== HM.sig){ HM.sig = sig; HM.i = 0; } HM.i = Math.max(0, Math.min(n - 1, HM.i));
+    const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); HM.i = hmPick(items); /* 17 Dec: stay on the card you were on (was: back to card 1 on every redraw) */
     const its = items.map((h, k) => { const p = k - HM.i; return `<div class="l71-it" data-p="${p < 0 ? "g" : p}" aria-hidden="${p ? "true" : "false"}"${p ? " inert" : ""}>${h}</div>`; }).join("");
     const navOld = tp.content.querySelector(".l71-nav"), sw = navOld ? (navOld.querySelector(".l71-sw") || {outerHTML: ""}).outerHTML : "";
     const nav = n > 1 ? `<div class="l71-nav"><span class="l71-dots">${items.map((x, k) => `<i${k === HM.i ? ' class="on"' : ""}></i>`).join("")}</span>${sw}</div>` : "";
@@ -24752,7 +24814,7 @@ function sc2Card(b){ const d = new Date(b.starts_at), n = +b.players || 0, miss 
     const cards = need.map(b => { const h = sc2Card(b); return typeof hc2Paint === "function" ? hc2Paint(h, "coral") : h; });
     const at = items.length && /\bnsl-card\b/.test(items[0].slice(0, 300)) ? 1 : 0; items.splice(at, 0, ...cards);
     if (!items.length) return r;
-    const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); if (sig !== HM.sig){ HM.sig = sig; HM.i = 0; } HM.i = Math.max(0, Math.min(n - 1, HM.i));
+    const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); HM.i = hmPick(items); /* 17 Dec: stay on the card you were on (was: back to card 1 on every redraw) */
     const its = items.map((h, k) => { const p = k - HM.i; return `<div class="l71-it" data-p="${p < 0 ? "g" : p}" aria-hidden="${p ? "true" : "false"}"${p ? " inert" : ""}>${h}</div>`; }).join("");
     const navOld = tp.content.querySelector(".l71-nav"), sw = navOld ? (navOld.querySelector(".l71-sw") || {outerHTML: ""}).outerHTML : "";
     const nav = n > 1 ? `<div class="l71-nav"><span class="l71-dots">${items.map((x, k) => `<i${k === HM.i ? ' class="on"' : ""}></i>`).join("")}</span>${sw || `<span class="l71-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(kL("Swipe", "اسحب"))}</span>`}</div>` : "";
@@ -24897,7 +24959,7 @@ function fmCard(){ const m = OW.fm; if (!m || !m.id || new Date(m.at) < new Date
   try { if (!S.user) return r; fmLoad(); const card = fmCard(); if (!card) return r;
     const tp = document.createElement("template"); tp.innerHTML = r.deck || ""; const st = tp.content.querySelector(".l71-st"); let items = st ? [...st.children].map(it => it.innerHTML) : [];
     let at = 0; while (at < items.length && /data-sc2=|\bnsl-card\b/.test(items[at].slice(0, 4000))) at++; items.splice(at, 0, card);
-    const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); if (sig !== HM.sig){ HM.sig = sig; HM.i = 0; } HM.i = Math.max(0, Math.min(n - 1, HM.i));
+    const n = items.length, sig = items.map(h => h.slice(0, 80)).join("|"); HM.i = hmPick(items); /* 17 Dec: stay on the card you were on (was: back to card 1 on every redraw) */
     const its = items.map((h, k) => { const p = k - HM.i; return `<div class="l71-it" data-p="${p < 0 ? "g" : p}" aria-hidden="${p ? "true" : "false"}"${p ? " inert" : ""}>${h}</div>`; }).join("");
     const navOld = tp.content.querySelector(".l71-nav"), sw = navOld ? (navOld.querySelector(".l71-sw") || {outerHTML: ""}).outerHTML : "";
     const nav = n > 1 ? `<div class="l71-nav"><span class="l71-dots">${items.map((x, k) => `<i${k === HM.i ? ' class="on"' : ""}></i>`).join("")}</span>${sw || `<span class="l71-sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${esc(kL("Swipe", "اسحب"))}</span>`}</div>` : "";
@@ -25235,6 +25297,9 @@ function tsWrap(){ const A = sb && sb.auth;
       return r; }; }
   return !!(A && A.__ts); }
 { let n = 0; const tick = () => { if (tsWrap() || ++n > 1200) return; setTimeout(tick, 50); }; tick(); }
+
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mpmode],[data-mpadd]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+  S.sheet = null; S.mp = null; S.mpMode = b.dataset.mpmode || "add"; if (S.view === "mpoints") render(); else go("mpoints"); }, true);
 
 render();
 boot();
