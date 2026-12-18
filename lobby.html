@@ -22,7 +22,7 @@
   a.onload = done; a.onerror = function(){ var b = document.createElement("script"); b.async = true; b.src = "https://unpkg.com/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"; b.onload = done; b.onerror = done; document.head.appendChild(b); };
   document.head.appendChild(a); });</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <style>
 /* Layout: one phone-width app column (bottom tab bar, stacked cards), centred on a tinted stage on wide screens */
 :root{
@@ -9870,6 +9870,20 @@ html[dir=rtl] #app .l5-tiles .l5-t b,[dir=rtl] #app .l5-tiles .l5-t b{font-size:
 html:not(.zz1) body:not(.zz2) #app main.h3:not(.zz3){background:radial-gradient(60% 40% at 10% 8%,rgba(43,110,232,.28),transparent 70%),radial-gradient(55% 40% at 95% 55%,rgba(30,158,90,.22),transparent 70%),radial-gradient(50% 35% at 20% 95%,rgba(240,170,20,.18),transparent 70%),#EEF2F7!important}
 html[data-theme=dark]:not(.zz1) body:not(.zz2) #app main.h3:not(.zz3){background:radial-gradient(60% 40% at 10% 8%,rgba(43,110,232,.35),transparent 70%),radial-gradient(55% 40% at 95% 55%,rgba(30,158,90,.28),transparent 70%),radial-gradient(50% 35% at 20% 95%,rgba(240,170,20,.16),transparent 70%),#0A1120!important}
 
+/* 18 Dec: Home buttons font = Montserrat Black italic (English; Arabic keeps Cairo) */
+#app .l5-tiles .l5-t b{font-family:"Montserrat",var(--disp)!important;font-weight:900!important;font-style:italic!important;text-transform:uppercase!important;letter-spacing:-.4px!important;font-size:15.5px!important}
+html[dir=rtl] #app .l5-tiles .l5-t b,[dir=rtl] #app .l5-tiles .l5-t b{font-family:Cairo,var(--body)!important;font-style:normal!important;letter-spacing:0!important;font-size:17px!important}
+
+/* 18 Dec: Home sticky header = floating capsule (C), a little see-through; shows after scrolling */
+html body #app main .hm-top.l80-top{position:sticky!important;top:0;transition:background .2s,box-shadow .2s,border-radius .2s,top .2s,margin .2s,padding .2s}
+html.hcap body #app main .hm-top.l80-top{top:10px;border-radius:999px!important;margin-left:12px!important;margin-right:12px!important;padding:6px 6px 6px 16px!important;min-height:56px;margin-bottom:-2px!important;background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 8px 24px -8px rgba(11,18,32,.25),0 0 0 1px rgba(11,18,32,.06)!important}
+html.hcap[dir=rtl] body #app main .hm-top.l80-top,html.hcap body[dir=rtl] #app main .hm-top.l80-top,html.hcap #app[dir=rtl] main .hm-top.l80-top{padding:6px 16px 6px 6px!important}
+html.hcap[data-theme=dark] body #app main .hm-top.l80-top{background:rgba(17,26,43,.55)!important;box-shadow:0 8px 24px -8px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)!important}
+/* 18 Dec: Home tournament card - the who-vs-who box lighter and see-through */
+#app .l71-deck .wt2.tb2 .tb2-vs{background:rgba(255,255,255,.17)!important;-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);border:1px solid rgba(255,255,255,.32)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)!important}
+/* 18 Dec: "I play in" - picked button lights up; after picking it is one small row under YOU */
+#app .q4-gp button[aria-pressed="true"]{background:#2B6EE8!important;color:#fff!important;border-color:#2B6EE8!important;box-shadow:0 3px 0 #1F55C4!important}
+#app details.q4-gr .st-in .q4-gp{margin:0}
 /* 17 Dec: one-way wallet */
 .wb-sec{display:flex;flex-direction:column;gap:10px}
 .wb-back{align-self:flex-start;min-height:44px;font-size:14px}
@@ -9994,7 +10008,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby172";
+const VERSION = "v294-lobby174";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -26035,15 +26049,20 @@ window.addEventListener("click", e => { const b = e.target.closest && e.target.c
     const g = Q4.g, opt = (k, a, b) => `<button type="button" style="--a:1" data-q4fw="${k}" aria-pressed="${Q4.fcWho === k}"${(k === "w" && g === "m") || (k === "m" && g === "w") ? " disabled" : ""}>${esc(a)}<small>${esc(b)}</small></button>`;
     const block = `<p class="q4-lbl">${esc(kL("Who can join", "مين فيه ينضم"))}</p><div class="q4-who" role="group">${opt("any", kL("Anyone", "أي حدا"), kL("Open to all", "مفتوح للكل"))}${opt("w", kL("Women", "نسائي"), kL("Only women players", "بس لاعبات"))}${opt("m", kL("Men", "رجالي"), kL("Only men players", "بس لاعبين رجال"))}${opt("mx", kL("Mixed", "مختلط"), kL("2 women + 2 men", "2 بنات + 2 شباب"))}</div>${Q4.fcWho !== "any" && !g ? q4GPick(kL("First tell us: you play in", "قلّنا أول: إنت بتلعب")) : ""}`;
     return h.slice(0, ln) + block + h.slice(ln); } catch (e) { return h; } }; }
-function q4GPick(q){ return `<div class="q4-gp" style="--a:1"><p>${esc(q)}</p><div><button type="button" data-q4g="w" aria-pressed="${Q4.g === "w"}">${esc(kL("Women's matches", "ماتشات نسائية"))}</button><button type="button" data-q4g="m" aria-pressed="${Q4.g === "m"}">${esc(kL("Men's matches", "ماتشات رجالية"))}</button></div><p style="margin:8px 0 0;font-weight:600;color:var(--ink-2)">${esc(kL("Only used for Women / Men / Mixed matches. Never shown on your profile.", "بس للماتشات النسائية والرجالية والمختلطة. ما بينعرض أبداً ببروفايلك."))}</p></div>`; }
+function q4GPick(q){ return `<div class="q4-gp" style="--a:1"><p>${esc(q)}</p><div><button type="button" style="--a:1" data-q4g="w" aria-pressed="${Q4.g === "w"}">${esc(kL("Women's matches", "ماتشات نسائية"))}</button><button type="button" style="--a:1" data-q4g="m" aria-pressed="${Q4.g === "m"}">${esc(kL("Men's matches", "ماتشات رجالية"))}</button></div><p style="margin:8px 0 0;font-weight:600;color:var(--ink-2)">${esc(kL("Only used for Women / Men / Mixed matches. Never shown on your profile.", "بس للماتشات النسائية والرجالية والمختلطة. ما بينعرض أبداً ببروفايلك."))}</p></div>`; }
 document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-q4fw], [data-q4g]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
   if (b.dataset.q4fw){ Q4.fcWho = b.dataset.q4fw; render(); return; }
-  const g = b.dataset.q4g; const r = await sb.rpc("set_play_gender", {p_g: g}); if (r.error){ toast(errMsg(r.error)); return; }
-  Q4.g = r.data || g; if ((Q4.fcWho === "w" && Q4.g === "m") || (Q4.fcWho === "m" && Q4.g === "w")) Q4.fcWho = "any"; toast(kL("Saved ✓", "انحفظ ✓")); render(); }, true);
+  const g = b.dataset.q4g, sib = b.parentNode ? [...b.parentNode.querySelectorAll("[data-q4g]")] : []; sib.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const r = await sb.rpc("set_play_gender", {p_g: g}); if (r.error){ sib.forEach(x => x.setAttribute("aria-pressed", String(x.dataset.q4g === Q4.g))); toast(errMsg(r.error)); return; }
+  Q4.g = r.data || g; if (S.stOpen) S.stOpen.q4g = false; if ((Q4.fcWho === "w" && Q4.g === "m") || (Q4.fcWho === "m" && Q4.g === "w")) Q4.fcWho = "any"; toast(kL("Saved ✓", "انحفظ ✓")); render(); }, true);
 /* profile → Settings: I play in */
 { const _vme = V.me; V.me = function(){ const h = _vme.apply(this, arguments); try { if (!Q4.ok || !S.user || S.meTab !== "set" || typeof h !== "string" || h.includes("q4-gp")) return h;
     const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
     const card = `<div class="card" style="--a:1"><b class="q4-h">${esc(kL("I play in", "بلعب بـ"))}</b>${q4GPick(kL("Pick once. It decides which Women / Men / Mixed matches you can join.", "اختار مرة وحدة. منها منعرف أي ماتشات نسائية أو رجالية أو مختلطة فيك تنضم إلها."))}</div>`;
+    if (Q4.g){ /* 18 Dec: picked already = one small row under YOU, opens to change it */
+      S.stOpen = S.stOpen || {}; const val = Q4.g === "w" ? kL("Women's matches", "ماتشات نسائية") : kL("Men's matches", "ماتشات رجالية");
+      const row = `<details class="st-sec q4-gr" data-stsec="q4g"${S.stOpen.q4g ? " open" : ""}><summary>${stIcon("q4g")}<b>${esc(kL("I play in", "بلعب بـ"))}</b><small class="l55-v">${esc(val)}</small><i class="st-chev" aria-hidden="true"></i></summary><div class="st-in">${q4GPick(kL("Change which Women / Men / Mixed matches you can join.", "غيّر أي ماتشات نسائية أو رجالية أو مختلطة فيك تنضم إلها."))}</div></details>`;
+      const at = mn.querySelector('[data-stsec="lvl"]') || mn.querySelector('[data-stsec="acc"]'); if (at){ at.insertAdjacentHTML("afterend", row); return tp.innerHTML; } }
     const first = mn.querySelector("h2.l10-g") || mn.querySelector(".card"); if (first) first.insertAdjacentHTML("beforebegin", card); else mn.insertAdjacentHTML("beforeend", card); return tp.innerHTML; } catch (e) { return h; } }; }
 
 /* after each draw */
@@ -26072,6 +26091,11 @@ try { const had = localStorage.getItem("pl-acct") === "1" || Object.keys(localSt
   if (!had && (S.authMode == null || S.authMode === "in")){ S.authMode = "up"; G1.def = true; } } catch (e) {}
 { const _rg2 = render; render = function(){ try { if (S.user){ localStorage.setItem("pl-acct", "1"); if (G1.def){ G1.def = false; if (S.authMode === "up") S.authMode = "in"; } } } catch (e) {} return _rg2.apply(this, arguments); }; }
 window.addEventListener("click", e => { const b = e.target.closest && e.target.closest('#app main.h3 [data-go="auth"]'); if (b) S.authMode = "in"; }, true);
+
+/* 18 Dec: Home floating capsule header */
+(function(){var on=false;function f(){var v=(window.scrollY||document.documentElement.scrollTop||0)>60;if(v!==on){on=v;document.documentElement.classList.toggle("hcap",v);}}addEventListener("scroll",f,{passive:true});f();})();
+
+ST_IC.q4g = ["#EAF1FE", "#C9DAF9", "#2B6EE8", '<circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14 19a4 4 0 0 1 7 0"/>'];
 
 render();
 boot();
