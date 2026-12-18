@@ -9853,6 +9853,23 @@ html[data-theme=dark] #app .q4-m{color:#6ED6B4}
 .q4-gp div{display:flex;gap:8px}
 .q4-gp button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 14px var(--body);cursor:pointer}
 
+/* 18 Dec: Home tiles - text centred, a little bigger, soft lift (option A) */
+#app .l5-tiles{grid-template-columns:93fr 156fr 93fr!important}
+html[dir=rtl] #app .l5-tiles,[dir=rtl] #app .l5-tiles{grid-template-columns:1fr 1fr 1fr!important}
+#app .l5-tiles .l5-t{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;--gc:#3B7BF0;transform:translateY(-3px);box-shadow:inset 0 2px 0 var(--gc),0 10px 22px -6px color-mix(in srgb,var(--gc) 55%,transparent),0 2px 6px rgba(11,18,32,.12)!important}
+#app .l5-tiles .l5-t:nth-child(2){--gc:#E0A100}
+#app .l5-tiles .l5-t:nth-child(3){--gc:#1E9E5A}
+#app .l5-tiles .l5-t svg{margin-left:auto!important;margin-right:auto!important}
+#app .l5-tiles .l5-t b{font-size:18px!important;letter-spacing:-.6px!important;line-height:1.04!important;text-align:center!important}
+html[dir=rtl] #app .l5-tiles .l5-t b,[dir=rtl] #app .l5-tiles .l5-t b{font-size:17px!important;letter-spacing:0!important}
+#app .l5-tiles .l5-t small{font-weight:700!important;text-align:center!important}
+/* 18 Dec: Home tournament card - club picture kept, spotlight glow removed, soft lift */
+#app .l71-deck .wt2.tb2 .tb3-spot{display:none!important}
+#app .l71-deck .l71-it[data-p="0"]>.wt2.tb2{transform:translateY(-3px);box-shadow:0 16px 34px -10px rgba(40,190,120,.5),0 4px 10px rgba(11,18,32,.18)!important}
+/* 18 Dec: Home - soft colour glow behind solid cards (G1) */
+html:not(.zz1) body:not(.zz2) #app main.h3:not(.zz3){background:radial-gradient(60% 40% at 10% 8%,rgba(43,110,232,.28),transparent 70%),radial-gradient(55% 40% at 95% 55%,rgba(30,158,90,.22),transparent 70%),radial-gradient(50% 35% at 20% 95%,rgba(240,170,20,.18),transparent 70%),#EEF2F7!important}
+html[data-theme=dark]:not(.zz1) body:not(.zz2) #app main.h3:not(.zz3){background:radial-gradient(60% 40% at 10% 8%,rgba(43,110,232,.35),transparent 70%),radial-gradient(55% 40% at 95% 55%,rgba(30,158,90,.28),transparent 70%),radial-gradient(50% 35% at 20% 95%,rgba(240,170,20,.16),transparent 70%),#0A1120!important}
+
 /* 17 Dec: one-way wallet */
 .wb-sec{display:flex;flex-direction:column;gap:10px}
 .wb-back{align-self:flex-start;min-height:44px;font-size:14px}
@@ -9977,7 +9994,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby171";
+const VERSION = "v294-lobby172";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
