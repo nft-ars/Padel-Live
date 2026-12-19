@@ -9915,6 +9915,79 @@ html:not([dir=rtl]):not(.zz) body #app main .l5-tiles{grid-template-columns:1fr 
 html:not([dir=rtl]):not(.zz) body #app main .l5-tiles .l5-t{padding-left:8px!important;padding-right:8px!important}
 html:not([dir=rtl]):not(.zz) body #app main .l5-tiles .l5-t b{font-family:"PPRC","Roboto Condensed","Barlow Condensed",var(--disp)!important;font-weight:900!important;font-style:normal!important;text-transform:uppercase!important;letter-spacing:-.2px!important;font-size:14px!important;line-height:1.06!important}
 @media (max-width:339px){html:not([dir=rtl]):not(.zz) body #app main .l5-tiles .l5-t b{font-size:13px!important;letter-spacing:-.3px!important}}
+/* 19 Dec: level list - Bronze and Silver glow too, each in its own colour (like Gold and Diamond) */
+html body #app .l77-o .lt.kD{box-shadow:inset 0 0 0 2.5px var(--c1),0 0 12px color-mix(in srgb,#E08A45 70%,transparent)}
+html body #app .l77-o .lt.kC{box-shadow:inset 0 0 0 2.5px var(--c1),0 0 13px color-mix(in srgb,#E4ECF7 75%,transparent)}
+html:not([data-theme=dark]) body #app .l77-o .lt.kC{box-shadow:inset 0 0 0 2.5px var(--c1),0 0 13px color-mix(in srgb,#8FA2BF 70%,transparent)}
+/* 19 Dec: "are you a woman?" (asked once, only for Women only matches) */
+#q5-sh{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-end;justify-content:center}
+#q5-sh .q5-dim{position:absolute;inset:0;background:rgba(5,10,20,.55)}
+#q5-sh .q5-box{position:relative;width:100%;max-width:520px;background:var(--card,#fff);color:var(--ink,#0B1220);border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+#q5-sh .q5-box b{font:900 20px/1.1 var(--disp);text-transform:uppercase}
+#q5-sh .q5-box p{margin:0;font:600 15px/1.4 var(--body);color:var(--ink-2,#5B6678)}
+#q5-sh .q5-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+#q5-sh .q5-row button{min-height:48px;border-radius:14px;border:1.5px solid var(--line,#D9E0EA);background:transparent;color:inherit;font:800 15px var(--body)}
+#q5-sh .q5-row button[data-q5="w"]{background:#D6336C;border-color:#D6336C;color:#fff}
+#q5-sh small{font:600 13px var(--body);color:var(--ink-2,#5B6678)}
+html[data-theme=dark] #q5-sh .q5-box{background:#121B2D;color:#F2F5FA}
+html[data-theme=dark] #q5-sh .q5-row button{border-color:#2A3650}
+/* 19 Dec: Home cards = grain, richer soft tint of the meaning colour (Talal picked A+); Ideas = dashed white-blue; tournament = whole photo faded (3) */
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-gold{--hc5:#F2B544;--hc5d:#7A4E00}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-blue{--hc5:#3A74E0;--hc5d:#1A44A3}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-green{--hc5:#2A9D62;--hc5d:#13653C}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-grey{--hc5:#667085;--hc5d:#363E4D}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-purple{--hc5:#7357D6;--hc5d:#46309C}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-teal{--hc5:#1E9C97;--hc5d:#0F6662}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-pink{--hc5:#D9558C;--hc5d:#962D5E}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-coral{--hc5:#F08A68;--hc5d:#A3401F}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-red{--hc5:#D94449;--hc5d:#962429}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(90% 70% at 0 0,rgba(255,255,255,.35),transparent 60%),linear-gradient(150deg,color-mix(in srgb,var(--hc5) 34%,#fff),color-mix(in srgb,var(--hc5) 20%,#fff) 70%)!important;border:0!important}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7):not(.today){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hc5) 33%,transparent),0 12px 24px -14px color-mix(in srgb,var(--hc5) 66%,transparent),0 2px 5px rgba(11,18,32,.08)!important}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7),html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) *:not(.l53-p):not(.l53-b):not(.l41-pas):not(.hc2-ask):not(.hc2-now):not(.l36-tg):not(.l53-tg):not(.l36-tg *):not(.l53-tg *){color:#0B1220!important}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l36-tg,html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-tg{background:rgba(255,255,255,.7)!important;color:var(--hc5d)!important}html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l36-tg *,html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-tg *{color:var(--hc5d)!important}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .hcp-b i,html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l36-bar i{background:rgba(11,18,32,.18)!important}html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .hcp-b i.on,html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l36-bar i.on{background:#0B1220!important}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-p:not(.g),html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-b:not(.g),html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l41-pas{background:var(--hc5)!important;color:#fff!important;border:0!important}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-gold .l53-p:not(.g),html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-gold .l53-b:not(.g),html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-coral .l53-p:not(.g),html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-coral .l53-b:not(.g),html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-gold .l41-pas,html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7).hc2-coral .l41-pas{color:#2A1A00!important}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-p.g,html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-b.g{background:rgba(255,255,255,.55)!important;color:#0B1220!important;border:0!important}
+html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(90% 70% at 0 0,rgba(255,255,255,.07),transparent 60%),linear-gradient(150deg,color-mix(in srgb,var(--hc5) 36%,#121B2D),color-mix(in srgb,var(--hc5) 20%,#121B2D) 70%)!important}
+html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7):not(.today){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hc5) 33%,transparent),0 14px 28px -14px color-mix(in srgb,var(--hc5) 60%,transparent)!important}
+html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7),html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) *:not(.l53-p):not(.l53-b):not(.l41-pas):not(.hc2-ask):not(.hc2-now):not(.l36-tg):not(.l53-tg):not(.l36-tg *):not(.l53-tg *){color:#F2F5FA!important}
+html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l36-tg,html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-tg{background:color-mix(in srgb,var(--hc5) 18%,transparent)!important;color:color-mix(in srgb,var(--hc5) 55%,#fff)!important}html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l36-tg *,html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-tg *{color:color-mix(in srgb,var(--hc5) 55%,#fff)!important}
+html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .hcp-b i,html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l36-bar i{background:rgba(255,255,255,.25)!important}html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .hcp-b i.on,html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l36-bar i.on{background:#fff!important}
+html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-p.g,html[data-theme=dark] body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .l53-b.g{background:rgba(255,255,255,.08)!important;color:#F2F5FA!important}
+html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8){--hc5:#3A74E0;--hc5d:#1E4FB8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(90% 70% at 100% 0,rgba(58,116,224,.12),transparent 60%),linear-gradient(150deg,#FFFFFF,#F2F6FD)!important;border:0!important;outline:2px dashed rgba(58,116,224,.45)!important;outline-offset:-2px;box-shadow:0 10px 22px -16px rgba(11,18,32,.35)!important}
+html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8),html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) *:not(.l53-p):not(.l53-b):not(.l41-pas):not(.l36-tg):not(.l53-tg):not(.l36-tg *):not(.l53-tg *){color:#0B1220!important}
+html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-tg,html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-tg{background:#EAF1FE!important;color:#1E4FB8!important}html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-tg *,html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-tg *{color:#1E4FB8!important}
+html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .hcp-b i,html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-bar i{background:rgba(11,18,32,.18)!important}html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .hcp-b i.on,html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-bar i.on{background:#0B1220!important}
+html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-p:not(.g),html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-b:not(.g),html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l41-pas{background:#3A74E0!important;color:#fff!important;border:0!important}html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-p.g,html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-b.g{background:rgba(11,18,32,.06)!important;color:#0B1220!important;border:0!important}
+html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-k::before,html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-k::before{content:"";display:inline-block;width:15px;height:15px;margin-inline-end:5px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A74E0' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z'/%3E%3C/svg%3E") center/contain no-repeat}
+html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-sq,html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-sq{display:none!important}
+html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(90% 70% at 100% 0,rgba(58,116,224,.18),transparent 60%),linear-gradient(150deg,#132038,#0F1828)!important;outline-color:rgba(141,180,255,.45)!important;box-shadow:0 12px 26px -16px rgba(0,0,0,.8)!important}
+html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8),html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) *:not(.l53-p):not(.l53-b):not(.l41-pas):not(.l36-tg):not(.l53-tg):not(.l36-tg *):not(.l53-tg *){color:#F2F5FA!important}
+html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-tg,html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-tg,html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-tg *,html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-tg *{background:rgba(141,180,255,.16)!important;color:#A9C6FF!important}html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-tg *,html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-tg *{background:none!important}
+html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .hcp-b i,html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-bar i{background:rgba(255,255,255,.25)!important}html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .hcp-b i.on,html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-bar i.on{background:#fff!important}
+html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-p.g,html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-b.g{background:rgba(255,255,255,.07)!important;color:#F2F5FA!important}
+html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l53-k::before,html[data-theme=dark] body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .l36-k::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9C6FF' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z'/%3E%3C/svg%3E")}
+html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .hcs,html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .hcs,html body #app .hA.hc2:not(.hc5-idea):not(.zz5):not(.zz6):not(.zz7) .hcs *,html body #app .hA.hc5-idea:not(.zz5):not(.zz6):not(.zz7):not(.zz8) .hcs *{-webkit-text-fill-color:currentColor!important;box-shadow:none!important}
+/* Home tournament card = whole club picture, softly faded with grain (style 3) */
+html body #app .l71-deck .wt2.tb2:not(.zz5){background:#EEF2F7!important;color:#0B1220!important;border:0!important;box-shadow:0 0 0 1px rgba(11,18,32,.06),0 12px 24px -14px rgba(11,18,32,.4)!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-st{position:static!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;opacity:1!important;filter:none!important;z-index:0!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-sh{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;z-index:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(238,242,247,.10),rgba(238,242,247,.78) 52%,rgba(238,242,247,.9))!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-lg,html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-kick,html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-sb,html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-bd{position:relative!important;z-index:1!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-bd,html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-bd *:not(.wt2-go):not(.wt2-go *){color:#0B1220!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-nm,html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-nm *{color:#3E4656!important}html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-nm b,html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-nm b *{color:#0B1220!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-vs{background:rgba(255,255,255,.7)!important;border:1px solid #fff!important;box-shadow:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-vs>em,html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-vs>em *{color:var(--a)!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-wh,html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-wh *{color:#3E4656!important}html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-wh b,html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-wh strong{color:#0B1220!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .wt2-go{background:var(--a)!important;color:#fff!important}html body #app .l71-deck .wt2.tb2:not(.zz5) .wt2-go *{color:#fff!important}
+html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5){background:#0A1120!important;color:#F2F5FA!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 28px -14px rgba(0,0,0,.8)!important}
+html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-sh{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(10,17,32,.25),rgba(10,17,32,.70) 55%,rgba(10,17,32,.82))!important}
+html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-bd,html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-bd *:not(.wt2-go):not(.wt2-go *){color:#F2F5FA!important}
+html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-nm,html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-nm *,html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-wh,html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-wh *{color:#B9C4D6!important}html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-nm b,html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-nm b *{color:#F2F5FA!important}
+html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-vs{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.2)!important}
+html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-vs>em,html[data-theme=dark] body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-vs>em *{color:color-mix(in srgb,var(--a) 60%,#fff)!important}
+html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-sb{background:rgba(255,255,255,.92)!important;color:#0B1220!important}html body #app .l71-deck .wt2.tb2:not(.zz5) .tb2-sb *{color:#0B1220!important}
 /* 17 Dec: one-way wallet */
 .wb-sec{display:flex;flex-direction:column;gap:10px}
 .wb-back{align-self:flex-start;min-height:44px;font-size:14px}
@@ -10039,7 +10112,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby178";
+const VERSION = "v294-lobby180";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -20782,7 +20855,7 @@ function l35NotReady(){ const q = l35Squad(); if (!q || L35.off.rd || !Array.isA
 { const _r35 = render; render = function(){ const r = _r35.apply(this, arguments); l35Paint(); return r; }; }
 
 document.addEventListener("click", async e => {
-  const b = e.target.closest && e.target.closest("[data-l35], [data-sq=\"hold\"], [data-pl=\"court\"]"); if (!b) return;
+  const b = e.target.closest && e.target.closest("[data-l35]:not([data-l35=\"1\"]), [data-sq=\"hold\"], [data-pl=\"court\"]"); if (!b) return;
   const k = b.getAttribute("data-l35");
   if (!k){ /* F · leader searches before everyone is ready */
     if (L35.go){ L35.go = false; return; } const nr = l35NotReady(); if (!nr.length) return;
@@ -24732,7 +24805,7 @@ function fm4InvSheet(){ if (!FM4.invOpen || !FM4.d) return ""; const L = FM4.inv
   const row = p => `<div class="fm4-ir">${fm4Av(p, 36)}<span class="t"><b><bdi>${esc(p.name)}</bdi></b><small><bdi dir="ltr">${p.lv != null ? (+p.lv).toFixed(2) : "–"}</bdi> · ${esc(fm4Side(p.side))}</small></span>${p.invited ? `<span class="fm4-iv on">${kL("Invited ✓", "انعزم ✓")}</span>` : `<button type="button" class="fm4-iv" style="--a:1" data-fm4="invp|${esc(p.id)}"${left ? "" : " disabled"}>${kL("Invite", "اعزم")}</button>`}</div>`;
   const f = (L || []).filter(p => p.sec === "f"), c = (L || []).filter(p => p.sec === "c");
   const body = L == null ? `<p class="fm4-nt">…</p>` : !L.length ? `<p class="fm4-nt">${kL("No players at this level to suggest yet. Share the link instead.", "لسا ما في لاعبين بهالمستوى نقترحهن. شارك الرابط أحسن.")}</p>`
-    : (f.length ? `<div class="fm4-sec">${kL("Players you follow · at this level", "لاعبين بتتابعهن · بهالمستوى")}</div>${f.map(row).join("")}` : "")
+    : (f.length ? `<div class="fm4-sec">${kL("Players you follow", "لاعبين بتتابعهن")}</div>${f.map(row).join("")}` : "")
       + (c.length ? `<div class="fm4-sec">${esc(tfL("Also at your level · played at {n}", "كمان بمستواك · لعبوا بـ{n}", d.club_name || ""))}</div>${c.map(row).join("")}` : "");
   return `<div class="fc-dim" data-fm4="invx"></div><div class="fc-sh fm4-sh" style="--a:1" role="dialog" aria-modal="true"><div class="fc-hdl"></div>
     <div class="fm3-hd"><h4>${kL("Invite players", "ادعِ لاعبين")}</h4><button type="button" class="fm3-x" style="--a:1" data-fm4="invx" aria-label="${kL("Close", "سكّر")}">${FM4I.x}</button></div>
@@ -26067,35 +26140,35 @@ window.addEventListener("click", e => { const b = e.target.closest && e.target.c
     () => toast(kL("Allow location for PlayPal to sort by Nearest.", "اسمح لـPlayPal يشوف موقعك لترتّب حسب الأقرب.")), {enableHighAccuracy: false, timeout: 12000, maximumAge: 600000}); }, true);
 
 /* ---------- 4 · Men / Women / Mixed ---------- */
-const q4WhoL = w => w === "w" ? kL("Women", "نسائي") : w === "m" ? kL("Men", "رجالي") : w === "mx" ? kL("Mixed", "مختلط") : "";
+const q4WhoL = w => w === "w" ? kL("Women only", "للبنات بس") : ""; /* 19 Dec: Men and Mixed are gone (Step 197) */
 function q4Find(){ if (!Q4.ok) return; const mn = document.querySelector("#app main.om4"), list = mn && mn.querySelector(".n70-list"); if (!list) return;
-  if (!mn.querySelector(".q4-chips")) list.insertAdjacentHTML("beforebegin", `<div class="q4-chips" role="group" style="margin:8px 0">${[["all", kL("All", "الكل")], ["w", kL("Women", "نسائي")], ["m", kL("Men", "رجالي")], ["mx", kL("Mixed", "مختلط")]].map(([k, l]) => `<button type="button" style="--a:1" data-q4who="${k}" aria-pressed="${Q4.who === k}">${esc(l)}</button>`).join("")}</div>`);
+  if (!mn.querySelector(".q4-chips")) list.insertAdjacentHTML("beforebegin", `<div class="q4-chips" role="group" style="margin:8px 0">${[["all", kL("All", "الكل")], ["w", kL("Women only", "للبنات بس")]].map(([k, l]) => `<button type="button" style="--a:1" data-q4who="${k}" aria-pressed="${Q4.who === k}">${esc(l)}</button>`).join("")}</div>`);
   let shown = 0; const rows = [...list.querySelectorAll(".om2-r")];
   rows.forEach(r => { const id = ((r.getAttribute("data-fm4") || "").split("|")[1]) || "", m = id && (FC.list || []).find(x => x.id === id), w = (m && m.who) || "any";
-    if (w !== "any" && !r.querySelector(".q4-tag")){ const tg = `<span class="q4-tag q4-${w}" style="--a:1">${esc(q4WhoL(w))}</span>`, ln = r.querySelector(".om2-s") || r.querySelector(".om2-n");
+    if (w === "w" && !r.querySelector(".q4-tag")){ const tg = `<span class="q4-tag q4-${w}" style="--a:1">${esc(q4WhoL(w))}</span>`, ln = r.querySelector(".om2-s") || r.querySelector(".om2-n");
       if (ln) ln.insertAdjacentHTML("afterbegin", tg); }
     const ok = Q4.who === "all" || w === Q4.who; r.style.display = ok ? "" : "none"; if (ok) shown++; });
   const old = list.querySelector(".q4-none"); if (old) old.remove();
-  if (Q4.who !== "all" && rows.length && !shown) list.insertAdjacentHTML("afterbegin", `<p class="q4-none">${esc(kL(`No ${({w: "women's", m: "men's", mx: "mixed"})[Q4.who]} matches on this day yet. Start one below.`, `لسا ما في ماتشات ${q4WhoL(Q4.who)} بهاليوم. بلّش واحد تحت.`))}</p>`); }
+  if (Q4.who !== "all" && rows.length && !shown) list.insertAdjacentHTML("afterbegin", `<p class="q4-none">${esc(kL(`No ${({w: "women only", m: "men's", mx: "mixed"})[Q4.who]} matches on this day yet. Start one below.`, `لسا ما في ماتشات ${q4WhoL(Q4.who)} بهاليوم. بلّش واحد تحت.`))}</p>`); }
 window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#app [data-q4who]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); Q4.who = b.dataset.q4who; render(); }, true);
 /* the match sheet: Who can join */
 { const _fs = fcSheet; fcSheet = function(){ const h = _fs.apply(this, arguments); try { if (!h || !Q4.ok) return h; const at = h.indexOf('data-fc="fr|0"'); if (at < 0) return h; const ln = h.lastIndexOf('<div class="fc-ln"', at); if (ln < 0) return h;
-    const g = Q4.g, opt = (k, a, b) => `<button type="button" style="--a:1" data-q4fw="${k}" aria-pressed="${Q4.fcWho === k}"${(k === "w" && g === "m") || (k === "m" && g === "w") ? " disabled" : ""}>${esc(a)}<small>${esc(b)}</small></button>`;
-    const block = `<p class="q4-lbl">${esc(kL("Who can join", "مين فيه ينضم"))}</p><div class="q4-who" role="group">${opt("any", kL("Anyone", "أي حدا"), kL("Open to all", "مفتوح للكل"))}${opt("w", kL("Women", "نسائي"), kL("Only women players", "بس لاعبات"))}${opt("m", kL("Men", "رجالي"), kL("Only men players", "بس لاعبين رجال"))}${opt("mx", kL("Mixed", "مختلط"), kL("2 women + 2 men", "2 بنات + 2 شباب"))}</div>${Q4.fcWho !== "any" && !g ? q4GPick(kL("First tell us: you play in", "قلّنا أول: إنت بتلعب")) : ""}`;
+    const g = Q4.g, opt = (k, a, b) => `<button type="button" style="--a:1" data-q4fw="${k}" aria-pressed="${Q4.fcWho === k}"${k === "w" && g === "m" ? " disabled" : ""}>${esc(a)}<small>${esc(b)}</small></button>`;
+    const block = `<p class="q4-lbl">${esc(kL("Who can join", "مين فيه ينضم"))}</p><div class="q4-who" role="group">${opt("any", kL("Open to all", "مفتوح للكل"), kL("Men and women", "شباب وبنات"))}${opt("w", kL("Women only", "للبنات بس"), kL("Only women players", "بس لاعبات"))}</div>`;
     return h.slice(0, ln) + block + h.slice(ln); } catch (e) { return h; } }; }
-function q4GPick(q){ return `<div class="q4-gp" style="--a:1"><p>${esc(q)}</p><div><button type="button" style="--a:1" data-q4g="w" aria-pressed="${Q4.g === "w"}">${esc(kL("Women's matches", "ماتشات نسائية"))}</button><button type="button" style="--a:1" data-q4g="m" aria-pressed="${Q4.g === "m"}">${esc(kL("Men's matches", "ماتشات رجالية"))}</button></div><p style="margin:8px 0 0;font-weight:600;color:var(--ink-2)">${esc(kL("Only used for Women / Men / Mixed matches. Never shown on your profile.", "بس للماتشات النسائية والرجالية والمختلطة. ما بينعرض أبداً ببروفايلك."))}</p></div>`; }
+function q4GPick(q){ return `<div class="q4-gp" style="--a:1"><p>${esc(q)}</p><div><button type="button" style="--a:1" data-q4g="w" aria-pressed="${Q4.g === "w"}">${esc(kL("Woman", "بنت"))}</button><button type="button" style="--a:1" data-q4g="m" aria-pressed="${Q4.g === "m"}">${esc(kL("Man", "شب"))}</button></div><p style="margin:8px 0 0;font-weight:600;color:var(--ink-2)">${esc(kL("Only used for Women only matches. Never shown on your profile.", "بس للماتشات النسائية. ما بينعرض أبداً ببروفايلك."))}</p></div>`; }
 document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-q4fw], [data-q4g]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
   if (b.dataset.q4fw){ Q4.fcWho = b.dataset.q4fw; render(); return; }
   const g = b.dataset.q4g, sib = b.parentNode ? [...b.parentNode.querySelectorAll("[data-q4g]")] : []; sib.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
   const r = await sb.rpc("set_play_gender", {p_g: g}); if (r.error){ sib.forEach(x => x.setAttribute("aria-pressed", String(x.dataset.q4g === Q4.g))); toast(errMsg(r.error)); return; }
   Q4.g = r.data || g; if (S.stOpen) S.stOpen.q4g = false; if ((Q4.fcWho === "w" && Q4.g === "m") || (Q4.fcWho === "m" && Q4.g === "w")) Q4.fcWho = "any"; toast(kL("Saved ✓", "انحفظ ✓")); render(); }, true);
 /* profile → Settings: I play in */
-{ const _vme = V.me; V.me = function(){ const h = _vme.apply(this, arguments); try { if (!Q4.ok || !S.user || S.meTab !== "set" || typeof h !== "string" || h.includes("q4-gp")) return h;
+{ const _vme = V.me; V.me = function(){ const h = _vme.apply(this, arguments); try { if (!Q4.ok || !S.user || S.meTab !== "set" || typeof h !== "string" || h.includes("q4-gp") || !Q4.g) return h; /* 19 Dec: no big card; gender comes from the quiz */
     const tp = document.createElement("template"); tp.innerHTML = h; const mn = tp.content.querySelector("main"); if (!mn) return h;
     const card = `<div class="card" style="--a:1"><b class="q4-h">${esc(kL("I play in", "بلعب بـ"))}</b>${q4GPick(kL("Pick once. It decides which Women / Men / Mixed matches you can join.", "اختار مرة وحدة. منها منعرف أي ماتشات نسائية أو رجالية أو مختلطة فيك تنضم إلها."))}</div>`;
     if (Q4.g){ /* 18 Dec: picked already = one small row under YOU, opens to change it */
-      S.stOpen = S.stOpen || {}; const val = Q4.g === "w" ? kL("Women's matches", "ماتشات نسائية") : kL("Men's matches", "ماتشات رجالية");
-      const row = `<details class="st-sec q4-gr" data-stsec="q4g"${S.stOpen.q4g ? " open" : ""}><summary>${stIcon("q4g")}<b>${esc(kL("I play in", "بلعب بـ"))}</b><small class="l55-v">${esc(val)}</small><i class="st-chev" aria-hidden="true"></i></summary><div class="st-in">${q4GPick(kL("Change which Women / Men / Mixed matches you can join.", "غيّر أي ماتشات نسائية أو رجالية أو مختلطة فيك تنضم إلها."))}</div></details>`;
+      S.stOpen = S.stOpen || {}; const val = Q4.g === "w" ? kL("Woman", "بنت") : kL("Man", "شب");
+      const row = `<details class="st-sec q4-gr" data-stsec="q4g"${S.stOpen.q4g ? " open" : ""}><summary>${stIcon("q4g")}<b>${esc(kL("Gender", "الجنس"))}</b><small class="l55-v">${esc(val)}</small><i class="st-chev" aria-hidden="true"></i></summary><div class="st-in">${q4GPick(kL("Used for Women only matches.", "للماتشات النسائية بس."))}</div></details>`;
       const at = mn.querySelector('[data-stsec="lvl"]') || mn.querySelector('[data-stsec="acc"]'); if (at){ at.insertAdjacentHTML("afterend", row); return tp.innerHTML; } }
     const first = mn.querySelector("h2.l10-g") || mn.querySelector(".card"); if (first) first.insertAdjacentHTML("beforebegin", card); else mn.insertAdjacentHTML("beforeend", card); return tp.innerHTML; } catch (e) { return h; } }; }
 
@@ -26139,6 +26212,32 @@ ST_IC.q4g = ["#EAF1FE", "#C9DAF9", "#2B6EE8", '<circle cx="9" cy="8" r="3"/><cir
     if (same){ H.classList.add("hm-still"); H.classList.remove("m2-rising"); } else H.classList.remove("hm-still");
     H.classList.remove("hcap-t"); rAt = Date.now();
     const out = _rs.apply(this, arguments); lastV = S.view; sync(); requestAnimationFrame(sync); return out; }; }
+
+/* 19 Dec: match types = Open to all + Women only (Step 197). Gender comes from the quiz; if missing, ask once when it matters. */
+{ const Q5 = {last: null, open: false};
+  document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest('#app [data-fc^="join|"], #app [data-fc="go"], #app [data-fc^="go|"], #app [data-fc="start"]'); if (b) Q5.last = b.getAttribute("data-fc"); }, true);
+  const q5Sheet = () => { if (document.getElementById("q5-sh")) return; Q5.open = true;
+    const d = document.createElement("div"); d.id = "q5-sh"; d.innerHTML = `<div class="q5-dim" data-q5="x"></div><div class="q5-box" role="dialog" aria-modal="true" style="--a:1">
+      <b>${esc(kL("This match is for women only", "هالماتش للبنات بس"))}</b><p>${esc(kL("Quick question, asked only once: are you a woman?", "سؤال سريع، منسألو مرة وحدة: إنتِ بنت؟"))}</p>
+      <div class="q5-row"><button type="button" style="--a:1" data-q5="w">${esc(kL("Yes, I'm a woman", "إي، أنا بنت"))}</button><button type="button" style="--a:1" data-q5="m">${esc(kL("No, I'm a man", "لا، أنا شب"))}</button></div>
+      <small>${esc(kL("Only used for Women only matches. You can change it in Profile.", "بس للماتشات النسائية. فيك تغيّرو من البروفايل."))}</small></div>`;
+    document.body.appendChild(d); };
+  const q5Close = () => { const d = document.getElementById("q5-sh"); if (d) d.remove(); Q5.open = false; };
+  const _t5 = toast; toast = function(m){ const s = String(m == null ? "" : m);
+    if (/^GENDER_ASK/.test(s)){ q5Sheet(); return; } return _t5.apply(this, arguments); };
+  document.addEventListener("click", async e => { const b = e.target.closest && e.target.closest("[data-q5]"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+    const k = b.dataset.q5; if (k === "x"){ q5Close(); return; }
+    b.disabled = true; const r = await sb.rpc("set_play_gender", {p_g: k}); b.disabled = false;
+    if (r.error){ _t5(errMsg(r.error)); return; } Q4.g = r.data || k; q5Close();
+    if (k !== "w"){ _t5(kL("This match is for women only.", "هالماتش للبنات بس.")); render(); return; }
+    _t5(kL("Saved ✓", "انحفظ ✓")); const again = Q5.last && document.querySelector(`#app [data-fc="${Q5.last}"]`); if (again) setTimeout(() => again.click(), 150); else render(); }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && Q5.open) q5Close(); }); }
+/* the quiz answer is the gender (no second question) */
+{ const _s63 = l63Save; l63Save = async function(){ const r = await _s63.apply(this, arguments); try { if (L63.g && localStorage.getItem("pl-about-ok") && !Q4.g) Q4.g = L63.g === "f" ? "w" : "m"; } catch (e) {} return r; }; }
+if (Q4.who === "m" || Q4.who === "mx") Q4.who = "all"; if (Q4.fcWho === "m" || Q4.fcWho === "mx") Q4.fcWho = "any";
+
+/* 19 Dec: "Ideas for you" cards (nothing booked, court filler, your first match) get their own dashed look, never the "Full" green */
+{ const _hc5 = homeCard; homeCard = function(col){ const h = _hc5.apply(this, arguments); try { return col === "green" && typeof h === "string" ? h.replace('class="', 'class="hc5-idea ') : h; } catch (e) { return h; } }; }
 
 render();
 boot();
