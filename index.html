@@ -10185,7 +10185,11 @@ html[data-theme=dark] .st-sec.q13-rs{background:#141D30;color:#F2F5FA}
 .q17-f{background:rgba(238,242,247,.62)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   border-radius:999px!important;box-shadow:0 10px 24px -12px rgba(10,25,60,.35)!important}
 html[data-theme=dark] .q17-f{background:rgba(13,20,36,.62)!important;box-shadow:0 10px 24px -12px rgba(8,16,32,.65),0 0 0 1px rgba(255,255,255,.07)!important}
-html.q17-on .p2-slim{opacity:0!important;pointer-events:none!important}
+/* the slim scrolled bars stay (Talal 17:02 screenshots) — just slightly see-through like the pills */
+html body #app main.p2 .p2-slim{background:rgba(238,242,247,.62)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4)!important;backdrop-filter:blur(16px) saturate(1.4)!important}
+html[data-theme=dark] body #app main.p2 .p2-slim{background:rgba(13,20,36,.62)!important}
+html body #app main.cm2 .m2-cs{background:rgba(238,242,247,.62)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4)!important;backdrop-filter:blur(16px) saturate(1.4)!important}
+html[data-theme=dark] body #app main.cm2 .m2-cs{background:rgba(13,20,36,.62)!important}
 /* let the Community header + Profile tab row scroll normally (they were sticky); the float pass takes over */
 #app header.cm2-hd{position:relative!important;top:auto!important}
 #app .cm2-seg:not(.q17-f),#app .l77-tb:not(.q17-f){position:relative!important;top:auto!important}
@@ -10318,7 +10322,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v332";
+const VERSION = "v333";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -26728,13 +26732,14 @@ if (Q4.who === "m" || Q4.who === "mx") Q4.who = "all"; if (Q4.fcWho === "m" || Q
       last.insertAdjacentHTML("afterend", `<button type="button" class="st-sec q13-rs" data-q13rs style="--a:1"><span class="q13-ri"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17v.5"/></svg></span><b>${esc(kL("Show the tips again", "رجّع التلميحات"))}</b></button>`);
       return tp.innerHTML; } catch (e) { return h; } }; } }
 
-/* 20 Dec (Talal 16:28 + 16:35 + 16:38): while scrolling, only the page's own pill row (and the small back
-   button on Leagues / Book a court) floats at the top on a slightly see-through blurred pill — same shape,
-   nothing redrawn. The big titles scroll away. Scroll up = everything back in place.
-   Book a court list: nothing floats (Talal 16:50); sort pills (Nearest / A–Z / Cheapest) removed; city pills + time pills stay. */
+/* 20 Dec (Talal 16:28–17:02, screenshots): while scrolling, the app's own slim bar slides in on Community
+   (small COMMUNITY + friends + pencil) and Profile (avatar + name + level), made slightly see-through, and the
+   page's pill row floats right UNDER it on its own blurred pill — same shapes, nothing redrawn. Leagues: small
+   back button + tabs float (no slim bar there). Scroll up = everything back in place.
+   Book a court list: nothing floats (16:50); sort pills (Nearest / A–Z / Cheapest) removed; city pills + time pills stay. */
 { const CFG = [
-    {v: "community", rows: [{g: () => document.querySelector("#app .cm2-seg") || document.querySelector("#app .l74-ch"), t: 10}]},
-    {v: "me", rows: [{g: () => { const s = document.querySelector("#app [data-metab=card], #app [data-metab=games]"); let r = s && s.parentElement; for (let i = 0; i < 3 && r; i++){ if (r.querySelectorAll("[data-metab]").length >= 3) return r; r = r.parentElement; } return null; }, t: 10}]},
+    {v: "community", rows: [{g: () => document.querySelector("#app .cm2-seg") || document.querySelector("#app .l74-ch"), t: () => { const b = document.querySelector("#app main.cm2 .m2-cs"); const h = b && b.getBoundingClientRect().height; return h ? Math.round(h + 8) : 66; }}]},
+    {v: "me", rows: [{g: () => { const s = document.querySelector("#app [data-metab=card], #app [data-metab=games]"); let r = s && s.parentElement; for (let i = 0; i < 3 && r; i++){ if (r.querySelectorAll("[data-metab]").length >= 3) return r; r = r.parentElement; } return null; }, t: () => { const b = document.querySelector("#app main.p2 .p2-slim"); const h = b && b.getBoundingClientRect().height; return h ? Math.round(h + 8) : 64; }}]},
     {v: "events", rows: [{g: () => document.querySelector("#app main .top.kh .kh-bk"), t: 10, side: 1}, {g: () => document.querySelector("#app .l13-tabs"), t: 62, key: 1}]}];
   const G = {on: false, els: []};
   const cfg = () => CFG.find(c => c.v === S.view);
@@ -26745,7 +26750,8 @@ if (Q4.who === "m" || Q4.who === "mx") Q4.who = "all"; if (Q4.fcWho === "m" || Q
     const kr = keyRow(c);
     c.rows.forEach(row => { const el = row.g(); if (!el) return; const r = el.getBoundingClientRect(), st = el.style.cssText;
       const sp = document.createElement("div"); sp.className = "q17-sp"; sp.style.height = Math.max(0, r.height + (parseFloat(getComputedStyle(el).marginBottom) || 0)) + "px"; el.parentElement.insertBefore(sp, el);
-      el.style.position = "fixed"; el.style.top = row.t + "px";
+      const tv = typeof row.t === "function" ? row.t() : row.t;
+      el.style.position = "fixed"; el.style.top = tv + "px";
       const rtl = document.documentElement.dir === "rtl";
       if (row.side){ if (rtl) el.style.right = "16px", el.style.left = "auto"; else el.style.left = "16px"; el.style.width = r.width + "px"; }
       else { el.style.left = r.left + "px"; el.style.width = r.width + "px"; }
@@ -26753,9 +26759,9 @@ if (Q4.who === "m" || Q4.who === "mx") Q4.who = "all"; if (Q4.fcWho === "m" || Q
       G.els.push([el, sp, st]); if (row === kr) G.sp = sp; }); }
   function tick(){ if (S.view === "clubs") document.querySelectorAll("#app .q4-chips, #app .q4-loc").forEach(e => e.remove());
     const c = cfg(); if (!c){ unpin(); return; }
-    const kr = keyRow(c);
-    if (!G.on){ const el = kr.g(); if (!el) return; if (el.getBoundingClientRect().top <= kr.t) pin(c); }
-    else { const sp = G.sp; if (sp && sp.parentElement && sp.getBoundingClientRect().top > kr.t) unpin(); } }
+    const kr = keyRow(c), kt = typeof kr.t === "function" ? kr.t() : kr.t;
+    if (!G.on){ const el = kr.g(); if (!el) return; if (el.getBoundingClientRect().top <= kt) pin(c); }
+    else { const sp = G.sp; if (sp && sp.parentElement && sp.getBoundingClientRect().top > kt) unpin(); } }
   let rq = 0; window.addEventListener("scroll", () => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; tick(); }); }, {passive: true});
   { const _rg = render; render = function(){ unpin(); const r = _rg.apply(this, arguments); requestAnimationFrame(tick); return r; }; }
   let gq = false; new MutationObserver(() => { if (gq) return; gq = true; queueMicrotask(() => { gq = false; if (S.view === "clubs") document.querySelectorAll("#app .q4-chips, #app .q4-loc").forEach(e => e.remove()); if (!G.on) tick(); }); }).observe(document.getElementById("app") || document.body, {childList: true, subtree: true}); }
