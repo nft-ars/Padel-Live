@@ -10135,6 +10135,52 @@ html body #app .l7-empty.q9 .q9-tx > b{color:#0B1220!important;-webkit-text-fill
 html body #app .l7-empty.q9 .q9-tx > small{color:#5B6678!important;-webkit-text-fill-color:#5B6678!important}
 html[data-theme=dark] body #app .l7-empty.q9 .q9-tx > b{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html[data-theme=dark] body #app .l7-empty.q9 .q9-tx > small{color:#A9B4C7!important;-webkit-text-fill-color:#A9B4C7!important}
+/* 20 Dec (Talal 10:04 "it should glow anywhere it shows"): Bronze + Silver level rings glow on every round badge, like Gold + Diamond (same colours as the level list) */
+html body .l35-a.l75b.kD.kD{box-shadow:inset 0 0 0 2.5px var(--c1),0 0 calc(var(--s) * .3) color-mix(in srgb,#E08A45 70%,transparent)!important}
+html body .l35-a.l75b.kC.kC{box-shadow:inset 0 0 0 2.5px var(--c1),0 0 calc(var(--s) * .3) color-mix(in srgb,#8FA2BF 75%,transparent)!important}
+html[data-theme="dark"] body .l35-a.l75b.kC.kC,html body .n70 .l35-a.l75b.kC.kC,html body .l74k .l35-a.l75b.kC.kC,html body .l37k .l35-a.l75b.kC.kC{box-shadow:inset 0 0 0 2.5px var(--c1),0 0 calc(var(--s) * .3) color-mix(in srgb,#E4ECF7 70%,transparent)!important}
+/* 20 Dec: Match page positions — your team box can be on the right */
+html body #app .l50-wrap .q11-b .l37lb > span:last-child{text-align:end}
+/* 20 Dec: why Women only is off */
+[data-q4fw].q12-off{opacity:.5;cursor:pointer}
+.q12-n{display:flex;gap:10px;align-items:flex-start;margin:10px 0 2px;padding:12px 14px;border-radius:14px;background:#FCE7F1;color:#7A1240;font:600 14px/1.4 var(--body)}
+.q12-n svg{flex:none;margin-top:1px}
+.q12-n b{font-weight:800}
+.q12-d{margin-top:6px}
+.q12-d > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:32px;font:800 14px var(--body);color:#C2185B;text-decoration:underline;text-underline-offset:3px}
+.q12-d > summary::-webkit-details-marker{display:none}
+.q12-d .q4-gp{margin-top:6px}
+.q12-d .q4-gp p{display:none}
+.q12-n.q12-fl{animation:q12f .9s ease}
+@keyframes q12f{0%,100%{transform:none}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.q12-n.q12-fl{animation:none}}
+html[data-theme=dark] .q12-n{background:rgba(194,24,91,.16);color:#FFC2DA}
+html[data-theme=dark] .q12-d > summary{color:#FF7AAE}
+/* 20 Dec: first-time tips (spotlight) */
+#q13{position:fixed;inset:0;z-index:100001;opacity:0;transition:opacity .2s ease;font-family:var(--body,Barlow),system-ui,sans-serif;touch-action:none}
+#q13.in{opacity:1}
+#q13 .q13-ring{position:absolute;border-radius:22px;box-shadow:0 0 0 3px #fff,0 0 0 9999px rgba(8,16,32,.62);pointer-events:none}
+#q13 .q13-card{position:absolute;left:16px;right:16px;max-width:520px;margin:0 auto;background:#fff;color:#0B1220;border-radius:20px;padding:16px 16px 14px;box-shadow:0 14px 34px rgba(8,20,45,.3);text-align:start}
+#q13 .q13-arr{position:absolute;width:18px;height:18px;background:inherit;transform:rotate(45deg)}
+#q13 .q13-card b{display:block;font:italic 900 21px/1.1 var(--disp,Barlow),system-ui,sans-serif;text-transform:uppercase}
+html[dir=rtl] #q13 .q13-card b{font-style:normal}
+#q13 .q13-card p{margin:6px 0 0;font:600 15px/1.4 var(--body,Barlow),system-ui,sans-serif;color:#5B6678}
+#q13 .q13-row{display:flex;justify-content:flex-end;margin-top:12px}
+#q13 .q13-ok{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 22px;border-radius:14px;background:#2B6EE8;color:#fff;font:800 15px var(--body,Barlow),system-ui,sans-serif;display:flex;align-items:center;box-shadow:0 4px 0 #1C4FB0}
+#q13 .q13-ok:active{transform:translateY(2px);box-shadow:0 2px 0 #1C4FB0}
+#q13 .q13-ok:focus-visible{outline:3px solid #9CC0FF;outline-offset:2px}
+#q13 .q13-hand{position:absolute;left:50%;top:50%;margin:-17px 0 0 -17px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));animation:q13h 1.6s ease-in-out .3s 3}
+@keyframes q13h{0%{transform:translateX(40px);opacity:0}15%{opacity:1}60%{transform:translateX(-50px);opacity:1}80%,100%{transform:translateX(-50px);opacity:0}}
+html[dir=rtl] #q13 .q13-hand{animation-name:q13hr}
+@keyframes q13hr{0%{transform:translateX(-40px);opacity:0}15%{opacity:1}60%{transform:translateX(50px);opacity:1}80%,100%{transform:translateX(50px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#q13{transition:none}#q13 .q13-hand{animation:none}}
+html[data-theme=dark] #q13 .q13-card{background:#16213A;color:#F2F5FA}
+html[data-theme=dark] #q13 .q13-card p{color:#A9B4C7}
+html[data-theme=dark] #q13 .q13-ring{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 0 9999px rgba(2,6,14,.7)}
+.st-sec.q13-rs{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 16px;border-radius:18px;background:var(--card,#fff);color:var(--ink,#0B1220);margin-top:10px}
+.st-sec.q13-rs b{font:800 16px var(--body)}
+.st-sec.q13-rs .q13-ri{display:grid;place-items:center;color:#2B6EE8}
+html[data-theme=dark] .st-sec.q13-rs{background:#141D30;color:#F2F5FA}
 /* 17 Dec: one-way wallet */
 .wb-sec{display:flex;flex-direction:column;gap:10px}
 .wb-back{align-self:flex-start;min-height:44px;font-size:14px}
@@ -10259,7 +10305,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby184";
+const VERSION = "v294-lobby187";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -26559,6 +26605,115 @@ if (Q4.who === "m" || Q4.who === "mx") Q4.who = "all"; if (Q4.fcWho === "m" || Q
   let mq = false; new MutationObserver(() => { if (mq || S.view !== "matches") return; mq = true; queueMicrotask(() => { mq = false; try { q9(); } catch (e) {} }); }).observe(document.getElementById("app") || document.body, {childList: true, subtree: true});
   /* Stats / profile: "Find a player" removed (one search now: Community → search icon) */
   { const _r10 = render; render = function(){ const r = _r10.apply(this, arguments); try { document.querySelectorAll("#app #pfFindF").forEach(f => f.remove()); } catch (e) {} return r; }; } }
+
+/* 20 Dec (Talal 11:32 video + 11:35 "Build"): Match page positions
+   1 teams stay in place (team 1 left, team 2 right); the "Your team" label and green box follow you, so a move to the other team is visible
+   2 after a move: a clear message ("You moved to the other team · Right side", "Friend 2 moved to the left side" …)
+   3 friends are "Friend 1", "Friend 2" (numbers follow them when they are moved) */
+{ const Q11 = {msg: null};
+  const fKey = id => "pl-fl-" + id;
+  const fGet = id => { try { return JSON.parse(localStorage.getItem(fKey(id)) || "{}") || {}; } catch (e) { return {}; } };
+  const fSet = (id, o) => { try { localStorage.setItem(fKey(id), JSON.stringify(o)); } catch (e) {} };
+  function fNums(m){ if (!m || !m.seats) return {}; const K = ["AL", "AR", "BL", "BR"], o = fGet(m.id), out = {};
+    K.forEach(k => { if (m.seats[k] === "f" && o[k]) out[k] = o[k]; });
+    K.forEach(k => { if (m.seats[k] === "f" && !out[k]){ let n = 1; const used = Object.values(out); while (used.includes(n)) n++; out[k] = n; } });
+    const many = K.filter(k => m.seats[k] === "f").length > 1; fSet(m.id, out); return many ? out : {}; }
+  const fName = (n) => n ? kL(`Friend ${n}`, `رفيق ${n}`) : kL("+1 Friend", "+1 رفيق");
+  const sideW = k => k[1] === "L" ? kL("Left side", "الجهة اليسار") : kL("Right side", "الجهة اليمين");
+  function myKey(m){ const P = m.players || [], me = S.user && S.user.id; return ["AL", "AR", "BL", "BR"].find(k => { const v = m.seats[k]; return v && ((v === "h" && m.player_id === me) || String(v) === String(me)); }); }
+
+  l50Match = function(root){ try {
+    if (S.view !== "match") return; const m = S.match, ct = root.querySelector(".l32-court:not([data-l50])"); if (!m || !ct || !m.seats) return;
+    const P = m.players || [], host = P.find(p => p.id === m.player_id) || P[0] || {}, FN = fNums(m);
+    const seats = {}; ["AL", "AR", "BL", "BR"].forEach(k => { const v = m.seats[k]; if (!v) { seats[k] = null; return; }
+      if (v === "h") seats[k] = {id: host.id, name: host.name, level: host.level, me: !!host.me};
+      else if (v === "f") seats[k] = {id: "f" + k, name: kL("Friend", "رفيق"), level: null};
+      else { const p = P.find(x => x.id === v) || {}; seats[k] = {id: v, name: p.name || "?", level: p.level, me: !!p.me}; } });
+    const w = document.createElement("div"); w.innerHTML = l50Card(seats, m.club_name || m.club, m.friendly ? "fr" : "comp", {key: m.id}); const card = w.firstElementChild; if (!card) return;
+    /* the card puts your team on the left: when you are on team 2, put it back on the right so moves are visible */
+    const meB = ["BL", "BR"].some(k => seats[k] && seats[k].me);
+    if (meB){ const row = card.querySelector(".l37row"), y = row && row.querySelector(".l37tm.y"), o = row && row.querySelector(".l37tm.o"), vs = row && row.querySelector(".l37vs");
+      if (row && y && o && vs){ row.prepend(o); vs.after(y); const lb = card.querySelector(".l37lb"); if (lb && lb.children.length === 2) lb.prepend(lb.children[1]); card.classList.add("q11-b"); } }
+    const order = ["AL", "AR", "BL", "BR"];
+    card.querySelectorAll(".l37s").forEach((s, i) => { const k = order[i]; if (!k) return; s.dataset.seat = k; s.setAttribute("role", "button"); s.setAttribute("tabindex", "0"); if (S.seatSel === k) s.classList.add("l50-sel");
+      const b = s.querySelector("button[disabled]"); if (b){ b.removeAttribute("disabled"); b.dataset.seat = k; }
+      else { const hit = document.createElement("button"); hit.type = "button"; hit.className = "l50-hit"; hit.dataset.seat = k; hit.setAttribute("aria-label", kL("Move this player", "حرّك هاللاعب")); s.appendChild(hit); }
+      const o = s.querySelector("b.o"); if (o) o.textContent = kL("Open", "فاضي");
+      if (seats[k] && String(seats[k].id).startsWith("f")){ const sm = s.querySelector("small"); if (sm) sm.remove(); const nm = s.querySelector(":scope > b"); if (nm) nm.textContent = fName(FN[k]); } });
+    ct.dataset.l50 = "1"; const inn = root.querySelector(".l32-in"); if (inn) inn.remove(); ct.replaceWith(card);
+  } catch (e) { console.warn("q11", e); } };
+
+  /* other painters may rewrite a friend spot as "+1 Friend": put the number back */
+  function relabel(){ try { const m = S.match; if (S.view !== "match" || !m || !m.seats) return; const FN = fNums(m);
+    document.querySelectorAll("#app .l50-wrap .l37s[data-seat]").forEach(s => { const k = s.dataset.seat; if (m.seats[k] !== "f") return; const nm = s.querySelector(":scope > b:not(.o)"); const t = fName(FN[k]); if (nm && nm.textContent !== t) nm.textContent = t; }); } catch (e) {} }
+  { const _r11 = render; render = function(){ const r = _r11.apply(this, arguments); relabel(); return r; }; }
+
+  /* the move itself: friend numbers travel with the friend; build the message */
+  function hook(){ if (typeof sb === "undefined" || !sb || !sb.rpc || sb.__q11) return; sb.__q11 = true; const _rpc = sb.rpc.bind(sb); sb.rpc = async function(fn, a){
+      if (fn !== "match_seat_move" || !S.match || !S.match.seats) return _rpc(fn, a);
+      const m = S.match, s0 = Object.assign({}, m.seats), pa = a.p_a, pb = a.p_b, FN = fGet(m.id), mine = myKey(m);
+      const r = await _rpc(fn, a); if (r && r.error) return r;
+      const o = Object.assign({}, FN); const x = o[pa], y = o[pb]; delete o[pa]; delete o[pb]; if (x) o[pb] = x; if (y) o[pa] = y; fSet(m.id, o);
+      const who = k => { const v = s0[k]; if (!v) return null; if (k === mine) return "me"; if (v === "f") return fName(FN[k] && Object.values(FN).length > 1 ? FN[k] : 0); const p = (m.players || []).find(q => String(q.id) === String(v === "h" ? m.player_id : v)); return p ? first(p.name || "") : kL("Player", "لاعب"); };
+      const line = (k, to) => { const w = who(k); if (!w) return null; const team = k[0] !== to[0]; const where = team ? kL("the other team", "الفريق التاني") + " · " + sideW(to) : sideW(to);
+        return w === "me" ? kL("You moved to ", "انتقلت لـ") + where : (lang === "ar" ? `${w} انتقل لـ${where}` : `${w} moved to ${where}`); };
+      const A = who(pa), B = who(pb);
+      if (A === "me" || B === "me"){ Q11.msg = A === "me" ? line(pa, pb) : line(pb, pa); }
+      else if (A && B){ Q11.msg = lang === "ar" ? `${A} و${B} بدّلوا أماكن` : `${A} and ${B} swapped places`; }
+      else Q11.msg = A ? line(pa, pb) : line(pb, pa);
+      return r; }; }
+  { const _r11b = render; render = function(){ hook(); return _r11b.apply(this, arguments); }; }
+  document.addEventListener("pointerdown", hook, true);
+  { const _t11 = toast; toast = function(msg){ if (Q11.msg && msg === t("sdSwapped")){ const m2 = Q11.msg; Q11.msg = null; return _t11.call(this, "✓ " + m2); } return _t11.apply(this, arguments); }; } }
+
+/* 20 Dec (Talal 11:39): Start a match → "Women only" is off for men — say why, and let a wrong gender be fixed right there */
+{ { const _fs12 = fcSheet; fcSheet = function(){ const h = _fs12.apply(this, arguments); try {
+    if (!h || typeof Q4 === "undefined" || !Q4.ok || Q4.g !== "m" || h.indexOf('data-q4fw="w"') < 0) return h;
+    let x = h.replace(/<button([^>]*?data-q4fw="w"[^>]*)>/, (all, a) => `<button${a.replace(/\sdisabled(?:="[^"]*")?(?=[\s>]|$)/g, "").replace(/\sclass="([^"]*)"/, ' class="$1 q12-off"')}${/\sclass="/.test(a) ? "" : ' class="q12-off"'} aria-disabled="true">`);
+    const at = x.indexOf('<div class="q4-who"'); if (at < 0) return x; const end = x.indexOf("</div>", at); if (end < 0) return x;
+    const note = `<div class="q12-n" style="--a:1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><b>${esc(kL("Women only is for women players.", "للبنات بس هو للاعبات."))}</b> ${esc(kL("Your profile says Man.", "بروفايلك مكتوب فيه شب."))}
+      <details class="q12-d"><summary>${esc(kL("Not right? Change it", "مو صح؟ غيّرها"))}</summary>${typeof q4GPick === "function" ? q4GPick(kL("Used for Women only matches.", "للماتشات النسائية بس.")) : ""}</details></div></div>`;
+    return x.slice(0, end + 6) + note + x.slice(end + 6); } catch (e) { return h; } }; }
+  window.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-q4fw="w"].q12-off'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
+    const n = document.querySelector(".q12-n"); if (n){ n.classList.remove("q12-fl"); void n.offsetWidth; n.classList.add("q12-fl"); } }, true); }
+
+/* 20 Dec (Talal 14:01 "Build"): first-time tips — one spotlight tip per place, shown once (mock tour_simple.jpg + swipe tip):
+   Home: Find a match · Home: swipe your cards (2+ cards) · Find a match: Start a match · Match page: seats and sides ·
+   Community: I'm in tonight · Profile: your level · Home: score waiting (first time it shows). Settings: "Show the tips again". */
+{ const TIPS = [
+    {id: "home-find", v: "home", sel: "#app .l5-t.b", t: ["Find a match", "لاقي ماتش"], x: ["Start here. Open games at your level. Tap Join and you get a seat on your side.", "ابدأ من هون. ماتشات مفتوحة بمستواك. اضغط انضم وبتاخد مكان بجهتك."]},
+    {id: "home-score", v: "home", sel: "#app .l71-deck .l71-st", need: el => !!el.querySelector("[data-sc2], .l53-tg") && /score|نتيجة/i.test(el.textContent), t: ["Enter the score", "سجّل النتيجة"], x: ["After a match, enter the score here. Both teams confirm it and your level moves.", "بعد الماتش سجّل النتيجة من هون. الفريقين بيأكّدوها ومستواك بيتحرك."]},
+    {id: "home-swipe", v: "home", sel: "#app .l71-deck.multi .l71-st", hand: true, t: ["Swipe your cards", "اسحب الكروت"], x: ["Swipe to see all your matches and bookings.", "اسحب لتشوف كل ماتشاتك وحجوزاتك."]},
+    {id: "om-start", v: "matches", sel: "#app .fm3-pill", t: ["Start a match", "افتح ماتش"], x: ["Nothing fits? Start your own match and players at your level get told.", "ما في شي مناسب؟ افتح ماتشك ولاعبين بمستواك بيوصلهم خبر."]},
+    {id: "match-seats", v: "match", sel: "#app .l50-wrap .l37row", t: ["Seats and sides", "الأماكن والجهات"], x: ["L and R show the side of each seat. You join on your side.", "L و R بيوضحوا جهة كل مكان. بتنضم عجهتك."]},
+    {id: "comm-in", v: "community", sel: "#app .cm2-st", t: ["I'm in tonight", "أنا جاهز الليلة"], x: ["Tap it when you are free to play. Your friends see it and can invite you.", "اضغط عليه لما تكون فاضي تلعب. أصحابك بيشوفوه وبيقدروا يعزموك."]},
+    {id: "me-level", v: "me", sel: "#app section.l10-hero", t: ["Your level", "مستواك"], x: ["It moves after every match you enter a score for. Beat stronger players and it goes up faster.", "بيتحرك بعد كل ماتش بتسجّل نتيجته. اغلب لاعبين أقوى وبيطلع أسرع."]}];
+  const KEY = id => "pl-tip-" + id, seen = id => { try { return localStorage.getItem(KEY(id)) === "1"; } catch (e) { return true; } }, mark = id => { try { localStorage.setItem(KEY(id), "1"); } catch (e) {} };
+  const Q13 = {on: null, t: 0};
+  const busy = () => [...document.querySelectorAll(".sheet, .fc-sh, #q6-sh, #q5-sh, .nt-sheet, .sheet-bg, [role=dialog]:not(#q13)")].some(x => x.getClientRects().length && getComputedStyle(x).visibility !== "hidden");
+  function vis(el){ const r = el.getBoundingClientRect(); if (r.width < 20 || r.height < 20) return null; const vh = innerHeight - 70; if (r.bottom < 60 || r.top > vh - 40) return null; return r; }
+  function pick(){ if (Q13.on || !S.user || busy()) return; for (const tp of TIPS){ if (tp.v !== S.view || seen(tp.id)) continue; if (tp.v === "match" && !(S.match && S.match.in)) continue;
+      const el = document.querySelector(tp.sel); if (!el || (tp.need && !tp.need(el))) continue; const r = vis(el); if (!r) continue; show(tp, el, r); return; } }
+  function show(tp, el, r){ Q13.on = tp.id; const pad = 8, vh = innerHeight, vw = innerWidth;
+    const top = Math.max(8, r.top - pad), bot = Math.min(vh - 8, r.bottom + pad), left = Math.max(8, r.left - pad), right = Math.min(vw - 8, r.right + pad);
+    const cardH = 196, below = bot + 18 + cardH < vh - 12, above = top - 18 - cardH > 12;
+    const cy = below ? `top:${bot + 16}px` : above ? `top:${top - 16}px;transform:translateY(-100%)` : `bottom:${Math.max(16, 16)}px`;
+    const ax = Math.min(vw - 46, Math.max(26, (left + right) / 2)) - 16 - 9; const rtl = document.documentElement.dir === "rtl";
+    const d = document.createElement("div"); d.id = "q13"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.style.setProperty("--a", "1");
+    d.innerHTML = `<div class="q13-ring" style="left:${left}px;top:${top}px;width:${right - left}px;height:${bot - top}px">${tp.hand ? '<span class="q13-hand"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4c0 3.5-2.5 6.5-6 6.5-2.6 0-4.2-1.3-5.4-3.2L4.2 13.6a1.4 1.4 0 0 1 2.3-1.6L9 14.5" fill="#fff" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>' : ""}</div>
+      <div class="q13-card" style="${cy}">${below || above ? `<i class="q13-arr" style="left:${ax}px;${below ? "top:-8px" : "bottom:-8px"}"></i>` : ""}<b>${esc(kL(tp.t[0], tp.t[1]))}</b><p>${esc(kL(tp.x[0], tp.x[1]))}</p><div class="q13-row"><button type="button" class="q13-ok" data-q13ok style="--a:1">${esc(kL("Got it", "تمام"))}</button></div></div>`;
+    if (rtl) d.dir = "rtl"; document.body.appendChild(d); requestAnimationFrame(() => d.classList.add("in")); setTimeout(() => { const b = d.querySelector("[data-q13ok]"); if (b) b.focus({preventScroll: true}); }, 300); }
+  function close(){ const d = document.getElementById("q13"); if (Q13.on) mark(Q13.on); Q13.on = null; if (d){ d.classList.remove("in"); setTimeout(() => d.remove(), 200); } clearTimeout(Q13.t); Q13.t = setTimeout(pick, 900); }
+  document.addEventListener("click", e => { const t = e.target; if (!t || !t.closest) return; if (t.closest("[data-q13ok]") || (t.closest("#q13") && !t.closest(".q13-card"))){ e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
+    const rs = t.closest("[data-q13rs]"); if (rs){ e.preventDefault(); e.stopImmediatePropagation(); try { TIPS.forEach(x => localStorage.removeItem(KEY(x.id))); } catch (er) {} toast(kL("Tips will show again ✓", "التلميحات رح ترجع تبيّن ✓")); } }, true);
+  document.addEventListener("keydown", e => { if (Q13.on && (e.key === "Escape" || e.key === "Enter")){ e.preventDefault(); close(); } });
+  window.addEventListener("scroll", () => { if (!Q13.on) return; const d = document.getElementById("q13"); if (d) d.remove(); Q13.on = null; clearTimeout(Q13.t); Q13.t = setTimeout(pick, 1200); }, {passive: true});
+  { const _r13 = render; render = function(){ const r = _r13.apply(this, arguments); if (Q13.on){ const d = document.getElementById("q13"); if (d) d.remove(); Q13.on = null; } clearTimeout(Q13.t); Q13.t = setTimeout(pick, 1100); return r; }; }
+  /* Settings: Show the tips again */
+  { const _vme13 = V.me; V.me = function(){ const h = _vme13.apply(this, arguments); try { if (S.meTab !== "set" || typeof h !== "string" || h.includes("data-q13rs")) return h;
+      const tp = document.createElement("template"); tp.innerHTML = h; const secs = tp.content.querySelectorAll(".st-sec"); const last = secs[secs.length - 1]; if (!last) return h;
+      last.insertAdjacentHTML("afterend", `<button type="button" class="st-sec q13-rs" data-q13rs style="--a:1"><span class="q13-ri"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17v.5"/></svg></span><b>${esc(kL("Show the tips again", "رجّع التلميحات"))}</b></button>`);
+      return tp.innerHTML; } catch (e) { return h; } }; } }
 
 render();
 boot();
