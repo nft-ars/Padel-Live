@@ -10206,6 +10206,35 @@ div.np-p{cursor:pointer}
 html[data-theme=dark] .np-p .gm-k{background:#41222A!important;color:#FF8A8A!important}
 .cm2-gh .cm2-cht{cursor:pointer}
 .np-p .gm-k.arm{background:#C92A2A!important;color:#fff!important}
+/* 20 Dec (Talal 22:31): My entries = same glass ticket as the tournament entry pass.
+   Small tier square, one match line, step chips, dashed stub with Open + calendar. */
+.me-ents .tk3{display:flex;align-items:stretch;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 24px -12px rgba(10,25,60,.3)}
+html[data-theme=dark] .me-ents .tk3{background:rgba(13,20,36,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-color:rgba(255,255,255,.12);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.tk3-cat{flex:none;align-self:center;margin-inline-start:10px;width:46px;height:46px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;cursor:pointer;text-decoration:none;color:#1A1402;background:linear-gradient(135deg,color-mix(in srgb,var(--tc,#F7D774) 80%,#fff),color-mix(in srgb,var(--tc,#C9962E) 72%,#53400a));box-shadow:0 6px 14px -7px rgba(0,0,0,.45);padding:0}
+.tk3-cat b{font:900 19px/1.1 var(--body)}
+.tk3-cat small{font:800 6.5px var(--body);letter-spacing:0;text-transform:uppercase;max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk3-i{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:9px 10px;justify-content:center}
+.tk3-r1{display:flex;align-items:center;gap:8px;min-width:0}
+.tk3-nm{font:800 16px var(--body);color:var(--ink,#0B1220);text-decoration:none;background:none;border:0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start;cursor:pointer}
+html[data-theme=dark] .tk3-nm{color:#fff}
+.tk3-mt{font:700 13px var(--body);color:#4A5362;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk3-mt b{color:#2B6EE8;font-weight:800}
+html[data-theme=dark] .tk3-mt{color:#9DB4D8}
+html[data-theme=dark] .tk3-mt b{color:#7FB0FF}
+.tk3-mt em{font-style:normal}
+.tk3-r3{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:0}
+.tk3-r3:empty{display:none}
+.tk3 .tk2-steps{display:flex;gap:5px;flex-wrap:wrap}
+.tk3 .tk2-steps span{font-size:10.5px;padding:2px 7px}
+.tk3 .tk2-steps{gap:4px}
+.tk3-r{flex:none;width:62px;display:flex;flex-direction:column;border-inline-start:2px dashed rgba(90,105,130,.45)}
+html[data-theme=dark] .tk3-r{border-inline-start-color:rgba(255,255,255,.22)}
+.tk3-go,.tk3-cal{flex:1;min-height:40px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.4);color:#2B6EE8;padding:0}
+html[data-theme=dark] .tk3-go,html[data-theme=dark] .tk3-cal{background:rgba(255,255,255,.07);color:#7FB0FF}
+.tk3-cal{border-top:1px solid rgba(90,105,130,.25);color:var(--ink-2,#6B7689)}
+html[data-theme=dark] .tk3-cal{border-top-color:rgba(255,255,255,.14);color:#9DB4D8}
+.tk3-go svg{width:22px;height:22px}
+html[dir=rtl] .tk3-go svg{transform:scaleX(-1)}
 /* 17 Dec: one-way wallet */
 .wb-sec{display:flex;flex-direction:column;gap:10px}
 .wb-back{align-self:flex-start;min-height:44px;font-size:14px}
@@ -10330,7 +10359,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby191";
+const VERSION = "v294-lobby192";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -13241,18 +13270,18 @@ function myEntriesSec(seg){ if (!S.user) return "";
   const CALI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
   const tc = es.map(e => { const [k, cl] = stp[e.status] || stp.pending, n = e.next, at = n && n.at ? new Date(n.at) : null, cat = e.cat || "D", [, tc0] = TIER[cat] || TIER.D, href = `t.html?${encodeURIComponent(e.slug)}`;
     const when = at ? `${esc(day(at))} · ${esc(tm(at))}${n.court ? " · " + esc(n.court) : ""}` : `${esc(day(dd(e.starts_on)))}`;
-    return `<div class="tk2" style="--tc:${tc0}">
-      <a class="tk2-stub mt-${esc(cat)}" href="${href}"><b>${esc(cat)}</b><small>${esc(tierName(cat))}</small></a><span class="tk2-perf"></span>
-      <div class="tk2-b"><div class="tk2-h"><a class="tk2-nm" href="${href}">${esc(e.name)}</a><span class="tk2-st ${cl}"><i></i>${t(k)}</span></div>
-        ${at ? "" : `<div class="tk2-p"><span class="tk2-av"><span style="background:#7DF2FF">${esc(initials(me))}</span><span style="background:#FFD21F">${esc(initials(e.partner))}</span></span><span>${e.partner ? `${t("meWith")} <b>${esc(e.partner)}</b>` : esc(e.catn || "")}</span></div>`}
-        ${at ? tk2Nx(e, n, at) : ""}
-        <div class="tk2-f">${at ? tk2Steps(e) : `<span>${when} · <em>${esc(inDays(at || dd(e.starts_on)))}</em></span>`}<span class="tk2-ic"><button class="tk2-i" data-cal="t|${esc(e.slug)}" aria-label="${t("calAdd")}">${CALI}</button><a class="tk2-i go" href="${href}" aria-label="${t("meOpen")}">${lang === "ar" ? "‹" : "›"}</a></span></div></div></div>`; });
+    return `<div class="tk3" style="--tc:${tc0}">
+      <a class="tk3-cat" href="${href}"><b>${esc(cat)}</b></a>
+      <span class="tk3-i"><span class="tk3-r1"><a class="tk3-nm" href="${href}">${esc(e.name)}</a><span class="tk2-st ${cl}"><i></i>${t(k)}</span></span>
+      <span class="tk3-mt">${at ? `<b>${esc(day(at))} · ${esc(tm(at))}</b>${n && n.vs ? ` · ${t("vsL")} ${esc(n.vs)}` : ""}${n && n.court ? " · " + esc(n.court) : ""} · <em>${esc(inDays(at))}</em>` : `<b>${when}</b> · <em>${esc(inDays(dd(e.starts_on)))}</em>`}</span>
+      <span class="tk3-r3">${at ? `<span class="tk2-steps">${e.paid === true ? `<span class="d">✓ ${t("nxPaid")}</span>` : `<span class="n">${t("nxPay")}</span>`}${e.checked_in === true ? `<span class="d">✓ ${t("nxCiD")}</span>` : `<span class="${e.paid === true ? "n" : ""}">${t("nxCi")}</span>`}</span>` : e.partner ? `<span class="tk2-steps"><span class="d">${t("meWith")} ${esc(e.partner)}</span></span>` : ""}</span></span>
+      <span class="tk3-r"><a class="tk3-go" href="${href}" aria-label="${t("meOpen")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a><button class="tk3-cal" data-cal="t|${esc(e.slug)}" aria-label="${t("calAdd")}">${CALI}</button></span></div>`; });
   const lc = ls2.map(l => { const n = l.next, at = n && n.at ? new Date(n.at) : null;
-    return `<div class="tk2" style="--tc:#B47CFF">
-      <button class="tk2-stub" data-league="${l.id}"><small>${t("lgBox")}</small><b>${esc(l.box || "–")}</b>${l.pos ? `<small>#${l.pos}</small>` : ""}</button><span class="tk2-perf"></span>
-      <div class="tk2-b"><div class="tk2-h"><button class="tk2-nm" data-league="${l.id}">${esc(l.name)}</button><span class="tk2-st lg"><i></i>${t("league")}</span></div>
-        ${at && n.vs ? `<div class="tk2-p"><span>${t("vsL")} <b>${esc(n.vs)}</b></span></div>` : ""}
-        <div class="tk2-f"><span>${at ? `${esc(day(at))} · ${esc(tm(at))} · <em>${esc(inDays(at))}</em>` : `⏳ ${t("meNoTime")}`}${l.pts != null ? ` · ${l.pts} ${t("ptsU")}` : ""}</span><span class="tk2-ic">${at ? `<button class="tk2-i" data-cal="l|${l.id}" aria-label="${t("calAdd")}">${CALI}</button>` : ""}<button class="tk2-i go" data-league="${l.id}" aria-label="${t("meOpen")}">${lang === "ar" ? "‹" : "›"}</button></span></div></div></div>`; });
+    return `<div class="tk3" style="--tc:#B47CFF">
+      <button type="button" class="tk3-cat" data-league="${l.id}"><b>${esc(l.box || "–")}</b><small>${l.pos ? `#${l.pos}` : t("lgBox")}</small></button>
+      <span class="tk3-i"><span class="tk3-r1"><button type="button" class="tk3-nm" data-league="${l.id}">${esc(l.name)}</button><span class="tk2-st lg"><i></i>${t("league")}</span></span>
+      <span class="tk3-mt">${at ? `<b>${esc(day(at))} · ${esc(tm(at))}</b>${n && n.vs ? ` · ${t("vsL")} ${esc(n.vs)}` : ""} · <em>${esc(inDays(at))}</em>` : `⏳ ${t("meNoTime")}`}${l.pts != null ? ` · ${l.pts} ${t("ptsU")}` : ""}</span></span>
+      <span class="tk3-r"><button type="button" class="tk3-go" data-league="${l.id}" aria-label="${t("meOpen")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>${at ? `<button type="button" class="tk3-cal" data-cal="l|${l.id}" aria-label="${t("calAdd")}">${CALI}</button>` : ""}</span></div>`; });
   return `<h2>🎟️ ${t("meEnt")}</h2><div class="me-ents">${tc.concat(lc).join("")}</div>`; }
 app.addEventListener("click", e => { const b = e.target.closest("[data-cmpseg]"); if (!b) return; S.cmpSeg = b.dataset.cmpseg; render(); });
 const isIOSdev = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
