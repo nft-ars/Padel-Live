@@ -120,6 +120,37 @@ body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif}img{max-width:100
 .pass-q{flex:none;width:132px}.pass-q .qr{width:100%;height:auto;display:block;border-radius:8px}
 .pass-i{display:flex;flex-direction:column;gap:4px;min-width:0}.pass-i b{font-size:17px}
 .pass-code{font-size:13px}.pass-code b{font-size:22px;letter-spacing:.15em;margin-inline-start:4px}
+/* 20 Dec (Talal 21:04): slim glass entry pass -- gold category square, QR stub, sticks on scroll */
+.pass-tk{display:flex;align-items:stretch;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 24px -12px rgba(10,25,60,.3)}
+.pass-tk.ptk-f{background:rgba(255,255,255,.58)}
+.ptk-l{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 10px}
+.ptk-cat{flex:none;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#F7D774,#C9962E);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#241A02;box-shadow:0 6px 14px -7px rgba(170,130,30,.65)}
+.ptk-i{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ptk-n{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+.ptk-n b{font-size:15px}
+.ptk-n i{font-style:normal;font-size:13px;color:#5E6676;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.ptk-c{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ptk-c>b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;font-size:13.5px;letter-spacing:.1em}
+.ptk-r{flex:none;width:76px;border:0;border-inline-start:2px dashed rgba(90,105,130,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;background:rgba(255,255,255,.4);cursor:pointer;font:inherit;color:inherit}
+.ptk-r .qr{width:48px;height:48px;border-radius:8px;display:block}
+.ptk-r small{font-size:9.5px;font-weight:700;color:#5E6676;letter-spacing:.02em;white-space:nowrap}
+.ptk-sheet{position:fixed;inset:0;z-index:300;background:rgba(6,10,16,.82);display:flex;align-items:center;justify-content:center;padding:24px}
+.ptk-box{background:#fff;color:#0B1220;border-radius:20px;padding:18px 18px 14px;max-width:340px;width:100%;text-align:center;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)}
+.ptk-box .qr{width:min(70vw,280px);height:auto;display:block;margin:0 auto;border-radius:10px}
+.ptk-box b{display:block;font-size:17px;margin-top:10px}
+.ptk-box span{display:block;font-size:13.5px;color:#5E6676;margin-top:2px}
+.ptk-box .ptk-code{font-family:ui-monospace,monospace;font-weight:800;font-size:22px;letter-spacing:.18em;margin-top:6px}
+.ptk-close{margin-top:12px;width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:14px;background:#0B1220;color:#fff;cursor:pointer}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pass-tk{background:rgba(16,24,21,.62);border-color:rgba(255,255,255,.12)}
+:root:not([data-theme="light"]) .pass-tk.ptk-f{background:rgba(16,24,21,.55)}
+:root:not([data-theme="light"]) .ptk-r{background:rgba(255,255,255,.08);border-inline-start-color:rgba(255,255,255,.25)}
+:root:not([data-theme="light"]) .ptk-c>b{color:#F7D774}
+:root:not([data-theme="light"]) .ptk-n i,:root:not([data-theme="light"]) .ptk-r small{color:rgba(255,255,255,.7)}}
+[data-theme="dark"] .pass-tk{background:rgba(16,24,21,.62);border-color:rgba(255,255,255,.12)}
+[data-theme="dark"] .pass-tk.ptk-f{background:rgba(16,24,21,.55)}
+[data-theme="dark"] .ptk-r{background:rgba(255,255,255,.08);border-inline-start-color:rgba(255,255,255,.25)}
+[data-theme="dark"] .ptk-c>b{color:#F7D774}
+[data-theme="dark"] .ptk-n i,[data-theme="dark"] .ptk-r small{color:rgba(255,255,255,.7)}
 .tag.ok{background:#2E9E5B;color:#fff}.tag.due{background:#E8A23A;color:#111}
 .desk .ci-cam{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3;max-width:420px;margin:0 auto 10px}
 .desk .ci-cam video{width:100%;height:100%;object-fit:cover}
@@ -4662,11 +4693,25 @@ if (MODE === "desk"){ setInterval(async () => { if (!document.hidden && DK.pin &
 async function loadDesk(){ try { const r = await dRpc("t_desk", {p_slug: SLUG}); if (r.error && r.error.quiet) return; CI.desk = r.error ? (MODE === "desk" ? CI.desk : null) : r.data; } catch (e) {} }
 const feeTxt = f => f ? `$${(+f).toLocaleString("en-US")}` : "";
 function passBox(){ const p = CI.pass; if (!p || p.status !== "confirmed" || editMode) return "";
-  return `<section class="sec pass"><h2>Your entry pass <small>${p.paid ? "Paid, see you on court" : p.my_paid ? "Your half is paid ✓ · your partner still pays at the desk" : "Show it at the desk when you pay"}</small></h2>
-    <div class="pass-card"><div class="pass-q">${qrSvg("PLT:" + p.id)}</div>
-    <div class="pass-i"><b>${esc(p.team)}</b><span class="su-s">${esc(CATN[p.cat] || p.cat)}${p.slot && !drawPend() ? ` · Team ${esc(p.slot)}` : ""}</span>
-    <span class="pass-code">Code <b dir="ltr">${esc(p.code || "")}</b></span>
-    <span class="tag ${p.paid ? "ok" : "due"}">${p.paid ? "✓ Paid" : `Pay at the desk${p.fee ? " · " + feeTxt(p.fee) : ""}`}</span></div></div></section>`; }
+  return `<section class="sec pass"><h2>Your entry pass <small>${p.paid ? "Paid, see you on court" : p.my_paid ? "Your half is paid \u2713 \u00b7 your partner still pays at the desk" : "Show it at the desk when you pay"}</small></h2>
+    <div class="pass-tk"><div class="ptk-l"><span class="ptk-cat">${esc(p.cat || "")}</span><span class="ptk-i"><span class="ptk-n"><b>${esc(p.team)}</b><i>${p.slot && !drawPend() ? `Team ${esc(p.slot)}` : esc(CATN[p.cat] || p.cat)}</i></span>
+    <span class="ptk-c"><b dir="ltr">${esc(p.code || "")}</b><span class="tag ${p.paid ? "ok" : "due"}">${p.paid ? "\u2713 Paid" : `Pay at the desk${p.fee ? " \u00b7 " + feeTxt(p.fee) : ""}`}</span></span></span></div>
+    <button class="ptk-r" type="button" data-ptkqr aria-label="Show the QR code full screen">${qrSvg("PLT:" + p.id)}<small>Tap for QR</small></button></div></section>`; }
+/* 20 Dec (Talal 21:04): the pass sticks at the top while scrolling, slightly see-through; tap the stub for a full-screen QR */
+{ let pOn = false, pSp = null, pSt = "";
+  const pOff = () => { const el = document.querySelector(".pass-tk.ptk-f"); if (el){ el.style.cssText = pSt || ""; el.classList.remove("ptk-f"); } if (pSp && pSp.parentElement) pSp.parentElement.removeChild(pSp); pSp = null; pOn = false; };
+  const pTick = () => { const el = document.querySelector(".pass-tk"); if (!el){ pOff(); return; }
+    if (!pOn){ const r = el.getBoundingClientRect(); if (r.top <= 8){ pSt = el.style.cssText; pSp = document.createElement("div"); pSp.style.height = r.height + "px"; el.parentElement.insertBefore(pSp, el);
+      el.style.position = "fixed"; el.style.top = "8px"; el.style.left = r.left + "px"; el.style.width = r.width + "px"; el.style.margin = "0"; el.style.zIndex = "80"; el.classList.add("ptk-f"); pOn = true; } }
+    else if (!pSp || !pSp.parentElement){ pOff(); } else if (pSp.getBoundingClientRect().top > 8) pOff(); };
+  let pRq = 0; window.addEventListener("scroll", () => { if (pRq) return; pRq = requestAnimationFrame(() => { pRq = 0; pTick(); }); }, {passive: true});
+  setTimeout(() => { const _pr = render; render = function(){ pOff(); const x = _pr.apply(this, arguments); requestAnimationFrame(pTick); return x; }; }, 0);
+  document.addEventListener("click", e => { const t = e.target;
+    if (t.closest && t.closest("[data-ptkqr]")){ const p = CI.pass; if (!p) return; const d = document.createElement("div"); d.className = "ptk-sheet"; d.setAttribute("data-ptkx", "");
+      d.innerHTML = `<div class="ptk-box">${qrSvg("PLT:" + p.id)}<b></b><span></span><div class="ptk-code" dir="ltr"></div><button class="ptk-close" type="button" data-ptkx>Close</button></div>`;
+      d.querySelector("b").textContent = p.team || ""; d.querySelector("span").textContent = (CATN[p.cat] || p.cat || "") + (p.slot ? " \u00b7 Team " + p.slot : "");
+      d.querySelector(".ptk-code").textContent = p.code || ""; document.body.appendChild(d); return; }
+    if (t.closest && t.closest("[data-ptkx]")){ const sh = document.querySelector(".ptk-sheet"); if (sh && (t.closest(".ptk-close") || !t.closest(".ptk-box"))) sh.remove(); } }); }
 function ciAttach(){ const v = document.getElementById("ciVid"); if (!v || CI.res) return; if (ciStream){ if (v.srcObject !== ciStream){ v.srcObject = ciStream; v.play().catch(() => {}); } } else ciStart(); }
 function deskBox(){ if (!CI.open || !CI.desk) return ""; setTimeout(ciAttach, 0);
   const L = CI.desk, pp = x => (x.paid1 || x.paid ? 1 : 0) + (x.paid2 || x.paid ? 1 : 0), paid = L.filter(x => pp(x) === 2).length, half = L.filter(x => pp(x) === 1).length, inn = L.filter(x => x.in).length, r = CI.res, q = CI.q.trim().toLowerCase();

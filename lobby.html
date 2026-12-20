@@ -10198,6 +10198,14 @@ html body #app .bc-st{background:rgba(238,242,247,.6)!important;-webkit-backdrop
 html[data-theme=dark] body #app .bc-st{background:rgba(11,18,32,.6)!important}
 html body #app .bc-st.on{box-shadow:0 10px 24px -12px rgba(10,25,60,.3)!important}
 html[data-theme=dark] body #app .bc-st.on{box-shadow:0 10px 24px -12px rgba(8,16,32,.6)!important}
+/* 20 Dec: rank-ring avatars in the player lists */
+.np-p > .l35-a{flex:0 0 auto;cursor:pointer}
+div.np-p{cursor:pointer}
+/* 20 Dec: group members sheet */
+.np-p .gm-k{background:#FDEBEB!important;color:#C92A2A!important}
+html[data-theme=dark] .np-p .gm-k{background:#41222A!important;color:#FF8A8A!important}
+.cm2-gh .cm2-cht{cursor:pointer}
+.np-p .gm-k.arm{background:#C92A2A!important;color:#fff!important}
 /* 17 Dec: one-way wallet */
 .wb-sec{display:flex;flex-direction:column;gap:10px}
 .wb-back{align-self:flex-start;min-height:44px;font-size:14px}
@@ -10322,7 +10330,7 @@ const money = n => { if (n == null) return "–"; const r = Math.round(n * 100) 
 const S = {view:"home", user:null, profile:null, clubs:[], courts:[], prices:[], closures:[], club:null, day:null, court:null, dur:90, slot:null, busy:[], pay:"club", ref:"", openSpots:0, level:"", last:null, mine:[], matches:[], staff:[], mClub:null, mDay:null, mData:null, authMode:"in", busyOp:false, err:null, loaded:false, notifN:0, inbox:[], match:null, chat:[], quiz:{}, joinFor:null, joinPay:"club", joinRef:"", split:false, lvRange:"any", results:[], area:""};
 let sb = null;
 const brandFetch = async (u, o) => { const t0 = Date.now(); let r; try { r = await netTry(u, o); } catch (e) { hlNet(u, null, e, t0); throw e; } hlNet(u, r, null, t0); try { if (!/\/rest\/v1\/rpc\//.test(String((u && u.url) || u))) return r; const tx = await r.clone().text(); if (!/Padel Live|بادل لايف/.test(tx)) return r; return new Response(tx.replace(/Padel Live/g, "PlayPal").replace(/بادل لايف/g, "بلاي بال"), {status: r.status, statusText: r.statusText, headers: r.headers}); } catch (e) { return r; } };
-const VERSION = "v294-lobby189";
+const VERSION = "v294-lobby191";
 const T0 = Date.now();
 window.addEventListener("error", e => { S.lastErr = (e && e.message) || "error"; if (!S.loaded) render(); });
 window.addEventListener("unhandledrejection", e => { S.lastErr = String((e && e.reason && (e.reason.message || e.reason)) || "rejection"); if (!S.loaded) render(); });
@@ -14783,7 +14791,7 @@ async function grpLoad(full){ const id = S.grpId; if (!id) return;
     if (after){ const add = (r.data.msgs || []).filter(m => !S.grp.msgs.some(x => x.id === m.id)); Object.assign(S.grp, r.data, {msgs: S.grp.msgs.concat(add)}); return add.length; }
     S.grp = r.data; S.grpErr = null; return 1; } catch (e) { if (full){ S.grpErr = errMsg(e); } return 0; } }
 function grpMsg(m){ const u = m.user || {}, nm = esc(first(u.name));
-  if (m.sys) return `<span class="g-sys">${tf(m.sys === "created" ? "gCreated" : m.sys === "joined" ? "gJoined" : "gLeftS", {n: nm})}</span>`;
+  if (m.sys) return `<span class="g-sys">${tf(m.sys === "created" ? "gCreated" : m.sys === "joined" ? "gJoined" : m.sys === "kick" ? "gKickS" : "gLeftS", {n: nm})}</span>`;
   if (m.match){ const x = m.match; return `<button class="g-mc" data-match="${x.id}">${coverOf(x.club) ? `<img src="${esc(coverOf(x.club))}" alt="">` : ""}<span><b>${esc(x.club || "")} · ${esc(fmtDay(new Date(x.at)))} ${esc(fmtTime(new Date(x.at)))}</b><small>${tf("gHost", {n: esc(first(x.host))})} · ${x.over ? t("pOver") : +x.open ? (+x.open === 1 ? t("pSpots") : tf("pSpotsN", {n: x.open})) : t("pFull")}</small></span>${!x.over && +x.open && !x.in ? `<em>${t("pJoin")}</em>` : ""}</button>`; }
   if (m.post) return `<div class="g-post">${postCard(m.post)}</div>`;
   return `<div class="g-m${m.mine ? " me" : ""}">${m.mine ? "" : cAv(u, 30)}<div class="bb">${m.mine ? "" : `<small>${esc(u.name || "")}</small>`}<span dir="auto">${esc(m.body || "")}</span></div></div>`; }
@@ -19597,7 +19605,7 @@ function pmMsgs(){
 function pmChips(){
   const d = PM.d || {}, th = new Map((d.threads || []).map(x => [x.k, x])), fr = d.friends || [];
   const ks = ["all"].concat((d.threads || []).map(x => x.k)); if (PM.k !== "all" && !ks.includes(PM.k)) ks.splice(1, 0, PM.k);
-  const chip = k => { if (k === "all") return `<button type="button" class="${PM.k === k ? "on" : ""}" data-pf="k|all">👥 ${lbL("All friends", "كل الرفقات")}${d.all_unread && PM.k !== "all" ? `<u>${d.all_unread}</u>` : ""}</button>`;
+  const chip = k => { if (k === "all") return "";
     const f = pmFr(k.slice(3)), u = (th.get(k) || {}).unread; return `<button type="button" class="${PM.k === k ? "on" : ""}" data-pf="k|${k}">${f.online ? "<i></i>" : ""}${esc(first(f.name || "?"))}${u && PM.k !== k ? `<u>${u}</u>` : ""}</button>`; };
   return ks.map(chip).join("") + (d.groups || []).map(g => `<button type="button" class="grp" data-grp="${g.id}">🔒 ${esc(g.name)}</button>`).join("") + (fr.length ? `<button type="button" data-pf="new">+ ${lbL("New", "جديد")}</button>` : "");
 }
@@ -19736,7 +19744,7 @@ function omPage(){
    <div class="lb-body pl-body${PL.act ? " lb-busy" : ""}"><p class="sq4-lead">${sub}</p><div class="om4-dys">${days}</div><div class="om4-ch">${chips}</div>${mine && mine.match ? `<button type="button" class="om4-my" data-go="community">⏳ ${sqL("Your squad's match", "ماتش فريقك")} · ${fmtTime(new Date(mine.match.starts_at))} · ${esc(mine.match.club)} · <bdi dir="ltr">${sqN(mine)}/4</bdi> ›</button>` : ""}${list}</div></main>${nav("matches")}`;
 }
 /* Friends link in the Open matches header (put back 12 Dec: removed by mistake in clean-up round 2) */
-function plFriendsLink(){ const pm = typeof PM !== "undefined" && PM.d ? PM.d : {}, on = (pm.friends || []).filter(f => f.online).length, un = ((pm.threads || []).reduce((a, x) => a + (x.unread || 0), 0)) + (pm.all_unread || 0);
+function plFriendsLink(){ const pm = typeof PM !== "undefined" && PM.d ? PM.d : {}, on = (pm.friends || []).filter(f => f.online).length, un = ((pm.threads || []).reduce((a, x) => a + (x.unread || 0), 0));
   return `<button type="button" class="pf-ftx" data-pf="tab|friends">${un ? `<u>${un}</u>` : on ? `<em><i></i>${on}</em>` : ""}${lbL("Friends", "الرفقات")}<span class="ar">›</span></button>`; }
 function plPage(){ return omPage(); }
 /* Home card on lobby.html → My squad */
@@ -21148,14 +21156,13 @@ const l38Ic = {grp: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none"
   add: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>',
   back: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
   chat: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>'};
-function l38Un(){ const d = PM.d || {}; return (d.threads || []).reduce((a, x) => a + (x.unread || 0), 0) + (d.all_unread || 0); }
+function l38Un(){ const d = PM.d || {}; return (d.threads || []).reduce((a, x) => a + (x.unread || 0), 0); }
 function l38Chats(){
   const d = PM.d || {}, F = d.friends || [], th = new Map((d.threads || []).map(x => [x.k, x])), req = S.frIn || [];
   const lfpIds = new Set(((typeof L35 !== "undefined" && L35.lfp) || {}).ids || []);
   const reqH = req.slice(0, 3).map(p => `<div class="l38-rq"><span class="l38-ri">${l38Ic.add}</span><span class="t"><b>${esc(p.name || "")}</b> ${kL("wants to be friends", "بدو يصير صاحبك")}</span><button type="button" class="p" data-fracc="${esc(p.id)}">${kL("Accept", "قبول")}</button><button type="button" class="x" data-frdec="${esc(p.id)}" aria-label="${kL("Decline", "رفض")}">✕</button></div>`).join("");
   const allU = d.all_unread || 0;
   const chats = `<div class="l38-c">
-    <button type="button" class="l38-cr" data-l38="dm|all"><span class="l38-gav">${l38Ic.grp}</span><span class="tx"><b>${kL("All friends", "كل الرفقات")}</b><small>${kL("One chat with everyone you're friends with", "شات واحد مع كل رفقاتك")}</small></span>${allU ? `<span class="l38-b">${allU}</span>` : ""}</button>
     ${(d.groups || []).map(g => `<button type="button" class="l38-cr" data-pf="grp|${esc(g.id)}"><span class="l38-gav g">${esc(initials(g.name || "G"))}</span><span class="tx"><b>${esc(g.name || "")}</b><small>${kL("Group", "مجموعة")}</small></span><span class="ar">›</span></button>`).join("")}</div>`;
   const st = f => lfpIds.has(f.id) ? `<small class="lf">${kL("Looking to play tonight", "بدو يلعب الليلة")}</small>` : f.lobby ? `<small>${kL("In a lobby", "بلوبي")}</small>` : f.online ? "" : `<small>${typeof pmAgo === "function" ? pmAgo(f.seen) : ""}</small>`;
   const rows = F.map(f => { const u = (th.get("dm:" + f.id) || {}).unread;
@@ -24116,9 +24123,9 @@ function cm2Strip(){ const F = ((PM.d || {}).friends || []).slice(), lfp = cm2Lf
   return `<div class="cm2-strip"><div class="cm2-sth"><b>${F.length ? `${kL("Friends online", "أونلاين")} · <bdi>${live.length}</bdi>` : kL("Your friends", "رفقاتك")}</b>${lg ? `<small>${lg}</small>` : ""}</div><div class="cm2-sts">${meB}${show.map(fb).join("")}${none}</div></div>`; }
 
 /* tabs */
-function cm2Tabs(ct){ const G = ((S.com || {}).groups || {}).mine || [], gU = G.filter(g => +g.unread > 0).length, d = PM.d || {}, cU = (d.threads || []).filter(x => +x.unread > 0).length + (+d.all_unread > 0 ? 1 : 0);
+function cm2Tabs(ct){ const G = ((S.com || {}).groups || {}).mine || [], gU = G.filter(g => +g.unread > 0).length, d = PM.d || {}, cU = (d.threads || []).filter(x => +x.unread > 0).length;
   const b = (k, l, n) => `<button type="button" role="tab" class="${ct === k ? "on" : ""}" aria-selected="${ct === k}" data-cm2t="${k}">${l}${n ? `<u>${n}</u>` : ""}</button>`;
-  return `<div class="cm2-seg" role="tablist">${b("feed", kL("Feed", "المنشورات"), 0)}${b("groups", kL("Groups", "المجموعات"), gU)}${b("chats", kL("Chats", "الشات"), cU)}</div>`; }
+  return `<div class="cm2-seg" role="tablist">${b("chats", kL("Chats", "الشات"), cU)}${b("feed", kL("Feed", "المنشورات"), 0)}${b("groups", kL("Groups", "المجموعات"), gU)}</div>`; }
 
 /* feed (F1) */
 function cm2Board(sc, a){ if (!sc) return ""; const w = +sc.winner, nm = L => (L || []).filter(Boolean).map(p => esc(first(p.name))).join(" & ") || "—";
@@ -24145,7 +24152,7 @@ function cm2Feed(){ const C = S.com || {}, L = C.feed, bd = typeof meBoardCard =
 function cm2GLine(g, x){ const L = x && x.last;
   if (g.pending) return `<span class="cm2-ls warn">${esc(t("gWait"))}</span>`;
   if (!L) return `<span class="cm2-ls">${esc([tf("gPlayers", {n: g.n}), g.club].filter(Boolean).join(" · "))}</span>`;
-  const who = L.me ? kL("You", "إنت") : (L.name || ""), txt = L.sys ? (L.sys === "created" ? tf("gCreated", {n: who}) : L.sys === "joined" ? tf("gJoined", {n: who}) : tf("gLeftS", {n: who}))
+  const who = L.me ? kL("You", "إنت") : (L.name || ""), txt = L.sys ? (L.sys === "created" ? tf("gCreated", {n: who}) : L.sys === "joined" ? tf("gJoined", {n: who}) : L.sys === "kick" ? tf("gKickS", {n: who}) : tf("gLeftS", {n: who}))
     : L.match ? kL("shared a game", "شارك ماتش") : L.post ? kL("shared a post", "شارك منشور") : L.body || "";
   return `${L.me && !L.sys ? CM2I.tick2 : ""}<span class="cm2-ls" dir="auto">${L.sys ? esc(txt) : `${L.me ? "" : `<b>${esc(who)}:</b> `}${esc(txt)}`}</span>`; }
 function cm2GRow(g){ const x = ((CM2.inbox || {}).groups || []).find(y => y.id === g.id), at = (x && x.last && x.last.at) || g.last, u = +g.unread, nx = x && x.next;
@@ -24170,7 +24177,7 @@ function cm2Chats(){ const d = PM.d || {}, I = CM2.inbox || {}, req = S.frIn || 
   const rows = th.map(x => { const f = pmFr(x.k.slice(3)), m = dmI.get(x.k), u = +x.unread, st = cm2St(f, lfp);
     return `<button type="button" class="cm2-row" data-l38="dm|${esc(x.k)}">${cm2Av(f.name, f.level, 52, st)}<span class="cm2-rt"><span class="cm2-r1"><b dir="auto">${esc(f.name || "")}</b><small class="${u ? "gt" : ""}">${esc(cm2When(x.last))}</small></span><span class="cm2-r2">${m && m.me ? CM2I.tick2 : ""}<span class="cm2-ls" dir="auto">${m ? esc(cm2Prev(m)) : esc(st ? cm2StT[st]() : "")}</span>${u ? `<u>${u}</u>` : ""}</span></span></button>`; }).join("");
   return `<button type="button" class="cm2-srch" data-frfind>${CM2I.search}<span>${kL("Search friends or find players", "دوّر على رفقات أو لاعبين")}</span></button>${reqH}${req.length > 3 ? `<button type="button" class="cm2-more" data-cm2="new">${tfL("See all {n} requests", "شوف كل الطلبات ({n})", req.length)}</button>` : ""}
-    <div class="cm2-list">${allRow}${rows}</div>${th.length ? "" : `<p class="cm2-tip">${kL("Tap a friend above or the pencil to start a chat.", "دق على رفيق فوق أو على القلم لتبلّش شات.")}</p>`}
+    <div class="cm2-list">${rows}</div>${th.length ? "" : `<p class="cm2-tip">${kL("Tap a friend above or the pencil to start a chat.", "دق على رفيق فوق أو على القلم لتبلّش شات.")}</p>`}
     <button type="button" class="cm2-fab" data-cm2="new" aria-label="${esc(kL("New chat", "شات جديد"))}">${CM2I.edit}</button>`; }
 
 /* New chat (pencil) */
@@ -24187,7 +24194,7 @@ function cm2New(){ const F = ((PM.d || {}).friends || []).slice().sort((a, b) =>
 
 { const _vc2 = V.community; V.community = function(){
   if (!S.user) return _vc2.apply(this, arguments);
-  S.com = S.com || {}; let ct = S.com.ct; if (!["feed", "groups", "chats"].includes(ct)) ct = S.com.ct = "feed";
+  S.com = S.com || {}; let ct = S.com.ct; if (!["feed", "groups", "chats"].includes(ct)) ct = S.com.ct = "chats";
   try { pmPoll(); if (!PM.d) pmLoad(); if (PM.big && PM.msgs && PM.msgs[PM.k] == null) pmGet(PM.k, true);
     if (S.frIn === undefined && typeof kpFrLoad === "function"){ S.frIn = null; kpFrLoad().then(() => { if (S.view === "community") softRender(); }); }
     l35LfpLoad(); cm2Load(); if (typeof civLoad === "function") civLoad();
@@ -24197,7 +24204,7 @@ function cm2New(){ const F = ((PM.d || {}).friends || []).slice().sort((a, b) =>
   if (CM2.newc) return cm2New();
   const civ = typeof CIV !== "undefined" && CIV.list.length ? `<div class="civ">${CIV.list.map(civRow).join("")}</div>` : "";
   let body = ""; try { body = ct === "groups" ? cm2Groups() : ct === "chats" ? cm2Chats() : cm2Feed(); } catch (e) { console.error("cm2", e); body = ""; }
-  return `<main class="cm2" style="--a:1"><header class="cm2-hd"><h1>${kL("Community", "المجتمع")}</h1><button type="button" class="cm2-ib" data-frfind aria-label="${esc(kL("Search", "دوّر"))}">${CM2I.search}</button><button type="button" class="cm2-ib pri" data-cm2="new" aria-label="${esc(kL("New chat", "شات جديد"))}">${CM2I.edit}</button></header>
+  return `<main class="cm2" style="--a:1"><header class="cm2-hd"><h1>${kL("Community", "المجتمع")}</h1><button type="button" class="cm2-ib" data-frfind aria-label="${esc(kL("Add friends", "ضيف رفقات"))}">${CM2I.userp}</button></header>
     ${civ}${cm2Strip()}${cm2Tabs(ct)}<div class="cm2-sc cm2-${ct}">${body}</div></main>${PM.big ? `<div class="l38-pm on cm2-chat l6 pfx plx lbx" style="--a:1">${pmBox()}</div>` : ""}${nav("community")}`; }; }
 
 /* taps */
@@ -24221,7 +24228,7 @@ document.addEventListener("input", e => { if (!e.target || e.target.id !== "cm2-
 function cm2GMenu(btn, k){ const g = S.grp || {}, r = btn.getBoundingClientRect(), m = document.createElement("div"); m.className = "cm2-gm2" + (k === "gplus" ? " up" : "");
   const it = (ic, l, attr, cls) => `<button type="button" class="${cls || ""}" ${attr}>${ic}<span>${l}</span></button>`;
   m.innerHTML = k === "gplus" ? it(CM2I.ball, kL("Open match", "ماتش مفتوح"), "data-gpost") + it(CM2I.userp, kL("Add players", "ضيف لاعبين"), "data-ginv")
-    : it(CM2I.userp, kL("Add players", "ضيف لاعبين"), "data-ginv") + it(CM2I.back, t("gLeave"), "data-gleave", "red") + (g.owner ? it(CM2I.dots, kL("Delete group", "احذف المجموعة"), "data-gdel", "red") : "");
+    : it('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.5 14.6c2.3.3 4 1.9 4.5 4.4"/></svg>', kL("Members", "الأعضاء"), "data-gmem") + it(CM2I.userp, kL("Add players", "ضيف لاعبين"), "data-ginv") + it(CM2I.back, t("gLeave"), "data-gleave", "red") + (g.owner ? it(CM2I.dots, kL("Delete group", "احذف المجموعة"), "data-gdel", "red") : "");
   m.style.top = (k === "gplus" ? r.top - 8 : r.bottom + 6) + "px"; document.getElementById("app").appendChild(m);
   const w = m.offsetWidth || 220, want = k === "gplus" ? (lang === "ar" ? r.right - w : r.left) : (lang === "ar" ? r.left : r.right - w);
   m.style.left = Math.max(8, Math.min(innerWidth - w - 8, want)) + "px"; }
@@ -24473,9 +24480,9 @@ function m2After(){
       pill.style.transform = `translateX(${to.x}px)`; pill.style.width = to.w + "px"; M2.pill = to; seg.classList.add("m2-pon"); }
     if (!cm.querySelector(".m2-cs")){ const rings = [...cm.querySelectorAll(".cm2-sts .cm2-ring")].slice(0, 4).map(r => r.innerHTML).join(""), me = cm.querySelector('.cm2-sts [data-l35^="lfp|"]');
       const bar = document.createElement("div"); bar.className = "m2-cs";
-      bar.innerHTML = `<b>${esc(kL("Community", "المجتمع"))}</b>${rings ? `<span class="m2-stk">${rings}</span>` : ""}${me ? `<button type="button" class="m2-in${me.dataset.l35 === "lfp|0" ? " on" : ""}" data-l35="${me.dataset.l35}">${esc(me.dataset.l35 === "lfp|0" ? kL("You're in", "إنت جاهز") : kL("I'm in tonight", "أنا جاهز الليلة"))}</button>` : ""}<button type="button" class="cm2-ib pri" data-cm2="new" aria-label="${esc(kL("New chat", "شات جديد"))}">${CM2I.edit}</button>`;
+      bar.innerHTML = `<b>${esc(kL("Community", "المجتمع"))}</b>${rings ? `<span class="m2-stk">${rings}</span>` : ""}${me ? `<button type="button" class="m2-in${me.dataset.l35 === "lfp|0" ? " on" : ""}" data-l35="${me.dataset.l35}">${esc(me.dataset.l35 === "lfp|0" ? kL("You're in", "إنت جاهز") : kL("I'm in tonight", "أنا جاهز الليلة"))}</button>` : ""}<button type="button" class="cm2-ib pri" data-frfind aria-label="${esc(kL("Add friends", "ضيف رفقات"))}">${CM2I.userp}</button>`;
       cm.appendChild(bar); }
-    { const L = ["feed", "groups", "chats"], ct = (S.com || {}).ct || "feed"; if (M2.ct && ct !== M2.ct && !M2.dir) M2.dir = L.indexOf(ct) > L.indexOf(M2.ct) ? 1 : -1; M2.ct = ct; }
+    { const L = ["chats", "feed", "groups"], ct = (S.com || {}).ct || "chats"; if (M2.ct && ct !== M2.ct && !M2.dir) M2.dir = L.indexOf(ct) > L.indexOf(M2.ct) ? 1 : -1; M2.ct = ct; }
     if (M2.dir){ const sc = cm.querySelector(".cm2-sc"); if (sc){ sc.classList.add(M2.dir > 0 ? "m2-inr" : "m2-inl"); setTimeout(() => sc.classList.remove("m2-inr", "m2-inl"), 320); } M2.dir = 0; }
     m2Scroll(); } }
 /* chip tap = open the match card's own action */
@@ -24504,7 +24511,7 @@ document.addEventListener("touchstart", e => { const cm = document.querySelector
   M2S.on = true; M2S.x = e.touches[0].clientX; M2S.y = e.touches[0].clientY; M2S.t = Date.now(); }, {passive: true});
 document.addEventListener("touchend", e => { if (!M2S.on) return; M2S.on = false; const t = e.changedTouches[0], dx = t.clientX - M2S.x, dy = t.clientY - M2S.y;
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - M2S.t > 700) return;
-  const L = ["feed", "groups", "chats"], j = L.indexOf((S.com || {}).ct || "feed"), fwd = lang === "ar" ? dx > 0 : dx < 0, k = j + (fwd ? 1 : -1); if (k < 0 || k > 2) return;
+  const L = ["chats", "feed", "groups"], j = L.indexOf((S.com || {}).ct || "chats"), fwd = lang === "ar" ? dx > 0 : dx < 0, k = j + (fwd ? 1 : -1); if (k < 0 || k > 2) return;
   const b = document.querySelector(`#app [data-cm2t="${L[k]}"]`); if (b){ M2.dir = fwd ? 1 : -1; b.click(); } }, {passive: true});
 
 /* ===== tour2.js — Home tournament card B "Face-off" (Talal 14 Dec 17:24 "Build B", mock tour_cards_b1).
@@ -26765,6 +26772,49 @@ if (Q4.who === "m" || Q4.who === "mx") Q4.who = "all"; if (Q4.fcWho === "m" || Q
   let rq = 0; window.addEventListener("scroll", () => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; tick(); }); }, {passive: true});
   { const _rg = render; render = function(){ unpin(); const r = _rg.apply(this, arguments); requestAnimationFrame(tick); return r; }; }
   let gq = false; new MutationObserver(() => { if (gq) return; gq = true; queueMicrotask(() => { gq = false; if (S.view === "clubs") document.querySelectorAll("#app .q4-chips, #app .q4-loc").forEach(e => e.remove()); if (!G.on) tick(); }); }).observe(document.getElementById("app") || document.body, {childList: true, subtree: true}); }
+
+/* 20 Dec (Talal 21:30, screenshot): in the Find players / contacts / friend lists, the avatar circles now
+   wear the rank tier colours (same rings as everywhere else: Iron/Bronze/Silver/Gold/Diamond), not the
+   player's own nameplate colour; and tapping a row (not its buttons) opens that player's profile. */
+{ const q19Lv = row => { const c = row.querySelector(".q8-lv"); let v = c ? parseFloat(c.textContent) : NaN;
+    if (isNaN(v)){ const sm = row.querySelector("span > small"); const m = sm && sm.textContent.match(/\d\.\d\d?/); if (m) v = parseFloat(m[0]); }
+    return isNaN(v) ? null : v; };
+  const q19Id = row => { const b = row.querySelector("[data-fadd],[data-fracc],[data-frdec]"); if (b) return b.dataset.fadd || b.dataset.fracc || b.dataset.frdec;
+    const p = row.querySelector("[data-profile]"); return p ? p.dataset.profile : null; };
+  const q19Fix = () => { document.querySelectorAll(".np-p").forEach(row => {
+      if (row.dataset.q19) return;
+      const av = row.querySelector(".cav, .av:not(.l35-a)");
+      if (!av){ if (row.querySelector(".l35-a")) row.dataset.q19 = "1"; return; }
+      const nm = row.querySelector("span > b, span > .linkbtn"), lv = q19Lv(row);
+      const tp = document.createElement("template");
+      tp.innerHTML = l35Av(initials(nm ? nm.textContent : ""), lv, 40);
+      av.replaceWith(tp.content.firstChild); row.dataset.q19 = "1"; }); };
+  let fq = false; new MutationObserver(() => { if (fq) return; fq = true; queueMicrotask(() => { fq = false; try { q19Fix(); } catch (e) {} }); }).observe(document.body, {childList: true, subtree: true});
+  document.addEventListener("click", e => { const row = e.target.closest && e.target.closest("div.np-p");
+    if (!row) return; if (e.target.closest("button, input, a, .ck")) return;
+    const id = q19Id(row); if (id) l78Open(id); }); }
+
+/* 20 Dec (Talal 21:47): Community lands on Chats (tabs Chats · Feed · Groups); header = one Add-friends
+   button; group page gets a Members sheet (tap the group name or the menu): see everyone, tap a row for
+   their profile, and the group leader can remove members (needs SQL Step 201 for group_kick). */
+{ try { Object.assign(W.en, {gKickS: "{n} was removed from the group"}); Object.assign(W.ar, {gKickS: "{n} انشال من المجموعة"}); } catch (e) {}
+  COM_SHEETS.gmembers = () => { const g = S.grp || {}, M = g.members || [];
+    const row = m => { const pend = m.role === "pending";
+      return `<div class="np-p" data-gmrow="${esc(m.id)}">${l35Av(initials(m.name), m.level, 40)}<span><b>${esc(m.name || "")}</b><small>${[m.level != null ? lvl2(m.level) : "", pend ? kL("Waiting to join", "ناطر الموافقة") : ""].filter(Boolean).join(" · ")}</small></span>${g.owner && S.user && m.id !== S.user.id ? `<button type="button" class="hs-add gm-k${S.gmSure === m.id ? " arm" : ""}" data-gkick="${esc(m.id)}">${S.gmSure === m.id ? kL("Sure?", "متأكد؟") : kL("Remove", "شيل")}</button>` : ""}</div>`; };
+    return `<div class="pk-hd"><b>${kL("Members", "الأعضاء")} · ${M.length}</b><span>${kL("Tap a player to open their profile", "دق على لاعب لتشوف بروفايله")}</span></div><div class="np-ml">${M.map(row).join("") || `<div class="note">${kL("Nobody yet", "ما في حدا بعد")}</div>`}</div><button class="b3s wide" data-shx>${t("okBtn2")}</button>`; };
+  const gmOpen = () => { if (!S.grp) return; document.querySelectorAll(".cm2-gm2").forEach(x => x.remove()); S.sheet = "gmembers"; render(); };
+  document.addEventListener("click", async e => { const tg = e.target; if (!tg.closest) return;
+    if (tg.closest("[data-gmem]")){ e.preventDefault(); gmOpen(); return; }
+    if (S.view === "group" && tg.closest(".cm2-gh .cm2-cht")){ gmOpen(); return; }
+    const kb = tg.closest("[data-gkick]");
+    if (kb){ e.preventDefault(); const id = kb.dataset.gkick;
+      if (S.gmSure !== id){ S.gmSure = id; render(); setTimeout(() => { if (S.gmSure === id){ S.gmSure = null; if (S.sheet === "gmembers") render(); } }, 2600); return; }
+      S.gmSure = null; kb.disabled = true; let r = null; try { r = await sb.rpc("group_kick", {p_group: S.grpId, p_user: id}); } catch (x){ r = {error: x}; }
+      kb.disabled = false; if (!r || r.error){ toast(errMsg(r && r.error)); return; }
+      if (S.grp) S.grp.members = (S.grp.members || []).filter(m => m.id !== id);
+      toast(kL("Removed from the group", "انشال من المجموعة")); render(); try { grpLoad(1).then(n => { if (n && S.view === "group") render(); }); } catch (x) {} return; }
+    const rw = tg.closest("[data-gmrow]");
+    if (rw && !tg.closest("button")){ S.sheet = null; l78Open(rw.dataset.gmrow); } }); }
 
 render();
 boot();
